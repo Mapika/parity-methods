@@ -1,0 +1,31 @@
+\section{Approximation with different variable trees}
+We count gates, including leaves, in finite smooth arithmetic circuits. Leaves are univariate tables or constants. A sum has inputs of equal scope. A binary product has inputs of disjoint scopes. The root has full scope. A structured component respects a rooted binary tree on the variables, called a vtree. Gates are assigned to nodes with the corresponding scope, sums stay at a node, products use one gate from each child, and the output is at the root. Scalar multipliers can be put on wires.
+
+\begin{theorem}[Mixed trees]\label{circuit}
+Let $G,\pi,c$ be as in Lemma~\ref{cut}, with treewidth $t\ge1$. Suppose a probability law $Q$ is represented in either of the following ways.
+\begin{enumerate}
+\item A nonnegative decomposable circuit as above with nonnegative leaves and weights, with no vtree requirement.
+\item A positive mixture of structured components. Each component computes a nonzero nonnegative table with arbitrary internal signs, or the squared modulus of a nonzero complex amplitude. Normalize each separately and mix with nonnegative weights summing to one. Each may use its own vtree.
+\end{enumerate}
+Let $s$ count all circuit gates, separately for each component in the second case. Then
+\[
+ 1-\TV(\pi,Q)\le\aff(\pi,Q)\le\sqrt{s}\exp[-c(t+1)/5].
+\]
+In particular $\TV(\pi,Q)\le\eps<1$ implies $s\ge (1-\eps)^2\exp[2c(t+1)/5]$.
+\end{theorem}
+
+\begin{proof}
+A cut balances $W$ if each side contains at most $2|W|/3$ members of $W$. Let $k$ be the maximum, over sets $W$ of size at least two, of the minimum crossing count among cuts balancing $W$. Taking the endpoints of an edge gives $k\ge1$. We first show $t+1\le5k$.
+
+Recursively decompose an induced set $X$ with designated boundary $B\subseteq X$ of size at most $3k$, initially all vertices with empty boundary. Require a root bag containing $B$. For $|X|\le3k$ take just the bag $X$. Otherwise mark $3k+1$ vertices in $X$ including $B$. Restrict a global balancing cut with at most $k$ crossings for this marked set to $X$. Each side gets at most $\lfloor 2(3k+1)/3\rfloor=2k$ marks, so both sides are smaller. Make the root bag from $B$ and both endpoints of all crossings within $X$. Its size is at most $5k$. Recurse on each side with its intersection with this bag as boundary, of size at most $2k+k$. Join the two child roots to the bag. Every crossing edge is covered, all other edges are covered by recursion, and the boundary rule ensures connectedness of the bags containing each vertex. This proves the claimed treewidth inequality.
+
+Fix a maximizing $W$ and put $\gamma=e^{-ck}$. For the first class, expand sums starting at the output. At each product descend only through the input with more marks, breaking ties consistently, carrying the other factor as a multiplier. Stop when at most $2|W|/3$ marks remain. Smoothness preserves counts through a sum. The last product step keeps at least half the previous count, so at least $|W|/3$ marks remain. Univariate leaves cannot force an earlier stop. Group by stopping gate. Decomposability places every multiplier outside that gate's scope. Thus the normalized result is a mixture of at most $s$ products, each on a balancing cut, after dropping zero terms. By Lemma~\ref{cut} and subadditivity of the square root, affinity is at most $\gamma\sum_j\sqrt{p_j}\le\gamma\sqrt s$ for these mixture weights $p_j$.
+
+For the second class choose a balancing node in each tree by the same heavier-child descent. Across this cut the output table or amplitude is a sum of the gate values at this node times functions of its complement. Indeed, along the unique ancestor path, sums preserve this form and products multiply only by functions outside the node. Thus the rank is at most the component size $s_j$. Equation~\eqref{rankbound} or its amplitude version gives affinity at most $\gamma\sqrt{s_j}$ for this component. The cuts can differ since the affinity is a scalar. Summing with weights $\sqrt{p_j}$ gives at most $\gamma\sqrt{\sum_j s_j}$ by Cauchy--Schwarz. Finally $\min(\pi,Q)\le\sqrt{\pi Q}$ pointwise.
+\end{proof}
+
+For the first class the minimum $\log s$ is $\Theta(\log n+t)$ for fixed $\Delta,D,\eta,\eps$. There must be at least $n$ leaves. Conversely take a rooted width-$t$ tree decomposition, contracting bags contained in their parents so that each remaining non-root bag introduces a fresh vertex. Each factor scope is a clique and lies in a bag by the subtree intersection property. Assign the factor there. For each assignment on a parent separator, sum over assignments to the newly introduced variables, multiplying their univariate indicators, local factors and child messages. Child scopes beyond the bag are disjoint. This gives a smooth decomposable circuit with $O(n2^{O(t)})$ gates.
+
+\paragraph{Limit of the argument.}
+For a signed sum $Q=\sum_{\ell=1}^h F_\ell$ of products across possibly different balancing cuts, taking absolute values only yields
+$\aff(\pi,Q)\le\gamma\sqrt{h\sum_\ell\|F_\ell\|_1}$. For $Q=|\sum_\ell F_\ell|^2$ the analogous bound is $\gamma\sum_\ell\|F_\ell\|_2$. Adding $MF$ and $-MF$ shows why output normalization alone cannot control either norm sum. This does not rule out a better decomposition. The proof leaves unrestricted signed circuits and coherent sums across different trees open.

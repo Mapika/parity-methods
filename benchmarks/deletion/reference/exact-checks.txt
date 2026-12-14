@@ -1,0 +1,29 @@
+python3 cases.py check
+90 signed, irregular controls agree on both recursions
+6 1 256 words 2.0616283031761136e-18 log discrepancy upper bound
+8 2 4096 words 2.3194008915733254e-17 log discrepancy upper bound
+10 2 16384 words 1.0742039131664407e-17 log discrepancy upper bound
+12 3 262144 words 2.5018092367484507e-17 log discrepancy upper bound
+python3 cubic.py check
+6 cubic exact OK
+8 cubic exact OK
+10 cubic exact OK
+python3 alphabet.py
+modulus 0 full alphabet False 12 exhaustive coefficient checks passed
+modulus 6 full alphabet False 12 exhaustive coefficient checks passed
+modulus 2 full alphabet True 12 exhaustive coefficient checks passed
+modulus 3 full alphabet True 12 exhaustive coefficient checks passed
+modulus 4 full alphabet True 12 exhaustive coefficient checks passed
+modulus 5 full alphabet True 12 exhaustive coefficient checks passed
+modulus 6 full alphabet True 12 exhaustive coefficient checks passed
+modulus 8 full alphabet True 12 exhaustive coefficient checks passed
+python3 box.py
+60 integer-box tests through degree 7 agree, including infinite and 1025-bit caps
+python3 finite.py
+S3 x S3: 32 exact cosine bounds and 192 active-coordinate moment bounds
+1458 exact pinned Walsh norms below one; all five individual influences exceed 0.30
+7776 explicit fair-coin histories; 6240 with a common conditional output law
+python3 constants.py
+Pauli S, C upper bounds (displays rounded): 0.9467513889591382 0.9464147916420794
+Sparse expansion, traffic exponents: -0.12858351092358392 -0.0043838311903827976
+Dense failure, traffic, atom: -0.1792176191576802 -2.9809407695617036 0.836716862103397

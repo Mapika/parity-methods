@@ -1,0 +1,22 @@
+\section{Counting and zero-free regions}
+
+\lead{Same norm}
+\href{https://sites.lsa.umich.edu/barvinok/wp-content/uploads/sites/1434/2025/05/cube.pdf}{Barvinok, \S1.1 and Theorem 1.2}, pp.~1--2, uses $x\in\{-1,1\}^n$,
+\[
+ L(f)=\max_{i=1,\ldots,n}\sum_{I\ni i}|\alpha_I|,\qquad
+ \operatorname{dist}(x,y)=\sum_i|x_i-y_i|,\qquad
+ |\lambda|\le\frac{0.55}{L(f)\sqrt{\deg f}} .
+\]
+A flip costs two and changes each incident monomial by twice its coefficient in modulus. The constant term is excluded automatically. His question reads \q{It is not clear at the moment whether the dependence of the bound in Theorem 1.2 on $\deg f$ is optimal.} The coefficient norm here is identical. The new bound is uniform in degree within this norm. For general factors, \href{https://sites.lsa.umich.edu/barvinok/wp-content/uploads/sites/1434/2026/02/multispin.pdf}{Barvinok's multispin paper} assumes each \q{depends on at most $r\ge2$ coordinates}. His \src{2608.03687}{external-field paper} treats \q{1-Lipschitz functions in the Hamming metric} on bits. Neither normalization is interchangeable with our coefficient budget.
+
+\lead{Weights and duality}
+\href{https://arxiv.org/pdf/1706.05423}{Barvinok--Regts, Theorems 1.2 and 1.6} state \q{One can choose $\alpha=0.46$.} Their weights give radii $\alpha/(r\sqrt c)$ for binary integer inputs and $\alpha/((\kappa-1)r\sqrt c)$ for the full cyclic alphabet. Section 2.4 already invokes \q{The MacWilliams identity for the weight enumerators} for linear codes. The binary change $w=(1-z)/(1+z)$ transports a disk but retains its parameter. At width three, a single parity check yields a dual zero even with $\operatorname{Re}w>0$. This rules out a blanket right half-plane argument.
+
+\lead{Holant and stability}
+\src{1807.09129}{Guo--Liao--Lu--Zhang}, following Proposition 3, write \q{Proposition 3 actually applies to an arbitrary circular domain in $\mathbb C$}. Proposition 4 gives Asano contraction. For a biregular incidence graph our Proposition 7 proves that centered local disks on the original even signature, followed by multiplication along columns, give at best $\tan(\pi/(2r))^c$ for $r\ge3$. Changing the basis or contracting groups of signatures could avoid this obstruction.
+
+\lead{Direct polymer precedent}
+\src{1905.03194}{Casel et al.}, \S7, Eq.~(3) and Lemma 7.2, treat weighted integer boxes. Their proof identifies \q{$c$ denotes the maximum hyperedge size} (p.~29). The convergence condition contains both $c$ and the largest cap. This is closer than their bounded-graph-degree Theorem 1.1. Our Theorem 6 bounds coefficients independently of the polynomial degree, allowing binary caps and infinite geometric tails.
+
+\lead{Graph-specific regions}
+\src{2311.05574}{Patel--Regts--Stam}, abstract, use \q{the generating function of even sets}. Their graph setting has two endpoints per column. \src{1807.06577}{Liu--Sinclair--Srivastava} study \q{no Fisher zeros in a complex neighborhood} in a two-spin regime. The \href{https://doi.org/10.4230/LIPIcs.ITCS.2026.114}{ITCS 2026 Lee--Yang algorithm}, Theorem 1, says \q{There is a Weitz-type FPTAS for the ferromagnetic Ising model}. These results have additional interaction or sign hypotheses.

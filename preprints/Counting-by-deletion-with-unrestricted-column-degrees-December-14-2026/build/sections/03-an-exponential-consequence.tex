@@ -1,0 +1,42 @@
+\section{An exponential consequence}\label{exp}
+When the entire angle at every coordinate is at most $\pi/4$, we can bound \emph{all} queries and keep a quantitative lower bound. We first use single characters with nonempty support, $F_j=z_j\chi_{a_j}$, $s_j=|z_j|$, $D_j=\su a_j$.
+
+\begin{lemma}\label{prod}
+If $\theta_i([m])\le\pi/4$ for every $i$, then on every sublist, for all $b$ and $i\in\su b$,
+\[
+ |W_B|\ge\prod_{\ell=1}^n\cos\theta_\ell(B),\qquad
+ |M_b(B)|\le\tan\theta_i(B).
+\]
+\end{lemma}
+\begin{proof}
+Induct as in Lemma~\ref{touched}, now with all labels allowed. On deleting $j$ choose $i\in D_j$ and put $u=\tan\theta_i^-$. The induction hypothesis gives
+\[
+ |1+z_j M_{a_j}^-|\ge 1-s_ju
+ =\sqrt{1+s_j^2}\,\frac{\cos\theta_i(B)}{\cos\theta_i^-}>0 .
+\]
+This covers $s_j=1$, since then $u=0$. All other cosine factors can only decrease on restoring $j$. For a moment at an active $i$, delete an incident factor and use \eqref{fraction} with $s_0=0$ and the strict denominator just proved. With no such factor the numerator is zero.
+\end{proof}
+
+
+\begin{theorem}[Sharp uniform temperature]\label{boolean}
+On independent uniform signs let $f=a_0+\sum_{A\ne\varnothing}J_A\prod_{i\in A}\sigma_i$ have complex coefficients and put $L_i=\sum_{A\ni i}|J_A|$, $L=\max_iL_i$. If $|\lambda|L\le\pi/4$, then
+\[
+ \left|\E e^{\lambda f}\right|\ge e^{\operatorname{Re}(\lambda a_0)}
+                  \prod_i\cos(|\lambda|L_i)>0 .
+\]
+The constant $\pi/4$ is best possible uniformly over degree and dimension.
+\end{theorem}
+\begin{proof}
+Replace each nonconstant exponential by $(1+\lambda J_A\chi_A/N)^N$, where $\chi_A=\prod_{i\in A}\sigma_i$. The angular cost at an incident site is at most $|\lambda J_A|$. Lemma~\ref{prod} gives the claimed lower bound before taking the limit. The limit commutes with the finite expectation.
+
+For $n\ge5$, $n\equiv1\bmod4$, put
+\[
+ \beta=\pi/4+\frac{\log n}{2n},\qquad
+ \alpha=\arctan((\tan\beta)^{-n}),\qquad
+ f=\beta\sum_{i=1}^n\sigma_i+\alpha\prod_i\sigma_i .
+\]
+Then $\E e^{\ii f}=(\cos\beta)^n\cos\alpha(1+\ii^{n+1}\tan\alpha\,\tan^n\beta)=0$.
+Since $(\log\tan x)'\ge2$ on $(0,\pi/2)$, $\alpha\le1/n$ and $L=\beta+\alpha\to\pi/4$.
+\end{proof}
+
+The norm is exactly $L(f)$ of \cite[\S1.1]{B}. In the metric $\sum_i|\sigma_i-\sigma_i'|$ a single flip contributes two units and changes each incident monomial by twice its coefficient in modulus. The sufficient condition in \cite[Thm.~1.2]{B} is $|\lambda|L\le0.55/\sqrt{\deg f}$. No substitution from $\{0,1\}$ variables occurs in Theorem~\ref{boolean}.

@@ -1,0 +1,22 @@
+\section{A sparse invertible matrix with an expanding annulus}\label{sec:2}
+For a bit vector $v$ write $|v|$ for Hamming weight. We need an invertible $N$ by $N$ binary matrix $C$ of row size at most five and column size at most six such that
+\[
+  0.0005N\le |v|\le0.0015N
+   \quad\Longrightarrow\quad |Cv|\ge 1.05|v|-N/100000\ge0.000515N .\tag{1}
+\]
+Only a narrow interval of weights matters. We give a probabilistic construction with success probability tending to one.
+\subsection{Random matchings}
+Let $M$ be the sum over $\mathbb F_2$ of five independent uniform permutation matrices. If $|v|=k$ and $|Mv|\le 1.05k$, the union of the five images of its support contains at most $3.025k$ sites. Indeed $5k$ incidences must cover each site at least twice except at most $1.05k$ sites of odd multiplicity.
+
+Put $u=3.025$. Choose the support and a set of $\lfloor uk\rfloor$ positions containing the union. Each permutation has containment probability at most $(uk/N)^k$. Independence bounds the failure probability by
+\[
+ \binom{N}{k}\binom{N}{\lfloor uk\rfloor}(uk/N)^{5k}
+ \le \exp\!\left(k[1+u+(5-u)\log u+(4-u)\log(k/N)]\right).
+\]
+Here $(eN/x)^x$ increases up to $N$. The bracket is below $-0.128$ throughout the interval. Summing over the interval gives at most $Ne^{-0.000064N}$.
+\subsection{Rank repair}
+For a fixed $v$ of weight $k$, condition on the last four permutations. The first sends $v$ to a uniform vector of weight $k$. Thus $\Pr(Mv=0)\le1/\binom{N}{k}$, and $\E|\ker M|\le N+1$. By Markov's inequality for the kernel size, the probability of nullity above $N/100000$ is at most $(N+1)2^{-N/100000}$. The sum of this bound and the preceding failure bound is less than $4\cdot10^{-6}$ at $N=4{,}000{,}000$. Both decrease thereafter, as is seen by differentiating their logarithms.
+
+Keep a maximal independent subset of the original rows. Echelonize them to identify pivot columns, without changing the retained input rows. Replace the discarded rows by unit rows at the nonpivot columns. These vectors complete a basis, and no column gains more than one entry. At most $N/100000$ output bits can change, so the two high-probability events together imply (1).
+\subsection{A second center}
+Some unit vector $e_i$ has $|C^{-1}e_i|>0.0015N$. Otherwise all inverse columns have weight below $0.0005N$ by (1), since $0.000515N>1$. For a direct argument take $m=\lceil0.00051N\rceil$ inverse columns. Their span has a word of weight at least $m$ by prescribing ones on pivot positions. Add the columns of this word one at a time. At the first partial sum of weight at least $0.0005N$, its weight is below $0.001N$ and the syndrome weight is at most $m\le0.00051N+1<0.000515N$ in the stated range. This contradicts (1).

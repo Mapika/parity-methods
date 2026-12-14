@@ -1,0 +1,13 @@
+\section{Companion manuscripts and limits of the tests}
+
+\lead{Pauli queries}
+\href{https://arxiv.org/html/2607.28536v2}{Putterman--Zlokapa--Cotler}, Eq.~(285), already obtain the sufficient radius $3/(20e\max\{s,\sqrt{Jsk}\})$. Equation (44) also gives randomized estimation. The refinements to assess here are the anticommutation sum $d$, the profile-uniform estimates and the additive query procedure. \src{2004.11568}{Mann--Helmuth}, \src{1906.10872}{Kuwahara--Saito} and \src{2610.03893}{S\'anchez-Segovia--Alhambra} provide earlier or related expansion methods.
+
+The shorter-interval sign reversal changes the trace. Deleting a Pauli factor while keeping only the product phase would miss this normalizer. For $B=\sum w_j$ the uniform Dyson derivative majorant is $Be^B$ for both trace and numerator. Use $|Z|\ge e^{-aB}$ and the strict improvement $aS<a$ to choose one continuation increment for every allowed profile. The ordered convention is earlier times on the left. At the derivative in (4), the factor is $f_j(v)$, without an extra interpolation parameter.
+
+The Poisson mean is zero on a null interval or with zero anticommutation load. Otherwise the independent mark means are $\Delta/\lambda$ and the sum of expected absolute contributions is at most one. A zero frontier annihilates each product path reaching it. This justifies $C^h$ rather than twice that estimate for this particular truncation. Rational enclosures give $S<0.946752$ and $C<0.946415$. The implementation matched 1,000 insertion checks to within $4.45\cdot10^{-16}$ in double precision. Fewer than twenty expected calls is an arithmetic-model statement. Tiny relative observables can still be expensive.
+
+\lead{Hidden parities}
+\href{https://arxiv.org/html/2403.10599v2}{Hong--Guo--Lucas}, Theorem A.12, \q{Slow classical Gibbs sampling}, is a direct precedent for expansion barriers. The sparse construction is a promise about masks and coefficient classes. Both weak lifts and the absence of isolated vertices are used. The residual pair symmetry explains the only partner ambiguity after relabeling.
+
+For $N\ge4{,}000{,}000$, the permutation and nullity failure bounds sum to less than $4\cdot10^{-6}$. The ceiling $\lceil0.00051N\rceil<0.000515N$ fits within the remaining syndrome gap. The one-syndrome center costs one extra factor $q^{-1}$ in the shell estimate. Its exponent before the time union is below $-0.00438$. For the dense construction the corresponding short-move exponent is below $-2.98$, the residual atom base below $0.837$ and the TV bound above $0.98$ already at $N=64$. The sparse simulations only reach $N=1024$, where the allowed integer move is zero. They verify recovery, without measuring the asymptotic mixing obstruction.

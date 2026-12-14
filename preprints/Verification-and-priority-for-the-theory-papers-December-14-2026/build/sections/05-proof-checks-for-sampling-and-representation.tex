@@ -1,0 +1,15 @@
+\section{Proof checks for sampling and representation}
+
+\lead{Theorem 1}
+For a fixed suffix the affine matrices satisfy $V=B^\top\ker C^\top$. Zero rank means $\operatorname{im}B\subseteq\operatorname{im}C$. It need not make $B$ zero. In the three-bit example in \S2.1, the output is $(0,0,x_1+U)$ for a fresh fair bit $U$. Its law forgets the input even though the same realized coin never couples starts that disagree on $x_1$.
+
+Rank collapse is a stopping time for selections alone. Given any stopping suffix, the fair bits inside remain fresh. To prove exactness, compare to an independent stationary start at deterministic time $-T$ and sum over disjoint suffix stops $t\le T$. There is no claim of stationarity after conditioning on a stopping event. The residual TV is at most $\Pr(\tau>T)$. Exhaustive checks compare both matrix ranks on $20{,}736$ schedules and explicit coin distributions on another $7{,}776$.
+
+\lead{Block and biased endpoints}
+In Proposition 2 keep formerly crossing factors in the load if pinning makes them internal. Exterior-only factors cancel exactly. At equality the loss is $(1-|c|)^2/2>0$. This controls a block parity query without asserting an affine update for the full block. In Theorem 3 the odd Taylor part has a negative coefficient above degree one. Otherwise, monotone rearrangement of its series at the positive radius would extend it past its poles. Repeating any nonzero real Walsh label an odd number of times gives strict cancellation with the linear term. Thus a finite row contracts even at $F_h(b)=1$. The supremum over row sizes can still be one. The uniform $(\log 2)/2$ constant is for the row test only.
+
+\lead{Lemma 6 and Theorem 7}
+A greedy selection uses distance at least four between endpoint sets. Distance three could leave block-to-block edges. Conditional block state mass is at least $b=2^{-2-2\Delta}e^{-2(2+2\Delta)D}$. Taking a square root halves the log odds, so the determinant is at least $a=b(e^{2\eta}-1)$. The exponent is $c=a^2/[4\Delta(1+\Delta+\Delta^2+\Delta^3)]$. Separators use $3k+1$ marks, at most $2k$ per side and root bag size at most $5k$, giving $t+1\le5k$. The size exponent is $2c(t+1)/5$. Internal signs are allowed if the output is nonnegative. For squares the SVD is on the amplitude. Normalization gives no bound on a sum of norms across canceling components.
+
+\lead{One family}
+With cubic edges and disjoint six-spin terms the maximum load is below $0.5$. The ordinary Dobrushin sum exceeds $5\tanh(0.31)>1$. All $1{,}458$ pinned row norms on the six-site example were checked exactly. The lower bound is asymptotic and its exponent can be small.

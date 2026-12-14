@@ -1,0 +1,33 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{booktabs,microtype,graphicx,xcolor}
+\usepackage{caption}
+\captionsetup[figure]{name=Fig.,labelfont={bf,sf},labelsep=space,font=small,justification=raggedright,singlelinecheck=false,skip=7pt}
+\definecolor{linkblue}{RGB}{28,70,105}
+\usepackage[colorlinks=true,linkcolor=linkblue,citecolor=linkblue,urlcolor=linkblue]{hyperref}
+\hypersetup{pdftitle={Counting by deletion with unrestricted column degrees},pdfauthor={Mark Marosi}}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\input{macros}
+\title{Counting by deletion with\\unrestricted column degrees}
+\author{Mark Marosi}
+\date{December 14, 2026\quad\textperiodcentered\quad Version 1.0}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a binary check matrix with at most $r\ge2$ nonzeros per row, the largest uniform open zero-free polydisk of its multivariate weight enumerator has radius $\tan(\pi/(4(r-1)))$. The closed polydisk works for $r\ge3$. The radius is optimal even when all activities coincide. A deletion argument also gives the sharp constant $\pi/4$ for exponential moments of Boolean polynomials in the incident coefficient norm. For fixed width and fixed slack we give a deterministic fully polynomial relative approximation scheme with no bound on column degree. The recursion branches on a nonzero equation of a Fourier label. The approximation extends to geometric weights on integer variables with binary-encoded or infinite upper bounds. We also obtain sufficient disks for cyclic alphabets and scalar matrix coefficients on compact groups. Exact integer calculations on asymmetric instances certify the logarithm for up to 163,850 variables.
+\end{abstract}
+\input{sections/01-results}
+\input{sections/02-deletion-and-the-angular-bound}
+\input{sections/03-an-exponential-consequence}
+\input{sections/04-computing-the-logarithm}
+\input{sections/05-asymmetric-instances-and-certificates}
+\input{sections/06-duality-and-a-limitation-of-direct-contraction}
+\appendix
+\input{sections/07-scalar-coefficients-on-compact-groups}
+\input{references}
+\end{document}

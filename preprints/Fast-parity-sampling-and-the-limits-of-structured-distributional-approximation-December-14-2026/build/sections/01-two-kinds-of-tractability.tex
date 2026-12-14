@@ -1,0 +1,28 @@
+\section{Two kinds of tractability}
+
+A distribution can be easy to sample even when its probability table is expensive to represent. We prove both claims on the same positive Gibbs laws. The sampling proof concerns the dimension of a space of parity queries that can still detect the initial state. The representation proof concerns ordinary matrix rank across separators. These ranks live over different fields and play different roles.
+
+Let $\pi$ be strictly positive on $n\ge1$ signs. For $A\subseteq[n]$ let $\chi_A=\prod_{j\in A}\sigma_j$, with $\chi_\varnothing=1$. The heat bath chooses a uniform site independently each step and samples its conditional sign. Write $P$ for this kernel. Expand the conditional means using the Walsh basis under the uniform measure,
+\[
+ f_i=\E_\pi[\sigma_i\mid \sigma_{-i}]
+     =\sum_{A\subseteq[n]\setminus\{i\}}c_{i,A}\chi_A,\qquad
+ \rho_i=\sum_A|c_{i,A}|,\quad \rho=\max_i\rho_i,\quad\delta=1-\rho .
+\]
+Our convention is $\TV(p,q)=\frac12\sum_x|p(x)-q(x)|$. Write $H_n=\sum_{j=1}^n1/j$.
+
+\begin{theorem}[Backward rank]\label{rank}
+If $\delta>0$, then for integer $t\ge0$,
+\begin{equation}\label{tv}
+ \max_x\TV(P^t(x,\cdot),\pi)\le n(1-\delta/n)^t\le n e^{-\delta t/n}.
+\end{equation}
+One can sample exactly from $\pi$ with at most $nH_n/\delta$ expected update records. Both conclusions hold after arbitrary pinning with $n$ replaced by the number of free sites and the original $\delta$ retained. With no free sites the conditional law is a point mass.
+\end{theorem}
+
+A record contains a site and a rule type. A table of Walsh coefficients may require exponential work to compute. We count records with exact access to the rule probabilities. Theorem~\ref{rank} applies to the actual heat bath regardless of how its conditional probabilities are implemented. The mixing time at fixed TV precision is $O(n\log n)$ for a uniform positive margin.
+
+Theorem~\ref{circuit} gives the complementary result. For bounded-degree interaction graphs with uniformly bounded incident load and a fixed coupling witness on every edge, positive mixtures of structured circuits need exponentially many gates in the treewidth to achieve even constant TV error. The same holds for unstructured monotone decomposable circuits. In Section~\ref{joint} a six-spin construction satisfies both the rank condition and the hypotheses of this lower bound, while every Dobrushin row sum exceeds one.
+
+\paragraph{Background.}
+Parity duality and cancellative systems are classical \cite{Sw}. The noisy voter model \cite{CV} gives a distinguished case of copying with noise. Perfect sampling by running dynamics from the past is also classical \cite{PW}. Here we average over selected fresh coins and test equality of conditional laws. The test allows a parity to grow at a deterministic update. It needs no monotone ordering. The spectral consequence below complements stability methods \cite{CLV}.
+
+For circuits, balanced decompositions predate this work \cite{DC}. Squared and sum-of-squares models permit cancellations within amplitudes \cite{Sq,SOS}. Exact lower bounds for squared representations can already be independent of the chosen vtree \cite[App.~B]{SOS}, \cite[Thm.~2]{Wang}. Exact flattening rank also bounds structured non-monotone representations \cite{GM}. Leland and Choi \cite{LC} obtain a TV separation for deterministic decomposable circuits on a different target family. We use a product-affinity estimate uniform over cuts of an interaction graph. The matrix envelope in Section~\ref{envelope} follows from known stochastic-matrix inequalities \cite{LW,RV,La}. The issue here is how to apply a cut estimate when a positive mixture has no common tree.

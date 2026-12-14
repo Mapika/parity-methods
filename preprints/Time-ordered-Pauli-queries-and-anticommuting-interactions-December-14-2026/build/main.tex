@@ -1,0 +1,32 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{booktabs,microtype,graphicx,xcolor}
+\usepackage{caption}
+\captionsetup[figure]{name=Fig.,labelfont={bf,sf},labelsep=space,font=small,justification=raggedright,singlelinecheck=false,skip=7pt}
+\definecolor{linkblue}{RGB}{28,70,105}
+\usepackage[colorlinks=true,linkcolor=linkblue,citecolor=linkblue,urlcolor=linkblue]{hyperref}
+\hypersetup{pdftitle={Time-ordered Pauli queries and anticommuting interactions},pdfauthor={Mark Marosi}}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\input{macros}
+\title{Time-ordered Pauli queries\\and anticommuting interactions}
+\author{Mark Marosi}
+\date{December 14, 2026\quad\textperiodcentered\quad Version 1.0}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a time-dependent Pauli expansion we prove a zero-free region controlled by the incident load and the weighted anticommutation graph. If the maximum load is at most $1/3$ and the largest coefficient envelope times the maximum anticommutation load is at most $1/8$, all normalized nonidentity Pauli moments have modulus at most twice the largest envelope. A shorter-interval sign reversal and a Poisson estimator give bounded unbiased queries with fewer than twenty expected recursive calls. We distinguish this call bound from the cost of manipulating the labels.
+\end{abstract}
+\input{sections/01-time-profiles-and-the-main-bound}
+\input{sections/02-a-continuation-argument-over-time-profiles}
+\input{sections/03-closing-the-estimate-without-circularity}
+\input{sections/04-sampling-the-time-ordered-identity}
+\input{sections/05-why-the-branching-algorithm-terminates}
+\input{sections/06-what-noncommutation-changes}
+\input{sections/07-tests-of-phases-insertions-and-branch-weights}
+\input{references}
+\end{document}

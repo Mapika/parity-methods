@@ -1,0 +1,31 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{booktabs,microtype,graphicx,xcolor}
+\usepackage{caption}
+\captionsetup[figure]{name=Fig.,labelfont={bf,sf},labelsep=space,font=small,justification=raggedright,singlelinecheck=false,skip=7pt}
+\definecolor{linkblue}{RGB}{28,70,105}
+\usepackage[colorlinks=true,linkcolor=linkblue,citecolor=linkblue,urlcolor=linkblue]{hyperref}
+\hypersetup{pdftitle={Fast parity sampling and the limits of structured distributional approximation},pdfauthor={Mark Marosi}}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\input{macros}
+\title{Fast parity sampling and the limits of\\structured distributional approximation}
+\author{Mark Marosi}
+\date{December 14, 2026\quad\textperiodcentered\quad Version 1.0}
+\begin{document}
+\maketitle
+\begin{abstract}
+Suppose the absolute Walsh coefficients of each one-site conditional mean of a positive binary law sum to at most $\rho<1$. A backward rank process gives worst-case total variation at most $n(1-(1-\rho)/n)^t$ after $t$ random-scan updates, and perfect sampling in at most $nH_n/(1-\rho)$ expected records. We identify the sharp uniform interaction load $\log(2)/2$ for the biased row test. We then exhibit bounded-degree laws with exact local sampling but exponential approximation cost for positive mixtures of signed and squared structured circuits, even when each component chooses its own variable tree. The lower bound holds for every fixed total variation error below one.
+\end{abstract}
+\input{sections/01-two-kinds-of-tractability}
+\input{sections/02-loss-of-dependence-on-the-initial-configuration}
+\input{sections/03-local-queries-arbitrary-blocks-and-external-fields}
+\input{sections/04-affinity-across-an-interaction-cut}
+\input{sections/05-approximation-with-different-variable-trees}
+\input{sections/06-one-family-with-both-properties}
+\input{references}
+\end{document}

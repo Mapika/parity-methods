@@ -1,0 +1,21 @@
+\section{A separation for local updates}\label{sec:1}
+A change of variables can turn a local spin update into a move that changes many strongly biased bits. We give a family in which every small move faces an exponential mixing obstruction, yet the factor list itself reveals coordinates admitting rapid sampling. The theorem concerns a promised family of inputs. All logarithms are natural. We measure TV by $\frac12\sum_z |p(z)-q(z)|$. The interaction graph joins variables occurring together in a nonzero log term.
+\begin{theorem}
+For every integer $N\ge4{,}000{,}000$ there are positive laws on $3N$ physical signs with the following simultaneous properties.
+\begin{itemize}\setlength{\itemsep}{2pt}
+\item Every log interaction uses at most six signs. Its absolute coefficient is at most $5.5$. The interaction graph has bounded maximum degree and contains any prescribed simple graph $G$ on $N$ vertices of degrees one to four.
+\item For every sequence of kernels preserving the law individually and changing at most $\lfloor N/4000\rfloor$ physical bits per step, worst-case TV stays above $1/4$ through $\lfloor e^{0.003N}\rfloor$ steps.
+\item From the list of parity masks and coefficients, a polynomial-time algorithm recovers an invertible linear change of bits. In these coordinates the model can be sampled to TV error $\epsilon$ in $O(N\log(N/\epsilon))$ local updates, plus a linear number of pair draws and binary linear algebra.
+\end{itemize}
+\end{theorem}
+
+For a square grid the treewidth diverges. A bounded-degree expander gives linear treewidth. A step of a competing chain may choose its move after examining the entire state. No reversibility or computational bound on an individual step is assumed. The kernels are fixed in advance, with state-dependent transition probabilities allowed. Worst-case distance at a given time maximizes over deterministic starts for this sequence. TV contracts under each kernel, so a worst start at the final time also witnesses the lower bound at earlier times.
+\subsection{The hidden law}
+Write $x_i,A_i,B_i$ for three signs at each vertex. The log weight is
+\[
+ \sum_i [K(A_i+B_i+A_iB_i)+h_ix_i+d_i x_i A_i]
+  +\sum_{ij\in G}J_{ij}x_i x_j,\qquad K=5.5 .
+\]
+Take $0<|h_i|\le0.135$, $0<|d_i|\le0.43$ and $0<|J_{ij}|\le0.063$. All $3N$ sign labels form a basis, with multiplication of parities corresponding to addition of masks over $\mathbb F_2$. A sign $(-1)^z$ denotes the bit $z$. In the sparse encoding keep $x,B$ and set $A_i=(-1)^{(Cy)_i}$ for $N$ physical bits $y$ (physical coordinates are $x,B,y$) and an invertible binary matrix $C$ constructed in Section~\ref{sec:2}. Thus $G$ itself remains present.
+
+\par\smallskip\noindent The construction builds on established energy barriers in sparse parity systems. The point of the example is the combination of full rank, a dependent residual, explicit recovery and a TV bound for every stationary kernel with the specified move size. See Section~\ref{sec:6} for prior work and scope.

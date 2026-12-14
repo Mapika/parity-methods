@@ -1,0 +1,26 @@
+\section{Closing the estimate without circularity}\label{sec:3}
+For $Q\ne I$ select any site $i$ where $Q$ is nonidentity. Set $g=g(u)$ by multiplying $f_j$ by $u\in[0,1]$ precisely for indices $j\in E_i=\{j:i\in\su P_j\}$. At $u=0$ the Hamiltonian is trivial at $i$, and the numerator of $M_Q$ vanishes by trace orthogonality.
+Using (1)--(3) and integrating the derivative of the quotient gives
+\[
+ M_Q(f)=\sum_{j\in E_i}\int_0^1\int_0^1 f_j(v)\left[
+    \omega e^\Delta M_{Q'}(Tg)-M_Q(g)M_{P_j}(\mathcal R_vg)
+ \right]\dd v\,\dd u .
+ \tag{4}
+\]
+Crucially the prefactor is $f_j(v)$, the derivative of $g_j(u,v)$ with respect to $u$. If $Q$ is absent from the list put $w_Q=0$. Otherwise $w_Q$ is its unique weight. The first term costs at most $(a\sum_{j\in E_i} w_j+(1-a)w_Q)\phi(b)$ because only $P_j=Q$ can give the identity. The second costs at most $La^2$. Thus
+\[
+   \sup_{Q\ne I}|M_Q(f)|\le aS<a.
+\]
+Equation (1) along a straight radial path also gives $|\log Z_f|\le a\sum_jw_j$.
+\subsection{The uniform bootstrap}
+Start at radius zero and increase the envelope from $0$ to $w$ by multiplying every weight by the same scalar $r\in[0,1]$. At zero the normalized trace is one and all nonidentity moments vanish. On any initial interval where all traces are nonzero and the assumed moments are bounded by $a$, the improved estimate $aS$ holds, using the full envelopes for upper bounds. The log estimate gives $|Z|\ge\exp(-a\sum_jw_j)$ uniformly.
+
+Here are details of the uniform step, since the profile class need not be compact. Put $B=\sum_jw_j$ and $\alpha=e^{-aB}$. In $U_{rf}$ the norm of the degree-$k$ term is at most $r^k B^k/k!$ by the ordered simplex volume. Termwise differentiation is uniform on $[0,1]$ since $\sum_{k\ge1} k B^k/k!=Be^B$. The same majorant applies to a normalized trace with or without a Pauli insertion. Hence both traces are Lipschitz with constant $Be^B$, uniformly in the full profile, including shifted and sign-modified profiles. The bound also starts the argument on a positive initial interval by continuity from $r=0$.
+
+At the supremum of admissible initial intervals, passage along each ray gives $|Z|\ge\alpha$ and $|M_Q|\le aS$ for every profile. For an increment with $x=Be^B|\Delta r|<\alpha/2$, the new denominator has modulus at least $\alpha/2$. Subtracting the old ratio from the new one bounds drift by $2(1+a)x/\alpha$. Choose this less than $a(1-S)$. One common increment therefore works for every profile if the supremum is less than one. This contradicts any first failure and proves Lemma 2.\hfill\(\square\)
+\subsection{Numerical constants}
+Set $a=2\mu$. The hypotheses of Theorem 1 give $a\le2/3$, $b\le1/4$ and $R=L+1/2-\mu$. Hence
+\[
+ S=(L+1/2)\phi(b)+\mu(2L-\phi(b))\le\tfrac56\phi(1/4)<0.947 .
+\]
+The same proof in finite dimensions works with complex coefficients at every step. It controls the branch continued from zero, which can differ from a principal logarithm. A trace with a pinned boundary or postselection need not satisfy the same inequalities.

@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "For a mathematical result, cite the relevant preprint in citations.bib. For the collection and code, use this record."
+title: "Parity Methods"
+authors:
+  - family-names: Marosi
+    given-names: Mark
+version: "1.0"
+date-released: 2026-12-14
+repository-code: "https://github.com/Mapika/parity-methods"
+abstract: "Preprints and reproducible calculations on zero-free regions, weighted counting, exact sampling and representation by structured circuits."

@@ -1,0 +1,58 @@
+\section{Asymmetric instances and certificates}\label{tests}
+
+We test whether generic coefficient computation reaches an accuracy target beyond the column-dependent disk. All weights have the form $z_j=a_j'/10^8$, with distinct positive numerators sampled without replacement from $650000,\ldots,950000$. We randomize the order of both columns and checks before computation. The executables receive only the resulting row lists, integer weights and truncation order. They do not receive vertex names, groups or symmetry information.
+
+\paragraph{Family A, width five.}
+Take an $N$-cycle and add $N/2$ distinct uniformly sampled chords. Give each vertex one variable, each edge a private variable and each of five groups two additional variables. Assign edges to groups randomly after ensuring three per group. An edge check contains its two endpoints, its private variable and both variables of its group, except that one designated check per group omits the second group variable. The $3N/2$ checks are independent by their private columns. The two high-degree columns of a group and the private column of the exceptional edge form a word of weight three. Thus the large columns already contribute at degree three. This construction has near-copy columns, motivating a second test.
+
+\paragraph{Family B, width six.}
+Add a uniformly shuffled perfect matching disjoint from the cycle, rejecting overlaps. Assign a triple of variables to each vertex and to each of three groups. At each vertex randomly assign its three pairs bijectively to the three incident edges. Each edge check consists of the two assigned endpoint pairs and a uniformly chosen pair from a uniformly chosen group. Every vertex column occurs twice. Each triple is a weight-three word. In the largest instance all nine group columns have pairwise Hamming distances of at least $5{,}349$ as incidence vectors.
+
+\paragraph{Asymmetry check.}
+Initially color the incidence graph by its two sides alone. Repeatedly replace each color by an injective encoding of that color and its multiset of neighboring colors. Every side-preserving automorphism preserves every round by induction. All vertices had distinct colors after seven to nine rounds in the measured instances. This proves triviality of the row and column permutation group even without the weights. It leaves open other possible algebraic simplifications. Both families have distinct nonzero columns, so no weight-one or weight-two words occur. The positive cubic contributions above cannot cancel in the logarithm.
+
+\begin{table}[htbp]\centering
+\small
+\caption{Generic row deletion through degree eight. $c$ is the measured maximum column degree. The comparison radius is $0.46/(r\sqrt c)$. The estimate is rounded for display. The error column rounds the bound on the exact rational sum upwards. Solver time includes launching the single-threaded C++ process, input and coefficient output. Replay measures a separate run including generation, asymmetry testing, the solve and certificate verification.}
+\label{tab:cases}
+\setlength{\tabcolsep}{4.2pt}
+\begin{tabular}{@{}crrrrrrr@{}}
+\toprule
+ & Variables & $c$ & Prior radius & $T_8$ & Error bound & Solver (s) & Replay (s)\\
+\midrule
+A & 2,570 & 328 & .005080 & .00019769883 & $4.06\,10^{-10}$ & 0.15 & 0.18\\
+A & 10,250 & 1,301 & .002551 & .00078077485 & $1.62\,10^{-9}$ & 0.68 & 0.87\\
+A & 40,970 & 4,934 & .001310 & .00312485411 & $6.47\,10^{-9}$ & 5.40 & 6.25\\
+A & 163,850 & 19,889 & .000652 & .01255503067 & $2.59\,10^{-8}$ & 57.16 & 57.75\\
+\addlinespace
+B & 3,081 & 373 & .003970 & .00052638576 & $3.68\,10^{-9}$ & 1.25 & 1.26\\
+B & 12,297 & 1,425 & .002031 & .00209935882 & $1.47\,10^{-8}$ & 7.91 & 8.19\\
+B & 49,161 & 5,591 & .001025 & .00838644980 & $5.86\,10^{-8}$ & 44.94 & 44.72\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Certification.}
+All individual weights exceed the comparison radius, including the smallest weight on the smallest instance. The two families admit $q=0.048$ and $0.060$ respectively. For example $\pi>3.14159$ and $\tan x\ge x+x^3/3+2x^5/15$ at the two relevant angles give $R_5>0.1989$ and $R_6>0.15834$. Integer arithmetic computes $d[t^d]\log W(t a')$ exactly. We divide by $d\,10^{8d}$, sum as rationals and apply \eqref{tail} before rounding endpoints outwards. For the largest case of each family this gives
+\[
+\begin{array}{cl}
+ \mathrm A &0.0125550048039621\ \le\ \log W\ \le\ 0.0125550565370165,\\
+ \mathrm B &0.0083863912378093\ \le\ \log W\ \le\ 0.0083865083606494 .
+\end{array}
+\]
+The compiled program made $52{,}160{,}871$ and $200{,}411{,}004$ moment calls, respectively, including immediately pruned calls. It used the same first-active-row rule in both systems. We measured on one AMD EPYC 9V74 CPU thread with GCC, optimization level three and GMP. A second run regenerated and verified all seven input hashes, coefficients and outward-rounded intervals. It repeated the solve, so these two timings need not be ordered.
+
+\paragraph{Independent controls and limits.}
+Direct enumeration of the nullspace followed by formal logarithmic differentiation agreed coefficient by coefficient on 90 irregular signed instances, four small A instances and three small B instances. The largest enumerated A control has $262{,}144$ words. The alternative inverse recursion \eqref{inverse} agreed through order six on the two smallest measured A instances, taking 1.31 and 7.36 seconds. Another 96 full word enumerations cover integer equations, modular binary inputs and full cyclic alphabets including composite moduli. For geometric weights, 60 comparisons with direct enumeration through total degree seven cover infinite and 1,025-bit caps. All coefficients agreed. The compiled benchmark specializes to binary checks with machine-integer input weights and arbitrary-precision coefficients. The other controls use rational Python implementations.
+
+These tests use small activities compared with $R_r$. Increasing all A weights by a factor of sixteen still allows $q=0.768$, but then the degree-eight bound on the largest case exceeds $7{,}294$. Figure~\ref{fig:scale} shows this dependence explicitly. A tight low-order certificate near the boundary and a speed advantage over all specialized solvers remain unproved. The companion artifact contains the raw integers, exact rational bounds, input hashes, both recursions and the checks.
+
+\begin{figure}[!ht]\centering
+\includegraphics[width=\linewidth]{figures/codefig.pdf}
+\caption{\textbf{\sffamily Sharpness and the cost of truncation.}
+\textbf{\sffamily a,}~A width-four binary witness with five checks. The last column belongs to every check.
+\textbf{\sffamily b,}~Relative excess of the first imaginary zero above $R_r$ for $n\equiv1\bmod4$.
+\textbf{\sffamily c,}~The Barvinok--Regts radius $0.46/(r\sqrt c)$ lies below every activity in both asymmetric families. Shading marks $[0.0065,0.0095]$.
+\textbf{\sffamily d,}~Degree-eight upper bounds on absolute log error for the largest instance of each family. Scaling all activities multiplies $q$ by the same factor. The curves use the analytical tail estimate.}
+\label{fig:scale}
+\end{figure}

@@ -1,0 +1,70 @@
+\section{Computing the logarithm}\label{series}
+
+Write $W(t)=W_A(tz)$ and define $M_b(t)$ using the full list at scaled activities. These formal series exist since $W(0)=1$. Set $M_0=1$ identically. For any other label choose an \emph{active row} $i$ with $b_i\ne0$. All recursions below stop at the available degree.
+
+\subsection{Local cancellation}
+Write $F_j=z_j G_j$ and $G_j=\sum_{v\in V_j}\chi_{v a_j}$, with $V_j=\{1\}$ or $\{1,\ldots,\kappa-1\}$. In the numerator of $M_b$, cancel the factors in $E_i$ with their formal inverses. The remaining integrand has mean zero at $i$. Expanding the inverses and moving the constant term to the other side gives
+\begin{equation}\label{inverse}
+ M_b(t)=\sum_{\substack{\nu\in\mathbb N_0^{E_i}\\|\nu|>0}}
+ (-1)^{|\nu|+1} t^{|\nu|} z^\nu
+ \sum_{(v_{jh})} M_{b+\sum_{j\in E_i}\sum_{h=1}^{\nu_j}v_{jh}a_j}(t).
+\end{equation}
+The inner sum runs over independent choices $v_{jh}\in V_j$. There is one contribution per multiplicity vector before expanding powers of $G_j$. In particular no multinomial coefficient is needed. Differentiating the original product yields
+\begin{equation}\label{deriv}
+ t(\log W)'=\sum_{j=1}^m\sum_{d\ge1}(-1)^{d+1}t^d z_j^d
+                      \sum_{v_1,\ldots,v_d\in V_j} M_{(v_1+\cdots+v_d)a_j}(t).
+\end{equation}
+These identities also handle zero columns. In the binary parity case $G_j^2=1$. Multiplication by $1-tz_jG_j$ leaves a scalar $1-t^2z_j^2$ independent of the chosen row. Consequently one can restrict \eqref{inverse} to subsets, with every $\nu_j$ zero or one. The executable \texttt{inverse} implements that version.
+
+\subsection{Deleting a full row in the binary case}\label{row}
+A second implementation deletes the incident factors simultaneously. For a sublist $B$, nonzero $b$ and $b_i=1$ let $E=B\cap E_i$, $D=B\setminus E$, $a_S=\sum_{j\in S}a_j$ and $z_S=\prod_{j\in S}z_j$. Expand all factors in $E$ before integrating coordinate $i$. Only odd subsets survive in the numerator and even subsets in the denominator. Dividing both by $W_D(t)$ gives
+\begin{equation}\label{odd}
+ M_b(B;t)=
+ \frac{\sum_{S\subseteq E,\ |S|\ {\rm odd}} t^{|S|}z_S M_{b+a_S}(D;t)}
+      {1+\sum_{\varnothing\ne S\subseteq E,\ |S|\ {\rm even}} t^{|S|}z_S M_{a_S}(D;t)} .
+\end{equation}
+For each $j$ set $u_j=t z_j M_{a_j}([m]\setminus\{j\};t)$. Separating factor $j$ in the derivative gives $t(\log W)'=\sum_j u_j/(1+u_j)$. All divisions are by series with constant one. If the numerator starts at degree $h$, denominator terms above degree $K-h$ do not affect a quotient through degree $K$.
+
+An optional pruning test works for either recursion. Each row on which $b$ is nonzero must meet a selected column in a numerator contribution. If $p$ of these rows have pairwise disjoint remaining column sets, at least $p$ columns are necessary. A nonzero row with no column makes the numerator vanish. Division by a unit series cannot decrease this order of vanishing. A greedy packing may stop early without affecting correctness.
+
+\subsection{Bit complexity and precision}\label{bits}
+\begin{proof}[Proof of Theorem~\ref{fptas}]
+To compute through degree $K$, each recursive transition that spends $d$ degrees has at most $(rs)^d$ choices. Indeed ordered lists overcount the multisets in \eqref{inverse}. The initial choice in \eqref{deriv} contributes a factor $m$. Summing over compositions of total expenditure up to $K$ bounds the number of nodes by $1+m(2rs)^{O(K)}$, even without caching. The same count holds for \eqref{odd}, with polynomial overhead for truncated series division. Each integer label is a sum of at most $K$ columns counting multiplicities, so an input entry of $B$ bits needs at most $B+O(\log(K+1))$ bits in the label. Modular additions also have polynomial cost. Inspecting an entire column affects per-node work. The branching count depends on the active row.
+
+Let $D_0$ be a common positive integer denominator of the real and imaginary parts of all activities, for instance the product of their denominators. Each degree-$d$ coefficient in the recursions is homogeneous with Gaussian integer coefficients and has denominator dividing $D_0^d$. For a magnitude bound put $A_0=\max(1,\max_j|D_0z_j|)$ and work at integer scale. For $m\ge1$, on $|t|=1/(4msA_0)$ every numerator and denominator product has modulus at most $e^{1/4}$, and $|W_B-1|\le e^{1/4}-1<1/2$. Hence all moments have coefficients bounded by $3(4msA_0)^d$ by Cauchy's estimate. This also bounds the elementary inputs to the series divisions. Products of terms of total degree $d$ have polynomial bit length, and summing the indicated number of terms adds at most the logarithm of their count. In \eqref{odd} the denominator series and numerator are ratios to $W_D$ with the same bound. Coefficientwise long division uses sums of products of these coefficients and the already computed quotient coefficients. Integrating \eqref{deriv} adds at most a factor $K!$ to the common denominator. Thus exact rational arithmetic has polynomial overhead. The case $m=0$ is immediate.
+
+Write $W(t)=\prod_{\ell=1}^d(1-t/\zeta_\ell)$, with $d\le m$. The open disk in Theorem~\ref{disk} gives $|\zeta_\ell|\ge1/q$, even for $r=2$. On the branch with $\log W(0)=0$, the degree-$K$ sum $T_K$ at $t=1$ satisfies
+\begin{equation}\label{tail}
+ |\log W(1)-T_K|\le \frac{m q^{K+1}}{(K+1)(1-q)} .
+\end{equation}
+This follows by summing the geometric majorant after expanding each logarithm. Choose $K$ by rational comparison until the right side is at most $\eps/4$. Thus $K=O_q(1+\log(m/\eps))$. The fixed rational $q$ is a promise, so no comparison to a transcendental number is needed.
+
+Finally $|T_K|\le m q/(1-q)\le B_0:=\lceil m/(1-q)\rceil$. Approximate $\exp(T_K)$ by its rational series through degree $N-1$, with $N\ge 6 B_0$ and $N\ge 4B_0+\lceil\log_2(8/\eps)\rceil$. The tail is at most $e^{B_0}(eB_0/N)^N\le(\eps/8)e^{-B_0}$, using $N!\ge(N/e)^N$. Its relative error is at most $\eps/8$. The total relative error is at most $(1+\eps/8)e^{\eps/4}-1<\eps$ for $0<\eps\le1$. Powers and factorials here still have polynomially many bits. The claimed running time follows.
+\end{proof}
+
+\subsection{Binary-encoded bounds and unbounded integer variables}\label{box}
+Casel et al.\ \cite[\S7, Eq.~(3) and Lemma~7.2]{C} treat nonnegative integer vectors in a box by a polymer expansion. Their sufficient bound depends on the maximum cap and column size. Here we can dispense with both parameters in the convergence rate. A bound by the degree of the polynomial would lose this property.
+
+\begin{theorem}[Geometric weights]\label{geom}
+For integer $A$ of row width at most $r$ let $h_j\in\{1,2,\ldots\}\cup\{\infty\}$ and
+\[
+ V_A(z)=\sum_{\substack{Ax=0,\ x\in\mathbb Z_{\ge0}^m\\ x_j\le h_j}}\prod_j z_j^{x_j}.
+\]
+It is nonzero if $\sum_{\ell=1}^{h_j}|z_j|^\ell<R_r$ for every $j$, with equality allowed for $r\ge3$. For fixed $r$ and rational $0<q<1$, Theorem~\ref{fptas} holds for $V_A$ under the promise $\sum_{\ell=1}^{h_j}(|z_j|/q)^\ell\le R_r$. In particular $|z_j|\le qR_r/(1+R_r)$ suffices for arbitrary caps, including infinity. The finite caps are encoded in binary.
+\end{theorem}
+\begin{proof}
+Use $F_j=\sum_{\ell=1}^{h_j}z_j^\ell\chi_{\ell a_j}$ in Lemma~\ref{touched}. For infinite caps the series converge absolutely, and the bound $\prod_j(1-s_j)>0$ from the first deletion step persists under finite approximation, with $s_j=\sum_{\ell=1}^{h_j}|z_j|^\ell$. The geometric sum gives the last sufficient condition.
+
+Under the algorithmic promise, $g(t)=\log V_A(tz)$ with $g(0)=0$ is analytic on $|t|<1/q$ and $\operatorname{Re}g\le m\log 2$ there by the product bound. At radius $0<\xi<1/q$ the nonnegative function $m\log2-\operatorname{Re}g(\xi e^{\ii\theta})$ has mean $m\log2$. Its $d$th Fourier coefficient for $d\ge1$ is $-\xi^d[t^d]g/2$. Bounding its modulus by the mean and sending $\xi$ to $1/q$ gives
+\[
+ |[t^d]g|\le 2m(\log 2)q^d,\qquad
+ \left|g(1)-\sum_{d=1}^K [t^d]g\right|\le 2m q^{K+1}/(1-q).
+\]
+Thus $K=O_q(1+\log(m/\eps))$ still suffices.
+
+Put $x=t z_j\chi_{a_j}$ and $p=h_j+1$. The inverse factor and $t$ times the logarithmic derivative of the factor are respectively
+\[
+ \frac{1-x}{1-x^p},\qquad \frac{x}{1-x}-\frac{p x^p}{1-x^p}.
+\]
+Terms involving $x^p$ vanish through degree $K$ when $p>K$ or $p=\infty$. Use the first expression for row cancellation and the second in the derivative. Each inverse has at most one monomial per degree with coefficient of modulus at most one. A degree-$d$ step thus has at most $r^d$ choices. The derivative multipliers through order $K$ have modulus at most $K+1$. At integer scale on the circle from Section~\ref{bits} with $s=1$, the product of the absolute series is bounded by $(1-1/(4m))^{-m}\le4/3$ by Bernoulli's inequality. The nonconstant absolute mass is at most $1/3$. The bit estimates therefore apply unchanged, using $B_0=\lceil2m/(1-q)\rceil$ for exponentiation. Beyond testing whether $p\le K$, the coefficient calculation has no dependence on the cap.
+\end{proof}

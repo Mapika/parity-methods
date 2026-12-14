@@ -1,0 +1,20 @@
+\section{Why the branching algorithm terminates}\label{sec:5}
+Write $\psi(b)=e^b-\phi(b)=\int_0^1 bx e^{bx}\dd x$. The expected number of direct child calls in the full recursion, before taking advantage of any zero outcome, is at most
+\[
+  C=L\phi(b)+R\psi(b)+2aL.
+\]
+The first term counts the nonidentity insertion child. The second counts Poisson children, including on an identity insertion, and the third counts both children in a subtraction. Under Theorem 1,
+\[
+ C\le \tfrac13\phi(1/4)+\tfrac56\psi(1/4)+\tfrac49 <0.947 .
+\]
+The expected number of calls in generation $h$ is at most $C^h$ irrespective of the incoming query or profile. The expected total is at most $1/(1-C)<20$. The probability of reaching depth $h$ is at most $C^h$. Truncating at depth $h$ with exact normalized moments at the frontier preserves the mean by (4). To see the error constant, generate the full tree without short-circuiting. Couple the exact frontier to a zero frontier on that tree. If generation $h$ is reached, the zero propagates to the root through products and the other output has modulus at most one. Otherwise the outputs coincide. The mean changes by at most $C^h$. The tree is almost surely finite, so bounded convergence identifies the untruncated mean. Multiplication by $a$ gives the requested moment and completes Theorem 1.\hfill\(\square\)
+\subsection{Estimating the partition function}
+Set $B=\sum_j w_j$. Draw $j$ with probability $w_j/B$, and $v,r$ independently uniform. By (1),
+\[
+ Y=aB\,h_j(v)\ \times\ \text{one call for }(P_j,\mathcal R_v(r f))
+\]
+has mean $\log Z_f$ and $|Y|\le aB$. Hoeffding bounds on the two components give additive error $\eps$ with probability at least $1-\eta$ in $O((1+a^2 B^2/\eps^2)\log(4/\eta))$ trials. For relative error $\eps\le1$ in $Z_f$, use log tolerance $\eps/2$ and exponentiate. This final estimate need not be unbiased. For a Pauli query itself the analogous numerator is $a^2$ in place of $a^2 B^2$.
+
+These statements use real arithmetic, exact sampling and evaluable profiles. Precomputing the anticommuting lists can take quadratic work in the number of labels. Query labels cost support-dependent work. Evaluating a nested profile costs at most a linear factor in the depth times the cost of a label and profile operation. The geometric bound makes the expected sum of such depth costs finite. This is a polynomial expected arithmetic algorithm for explicit inputs. Floating-point error is separate.
+\subsection{Which test is appropriate}
+The general proof uses $S<1$ for nonvanishing and additionally $C<1$ for the estimator. In either quantity $R$ can be reduced to $\min(R,L/a)$ since $w_Q\le L$. Thus a favorable instance can pass even beyond the displayed uniform corollary. A commuting Hamiltonian has $D=0$. A direct product argument then reaches the stronger radius $\pi/4$ in $L$, as discussed next.

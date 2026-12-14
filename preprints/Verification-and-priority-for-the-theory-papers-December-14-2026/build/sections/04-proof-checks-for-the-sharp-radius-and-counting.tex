@@ -1,0 +1,20 @@
+\section{Proof checks for the sharp radius and counting}
+
+\lead{Endpoints and admissibility}
+In Lemma 3 fix the original list. A newly deleted factor makes all its labels admissible. A previously admissible label remains so, and the sum of two admissible labels stays admissible. To prove nonvanishing one first deletes any column. To estimate a moment one chooses the deletion again at its specified coordinate. For width two a two-column repetition code already has $1+z^2=0$ at $z=\ii$. For width at least three, $R_r<1$ supplies the strict denominator even when the remaining angle is exactly $\pi/4$. The separate exponential endpoint uses a positive cosine product through the limit. A limit of nonzero numbers alone would not prove it.
+
+\lead{Support loss}
+Over a composite modulus, nonzero multiples can lose support. In $\mathbb Z/4$, multiplying $(2,1)$ by two drops its first coordinate. Charging this term the improved denominator estimate at that coordinate would be wrong. With inactive and active masses $s_0,s_1$ and $v=s_0+s_1$, the comparison after clearing denominators is
+\[
+ s_0(1-u)(1-u-v-uv)\ge0.
+\]
+The last factor is nonnegative exactly when $u+v\le 1-uv$. This follows from the remaining angle. The theorem covers every cyclic modulus with the stated mass scaling. Binary sharpness does not transfer automatically.
+
+\lead{Representation products}
+For irreducibles of a product group, coordinate-fixed vectors form an invariant subspace. If just one tensor factor is active at a coordinate the tensor Haar projector vanishes there. Orthogonal projection onto each irreducible copy, including multiplicities, gives total coefficient mass at most one by Cauchy--Schwarz. Merely invoking a character decomposition could introduce uncontrolled dimensions. Exact summation on $S_3^2$ tested 32 products and 192 query-coordinate inequalities.
+
+\lead{Coefficient and bit costs}
+The inverse expansion has one term per multiplicity vector before expanding powers of a signature. The full-row binary ratio sums odd and even subsets separately. Division uses a unit constant and cannot lower the valuation. Equation (7) uses the polynomial degree only in the finite-alphabet case. Cauchy estimates at integer scale, common denominators, integration and rational exponentiation account for intermediate as well as output bits. The geometric extension uses Fourier coefficients of a nonnegative real part to avoid a dependence on the cap. The fixed-slack promise matters.
+
+\lead{Related work}
+\src{1607.01167}{Patel--Regts} address \q{graph polynomials on bounded degree graphs}. \src{1806.11548}{Helmuth--Perkins--Regts} combine \q{contour representations from Pirogov--Sinai theory} with Taylor methods. \src{1701.08049}{Peters--Regts} and \src{2306.00122}{Bencs--Buys} study independence polynomials. Forbidden full occupancy differs from a parity check even on a single triple. The use of deletion or of Taylor expansion by itself is standard.

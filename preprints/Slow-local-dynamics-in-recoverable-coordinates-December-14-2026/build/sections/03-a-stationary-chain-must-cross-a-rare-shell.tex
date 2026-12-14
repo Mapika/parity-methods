@@ -1,0 +1,24 @@
+\section{A stationary chain must cross a rare shell}\label{sec:3}
+The construction has a unique $y$ with no violated parity, since $C$ is invertible. We will use a second starting region whose center has just one violation. This avoids requiring a degenerate ground space.
+\subsection{Probability of a violation}
+Given the vector $x$, the pairs $(A_i,B_i)$ are independent. If $x_i=s$, summing over $B_i$ gives
+\[
+  p_i(s)=\Pr(A_i=-1\mid x_i=s)
+  =\frac{\eta e^{-2d_i s}}{1+\eta e^{-2d_i s}},\qquad
+  \eta=\frac{2e^{-4K}}{1+e^{-4K}} .
+\]
+Thus $p_*=2\cdot10^{-10}< p_i(s)\le q=2e^{-22+0.86}<1.319\cdot10^{-9}$. This is uniform in $x$, including under any choices of the residual graph and allowed fields. Every $y$ with $w$ violated parities has marginal probability at most $q^w$. Every $y$ with zero or one violation has probability at least $p_*(1-q)^N$.
+\subsection{Choice of basin}
+Take the two Hamming balls in the $y$ variables of radii strictly less than $0.00075N$ around $0$ and $C^{-1}e_i$ from Section~\ref{sec:2}. Their centers are more than $0.0015N$ apart. The balls are disjoint, so one of them, denoted $S$, has probability at most one half. Its mass is at least that of its center.
+
+Leaving $S$ in a move of at most $N/4000$ physical bits requires starting in the inside shell $D$ at distances from $0.0005N$ to $0.00075N$ from its center. For any displacement $v$ there, (1) forces at least $0.000515N-1$ violated parities at the starting point. The subtraction allows the second center. The other physical variables are unrestricted. Using $H(a)=-a\log a-(1-a)\log(1-a)$ and the binomial ball bound gives
+\[
+  \frac{\pi(D)}{\pi(S)}
+  \le \frac{\exp(NH(0.00075))q^{0.000515N-1}}{p_*(1-q)^N}
+  \le (p_*q)^{-1}e^{-0.00438 N} .
+\]
+The ball bound follows by weighting the binomial sum with independent Bernoulli probabilities of parameter $0.00075$. Each word in the ball has probability at least $\exp(-NH(0.00075))$ under those probabilities.
+\subsection{From stationarity to worst-case TV}
+Start in stationarity. Every marginal is $\pi$, so the probability of visiting $D$ before step $T$ is at most $T\pi(D)$. Conditional on starting in $S$, the probability of exit by $T$ is at most $T\pi(D)/\pi(S)$. The distance from stationarity is then at least $1/2-T\pi(D)/\pi(S)$. For $T\le e^{0.003N}$ the loss term is at most $(p_*q)^{-1}e^{-0.00138N}<1/4$ throughout the stated range. A deterministic initial state attains at least that distance by convexity.
+
+\par\smallskip\noindent Every row of $C$ contributes three terms involving its $y$ variables. Each physical $y_j$ occurs in at most 18 terms of size at most six. For $x$ and $B$ the incidence is also bounded. Thus all degrees are bounded independently of $N$. For example, the degree is bounded by $18\cdot 5=90$ for $y_j$, by $2\cdot 5$ for $B_i$ and by $6\cdot 5$ for $x_i$.

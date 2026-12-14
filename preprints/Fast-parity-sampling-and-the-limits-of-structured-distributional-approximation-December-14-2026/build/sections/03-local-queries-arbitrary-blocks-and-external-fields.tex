@@ -1,0 +1,79 @@
+\section{Local queries, arbitrary blocks and external fields}
+
+\paragraph{A second sampler.}
+To evaluate the moment of any nonempty free parity, choose a site in its support and substitute the corresponding rule for that sign. Multiply in the known sign, cancel repeated variables and continue. A fair rule returns zero and an empty parity returns its accumulated sign. The probability of needing more than $j$ substitutions is at most $\rho^j$. Conditional expectation at a substitution preserves the required mean. The geometric bound justifies passing to the limit. To draw a singleton, replace a zero answer by a fresh fair sign. Reveal sites one at a time and pin each result. The chain rule gives a joint draw in at most $n/\delta$ expected substitutions. This sampler and the rank sampler have different preprocessing and data-structure costs.
+
+\subsection{Arbitrary dependence within blocks}
+For a function $g$ of signs write $\|g\|_{\rm W}$ for the absolute sum of its Walsh coefficients, \emph{including the constant}. This norm is submultiplicative by convolution. Start with a product $\prod_D\nu_D$ of strictly positive laws on disjoint blocks and multiply by $\exp(\sum_A J_A\chi_A)$ for cross-block terms. For $D$ write $b_D=\sum_{A:A\cap D\ne\varnothing}|J_A|$ over these terms. Internal couplings have no load constraint.
+
+\begin{proposition}[Block responses]\label{block}
+Let $\chi$ be a nonempty parity of unpinned bits in $D$, $c=\E_{\nu_D}\chi$ and $u=e^{b_D}-1$. The conditional response $R_\chi$ on the exterior obeys, for $u<1$,
+\[
+ \|R_\chi\|_{\rm W}\le |c|+(1-c^2)\frac{u}{1-u}.
+\]
+In particular $b_D\le\log(4/3)$ gives a strict bound below one, including after any pinning, with $\nu_D$ conditioned on the pins.
+\end{proposition}
+\begin{proof}
+Let $V$ be the incident interaction sum. At each fixed interior point, $\|e^V-1\|_{\rm W}\le u$ on the exterior. Thus $\E_{\nu_D}e^V$ differs from one by norm at most $u$, and its inverse has norm at most $1/(1-u)$ by a geometric series. The numerator of $R_\chi-c$ over this denominator is $\E_{\nu_D}[(\chi-c)(e^V-1)]$. Its norm is at most $u\E_{\nu_D}|\chi-c|=u(1-c^2)$. At $u=1/3$ the bound becomes $1-(1-|c|)^2/2<1$ by strict positivity. After pinning, keep each formerly crossing term in the load even if it becomes internal. Exterior-only terms cancel, and the remaining load does not grow.
+\end{proof}
+In a moment query replace the whole parity inside the chosen block by its exterior expansion. There are finitely many pinned responses, so strict contraction suffices for termination on any fixed finite model. The gap can be small. The bound gives no simultaneous affine realization of the entire block update. Theorem~\ref{rank} is a single-site result.
+
+\subsection{The sharp biased-row limit}
+Suppose the conditional mean is $\tanh(h+V)$ for finite real $h$ and a real parity sum $V$ with no constant and $\|V\|_{\rm W}\le b$. In a log-linear law $h$ is the unary field and $b$ bounds the non-unary load at this site. Put $R_h=\sqrt{h^2+\pi^2/4}$, the distance to the nearest pole, and
+\[
+ F_h(b)=\sum_{j\ge0}|[z^j]\tanh(|h|+z)|b^j,\qquad 0\le b<R_h .
+\]
+
+\begin{theorem}[Biased rows]\label{bias}
+The supremum of $\|\tanh(h+V)\|_{\rm W}$ over all finite such rows is $F_h(b)$. There is a unique $b_h\in(0,R_h)$ with $F_h(b_h)=1$. Every finite real row has norm strictly below one at $b\le b_h$, but no uniform positive gap holds at $b_h$. The largest load guaranteeing a strict row bound for all finite fields and finite real rows is $(\log 2)/2$.
+\end{theorem}
+\begin{proof}
+Reflect $V$ and the output sign if necessary so $h\ge0$. The series and submultiplicativity give the upper bound. For the reverse direction choose $V=(b/m)\sum_{j=1}^m\sigma_j$. Through any fixed Taylor order $k$, the fraction of length-$j$ words with a repeated index is at most $\binom j2/m$. Distinct-index words of order $j$ contribute only to supports of size $j$ and have the same coefficient sign. Discarding repeated words thus changes the norm by at most their absolute mass. First send $m$ to infinity and then $k$ to infinity, bounding the uniform tail by the absolute Taylor tail. This proves the supremum. The strictly increasing series starts below one and diverges as $b\uparrow R_h$, since it dominates the modulus along a ray to a pole.
+
+For strictness at the threshold, some odd Taylor coefficient of order $j>1$ is negative. Indeed the odd part
+\[
+ g(z)=\tfrac12\{\tanh(h+z)-\tanh(h-z)\}
+\]
+has finite radius $R_h$ and is analytic at the positive real point $R_h$. Its nearest poles persist, including at $h=0$. If all its coefficients were nonnegative, the series for each derivative at $R_h$ would converge to the derivative there by monotone convergence along the real axis. Expanding at $R_h$ a little to the right and rearranging nonnegative terms by the binomial theorem would give convergence beyond the radius, a contradiction. Since the linear coefficient is positive, the asserted $j$ exists. For any nonzero real coefficient of $V$, the word repeating this label $j$ times contributes to the same Walsh coordinate with opposite sign to the linear term. Absolute convergence gives strict loss in the triangle inequality. If $V=0$ strictness is immediate.
+
+To obtain a uniform constant set $a=\tanh h$ and $y=(\tanh(h+z)-a)/(1-a)$. Then $y'=1+a-2ay-(1-a)y^2$, $y(0)=0$. Coefficient comparison majorizes its absolute series by the solution
+\[
+ q'=1+a+2a q+(1-a)q^2,\quad q(0)=0,\qquad
+ T(a)=\int_0^1\frac{\dd x}{1+a+2ax+(1-a)x^2}.
+\]
+The solution reaches one at $T(a)$. Each partial absolute sum for $y$ has derivative bounded by this same right side evaluated at the partial sum, so comparison is valid up to that time. The denominator increases strictly with $a$ on $[0,1]$. Thus $T(0)=\pi/4$ and $T(a)\downarrow(\log 2)/2$ as $a\uparrow1$. Since $a<1$, $b\le(\log2)/2$ gives $F_h(b)<1$.
+
+Conversely, for the equal-weight example at fixed $m,b$, expansion as $h\to\infty$ gives
+\[
+ \|\tanh(h+V)\|_{\rm W}
+ =1+2e^{-2h}\big(e^{2b}-2\cosh^m(2b/m)\big)+O_{m,b}(e^{-4h}).
+\]
+Indeed $\tanh(h+V)=1-2e^{-2h}e^{-2V}+O_{m,b}(e^{-4h})$ on the finite cube. The exponential has Walsh norm $e^{2b}$ and constant term $\cosh^m(2b/m)$. The latter tends to one. For $b>(\log2)/2$ choose $m$ and then $h$ large enough to give a row norm above one. This proves optimality for the absolute row test.
+\end{proof}
+
+\begin{corollary}[Zero field and endpoint gap]\label{end}
+At $h=0$ one has $F_0(b)=\tan b$. In particular a total incident load at most $\pi/4$, counting unary terms as constant labels of the row argument, suffices for strict contraction of each finite real row. If there are $d\ge1$ distinct argument labels of total absolute load $L\le\pi/4$, the row norm is at most $\tan L-2L^3/(3d)$.
+\end{corollary}
+\begin{proof}
+Use $\tanh z=-\ii\tan(\ii z)$ and the positive coefficients of $\tan$ in odd degrees, which follow from its differential equation. For input coefficients $v_j$, the repeated-index part of the cubic term at label $j$ equals
+$-v_j(\sum_k v_k^2-2v_j^2/3)$. Its magnitude is at most $|v_j|L^2<|v_j|$. Cancel it against the linear term before applying the triangle inequality to the remaining words. The saved mass is at least $(2/3)L\sum_k v_k^2\ge 2L^3/(3d)$. This calculation permits the empty label.
+\end{proof}
+The biased threshold concerns the Walsh norm of a conditional mean. Violation does not imply slow mixing. In particular, even a deterministic-looking large field can give a very small margin for this test.
+
+\subsection{Consequences under pinning}
+Join two sites in $G$ when they occur in a common nonzero term of the Walsh expansion of $\log\pi$. Thus each $f_i$ depends only on neighbors of $i$.
+\begin{lemma}[Spatial decay and covariance]\label{spatial}
+Under Theorem~\ref{rank}, two assignments to the same pinned set differing only on $B$ give TV distance on a free region $U$ at most
+$\sum_{v\in U}\rho^{\operatorname{dist}_G(v,B)}$, with zero contribution at infinite distance. With $n'>0$ free sites the spectral gap is at least $\delta/n'$. The correlation matrix of the free signs has largest eigenvalue at most $1/\delta$.
+\end{lemma}
+\begin{proof}
+Run the singleton substitution procedure with the original rules in both systems, substituting pinned signs only after each move. Until a changed sign is encountered the runs agree. Reaching it takes at least the graph distance in non-fair moves. The mean difference is at most twice the probability of reaching it, hence TV is at most that probability. Reveal $U$ in order and couple the next bits maximally while the prefixes agree. Sum the conditional failure bounds.
+
+Modulo constants the absolute row sum for the action on a nonempty character $S$ is at most $1-\delta|S|/n'$, by the update rule. This bounds all nonconstant eigenvalues in modulus. Apply the reversible Poincaré inequality to $F=\sum b_i\sigma_i$ under the pinned law,
+\[
+ \Var F\le\frac{n'}{\delta}\langle F,(I-P)F\rangle
+ =\frac1\delta\sum_i b_i^2\E[\Var(\sigma_i\mid\sigma_{-i})]
+ \le\frac1\delta\sum_i b_i^2\Var(\sigma_i).
+\]
+Standardizing the coefficients gives the last assertion.
+\end{proof}

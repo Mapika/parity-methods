@@ -1,0 +1,41 @@
+\section{What the experiments test}\label{sec:6}
+\subsection{Recovery with no names or short-mask clues}
+On open square grids take independent uniform edge signs with magnitude $0.063$. Draw $h_i$ uniformly from $[-0.135,0.135]$ and $d_i$ uniformly from $[-0.045,0.045]$, independently. Replace $d_i$ by $0.43$ at zero-based position $(s/2,s/2)$ for side $s$. Scramble with a uniform ordered binary basis obtained by rejecting dependent candidate masks. Shuffle the list. The algorithm receives only the term list and dimension. It uses no knowledge of the underlying grid. Test every field, edge, and identified $A_i$ against the planted values. Dense timings omit input generation and include field elimination.
+\begin{center}\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+Grid & Physical bits & Terms & Mean mask size & Time (s) & Max field error\\
+\midrule
+4 $\times$ 4 & 48 & 104 & 24.2 & 0.0004 & $ 4.72\cdot 10^{-15}$\\
+8 $\times$ 8 & 192 & 432 & 96.1 & 0.0044 & $ 4.45\cdot 10^{-15}$\\
+16 $\times$ 16 & 768 & 1760 & 384.2 & 0.0819 & $ 4.69\cdot 10^{-15}$\\
+24 $\times$ 24 & 1728 & 3984 & 864.1 & 0.4771 & $ 4.90\cdot 10^{-15}$\\
+32 $\times$ 32 & 3072 & 7104 & 1535.7 & 1.6857 & $ 5.06\cdot 10^{-15}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\par\smallskip\noindent Mean mask sizes and times are averaged over seeds 809, 811 and 813. Error is the maximum over sites and seeds. Absolute floating-point error is reported. The pair-partner ambiguity has no effect on the fields.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/recovery.pdf}
+\caption{\textbf{\sffamily Recovering short factors from dense masks.}
+\textbf{\sffamily a,}~The same 104 factors on a $4\times4$ grid, before and after recovering the basis (seed 809). Each column is a factor. Filled cells mark its active bits. We order the columns by recovered type for display, with $xx'$ denoting adjacent sites.
+\textbf{\sffamily b,}~In the recovered basis, 48 factors use one bit and 56 use two.
+\textbf{\sffamily c,}~Recovery times for the dense and sparse constructions. Points show individual seeds, shifted horizontally for visibility. Lines connect mean recovery times across three seeds per size.}
+\label{fig:recovery}
+\end{figure}
+
+All 15 dense instances and 12 sparse constructions recovered the intended fields and edges. Deleting a weak lift at one vertex was rejected on all 15 dense inputs. This failure concerns the stated procedure. Other procedures could use extra information.
+
+The sparse experiments reach $N=1024$. They check rank repair and exact basis recovery. The stated move limit is below one bit at these sizes. They provide no empirical test of the sparse mixing exponent.
+\paragraph{Numerical inequalities.}
+All numerical margins in the two proofs can be checked with rational intervals. For a logarithm rescale by powers of two to $1\le u\le2$. Put $z=(u-1)/(u+1)$ and use $2\sum_{j=0}^{29}z^{2j+1}/(2j+1)$ with remainder at most $2z^{61}/[61(1-z^2)]$, including for $\log 2$. For exponentials, halve a nonnegative argument to at most one, bound the tail after degree 30 by $2/31!$, then square back and use reciprocals for negative arguments. The accompanying script checks the displayed strict comparisons.
+
+\subsection{Priority and interpretation}
+\href{https://arxiv.org/html/2403.10599v2}{Hong, Guo and Lucas}, \emph{Quantum memory at nonzero temperature in a thermodynamically trivial system}, Appendix A.3, Theorem A.12, already prove exponential hitting-time barriers for classical sparse parity models using expansion. The slow local dynamics of parity constraints and their relationship to coding are established ideas. No priority claim is made for those ideas. The combination considered here is an invertible, bounded-incidence encoding with a unique all-satisfied pattern in the encoded sector, a coupled residual graph, explicit recovery under arbitrary linear scrambling and a uniform TV lower bound against all stationary small moves.
+
+The fast sampler uses the recovered coordinates. A nonlocal sampler in physical coordinates can exploit exactly that structure. Chains using other temperatures, auxiliary variables outside this state space or nonstationary intermediate kernels need separate analysis. Missing terms, measurement noise and general dense potentials lie beyond the recovery theorem.
+
+\par\smallskip\noindent The recovery simulations use \texttt{recover.py} and \texttt{sparse.py}. The files \texttt{gl\_recovery.csv} and \texttt{sparse\_recovery.csv} contain the synthetic measurements.

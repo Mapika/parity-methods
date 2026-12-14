@@ -1,0 +1,18 @@
+\section{What noncommutation changes}\label{sec:6}
+\subsection{A short obstruction to a universal constant in the site load}
+For $k+1$ vertices, place one qubit on each unordered pair. On the qubit for $i<j$, let $P_i$ act by $X$ and $P_j$ by $Z$, with all other strings acting trivially. Each string has weight $k$. Each site participates in exactly two unit coefficients. Every pair of strings anticommutes on its unique shared qubit. It follows that
+\[
+  H=\sum_i P_i,\qquad H^2=(k+1)I,\qquad
+  \tau(e^{zH})=\cosh(z\sqrt{k+1}).
+\]
+The last equality uses $\tau(H)=0$. The nearest zero has $|z|s=\pi/\sqrt{k+1}$. In particular no positive site-load radius can hold uniformly for general noncommuting Pauli systems. Here $d=k$ and $J=1$, so the square-root dependence on $Jd$ in our criterion is necessary in worst-case order. The worst-case $k$ scaling is already known from \cite{r1}.
+\subsection{Pairwise commuting strings}
+For pairwise commuting terms one can delete an arbitrary factor $1+zP$ exactly. In $\tau(Q\prod_h (I+z_hP_h))$, move the chosen factor to the front of the product without crossing $Q$. Its numerator contributes a phase times the query for $QP$, and the normalizer contributes the query for $P$. Both use the same shortened product. Put $\theta_i=\sum_{h:i\in\su P_h}\arctan|z_h|$ and suppose every $\theta_i\le\pi/4$. We prove nonvanishing and $|M_Q|\le\tan\theta_i$ at every active site of $Q$ by induction on the list length, starting with the empty product. The identity moment is one. Delete an incident factor with coefficient $z$ if there is one, writing a minus sign for the shorter list. The denominator multiplier $1+zM_P^-$ is nonzero since $|z|\tan\theta_i^-<1$ by angle addition. This proves nonvanishing independently of the query by using any factor and a site in its support. Shorter moments have modulus at most one. If $i$ belongs to the supports of $Q,P$, division gives
+\[
+ |M_Q|\le\frac{\tan\theta_i^-+|z|}{1-|z|\tan\theta_i^-}.
+\]
+An untouched active site gives zero by the partial trace. The fraction equals $\tan\theta_i$, including for probes outside the commuting family. For the exponential take $u_j=\int_0^1f_j(t)\dd t$. Each factor is $\cosh(u_j)(I+\tanh(u_j)P_j)$ with nonzero scalar, and $|\tanh u_j|\le\tan|u_j|$ by the Taylor series. Thus $L\le\pi/4$ suffices. Sharpness follows from the following diagonal family. Let $S=\sum_{i=1}^{m} Z_i$ and $P=\prod_i Z_i$ with $m\equiv2\bmod4$. For $u>\pi/4$ take $\exp(\ii uS+vP)$ with $v=\operatorname{arctanh}((\tan u)^{-m})$ and $u<\pi/2$. Its normalized trace is $(\cos u)^m\cosh(v)[1-(\tan u)^m\tanh v]=0$. First take $m\to\infty$ and then $u\downarrow\pi/4$.
+\subsection{An unbounded gap between two sufficient tests}
+For $k\ge3$ take a single string $X_1\cdots X_k$, the $k-1$ strings $Z_i Z_{i+1}$ and $Z_1$, each with coefficient one. Every bulk pair commutes with the long string. Only the single-site term anticommutes with it. Thus $s=3$, $J=1$, $d=1$ for every $k$. Theorem 1 permits $|z|\le1/9$ and includes a probe of weight $k$. A guarantee using $1/\max\{s,\sqrt{Jsk}\}$ alone shrinks as $k^{-1/2}$.
+
+This example isolates the effect of replacing support size by anticommutation. It does not show that solving this specific Hamiltonian is hard by other methods. In particular it has many commuting observables.

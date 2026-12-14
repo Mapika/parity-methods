@@ -1,0 +1,31 @@
+\section{A continuation argument over time profiles}\label{sec:2}
+Set $\phi(b)=(e^b-1)/b$ with $\phi(0)=1$. For any $0<a\le1$ let
+\[
+ b=aD,\qquad R=L+(a^{-1}-1)\mu,\qquad S=R\phi(b)+La .
+\]
+\begin{lemma}
+If $S<1$, then $Z_f\ne0$ and all nonidentity moments have modulus at most $a$. The log bound holds with $a$ in place of $2\mu$.
+\end{lemma}
+\subsection{First control the effect of changing signs}
+Assume temporarily that the moments are bounded by $a$ and the traces are nonzero for the entire envelope under consideration. For a profile $g$, let $\mathcal R_vg$ denote a cyclic shift starting at $v$. Inserting a derivative in the ordered product and cycling the trace gives
+\[
+ \frac{\dd}{\dd r}\log Z_{g(r)}
+  =\int_0^1\sum_h \dot g_h(r,v)\,M_{P_h}(\mathcal R_vg(r))\,\dd v .
+ \tag{1}
+\]
+This follows by differentiating the absolutely convergent Dyson series. All profile paths used below are affine and remain inside the envelope.
+
+Fix a time $v$ and a string $P_j$. Let $I_v$ be the shorter interval from $v$ to an endpoint of $[0,1]$, of length $\ell=\min(v,1-v)$. Form $Tg$ by reversing the signs of the coefficients that anticommute with $P_j$ on just this interval. Interpolate linearly from $g$ to $Tg$. Integrating (1) gives
+\[
+ Z_{Tg}/Z_g=e^\Delta,\qquad |\Delta|\le 2\ell aD_j .
+ \tag{2}
+\]
+In particular $\int_0^1e^{2aD_j\min(v,1-v)}\dd v=\phi(aD_j)$. This integral is why the cost of noncommutation can be restricted to the shorter interval.
+\subsection{Why direct deletion would be wrong}
+Write $U_g=AB$, with $A$ the part before time $v$. Inserting $P_j$ inside the trace gives $\tau(QAP_j B)$. If $v\le 1/2$, use $AP_j=P_j(P_jAP_j)$. Otherwise move $P_j$ right through $B$ and around the trace. In both cases
+\[
+ \frac{\tau(QAP_jB)}{Z_g}
+    =\omega\, M_{Q'}(Tg)\,\frac{Z_{Tg}}{Z_g} .
+ \tag{3}
+\]
+Here $\omega Q'=QP_j$ in the first case and $\omega Q'=P_jQ$ in the second, with $\omega\in\{1,-1,\ii,-\ii\}$. In particular $Q'=I$ exactly when $P_j=Q$. A sign change on interactions over a whole time interval can affect the normalizer. Taking absolute values of Pauli multiplication phases alone would omit the last ratio.

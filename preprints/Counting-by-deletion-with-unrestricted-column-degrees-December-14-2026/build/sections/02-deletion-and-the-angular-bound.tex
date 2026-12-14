@@ -1,0 +1,53 @@
+\section{Deletion and the angular bound}\label{deletion}
+
+For integer equations take a uniform point $g$ on the $n$-torus and $\chi_b(g)=e^{2\pi\ii\langle b,g\rangle}$. For equations modulo $\kappa$ use a uniform $g$ on $(\mathbb Z/\kappa\mathbb Z)^n$ and divide the exponent by $\kappa$. In either case,
+\[
+ \chi_b\chi_a=\chi_{b+a},\qquad \E\chi_b=\mathbf1_{\{b=0\}} .
+\]
+For binary variables take $F_j=z_j\chi_{a_j}$. For the full alphabet use $F_j=z_j\sum_{v=1}^{\kappa-1}\chi_{v a_j}$. Expansion yields $W_A=\E\prod_j(1+F_j)$, without a rank assumption on $A$.
+
+More generally, let $F_j$ be a finite sum of characters with total absolute coefficient mass at most $s_j$. Charge it to a set $D_j$ containing every support in that sum. For a remaining list $B\subseteq[m]$, write
+\[
+ P_B=\prod_{j\in B}(1+F_j),\quad W_B=\E P_B,\quad
+ M_b(B)=\frac{\E[\chi_b P_B]}{W_B},\quad
+ \theta_i(B)=\sum_{\substack{j\in B\\ i\in D_j}}\arctan s_j.
+\]
+We use the ratio only after establishing $W_B\ne0$. Let $T(B)=\bigcup_{j\notin B}D_j$. A label $b$ is \emph{admissible} for $B$ if $\su b\subseteq T(B)$. The original list remains fixed throughout this definition.
+
+\begin{lemma}[Touched coordinates]\label{touched}
+Suppose $s_j<1$ and \eqref{trim} holds with $s_j$ in place of $s|z_j|$ and $E_i=\{j:i\in D_j\}$. Every $W_B$ is nonzero. For admissible $b$ and every $i\in\su b$,
+\begin{equation}\label{angular}
+ |M_b(B)|\le \tan\theta_i(B)\le1 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Every touched coordinate has already lost a factor, so its remaining angle is at most $\pi/4$. Induct on $|B|$. At zero the assertions follow from orthogonality. For nonempty $B$ delete an arbitrary $j\in B$ and abbreviate $B\setminus\{j\}$ by a minus superscript. If $F_j=\sum_a c_a\chi_a$, then
+\[
+ W_B=W^-\Big(1+\sum_a c_a M_a^-\Big).
+\]
+Every such $a$ is admissible on the shorter list, and $M_0^-=1$. Thus the second factor has modulus at least $1-s_j>0$.
+
+Now fix an admissible $b$ and $i\in\su b$. If no remaining factor is charged at $i$, integration in coordinate $i$ gives zero. Otherwise choose the deletion afresh at $i$. The labels $b,a,b+a$ are admissible after deletion. Put $u=\tan\theta_i^-$. For each $a$ with $a_i\ne0$, we may use the stronger estimate $|M_a^-|\le u$.
+
+A summand whose label vanishes at $i$ needs care. Write $s_0,s_1$ for the masses of terms with $a_i=0$ and $a_i\ne0$, respectively, so $s_0+s_1\le s_j$. In the first class $b+a$ is still active at $i$, hence $|M_{b+a}^-|\le u$. In the second we only use $|M_{b+a}^-|\le1$. Therefore
+\begin{equation}\label{fraction}
+ \left|\frac{M_b^-+\sum_a c_aM_{b+a}^-}{1+\sum_a c_aM_a^-}\right|
+ \le\frac{u(1+s_0)+s_1}{1-s_0-us_1}
+ \le\frac{u+s_j}{1-us_j}=\tan\theta_i(B).
+\end{equation}
+For the second inequality put $v=s_0+s_1$. With $v$ in place of $s_j$ the right cross-product minus the left is
+$s_0(1-u)(1-u-v-uv)\ge0$, since $\theta_i^-+\arctan v\le\pi/4$. The last fraction increases with its mass parameter. Both denominators are positive. This proves \eqref{angular}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{disk}]
+Take $D_j=\su a_j$ and $s_j=s|z_j|$. A nonzero multiple of a column can lose coordinates or even vanish over a composite modulus. Inequality~\eqref{fraction} includes precisely these cases. For the uniform statement, $(r-1)\arctan R_r=\pi/4$. At $r\ge3$, $R_r<1$ supplies strict positivity in the first step of Lemma~\ref{touched}. At $r=2$, $R_2=1$ requires the open disk.
+
+For optimality let $n\equiv1\bmod4$, and use $r-1$ copies of each unit column and one all-ones column over $\F_2$. With common activity $\ii t$ and $\theta=(r-1)\arctan t$,
+\begin{align*}
+ W_A(\ii t)&=\E\Big[(1+\ii t\textstyle\prod_i\sigma_i)
+                      \prod_i(1+\ii t\sigma_i)^{r-1}\Big]\\
+ &=\big[(1+t^2)^{(r-1)/2}\cos\theta\big]^n
+             (1-t\tan^n\theta).
+\end{align*}
+Here the signs are independent and uniform, and $\ii^{n+1}=-1$. At $r=2$, $t=1$ is a zero even without zero columns. At $r\ge3$, $t\tan^n\theta$ rises strictly from $R_r<1$ at $t=R_r$ to infinity as $\theta\uparrow\pi/2$. For any fixed $t>R_r$ in this interval it diverges as $n$ tends to infinity along the chosen subsequence. The unique crossing therefore tends to $R_r$ from above.
+\end{proof}

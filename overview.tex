@@ -1,0 +1,38 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=21mm,headheight=14pt,headsep=6mm,footskip=10mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,fancyhdr,xcolor}
+\definecolor{muted}{gray}{.38}
+\definecolor{linkink}{HTML}{275B59}
+\usepackage[colorlinks=true,urlcolor=linkink,linkcolor=linkink,pdftitle={Parity Methods},pdfauthor={Mark Marosi}]{hyperref}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\scshape Research catalog}
+\fancyhead[R]{\footnotesize\scshape Parity Methods}
+\fancyfoot[L]{\footnotesize\color{muted}5 manuscripts\enspace\textperiodcentered\enspace1 supplement}
+\fancyfoot[R]{\footnotesize December 14, 2026\qquad\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\newcommand{\family}[3]{\par\vspace{14pt}\noindent{\color{muted}\small #1}\hspace{10pt}{\large\bfseries #2}\par\nobreak\vspace{4pt}\begingroup\leftskip=28pt #3\par\endgroup}
+\newcommand{\paper}[2]{\par\vspace{3pt}\hspace{28pt}\href{#1}{\small\itshape #2}\par}
+\begin{document}
+{\LARGE\bfseries Parity Methods\par}
+\vspace{6pt}
+{\color{muted}Mark Marosi\quad\textperiodcentered\quad Version 1.0\qquad Each title opens the corresponding paper.\par}
+\family{001}{Weighted counting and zero-free regions}{A sharp disk for binary checks depends only on the row width. A deletion recursion gives deterministic approximation at fixed width and slack, even when a variable occurs in every check.}
+\paper{https://github.com/Mapika/parity-methods/blob/main/preprints/Counting-by-deletion-with-unrestricted-column-degrees-December-14-2026/main.pdf}{Counting by deletion with unrestricted column degrees}
+\paper{https://github.com/Mapika/parity-methods/blob/main/preprints/A-sharp-degree-independent-radius-for-Boolean-partition-functions-December-14-2026/main.pdf}{A sharp degree-independent radius for Boolean partition functions}
+\family{002}{Sampling and representation}{One family of laws admits efficient perfect sampling and requires exponentially many gates for approximation by positive mixtures of signed or squared structured circuits.}
+\paper{https://github.com/Mapika/parity-methods/blob/main/preprints/Fast-parity-sampling-and-the-limits-of-structured-distributional-approximation-December-14-2026/main.pdf}{Fast parity sampling and the limits of structured distributional approximation}
+\family{003}{Time-ordered quantum systems}{The incident load and the weight of anticommuting pairs control the zero-free region and the cost of estimating a Pauli moment.}
+\paper{https://github.com/Mapika/parity-methods/blob/main/preprints/Time-ordered-Pauli-queries-and-anticommuting-interactions-December-14-2026/main.pdf}{Time-ordered Pauli queries and anticommuting interactions}
+\family{004}{Changes of coordinates}{In an explicit family, small moves mix slowly. The factor list reveals a basis in which local sampling is fast.}
+\paper{https://github.com/Mapika/parity-methods/blob/main/preprints/Slow-local-dynamics-in-recoverable-coordinates-December-14-2026/main.pdf}{Slow local dynamics in recoverable coordinates}
+\family{005}{Verification and prior work}{The supplement compares normalizations and earlier results, checks points of the proofs and records the limits of the numerical evidence.}
+\paper{https://github.com/Mapika/parity-methods/blob/main/preprints/Verification-and-priority-for-the-theory-papers-December-14-2026/main.pdf}{Verification and priority for the theory papers}
+\vfill
+{\small\color{muted}These AI-assisted preprints have not been peer reviewed. See the \href{https://github.com/Mapika/parity-methods/blob/main/CONTENTS.md}{manuscript map} for abstracts and citations. The \href{https://github.com/Mapika/parity-methods/blob/main/docs/reproduction.md}{reproduction guide} describes the numerical and exact checks.\par}
+\end{document}

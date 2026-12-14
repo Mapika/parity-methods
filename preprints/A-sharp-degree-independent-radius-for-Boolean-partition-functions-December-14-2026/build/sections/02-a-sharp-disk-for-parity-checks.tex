@@ -1,0 +1,20 @@
+\section{A sharp disk for parity checks}
+For a binary matrix $A$ with columns $a_j$ define
+$W_A(z)=\sum_{x\in\ker_{\F_2}A}\prod_{j:x_j=1}z_j$.
+A zero column contributes $1+z_j$ and can be removed. Assume every row has at most $r\ge2$ ones. Barvinok and Regts \cite[Thm.~1.6]{BR} give a sufficient radius $0.46/(r\sqrt c)$ for maximum column weight $c$.
+
+\begin{corollary}
+Put $R_r=\tan(\pi/(4(r-1)))$. The polynomial $W_A$ is nonzero for $\max_j|z_j|<R_r$, and also at equality if $r\ge3$. The radius is optimal even for a common activity.
+\end{corollary}
+\begin{proof}
+Identify labels with subsets. Character orthogonality gives $W_A=\E\prod_j(1+z_j\chi_{a_j})$. For every remaining sublist $B$, retain the moment bound only for labels supported on coordinates touched by a deletion from the original list. Each such coordinate has at most $r-1$ remaining entries, hence angle at most $\pi/4$.
+
+Induct on $|B|$ as above. For nonvanishing delete any column $a$. Its label qualifies on the shorter list, so $|M_a^-|\le1$ and $|z_a|<1$ suffices. For a qualifying $S$ delete at $i\in S$ if possible. All three labels $S,a,S\triangle a$ qualify after deletion. The same fraction proves the bound, with orthogonality covering an untouched site. This argument uses no angle bound on the unqueried rows.
+
+For $n\equiv1\pmod4$ take $r-1$ copies of each unit column and one all-ones column. At $z_j=\ii t$ put $\theta=(r-1)\arctan t$. Expanding over signs gives
+\[
+ W_A(\ii t)=\big[(1+t^2)^{(r-1)/2}\cos\theta\big]^n
+             (1-t\tan^n\theta).
+\]
+For $r=2$, $t=1$ is a zero. For $r\ge3$, $t\tan^n\theta$ rises from $R_r<1$ at $R_r$ to infinity as $\theta$ reaches $\pi/2$. For any fixed slightly larger $t$ it tends to infinity with $n$. Thus the first crossing tends to $R_r$.
+\end{proof}

@@ -1,0 +1,43 @@
+\section{Affinity across an interaction cut}
+We now study representation, independently of any contraction assumption. Combine identical terms and write $\log\pi=\mathrm{const}+\sum_{A\ne\varnothing}J_A\chi_A$. Assume $G$ has maximum degree $\Delta\ge1$, that $\max_i\sum_{A\ni i}|J_A|\le D$ and that every edge is contained in at least one term with $|J_A|\ge\eta>0$. Define
+\begin{align*}
+ K&=2\Delta(1+\Delta+\Delta^2+\Delta^3),\qquad B_0=2+2\Delta,\\
+ b&=2^{-B_0} e^{-2B_0D},\qquad a=b(e^{2\eta}-1),\qquad c=\frac{a^2}{2K}.
+\end{align*}
+Write $\aff(\pi,Q)=\sum_x\sqrt{\pi(x)Q(x)}$ for Hellinger affinity.
+
+\begin{lemma}[Crossing cost]\label{cut}
+For a bipartition $U,V$ with $m$ crossing edges and any product law $p_U q_V$,
+\[
+ \aff(\pi,p_Uq_V)\le e^{-cm}.
+\]
+Equivalently the matrix of entrywise square roots of $\pi$ across this cut has operator norm at most $e^{-cm}$.
+\end{lemma}
+\begin{proof}
+Greedily select crossing edges whose endpoint sets are at pairwise distance at least four. A selection excludes at most $K$ edges, counting the selected edge, by counting incident edges out to distance three from either endpoint. At least $m/K$ edges are selected. For each, take the endpoints and all their neighbors as a block. Distinct blocks are disjoint with no edges between them. Conditional on the remaining sites, the block laws are independent. Changing a whole block changes the log weight by at most $2B_0D$, so each conditional block state has probability at least $b$.
+
+For a selected edge $ij$ all arguments of
+\[
+ J_{ij}^{\rm eff}=\sum_{A\supseteq\{i,j\}} J_A\chi_{A\setminus\{i,j\}}
+\]
+are in its block. Under uniform signs on the other block sites this polynomial has mean square at least $\eta^2$, by orthogonality. Fix these sites to attain $|J_{ij}^{\rm eff}|\ge\eta$. In the resulting two-by-two subtable of the conditional block law the odds ratio is $e^{4J_{ij}^{\rm eff}}$. In the entrywise square-root matrix, the larger diagonal product is at least $e^{2\eta}$ times the smaller, which is at least $b$. The absolute minor is thus at least $a$ for either sign of the coupling.
+
+The matrix has squared Frobenius norm one. The minor is bounded by the product of the two largest singular values, by restricting to the chosen rows and columns. Hence the second singular value is at least $a$ and the largest at most $\sqrt{1-a^2}$. Tensor the conditional block matrices. Their product operator norm is at most $(1-a^2)^{m/(2K)}\le e^{-cm}$. Under a product law across the cut the two sides remain independent after fixing the exterior wherever defined. Thus this bounds every conditional affinity, even if the comparison law couples blocks within each side. The exterior weights $\sqrt{\pi_{\rm out}Q_{\rm out}}$ sum to at most one by Cauchy--Schwarz. Finally, taking absolute values of unit test vectors can only increase the bilinear upper bound for a nonnegative matrix. Squaring these vectors gives probability laws, proving the equivalence.
+\end{proof}
+
+\subsection{An existing matrix bound in conditional form}\label{envelope}
+Flatten any probability law $Q$ along $U,V$. Divide each nonzero row by its mass to form a row-stochastic matrix $A$. Put $\lambda=\sum_v\max_u A_{uv}$. The least $L$ for which $Q\le L Q_U q$ entrywise for some law $q$ is precisely $\lambda$. Take $q(v)=\max_u A_{uv}/\lambda$ for one direction and sum column maxima for the other. The known bound
+\[
+ \lambda=B_4(A^\top)\le \rank A=\rank Q
+\]
+is Theorem~4.3 of \cite{RV}, also implied by Corollary~6.1 of \cite{La}. Section~3.3 there gives the older Fan--Hoffman route. The PSD-rank bound in \cite{LW} is another useful form. We make no priority claim for the envelope.
+
+For a direct proof, let $T$ choose a maximizing row deterministically for each column of $A$, so that $T$ is row stochastic and $\tr(AT)=\lambda$. The eigenvalues of $AT$ have modulus at most one and at most $r=\rank Q$ of them are nonzero, counting multiplicity. This gives $\lambda\le r$.
+
+The maximum-volume basis argument for barycentric spanners \cite[Prop.~2.2]{AK} also gives an envelope with $q$ an average of observed rows. Choose $r$ conditional rows of largest absolute determinant in any fixed linear coordinates on their span. Replacing a row and using Cramer's rule bounds each expansion coefficient of any other row in this basis by one in modulus. By nonnegativity each row is dominated by the sum of those $r$ rows. Take $q$ to be their average. Lemma~\ref{cut} gives
+\begin{equation}\label{rankbound}
+ \aff(\pi,Q)\le\sqrt{\lambda}\,e^{-cm}\le\sqrt{r}\,e^{-cm}.
+\end{equation}
+For $Q=|F|^2$ entrywise, with $\|F\|_F=1$ and complex amplitude rank $r$, the same last bound holds with the \emph{amplitude} rank. Expand $F$ into singular vectors and take absolute values. Each pair of absolute unit vectors contributes at most $e^{-cm}$ by Lemma~\ref{cut}. The singular values sum to at most $\sqrt r$ by Cauchy--Schwarz. Squaring the rank would waste a factor.
+
+The same estimate applies when the table on this cut admits a positive semidefinite factorization $Q(u,v)=\tr(H_u K_v)$ of size $r$. To see this, restrict to the range of $K=\sum_v K_v$ and conjugate the $K_v$ by $K^{-1/2}$ there, conjugating the $H_u$ by $K^{1/2}$. The new $K_v$ sum to the identity and the new $H_u$ have trace $Q_U(u)$. Hence $A_{uv}\le\tr K_v$ in this normalization and $\lambda\le r$. This is the stochastic PSD-rank argument of \cite{LW}.

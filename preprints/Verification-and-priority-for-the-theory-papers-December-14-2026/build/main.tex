@@ -1,0 +1,29 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{booktabs,microtype,graphicx,xcolor}
+\definecolor{linkblue}{RGB}{28,70,105}
+\usepackage[colorlinks=true,linkcolor=linkblue,citecolor=linkblue,urlcolor=linkblue]{hyperref}
+\hypersetup{pdftitle={Verification and priority for the theory papers},pdfauthor={Mark Marosi}}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\input{macros}
+\title{Verification and priority\\for the theory papers}
+\author{Mark Marosi}
+\date{December 14, 2026\quad\textperiodcentered\quad Version 1.0}
+\begin{document}
+\maketitle
+\begin{abstract}
+This record accompanies the two full papers, the short extract and the two companion manuscripts. It separates matches in the literature from the parts of the arguments that may be distinctive. It also distinguishes mathematical guarantees, reproducible finite tests and questions left open.
+\end{abstract}
+\input{sections/01-what-can-be-claimed}
+\input{sections/02-counting-and-zero-free-regions}
+\input{sections/03-matrix-rank-and-circuit-approximation}
+\input{sections/04-proof-checks-for-the-sharp-radius-and-counting}
+\input{sections/05-proof-checks-for-sampling-and-representation}
+\clearpage
+\input{sections/06-companion-manuscripts-and-limits-of-the-tests}
+\end{document}

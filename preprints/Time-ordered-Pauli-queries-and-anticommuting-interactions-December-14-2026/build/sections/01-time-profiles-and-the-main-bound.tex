@@ -1,0 +1,30 @@
+\section{Time profiles and the main bound}\label{sec:1}
+Use a finite list on $n$ qubits, with unsigned strings in $\{I,X,Y,Z\}^{\otimes n}$. For each distinct nonidentity Pauli string $P_j$ let $f_j(t)$ be a bounded, piecewise continuous complex function on $[0,1]$ with $|f_j(t)|\le w_j$. Define
+\[
+ U_f=\mathcal T\exp\!\left(\int_0^1\sum_j f_j(t)P_j\,\dd t\right),\quad
+ Z_f=\tau(U_f),\quad M_Q(f)=\tau(Q U_f)/Z_f,\quad \tau=2^{-n}\tr .
+\]
+Our ordering places earlier times on the left. $Q$ is any unsigned Pauli string. Write $P\perp R$ for anticommutation, and set
+\[
+ L=\max_i\sum_{j:i\in\su P_j}w_j,\qquad
+ \mu=\max_j w_j,\qquad D=\max_j D_j,\qquad D_j=\sum_{h:P_h\perp P_j} w_h.
+\]
+We omit zero weights and assume a nonempty list. Identity terms factor out as a scalar exponential. Combine repeated strings first.
+\begin{theorem}
+Uniformly over these time profiles, if
+\[
+ L\le 1/3,\qquad \mu D\le 1/8,
+\]
+then $Z_f\ne0$, $|M_Q(f)|\le2\mu$ for every $Q\ne I$, and $|\log Z_f|\le 2\mu\sum_j w_j$ on the branch from zero. There is a bounded unbiased estimator of each moment with fewer than 20 expected recursive calls. The number of sites in $Q$ does not enter these inequalities.
+\end{theorem}
+
+\subsection{Comparison with the closest result}
+For $H=\sum c_jP_j$ put $s=\max_i\sum_{j:i\in\su P_j}|c_j|$, $J=\max_j|c_j|$, $d=\max_j\sum_{h:P_h\perp P_j}|c_h|$, and let $k$ bound the Pauli weight. Our constant-profile corollary for $\tau(e^{-zH})$ gives
+\[
+ |z|\le \min\{1/(3s),\,1/\sqrt{8Jd}\},\qquad d\le ks.
+\]
+A zero denominator in a radius means infinity. In particular $1/(3\max\{s,\sqrt{Jsk}\})$ suffices.
+
+Putterman, Zlokapa and Cotler \cite[v2, Eq.\ (285)]{r1} already establish the optimal worst-case order in $k$ and give a sufficient constant $3/(20e)$ with the latter maximum. The uniform constant above is $20e/9\approx6.04$ times that displayed constant. This compares sufficient radii, leaving the best universal constant open. Their Eq.\ (44) also gives polynomial-time randomized estimation, with observable support entering the sufficient condition. Here the refinements to examine are the anticommutation sum, arbitrary time profiles and the query algorithm.
+
+For deterministic approximation under bounded degree see \cite{r2}. The cluster sampler of \cite{r3} is another approach to random estimation of complex free energies.

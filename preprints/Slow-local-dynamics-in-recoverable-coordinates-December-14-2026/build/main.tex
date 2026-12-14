@@ -1,0 +1,30 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{booktabs,microtype,graphicx,xcolor}
+\usepackage{caption}
+\captionsetup[figure]{name=Fig.,labelfont={bf,sf},labelsep=space,font=small,justification=raggedright,singlelinecheck=false,skip=7pt}
+\definecolor{linkblue}{RGB}{28,70,105}
+\usepackage[colorlinks=true,linkcolor=linkblue,citecolor=linkblue,urlcolor=linkblue]{hyperref}
+\hypersetup{pdftitle={Slow local dynamics in recoverable coordinates},pdfauthor={Mark Marosi}}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\input{macros}
+\title{Slow local dynamics in recoverable coordinates}
+\author{Mark Marosi}
+\date{December 14, 2026\quad\textperiodcentered\quad Version 1.0}
+\begin{document}
+\maketitle
+\begin{abstract}
+We construct positive binary laws with interactions of order at most six and bounded incidence. Every sequence of individually stationary kernels making sufficiently small moves has exponential worst-case mixing time. A polynomial-time procedure recovers a change of basis from the potential list, after which an ordinary single-site sampler suffices. A dense encoding gives a separate finite-size obstruction from displacement affinity. The recovery guarantee assumes the specified factor pattern and exact masks.
+\end{abstract}
+\input{sections/01-a-separation-for-local-updates}
+\input{sections/02-a-sparse-invertible-matrix-with-an-expanding-annulus}
+\input{sections/03-a-stationary-chain-must-cross-a-rare-shell}
+\input{sections/04-identifying-the-basis-from-the-factor-list}
+\input{sections/05-a-stronger-obstruction-when-masks-are-long}
+\input{sections/06-what-the-experiments-test}
+\end{document}

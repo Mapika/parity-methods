@@ -1,0 +1,19 @@
+\section{Sampling the time-ordered identity}\label{sec:4}
+We give a randomized realization of (4). A call with label $Q\ne I$ and profile $f$ returns a complex number of modulus at most one with mean $M_Q(f)/a$. Write $L_i=\sum_{j\in E_i}w_j$ and $h_j(v)=f_j(v)/w_j$. If the row is empty, return zero. In either nonzero branch draw $u$ uniformly and construct $g$ as in Section~\ref{sec:3}. Use independent random choices for every child.
+\subsection{The subtraction term}
+Assign mass $a w_j$ to each $j\in E_i$. In this branch draw $v$ uniformly and return $-h_j(v)$ times the product of two calls, for $(Q,g)$ and $(P_j,\mathcal R_vg)$.
+\subsection{The insertion term}
+Assign mass $w_j\phi(b_j)c_j$ to each $j\in E_i$, with $b_j=a D_j$ and $c_j=1/a$ if $P_j=Q$, otherwise $c_j=1$. Both sets of masses together sum to at most $S$. Use the remainder for zero. In the insertion branch draw $v$ with density
+\[
+ p_j(v)=e^{2b_j\ell}/\phi(b_j),\qquad \ell=\min(v,1-v).
+\]
+Choose the left or right endpoint with equal probability and draw $2\ell$ by inverting the density proportional to $e^{b_j x}$ on $[0,1]$. Include $\omega h_j(v)$ and one child for $(Q',Tg)$ if $Q'\ne I$. For $Q'=I$ use one directly. Multiply the result by the following independent random factor conditional on the parent variables.
+\subsection{A bounded estimator of the twist}
+Let $\lambda=2\ell b_j$. If $\lambda=0$ use one. Otherwise draw $N\sim\mathrm{Poisson}(\lambda)$. Take the product of $N$ independent factors. For each, draw $h$ among strings anticommuting with $P_j$ with mass $w_h/D_j$, draw $y$ uniformly on $I_v$ and $r$ uniformly on $[0,1]$. Put $B_r=(1-r)g+rTg$. Return as this factor
+\[
+ -\frac{g_h(y)}{w_h}\ \times\ \text{one call for }(P_h,\mathcal R_y B_r).
+\]
+By (1), $\dot B_r=Tg-g$ equals $-2g$ on the affected entries and zero elsewhere. With exact normalized children the conditional factor mean is $\Delta/\lambda$. For any finite-depth implementation with frontier values bounded by one, each mark has modulus at most one. Conditional on the parent and insertion time, the sum of expected absolute product contributions is bounded by $e^{-\lambda}\sum_{l\ge0}\lambda^l/l!=1$. Thus summation, integration and conditioning may be interchanged. With fresh independent marks and correct child means the product has mean $\exp(\Delta-\lambda)$, including the empty product. The case $\lambda=0$ also has $\Delta=0$. The density for $v$ restores exactly $e^\lambda$ in the integral. The branch weights then yield (4) divided by $a$.
+\begin{remark}
+The accompanying implementation uses an envelope $\phi(b)$ for index sampling and thins by $\phi(b_j)/\phi(b)$. It passes a function for the current time profile. It never forms the $2^n$ by $2^n$ matrix. Matrix exponentials appear only in independent tests.
+\end{remark}

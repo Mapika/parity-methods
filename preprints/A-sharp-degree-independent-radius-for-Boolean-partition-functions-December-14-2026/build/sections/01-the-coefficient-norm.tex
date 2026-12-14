@@ -1,0 +1,60 @@
+\section{The coefficient norm}
+Let $\sigma_1,\ldots,\sigma_n$ be independent uniform signs. Write
+\[
+ \chi_A=\prod_{i\in A}\sigma_i,\qquad
+ f=a_0+\sum_{A\ne\varnothing}J_A\chi_A,\qquad
+ L_i=\sum_{A\ni i}|J_A|,\quad L=\max_i L_i .
+\]
+These are the signs and the norm of Barvinok \cite[\S1.1]{B}. A flip has distance two in his $\ell_1$ metric. It changes each incident monomial by twice its coefficient in modulus. Thus there is no conversion factor. For nonconstant $f$, his Theorem~1.2 gives $|\lambda|L\le 0.55/\sqrt{\deg f}$ and asks whether the dependence on degree is optimal.
+
+\begin{theorem}\label{t}
+For complex coefficients and $|\lambda|L\le\pi/4$,
+\[
+ \left|\E e^{\lambda f}\right|
+ \ge e^{\operatorname{Re}(\lambda a_0)}\prod_{i=1}^n\cos(|\lambda|L_i)>0 .
+\]
+No larger uniform constant works, even for real polynomials.
+\end{theorem}
+
+\begin{proof}
+First let $P=\prod_j(1+z_j\chi_{A_j})$ with nonempty, possibly repeated supports and $\theta_i=\sum_{j:i\in A_j}\arctan|z_j|\le\pi/4$. We prove simultaneously
+\[
+ |\E P|\ge\prod_i\cos\theta_i,\qquad
+ |M_S|\le\tan\theta_i\quad(i\in S),\qquad M_S=\frac{\E[\chi_S P]}{\E P}.
+\]
+The empty list follows by orthogonality. Delete a factor $1+z\chi_A$, denote the shorter list by a superscript $-$, and take $i\in A$. Put $s=|z|$ and $u=\tan\theta_i^-$. Then $1-su=\sqrt{1+s^2}\cos\theta_i/\cos\theta_i^->0$. By induction
+\[
+ |\E P|=|\E P^-|\,|1+zM_A^-|
+ \ge |\E P^-|(1-su)\ge\prod_j\cos\theta_j ,
+\]
+since all other cosines can only decrease on restoring the factor.
+
+For each $i\in S$ choose an incident deletion afresh. With none, $M_S=0$. Otherwise $|M_S^-|,|M_A^-|\le u$ and every shorter-list moment has modulus at most one, including $M_\varnothing^-=1$. Hence
+\[
+ |M_S|=\left|\frac{M_S^-+zM_{S\triangle A}^-}{1+zM_A^-}\right|
+ \le\frac{u+s}{1-su}=\tan\theta_i .
+\]
+This completes the induction.
+
+Replace each nonconstant exponential by $(1+\lambda J_A\chi_A/N)^N$. Its angular cost at each incident site is $N\arctan(|\lambda J_A|/N)\le|\lambda J_A|$. The common lower bound survives the limit on the finite cube, including at equality. Restore the constant term.
+
+For sharpness take $n\equiv1\pmod4$, $n\ge5$, and set
+\[
+ \beta=\frac{\pi}{4}+\frac{\log n}{2n},\qquad
+ \alpha=\arctan((\tan\beta)^{-n}),\qquad
+ f=\beta\sum_i\sigma_i+\alpha\chi_{[n]} .
+\]
+Independence gives $\E e^{\ii f}=(\cos\beta)^n\cos\alpha
+ (1+\ii^{n+1}\tan\alpha\,\tan^n\beta)=0$.
+Since $(\log\tan x)'\ge2$ for $0<x<\pi/2$, $\alpha\le1/n$. At this zero $L=\beta+\alpha\to\pi/4$ in the limit.
+\end{proof}
+
+Figure~\ref{fig:threshold} illustrates this limit.
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/threshold.pdf}
+\caption{\textbf{\sffamily Sharpness of the uniform disk.}
+\textbf{\sffamily a,}~Open circles mark zeros of the degree-$n$ family with $d=n\equiv1\bmod4$. Every zero lies strictly above the shaded zero-free region, even where a marker overlaps the boundary. The orange curve is Barvinok's $0.55/\sqrt d$ bound.
+\textbf{\sffamily b,}~The excess $L-\pi/4=(\log n)/(2n)+\alpha$ and the correction $\alpha\le 1/n$ both tend to zero.}
+\label{fig:threshold}
+\end{figure}

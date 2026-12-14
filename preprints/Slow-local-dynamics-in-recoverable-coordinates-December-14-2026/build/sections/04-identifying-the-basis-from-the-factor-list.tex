@@ -1,0 +1,23 @@
+\section{Identifying the basis from the factor list}\label{sec:4}
+Suppose an arbitrary invertible transformation over $\mathbb F_2$ is applied to \emph{all} hidden coordinates before giving the list of masks and coefficients. This includes the sparse family. Use the same letters for the masks of the hidden signs. The input need not include their names.
+\subsection{Pass to a quotient}
+The masks with absolute coefficient above one are precisely the triples $\{A_i,B_i,A_i+B_i\}$. Their span $H$ has dimension $2N$. Use Gaussian elimination to map each remaining mask to the quotient by $H$. There are two types of fibers.
+\begin{itemize}\setlength{\itemsep}{2pt}
+\item Each $x_i$ and $x_i+A_i$ give the same quotient label. These $N$ labels of multiplicity two form a basis of the quotient.
+\item Each $x_i+x_j$ is a singleton. Its quotient coordinates specify the endpoints $i,j$ exactly because the graph is simple.
+\end{itemize}
+For every such edge try the four sums obtained by lifting its two endpoints in all possible ways. Exactly one is its actual mask, since $A_i,A_j$ are independent. This identifies the true lifts $x_i,x_j$. There is an edge at every vertex, so all $x_i$ are determined. The difference of the two lifts at $i$ gives $A_i$.
+
+Find the two heavy masks whose sum is $A_i$. These are exactly $B_i,A_i+B_i$ because the heavy planes form a direct sum. Either can serve as $B_i$ since their coefficients coincide. This recovers a basis up to relabeling and a symmetry of the model. The sparse construction is covered without knowing $C$. All operations take polynomial time in the list representation.
+\subsection{Eliminate the pairs}
+After summing over the four local states, the residual edges are unchanged and the fields become
+\[
+  h_i'=h_i+d_i+\tfrac12\log\frac{1+\eta e^{-2d_i}}{1+\eta e^{2d_i}} .
+\]
+For a single-site update, changing one neighboring spin shifts its conditional probability by at most $\tanh|J_{ij}|$. Use the same site and uniform threshold in two random-scan chains. Summing the influence of each disagreement over its neighbors bounds the expected Hamming distance after $t$ updates by
+\[
+ N\left(1-\frac{1-4\tanh(0.063)}{N}\right)^t .
+\]
+Couple with a stationary start to bound TV. Draw the pairs independently given $x$ and invert the basis map. Neither operation increases TV. The update bound follows by taking $t\ge N\log(N/\epsilon)/(1-4\tanh(0.063))$ for $0<\epsilon<1$. This proves Theorem 1.\hfill\(\square\)
+
+\par\smallskip\noindent This uses real arithmetic and explicit masks. Exact sampling is also available via Theorem~1 of the companion paper \emph{Fast parity sampling and the limits of structured distributional approximation}. The incident interaction sum is at most $0.252<\log(2)/2$, and the fields are bounded. The recovery proof needs both weak lifts and the pair structure. A missing lift can destroy this identification rule.

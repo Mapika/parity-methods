@@ -1,0 +1,16 @@
+\section{Matrix rank and circuit approximation}
+
+\lead{Exact overlap}
+For a probability table $Q$, let $A$ contain its nonzero conditional rows and $\lambda=\sum_v\max_u A_{uv}$. The least scalar in $Q\le L Q_U q$ over probability laws $q$ is $\lambda$, by summing the maxima and normalizing their vector. Thus even the \emph{existence} formulation of the rank envelope follows from earlier matrix results.
+
+\lead{Stochastic and PSD rank}
+\src{1407.4308}{Lee--Wei--de Wolf}, Definition 6, give \q{For nonnegative stochastic matrix $P$, define $B_4(P)=\sum_i\max_j P(i,j)$.} Theorem 10 bounds it by PSD rank. \src{1704.06507}{Riazanov--Vyalyi}, Theorem 4.3, state \q{Let $M\in\mathbb R^{n\times m}$ be a stochastic matrix, $\rank M=r$. Then $B_4(M)\le r$.} Use $M=A^\top$. Ordinary rank and PSD rank are separate upper bounds on $\lambda$. A nonnegative factorization is unnecessary.
+
+\lead{Older and stronger forms}
+\src{2612.02539}{Lavi}, \S3.3, derives the sum inequality from Fan--Hoffman (1954). Corollary 6.1 strengthens it to a partition, \q{then its column labels partition into $r$ nonempty sets with} total maxima at most one per set. For the selected-row witness compare \href{https://www.cs.jhu.edu/~baruch/RESEARCH/Research_areas/Collaboration\%2BLearning/STOC\%202004/p20-awerbuch.pdf}{Awerbuch--Kleinberg}, Proposition 2.2, \q{Choose a subset $X=\{x_1,\ldots,x_d\}\subseteq S$ maximizing $|\det(x_1,\ldots,x_d)|$.} Averaging the selected nonnegative rows supplies $q$.
+
+\lead{Cuts and squares}
+\href{https://proceedings.kr.org/2021/20/kr2021-0020-de-colnet-et-al.pdf}{De Colnet--Mengel}, Theorem 2, state \q{If $C$ is structured, the $N$ partitions $(X_i,Y_i)$ are all identical.} \src{2310.00724}{Loconte et al.} already study \q{the class of squared circuits allowing subtractions}. \src{2408.11778}{Loconte--Mengel--Vergari}, Appendix B, use a square-root rank bound \q{regardless of its induced vtree}. \href{https://starai.cs.ucla.edu/papers/WangAAAI25.pdf}{Wang--Van den Broeck}, Theorem 2, also separate exact representations with \q{monotone structured-decomposable PCs}. Independence from a choice of one vtree is established.
+
+\lead{Closest lower bounds}
+\src{2506.01281}{Leland--Choi}, Theorem 4.1, treat \q{A deterministic and decomposable PC} approximating a distribution derived from the Sauerhoff function. \src{2612.18359}{Gon\c{c}alves--Zuidberg Dos M\'artires}, v1 Theorem 5.9, use \q{a partition inside the vtree of the circuit} for exact operator representations. Our cut can vary by summand, with nonnegative component outputs and positive mixture weights. We bound TV for a positive Gibbs target at every fixed error below one. This does not cover coherent cancellation between trees.

@@ -1,0 +1,30 @@
+\section{Duality and a limitation of direct contraction}\label{connections}
+
+\subsection{Dual weight enumerators}
+For a binary code $C=\ker A$, averaging over the row space $C^\perp$ gives the multivariate MacWilliams identity
+\[
+ W_A(z)=\frac{\prod_j(1+z_j)}{|C^\perp|}
+         \sum_{y\in C^\perp}\prod_{j:y_j=1}\frac{1-z_j}{1+z_j}.
+\]
+Indeed each row-space character averages to the indicator of membership in $C$. This calculation is also the Hadamard change of basis exchanging equality and parity signatures. The common-weight duality is already used by Barvinok and Regts \cite[\S2.4]{BR}. Here it transports Theorem~\ref{disk} to dual coordinates $w_j$ satisfying $|1-w_j|<R_r|1+w_j|$, with the same closed-boundary convention. At $r=2$ this is the open right half-plane. The transformation itself gives no radius estimate. A universal right half-plane assertion would already fail at width three. For one check on three bits, the common-activity enumerator $1+3z^2$ vanishes at $z=\ii/\sqrt3$. Its transformed point $w=(1-z)/(1+z)$ has positive real part, and $1+w^3=0$ on the dual repetition code.
+
+\subsection{An obstruction for local circular domains}
+The Grace--Walsh--Szeg\H{o} and Asano tools used for Holant problems \cite[Props.~3--4]{G} suggest a direct approach. Give each incidence an independent variable $u_{ij}$. A check of arity $r$ has even signature
+\[
+ H(u)=\tfrac12\left(\prod_{\ell=1}^r(1+u_\ell)
+                           +\prod_{\ell=1}^r(1-u_\ell)\right).
+\]
+Contracting incidences of one column keeps only simultaneous occupation or simultaneous absence. The usual disk version of Asano contraction multiplies the certified local radii. The following calculation permits unequal allocations.
+
+\begin{proposition}\label{asano}
+On an incidence graph with row degree $r\ge3$ and column degree $c$, the largest common radius obtained by assigning centered open disks to incidences of these signatures and multiplying their radii along columns is $\tan(\pi/(2r))^c$.
+\end{proposition}
+\begin{proof}
+For local radii $\xi_\ell>0$, set $\gamma_\ell=\arctan \xi_\ell$. Necessarily $\sum\gamma_\ell\le\pi/2$. Otherwise taking $u_\ell=\ii\tan(\lambda\gamma_\ell)$ with $\lambda\in(0,1)$ chosen so that the angles sum to $\pi/2$ gives a zero. Under this constraint $\prod_\ell\tan\gamma_\ell\le\tan(\pi/(2r))^r$. Indeed, for a pair of fixed sum $s<\pi/2$, its product of tangents is
+\[
+ \frac{\cos(\gamma_i-\gamma_j)-\cos s}
+      {\cos(\gamma_i-\gamma_j)+\cos s}.
+\]
+Averaging the two angles increases this expression. Repeatedly averaging the largest and smallest angles converges to the equal vector, as seen by the decrease of the sum of squared deviations. Multiply over all rows and take the geometric mean over columns. For attainability, the equal local radius is valid since the diagonal polynomial $((1+u)^r+(1-u)^r)/2$ has nearest zeros at $\pm\ii\tan(\pi/(2r))$ and polarization preserves disk nonvanishing by the Grace--Walsh--Szeg\H{o} theorem \cite[Prop.~3]{G}.
+\end{proof}
+This rules out one direct derivation with the original even signature. It imposes no limitation on a different choice of basis, region, combined signatures or larger contractions. Polymer algorithms for Holant problems \cite{C} also require checking the degree and signature parameters after a reduction.

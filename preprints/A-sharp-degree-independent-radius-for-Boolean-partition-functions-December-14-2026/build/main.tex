@@ -1,0 +1,34 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{booktabs,microtype,graphicx,xcolor}
+\usepackage{caption}
+\captionsetup[figure]{name=Fig.,labelfont={bf,sf},labelsep=space,font=small,justification=raggedright,singlelinecheck=false,skip=7pt}
+\definecolor{linkblue}{RGB}{28,70,105}
+\usepackage[colorlinks=true,linkcolor=linkblue,citecolor=linkblue,urlcolor=linkblue]{hyperref}
+\hypersetup{pdftitle={A sharp degree-independent radius for Boolean partition functions},pdfauthor={Mark Marosi}}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\input{macros}
+\AtBeginDocument{\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{2pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\setlength{\textfloatsep}{10pt}
+\setlength{\intextsep}{10pt}}
+\title{A sharp degree-independent radius\\for Boolean partition functions}
+\author{Mark Marosi}
+\date{December 14, 2026\quad\textperiodcentered\quad Version 1.0}
+\begin{document}
+\maketitle
+\begin{abstract}
+We determine the largest uniform zero-free disk for the exponential moment of a multilinear polynomial on independent signs, measured in the incident coefficient norm. The proof bounds all shifted moments by deleting one factor. Remembering which coordinates have lost a factor gives the sharp disk for binary checks of bounded width. This note presents two results from \emph{Counting by deletion with unrestricted column degrees}.
+\end{abstract}
+\input{sections/01-the-coefficient-norm}
+\clearpage
+\input{sections/02-a-sharp-disk-for-parity-checks}
+\input{references}
+\end{document}

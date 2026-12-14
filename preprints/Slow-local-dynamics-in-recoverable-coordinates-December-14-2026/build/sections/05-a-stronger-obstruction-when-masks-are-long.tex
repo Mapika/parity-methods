@@ -1,0 +1,24 @@
+\section{A stronger obstruction when masks are long}\label{sec:5}
+\begin{theorem}
+Apply a uniform random invertible binary map to the $3N$ hidden bits. With probability at least $1-e^{-0.17N}$ for $N\ge64$, every sequence of individually stationary kernels changing at most one percent of physical bits per step has worst-case TV above $0.98$ through $\lfloor e^{2.9N}\rfloor$ steps. The recovery and sampling algorithm in Section~\ref{sec:4} still applies.
+\end{theorem}
+
+\subsection{All short displacements have large images}
+A fixed nonzero physical displacement maps to a uniform nonzero hidden displacement. Without conditioning away zero, the number of pair coordinates $(A_i,B_i)$ at which the displacement is nonzero has distribution $\operatorname{Bin}(N,3/4)$. A Hoeffding bound and a union bound over all physical displacements of weight at most $0.03N$ show the failure probability for the threshold $N/3$ is at most
+\[
+ \exp(3NH(0.01))\,\frac{\exp(-25N/72)}{1-2^{-3N}}
+ \le e^{-0.17N}.
+\]
+Indeed $3H(0.01)-25/72<-0.1792$ and the conditioning factor is at most $(1-2^{-192})^{-1}$ for $N\ge64$. Condition on success. A changed pair always displaces the preferred state $(+,+)$. For the pair given $x_i=s$ and the displaced pair given $x_i=u$, the affinity is at most
+\[
+ b=e^{0.86}\big(2e^{-2K}+2e^{-4K}\big).
+\]
+Indeed, at zero field the four unnormalized weights are $e^{3K},e^{-K},e^{-K},e^{-K}$. In the square-root overlap two terms have unequal energies and two have the low weight. Divide by the normalizer bounded below by $e^{3K}$. Restoring fields multiplies each normalized weight by at most $e^{2|d_i|}$. Unchanged pairs have affinity at most one. Conditional independence and Cauchy--Schwarz on the residual $x$ law bound the full affinity for any short nonzero displacement $v$ by $b^{N/3}$.
+\subsection{Stationary traffic along a displacement}
+For a stationary kernel $P$, both the source and target masses bound the traffic. Thus
+\[
+ \sum_z\pi(z)P(z,z+v)\le\sum_z\min\{\pi(z),\pi(z+v)\}\le b^{N/3}.
+\]
+Sum over all allowed nonzero $v$. The stationary probability of moving at one step is at most $\exp(3NH(0.01))b^{N/3}\le e^{-2.98N}$. Through the stated time the probability of any move is at most $e^{-0.08N}$. Meanwhile, the largest atom of $\pi$ is at most $0.837^N$. Indeed the correction $h_i'-h_i$ is a half log ratio of two positive sums whose termwise ratios lie between $e^{-2|d_i|}$ and $e^{2|d_i|}$. Thus $|h_i'|+\sum_j|J_{ij}|\le0.135+0.43+4(0.063)=0.817$, so each residual sign has probability below $0.837$ for either value under every conditioning on other residual signs. The bound is $(1+e^{-1.634})^{-1}<0.837$. It persists under partial conditioning by averaging. Use the chain rule.
+
+Compare the event that the final state equals the initial state against its probability for two independent stationary draws. This gives worst-case TV at least $1-e^{-0.08N}-0.837^N>0.98$ by averaging over the initial state. More precisely, for $K_T$ the product kernel to time $T$, the $\pi$-average of $K_T(z,z)-\pi(z)$ is at least this lower bound, and each summand is bounded above by the corresponding TV distance.\hfill\(\square\)

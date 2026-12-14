@@ -1,0 +1,31 @@
+\section{Results}
+
+A system of narrow equations may have variables that occur almost everywhere. Enumerating all constraints adjacent to such a variable is costly. An unsatisfied equation, in contrast, offers only a bounded number of ways to change its value. This asymmetry governs both the zero-free region and the computation of logarithmic coefficients.
+
+Let $A$ have $n$ rows and $m$ columns $a_j$. The \emph{width} is the maximum row support size, bounded by $r\ge2$. Column supports can be as large as $n$. For binary variables and either exact integer equations or equations in a cyclic group, put
+\[
+ W_A(z)=\sum_{\substack{x\in\{0,1\}^m\\ Ax=0}}\prod_{j:x_j=1}z_j,
+ \qquad R_r=\tan\frac{\pi}{4(r-1)} .
+\]
+Support is measured after reduction in the relevant group. For binary parity checks the group is $\F_2$. For the full alphabet $\mathbb Z/\kappa\mathbb Z$ we use the same sum over all symbols, giving each nonzero symbol at position $j$ weight $z_j$. Write $s=1$ for binary inputs and $s=\kappa-1$ for the full alphabet.
+
+\begin{theorem}[Uniform and inhomogeneous disks]\label{disk}
+For every such system, $W_A(z)\ne0$ if $s\|z\|_\infty<R_r$. Equality is allowed for $r\ge3$. More generally, it suffices that $s|z_j|<1$ for each $j$ and that for every row $i$ and every $k$ in its incident set $E_i$,
+\begin{equation}\label{trim}
+ \sum_{j\in E_i\setminus\{k\}}\arctan(s|z_j|)\le\pi/4 .
+\end{equation}
+For binary parity checks no larger uniform radius works, even for equal activities. At $r=2$ the boundary can contain a zero.
+\end{theorem}
+
+\begin{theorem}[Deterministic approximation]\label{fptas}
+Fix $r$, the alphabet size and a rational $q\in(0,1)$. Given explicit $A$, complex rational activities with $s\|z\|_\infty\le qR_r$, and rational $0<\eps\le1$, a deterministic algorithm returns a complex rational $\widehat W$ with $|\widehat W/W_A(z)-1|\le\eps$. Its bit cost is polynomial in the input length and $1/\eps$. Exact integer entries are encoded in binary. There is no column parameter in the exponent.
+\end{theorem}
+
+The algorithm also returns a certified approximation to the logarithm continued from the origin. Its cost deteriorates as $q$ approaches one. Nonvanishing on a closed boundary gives no fixed slack there. Sharpness in Theorem~\ref{disk} concerns the binary parity problem. We do not infer optimality for exact integer equations or larger alphabets.
+
+\subsection{Comparison with earlier work}
+Barvinok and Regts \cite[Thms.~1.2 and 1.6]{BR} give a sufficient radius $0.46/(sr\sqrt c)$ for the integer and full-alphabet cases, with $c$ the maximum column support size. Their algorithm exploits simultaneous row and column sparsity. We use exactly their multiplicative weights for these problems. Section~\ref{box} treats a different weighting on integer boxes. Zero columns contribute $1+sz_j$ and can be removed or handled directly. No change of temperature or norm enters this comparison.
+
+For independent uniform signs, Barvinok \cite[Thm.~1.2]{B} proves a zero-free disk for $\E e^{\lambda f}$ and asks whether its dependence on the degree is optimal. Theorem~\ref{boolean} below removes that dependence for his coefficient norm. General Lipschitz factors \cite{multi} need not have comparably small absolute Fourier expansions. The theorem concerns the latter norm. For ordinary graph edges, Fisher-zero and even-subgraph methods exploit the two endpoints \cite{LSS,PRS}. The graph-specific asymptotic constant in \cite{PRS} is better in that setting. Our extremal construction has a column meeting every row.
+
+The computational strategy of approximating a logarithm via a zero-free disk is classical \cite{B,BR,PR}. Our concern is the coefficient oracle in the presence of long columns. The proof uses all shifted character moments at once. The restricted induction remembers which rows have lost an incident factor, saving one place in the denominator of $R_r$. Section~\ref{connections} gives two direct comparisons with duality and polynomial contraction.
