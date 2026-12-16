@@ -1,0 +1,127 @@
+\section{How far can a finite tree get?}\label{finite}
+
+Fix a row width $r\ge3$ and a column bound $c\ge2$. Throughout this section put
+\[
+ p=r-1,\quad h=c-1,\quad D=ph,\quad R=R_r,\quad
+ w=\frac{2R}{1+R^2}=\sin\frac{\pi}{2p},\quad
+ \lambda=Dw,\quad \beta=\log_D\lambda .
+\]
+We have $1<\lambda<D$ by strict concavity of sine on $[0,\pi/2]$. Here $D$ is the maximum number of grandchildren of a nonroot bit. The factor $w$ describes the first-order effect of any one such grandchild.
+
+\begin{theorem}[Size of the zero-free margin on trees]\label{finitebound}
+There are positive constants $a,A$ depending only on $r,c$ such that the following hold for all sufficiently large $m$.
+\begin{enumerate}
+\item On any incidence forest with at most $m$ bits, $W_A(z)\ne0$ if $\max_j |z_j|\le R+a m^{-\beta}$.
+\item On some incidence tree with at most $m$ bits, a zero occurs at $\max_j|z_j|\le R+A m^{-\beta}$. For $c=3$ this can be done with an even code and the common activity $\ii t$.
+\end{enumerate}
+\end{theorem}
+
+\subsection{An upper bound on the propagation of errors}
+
+Root a tree at a bit and send conditional sums upwards. If a check has child ratios of moduli at most $x_1,\ldots,x_k$, its ratio has modulus at most
+\begin{equation}\label{checkbound}
+ \tan\left(\sum_{j=1}^k\arctan x_j\right)
+\end{equation}
+provided the angle sum is below $\pi/2$. In fact, combining two partial ratios $u,v$ gives $(u+v)/(1+uv)$, bounded in modulus by $(|u|+|v|)/(1-|u||v|)$ as long as $|u||v|<1$. Every intermediate prefactor stays nonzero. An empty child list gives ratio zero.
+
+Set $\max_j|z_j|\le R+\delta$. For a nonroot bit, suppose the excesses of the child-bit bounds over $R$ are $e_{ij}\ge0$, with $i$ indexing at most $h$ child checks and $j$ indexing at most $p$ bits per check. Pad the array with zeros, treating a missing bit as having bound $R$. This can only increase \eqref{checkbound}. A missing check now contributes the upper factor $\tan(p\arctan R)=1$. Thus the bit ratio is bounded by
+\[
+ F(\delta,e)=(R+\delta)\prod_{i=1}^{h}
+   \tan\bigg(\sum_{j=1}^{p}\arctan(R+e_{ij})\bigg).
+\]
+At zero the value is $R$, the derivative in $\delta$ is one, and each partial derivative in $e_{ij}$ equals $w$. There are fixed $C,\eta>0$ such that all check sums stay below $\pi/2$ and
+\begin{equation}\label{taylor}
+ 0\le F(\delta,e)-R\le
+ \delta+w\sum e_{ij}+C\left(\delta+\sum e_{ij}\right)^2
+ \quad\text{if }\ \delta+\sum e_{ij}\le\eta .
+\end{equation}
+
+The next induction keeps the exact exponent, including the additive $\delta$ at each bit. For a subtree with $s$ bits give it mass $x=s+1/(D-1)$. The $D$ padded child subtrees have masses $x_i$, using $s_i=0$ at missing children. Then $\sum_i x_i=x$. Concavity, and superadditivity when $2\beta\ge1$, give
+\begin{equation}\label{mass}
+ w\sum_i x_i^\beta\le x^\beta,\qquad
+ w\sum_i x_i^{2\beta}\le \rho x^{2\beta},\qquad
+ \rho=w\max(1,D^{1-2\beta})<1 .
+\end{equation}
+Indeed $wD^{1-\beta}=1$, and $wD^{1-2\beta}=1/\lambda$.
+
+Put $b=1/(\lambda-1)$ and choose $L\ge b(D-1)^\beta$. We claim that the excess of the bound at every nonroot bit is at most
+\begin{equation}\label{major}
+ H(x)=L\delta x^\beta-b\delta+J\delta^2 x^{2\beta}
+\end{equation}
+for a fixed large $J$ and sufficiently small $\delta(m+1)^\beta$. This is nonnegative even for an empty child. Choose $C_1=1+D(L+1)$, then $J$ with $J(1-\rho)\ge C C_1^2$. Make $\delta(m+1)^\beta$ so small that $J\delta(m+1)^\beta\le1$ and $C_1\delta(m+1)^\beta\le\eta$. In the induction, each $e_i\le H(x_i)\le(L+1)\delta x_i^\beta$, so $\delta+\sum e_i\le C_1\delta x^\beta$ since a genuine parent has $x\ge1$. By \eqref{taylor} and \eqref{mass} the new excess is at most
+\[
+ L\delta x^\beta+(1-\lambda b)\delta+
+       (J\rho+C C_1^2)\delta^2 x^{2\beta}\le H(x).
+\]
+This covers leaves as well. At the root there may be $c$ checks. Its uniform bound tends to $R<1$ as $\delta(m+1)^\beta$ tends to zero, by the same finite product with $c$ factors. The two root sums therefore cannot cancel. Taking $\delta=a m^{-\beta}$ with $a$ small proves part 1, including forests by multiplication.
+
+\subsection{Two complete trees attain the exponent}
+
+Take two identical depth-$d$ bit trees. Each internal bit has $h$ child checks with $p$ children each. Join the roots by a weight-two equality check. There are
+\[
+ m_d=2(1+D+\cdots+D^d)=2\,\frac{D^{d+1}-1}{D-1}
+\]
+bits. Give the leaves activity $\ii t$ and internal bits activity $\ii^{1-h} t$. Until the first pole the upward ratios are $\ii a_j$ with
+\begin{equation}\label{rec}
+ a_0=t,\qquad a_{j+1}=f_t(a_j),\qquad
+ f_t(x)=t\tan^h(p\arctan x).
+\end{equation}
+For $c=3$, giving \emph{every} bit activity $\ii t$ makes the ratio $-\ii a_j$ for $j\ge1$ with exactly the same magnitudes. Indeed the two child checks have identical imaginary ratios and the product is negative real. In this case the two root subtrees each have parity equal to their root value, hence the code is even. In either construction the joined sum is the product of the root prefactors times $1-a_d^2$.
+
+\begin{lemma}[First crossing]\label{crossing}
+Fix $y>R$. On the branch with all earlier iterates below the first pole $x_*=\tan(\pi/(2p))$, the equation $a_d(t)=y$ has a unique positive solution $t_d(y)$. As $d\to\infty$,
+\[
+ t_d(y)-R\sim C_y\lambda^{-d}\qquad\text{for some }0<C_y<\infty .
+\]
+The constants are strictly increasing in $y$.
+\end{lemma}
+\begin{proof}
+Invert one step by
+\[
+ g_t(x)=\tan\left(\frac1p\arctan\big((x/t)^{1/h}\big)\right),\qquad x,t>0.
+\]
+It maps into $(0,x_*)$, increases in $x$ and decreases in $t$. For $d\ge1$ the equation is $g_t^{\circ d}(y)=t$. At $t=R$ the left side exceeds $R$, and at $t=x_*$ it is smaller than $t$. This proves existence and uniqueness. The case $d=0$ is immediate. Moreover $g_R(x)<x$ for $x>R$. For $x\ge x_*$ this follows from its range. For $R<x<x_*$ use the strict increase of $\tan(p\arctan x)/x$ from the proof of Lemma~\ref{amplifier}, and $h\ge1$. Thus $x_d=g_R^{\circ d}(y)$ decreases to $R$ and $R<t_d(y)\le x_d$.
+
+At $(R,R)$ we have $\partial_x f_R(R)=\lambda$ and $\partial_t f_t(R)|_{t=R}=1$. Consequently $\partial_x g_R(R)=1/\lambda$ and $\partial_t g_t(R)|_{t=R}=-1/\lambda$. Taylor expansion gives
+\[
+ x_{j+1}-R=\lambda^{-1}(x_j-R)(1+O(x_j-R)).
+\]
+The deviations are eventually bounded by a geometric sequence. The infinite product of the positive correction factors converges to a positive finite number. Hence $\lambda^d(x_d-R)$ has a positive finite limit. For $y_2>y_1>R$ apply the mean value theorem to the difference of the two orbits at each step. The derivative factors times $\lambda$ are again positive with summable deviations from one. The two limits are therefore strictly ordered.
+
+For completeness let $v_j(t)=\partial_t g_t^{\circ j}(y)$. On a small closed interval about $R$ in the parameter, the iterates enter a common interval about $R$ on which $|\partial_x g_t|\le\kappa<1$ and which is mapped into itself. To see this, first choose the interval in $x$ by continuity of the derivative, shrink the parameter interval to preserve the strict inward inequalities at its endpoints, and use continuity of a fixed finite iterate. Thereafter the recursion
+\[
+ v_{j+1}(t)=\partial_t g_t(g_t^{\circ j}(y))
+             +\partial_x g_t(g_t^{\circ j}(y))v_j(t)
+\]
+bounds $v_j$ uniformly. For $t$ tending to $R$ and $j$ tending to infinity the iterates tend to $R$, by contraction and continuity. Iterating the last display for a fixed number of final steps leaves a uniformly bounded remainder times a power of $\kappa$. Letting the number of final steps grow gives $v_j(t)\to-1/(\lambda-1)$. Now for some $\xi_d$ between $R$ and $t_d(y)$,
+\[
+ t_d(y)-R=\frac{x_d-R}{1-v_d(\xi_d)} .
+\]
+The denominator tends to $\lambda/(\lambda-1)$, independent of $y$. This proves all assertions.
+\end{proof}
+
+Take $y=1$. At this first crossing every earlier prefactor is positive. For smaller positive $t$ the iterates increase with $t$ before the first pole and $a_d<1$. Thus this is the first positive zero. Since $m_d=\Theta(D^d)$ and successive sizes have bounded ratio, choosing the largest depth fitting $m$ proves part 2 of Theorem~\ref{finitebound}, and completes Theorem~\ref{tree}.
+
+\subsection{Hardness inside a shrinking interval}
+
+\begin{corollary}\label{shortwindow}
+Fix $r\ge3$ and $0<\gamma<\beta_r$. If the common parameter $t$ is a rational part of the input, both hardness conclusions of Theorem~\ref{main} hold with
+\[
+ 0<t-R_r\le m^{-\gamma}.
+\]
+The graph may be planar with column bound three, the code even and the value nonzero. The reduction uses dyadic $t$ with $O(\log m)$ bits.
+\end{corollary}
+
+\begin{proof}
+Use $h=2$ and the homogeneous trees in \eqref{rec}. Choose a dyadic $t$ strictly between $t_d(2r)$ and $t_d(3r)$ for a depth $d$ to be specified. By Lemma~\ref{crossing} this interval has length $\Theta(\lambda^{-d})$ and its distance above $R$ has the same order. Bisection with rational arithmetic finds such a dyadic using $O(d+1)$ bits. In detail the test at a candidate uses tangent addition on the ratios, testing for a denominator reaching or passing zero at each partial sum. Such an event before the last output puts the candidate above the crossing. Otherwise compare $a_d$ with the two integer targets. One can bisect $[0,1]$ until inside, retaining a boundary hit on the appropriate side. Integer bit lengths are polynomial in $D^d$ and $d$ by the explicit tree sums.
+
+A single depth-$d$ tree at this $t$, connected to a backbone position by an equality check, gives positive multiplier $V=t a_d$. For large $d$ it is bounded above and separated from one uniformly, since $2rR>1$. Its prefactor is positive. Repeat \eqref{baseline} with even $N$, choosing $B_0$ modulo four for the sign after reserving the ordinary slots. The remaining gap is below $V^2$. The small corrections \eqref{upgrade} have uniform constants since $t\to R\in(0,1)$. The sign and error argument of Proposition~\ref{physical} is unchanged.
+
+With $M$ logical bits after planar routing use constant port spacing. Precision $b=O(M)$ suffices. Each bit requires $O(M)$ amplified positions of size $O(D^d)$ and $O(M^2)$ further bits. Take $d=\lceil k\log_D M\rceil$ with an integer $k\ge1$. Then
+\[
+ m=O(M^{k+2}),\qquad 0<t-R=O(M^{-k\beta_r}).
+\]
+Choose $k$ so large that $k\beta_r>(k+2)\gamma$. Fixed padding covers the small sizes and any constant number of disjoint copies. The matrix and rational arithmetic are polynomial in the circuit size, and $d=O(\log m)$. The sign and magnitude reductions of Section~\ref{recover} now apply.
+\end{proof}
+
+This varying-parameter statement uses a chosen sequence of dyadics in the promised interval. It does not impose the large-girth promise of the fixed-parameter theorem.

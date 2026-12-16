@@ -1,0 +1,60 @@
+\section{The tractable parameters}\label{easy}
+
+For clarity we give the short nonvanishing estimate behind the use of the earlier algorithms. Fix $\max_j |z_j|\le R_r$. For a sublist $B$ of columns write $W_B$ for the expectation in \eqref{W} on $B$ and $M_{B,S}$ for the expectation with an extra $\chi_S$, divided by $W_B$. Call $S$ admissible if each $i\in S$ meets at most $r-1$ remaining columns. Put $\theta_i(B)=\sum_{j\in B:i\in A_j}\arctan|z_j|$.
+
+\begin{lemma}\label{bound}
+For an admissible query, $|M_{B,S}|\le1$ and $|M_{B,S}|\le\tan\theta_i(B)$ for each $i\in S$. In particular $|W_A(z)|\ge\prod_j(1-|z_j|)$.
+\end{lemma}
+\begin{proof}
+Induct on $|B|$, starting with orthogonality. After deleting $j$ write $-$ for the smaller list. Then $A_j$ is admissible on $-$, so
+$W_B=W_-(1+z_j M_{-,A_j})$ gives the product bound and nonvanishing. The empty query has value one. For $i\in S$, an untouched site gives zero. Otherwise choose a deletion incident to $i$. The queries $S,A_j,S\triangle A_j$ are admissible on $-$. With $u=\tan\theta_i(-)$,
+\[
+ |M_{B,S}|=\abs{\frac{M_{-,S}+z_j M_{-,S\triangle A_j}}{1+z_j M_{-,A_j}}}
+ \le\frac{u+|z_j|}{1-u|z_j|}
+ =\tan\theta_i(B)\le1 .
+\]
+\end{proof}
+
+\paragraph{A common procedure for the two schemes.}
+We give a self-contained specialization of the ideas in \cite{det,random}. In particular the endpoint argument below can use a small bias. The unbiased result of \cite{random} is stronger in this respect.
+
+For $0\le s\le R_r$ and any complex increment $w$, expansion in the changed factors gives
+\begin{equation}\label{stability}
+ \abs{\frac{P_A(s+w)}{P_A(s)}-1}
+ \le\left(1+\frac{|w|}{1-R_r}\right)^m-1
+ \le e^{2m|w|}-1 .
+\end{equation}
+Indeed a nonempty changed set $D$ leaves an admissible query given by the symmetric difference of its column supports. Lemma~\ref{bound} controls that response by one and the ratio after deleting $D$ by $(1-R_r)^{-|D|}$, as in the simultaneous perturbation bound of \cite{random}.
+
+Suppose $0<\eps\le1$ and $0\le t\le R_r$. Take $h=\eps/(128(m+1))$. By approximating from below and clipping at zero choose a dyadic $0\le s\le t$ with $t-s\le3h$ and either $s=0$ or $t-s\ge h$. This uses $O(\log((m+1)/\eps))$ bits of precision. Then $|P_A(t)/P_A(s)-1|\le\eps/16$. At $s=0$ return one. Otherwise choose a rational $u$ with $s+h/2\le u\le t$ and put $q=s/u<1$. For fixed $t<R_r$ we may instead take a fixed rational $u$ strictly between $t$ and $R_r$, so $q$ is bounded away from one. We will approximate $P_A(s)$ to relative error $\eps/2$.
+
+On a sublist $B$, estimate an admissible moment $M_{B,S}$ at $\ii s$. A call has a positive cap $c\le1$, starts with $c=1$, and returns a value of modulus at most one with mean $M_{B,S}/c$. Return one on the empty query, called with cap one. Otherwise choose $i\in S$, keeping this choice through consecutive skips. For $d$ remaining incidences at $i$, let $v=\tan(d\arctan u)\le c$. If $d=0$ return zero. Otherwise continue with probability $v/c$ and return zero on failure. Choose an incident $j$, let $a=\tan((d-1)\arctan u)$, and denote a call with specified list, query and cap by $X$. Choose one row of the following table.
+\[
+\begin{array}{c|c|l}
+ \text{choice}&\text{probability}&\text{return on survival}\\ \hline
+ \text{skip}&a/v& X(-,S,a)\\
+ \text{switch}&u/v& \ii X(-,S\triangle A_j,1)\\
+ \text{product}&ua& -\ii X(-,A_j,a)X(B,S,v)
+\end{array}
+\]
+Zero-probability choices are omitted. For a switch or product first toss an independent coin of success probability $q$, returning zero on failure. All recursive draws use fresh randomness. A zero factor stops the entire product. The probabilities sum to one since $a+u=v(1-au)$. A call with a reduced cap uses the same $i$, which is in the new query, and its new tangent equals that cap.
+
+There are at most $r$ consecutive skips in one call. In a sequential traversal each charged choice (switch or product) risks a failure, so the probability of surviving $k$ such choices is at most $q^k$. Each creates at most two further calls. This proves termination and expected work $O(r/(1-q))$ in local decisions. Taking means in the table gives the deletion identity
+\[
+  M_{B,S}=M_{-,S}+\ii s M_{-,S\triangle A_j}
+                 -\ii s M_{-,A_j} M_{B,S}.
+\]
+More precisely, induct on the list size. For the cap $v$ the self-call in the product gives a linear equation for the mean with multiplier of modulus at most $s<1$. Its unique solution is $M_{B,S}/v$. The initial coin adjusts the cap to $c$. All probabilities are rational by tangent addition, with bit lengths polynomial in the input and precision. An exact rational coin uses a polynomial expected number of bit operations by rejection from the next power of two.
+
+Finally $P_A(s)$ is a product of $m$ factors $1+\ii s M_{-,A_j}$ along a deletion order. Each factor has modulus at least $1-s>1/2$. Estimate each moment independently to absolute error $\eps/(16(m+1))$. The relative product error is at most $e^{\eps/8}-1<\eps/2$. Sample averages of the bounded real and imaginary parts suffice with polynomially many trials, by the variance bound and a union bound over the $m$ factors. Allocate failure probability at most $1/8$ to these estimates. Since $1/(1-q)=O(1/h)$ for the near-boundary choice, the expected cost is polynomial. A cutoff at eight times an upper bound on this expectation costs another $1/8$ in failure probability.
+
+For fixed slack we can instead sum the outcomes exactly through $k$ charged choices, assigning zero if another charge is needed. The error per mean is at most $q^k$. It suffices to take $k=O(\log((m+1)/\eps))$. Between charges the skip sequence has length at most $r$, and at most $2k+1$ calls start, counting a skip chain once. There are $(O(r))^{O(k+1)}$ terminal histories. Their rational probabilities have polynomial bit length and there are polynomially many at fixed $r$. This proves the deterministic claim. Together with \eqref{stability} this gives the requested relative error at $t$.
+
+\paragraph{The exceptional point.}
+At $t=1$ the following standard quadratic-sum algorithm works for all matrices. Let the columns of $G$ be a basis of $\ker A$ and write $q(y)=|Gy|\bmod4$. For $B(x,y)=(Gx)\cdot(Gy)$ over $\F_2$,
+\[
+ q(x+y)=q(x)+q(y)+2B(x,y)\pmod4 .
+\]
+If a vector has $B(x,x)=1$, split off its line and pass to its orthogonal complement. Otherwise, a nonzero entry gives a pair with off-diagonal entry one and diagonal zero. Split off their plane. On a zero form take arbitrary lines. These operations are Gaussian elimination. The resulting orthogonal direct sum makes $\sum_y\ii^{q(y)}$ a product of sums of at most four terms. The Gaussian integers have $O(m+1)$ bits. This proves part 1 of Theorem~\ref{main}.
+
+When $r\le2$, checks only identify bits or force a bit to zero. Each free class of size $k$ contributes $1+(\ii t)^k$. This gives exact evaluation for rational $t$ and deterministic relative approximation at every fixed polynomial-time computable $t$. For $t\ne1$, the nonconstant factors are bounded away from zero by a constant depending on $t$ and grow at most exponentially in $m$. The case $t=1$ was handled above.

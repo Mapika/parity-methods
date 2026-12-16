@@ -32,7 +32,7 @@ make lean-example
 make lean-replay
 ```
 
-`make lean-test` builds the library and audits its axiom dependencies. `make lean-example` also generates and checks a statement of the exact count and log enclosure for a small input. `make lean-replay` performs the audit and rechecks the compiled declarations in Lean’s kernel. The [main counting theorem](../lean/FourierInference/Counting.lean) treats the mathematical estimator. The implementations, cost analysis and complete sampling procedures have separate tests or written proofs.
+`make lean-replay` defaults to two Lean threads to avoid excessive memory use. `make lean-test` builds the library and audits its axiom dependencies. `make lean-example` also generates and checks a statement of the exact count and log enclosure for a small input. `make lean-replay` performs the audit and rechecks the compiled declarations in Lean’s kernel. The [main counting theorem](../lean/FourierInference/Counting.lean) treats the mathematical estimator. The implementations, cost analysis and complete sampling procedures have separate tests or written proofs.
 
 ## Exact checks
 
@@ -42,17 +42,20 @@ make lean-replay
 |---|---|
 | `make deletion-test` | 90 irregular signed binary systems and seven small asymmetric instances against enumeration, 96 additional integer or cyclic checks and 60 tests of geometric weights. |
 | `make certificate-test` | Small signed inputs and boundary cases, seven reversible row changes, the order-12 classification of family C and eight comparisons at fixed order. |
+| `make transition-test` | [Both compilers](transition.md), 278 truth tables, the paired-wire costs, exact signed examples and 16 certified tree brackets. |
 | `make sampling-test` | Rational branching, interpolation, spin and word probabilities, exponential rules, urn identities, exact references and seeded diagnostics. |
 | [finite_checks.py](../src/finite_checks.py) | A compact-group example on $S_3\times S_3$, 1,458 pinned Walsh norms and all 7,776 five-step schedules in the two-bit fair-coin example. |
 | [constant_checks.py](../src/constant_checks.py) | Rational enclosures for the Pauli branching estimates, expansion probability and sparse and dense mixing bounds. |
 
 ## Full-size and numerical replays
 
-`make theory-replay` runs the following four targets. Run them separately to measure elapsed time without competition from another target.
+`make theory-replay` runs the following five targets. Run them separately to measure elapsed time without competition from another target.
 
 **`make deletion-replay`** rebuilds the seven inputs using their seeds. The [replay script](../benchmarks/deletion/replay.py) checks their hashes and incidence structure, calls the [active-row recursion](../src/deletion/active.cpp) and compares all eight integer coefficients and the exact rational truncation intervals with the [archive](../benchmarks/deletion/reference). The timing table goes to standard output. The original measurements include a separate comparison with the [inverse recursion](../src/deletion/inverse.cpp). Use `make deletion-measure` to regenerate those measurements in `build/deletion/output/`. The [benchmark guide](../benchmarks/deletion/README.md) describes the input format, timing conventions and limits of each certificate.
 
 **`make certificate-replay`** runs the GMP recursion on family C and the smallest two rewritten systems. The [affine calculation](../benchmarks/deletion/affine.py) independently classifies the words of weight at most twelve.
+
+**`make transition-replay`** The [nearest-zero check](../benchmarks/transition/nearest.py) enumerates a 24-dimensional binary kernel. The [fixed-activity replay](../benchmarks/transition/replay.py) checks nine full expansions and reads every check of the 30,508,477-bit planar example. See the [transition guide](transition.md) for the numerical and formal scope.
 
 **`make sampling-replay`** repeats [wide binary checks](../benchmarks/deletion/reference/boundary.json) and [dense exponential interactions](../benchmarks/deletion/reference/fields.json). The fixed seed checks implementation behaviour. Probability guarantees require independent bits.
 
@@ -75,9 +78,9 @@ make papers gallery
 make figures
 ```
 
-- `make papers` compiles all eight manuscripts and [overview](../overview.tex) twice. Rebuilt PDFs go to `build/papers/`. Each paper also builds independently with two pdfLaTeX passes from its own `build/` directory.
-- `make gallery` extracts the five figure inputs and their captions from the checked-in papers. Output goes to `build/figures/gallery.pdf`.
-- `make figures` regenerates the [sharpness data](../data/reference/sharp.csv) and produces a vector PDF, editable SVG and 400 dpi PNG for each figure. The [threshold script](../src/threshold.py) computes explicit zeros. The [remaining plots](../src/figs.py) use the reference tables and seeded constructions.
-- `make sync-figures` explicitly replaces the five PDF inputs in the source directories. To typeset the new artwork, run `make papers gallery` afterward.
+- `make papers` compiles all nine manuscripts and [overview](../overview.tex) twice. Rebuilt PDFs go to `build/papers/`. Each paper also builds independently with two pdfLaTeX passes from its own `build/` directory.
+- `make gallery` extracts the eight figure inputs and their captions from the checked-in papers. Output goes to `build/figures/gallery.pdf`.
+- `make figures` regenerates the [sharpness data](../data/reference/sharp.csv) and produces a vector PDF, editable SVG and 400 dpi PNG for each figure. The [threshold script](../src/threshold.py) computes explicit zeros. The [transition figures](../src/transition/plot.py) use the signed tree brackets and the constructions from the new paper. Other [plots](../src/figs.py) use the reference tables and seeded constructions.
+- `make sync-figures` explicitly replaces the eight PDF inputs in the source directories. To typeset the new artwork, run `make papers gallery` afterward.
 
 The counting sensitivity plot uses the analytical tail bound $m(sq)^9/(9(1-sq))$ with multiplier $1\le s\le16$. The pairs $(m,q)$ are $(163850,0.048)$ and $(49161,0.060)$. The bias plot truncates after 80 nonconstant Taylor coefficients. The recovery plots time basis recognition. Error bars for the quantum estimates represent one estimated standard error.

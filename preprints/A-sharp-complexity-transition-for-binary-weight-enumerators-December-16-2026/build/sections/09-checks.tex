@@ -1,0 +1,43 @@
+\section{Independent checks and scope}\label{checks}
+
+\paragraph{Signed examples.}
+The \repo{src/transition/compile.py}{compiler} takes a CNF, a threshold and a rational $t$. Its default output is a size report. The optional matrix contains only an incidence list and copies of $\ii t$. The \repo{benchmarks/transition/independent.py}{checker} takes each emitted tree and computes both conditional sums by Gaussian integer addition and multiplication after clearing the denominator of $t$. It propagates the sets of possible Hamming parities separately. It verifies connectivity, absence of cycles inside each replacement, available ports, equality paths, prefactor signs and degree bounds. It then uses binary elimination on the outer checks, followed by summation of products of functions on the remaining free bits. This calculation uses neither the target gap nor the tangent recurrence to evaluate a tree.
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Construction & $t$ & Bits & Checks & Target & Error at most\\
+\midrule
+One relation & $5/7$ & $2\,516$ & $2\,269$ & $\pm1$ & $3.58\cdot10^{-4}$\\
+One relation & $4/3$ & $11\,472$ & $11\,029$ & $\pm1$ & $4.22\cdot10^{-4}$\\
+Planar relation & $5/7$ & $73\,584$ & $67\,037$ & $\pm1$ & $1.63\cdot10^{-3}$\\
+CNF, $H=0$ & $5/7$ & $203\,642$ & $195\,058$ & $1$ & $1.79\cdot10^{-11}$\\
+CNF, $H=1$ & $5/7$ & $203\,642$ & $195\,058$ & $-1$ & $4.44\cdot10^{-11}$\\
+CNF, $H=3$ & $5/7$ & $203\,642$ & $195\,058$ & $-5$ & $1.08\cdot10^{-10}$\\
+Planar CNF, $H=1$ & $5/7$ & $30\,508\,477$ & $29\,079\,530$ & $-1$ & $1.024\cdot10^{-11}$\\
+\bottomrule
+\end{tabular}
+\caption{Absolute errors after dividing by $C$ in \eqref{physicalgap}. The first three rows take the larger error of the two signs. The last row uses a stream of all physical checks with repeated subtrees contracted once per distinct type.}\label{demos}
+\end{table}
+
+The single relation is $b_0=v$ or $x=1$ for a fixed $v\in\{0,1\}$, giving gap $1-2v$. The \repo{examples/gap.json}{CNF} is $(x_1\lor\neg x_2)\land x_2$ with one satisfying assignment. The planar CNF uses $3\,644$ swaps and ten equality steps between consecutive ports. Its cyclic orders are checked by counting faces and testing Euler's formula per logical component. All repeated physical blocks are compared entry by entry after translation. To enclose a sum efficiently, round each measured absolute ratio down and up on a dyadic mesh. The sum of the upper absolute products minus the sum of the lower ones bounds the error of the signed sum using the lower magnitudes. For the three smaller CNF instances this interval is also checked against a complete exact contraction. These are tests of a reduction whose asymptotic constants can be large.
+
+\paragraph{Tree zeros.}
+For Fig.~\ref{fig:transition}b, \eqref{rec} becomes $a_{j+1}=t(2a_j/(1-a_j^2))^2$. The \repo{benchmarks/transition/trees.py}{bracketing program} uses directed integer rounding and checks that every earlier upper endpoint is below one. At depth 16 the $11\,453\,246\,122$ bits are represented by the recursion. The first zero lies strictly between $0.414213574156433946$ and $0.414213574156433947$. Depths one through four also have both endpoint signs checked directly on the emitted matrices.
+
+\paragraph{Optimizing a forest.}
+The \repo{src/transition/forest.py}{radius calculator} evaluates \eqref{star} by directed rounding and binary powering. An \repo{benchmarks/transition/forests.py}{independent program} optimizes the elementary upper bounds over all tree shapes by dynamic programming. For a check it splits the bit budget between one child and the remaining children. For a bit it splits between a new check and the old bit subtree. For all 81 pairs $3\le m\le18$ and $3\le r\le\min(m,8)$, this maximum crosses one inside the predicted bracket of width at most $2\cdot10^{-12}$. The same program checks the single-column path of Corollary~\ref{onecol} at 60 choices of width, arity and length by contraction of both selector states.
+
+\paragraph{An independent test of the nearest pair.}
+The \repo{src/transition/window.py}{second compiler} uses the paired wires of Lemma~\ref{rails} on the same CNF with $\ell=24$. At depth two the resulting matrix has 787 bits, 763 checks and kernel dimension 24. The \repo{benchmarks/transition/nearest.py}{test} enumerates all $16\,777\,216$ words by a Gray code on a basis recovered from the emitted matrix. Let $Q(x)=P_A(\sqrt{x})$, a polynomial since the code is even. For $Q(x)=U(x^2)+xV(x^2)$, the polynomial $U(x)^2-xV(x)^2$ has the squared roots, counted with multiplicity. After three such steps the linear term dominates the sum of all other terms in modulus on the circle of radius $(23/50)^{16}$. Rouch\'e's theorem proves that $Q$ has exactly one root inside $|x|<(23/50)^2$. We bisect the polynomial using directed integer arithmetic, with no count supplied to the search. Exact evaluation verifies a bracket of width at most $2^{-791}$. Enlarge it by $2^{-787}$ at each end to allow any admissible oracle reply. Contracting the first tree at both endpoints bounds the numerator of \eqref{decode} by monotonicity of $A-1/A$. Combining with both denominator endpoints gives $1\le J\le1.000001$. This recovers $N=1$. The \repo{benchmarks/transition/reference/nearest.json}{archive} gives coefficients and endpoints for this and two depth-one tests. Nine more formulas test every possible count on two variables.
+
+These compact examples test the identities. The two trees in the 787-bit example contain just 42 bits. To implement the asymptotic size condition as well, the compiler has modes for the two padding rules. On the same input they produce 45,303 bits at depth seven or 12,919 bits at depth one with 2,826 checks per root. We check the dimensions, degrees and calibration for these larger inputs. These experiments do not measure the runtime of the positive approximation schemes.
+
+\paragraph{What is formalized.}
+In Lean, \lean{Amplifier}, \lean{TreeSums} and \lean{TreeZeros} verify the amplifier construction and the zero crossing below one for the recursive conditional sums. The last module checks the complex XOR and bit operations and the backbone identity. \lean{Tuning} and \lean{HighActivity} verify the correction inequalities and geometric precision argument on both sides of one. In \lean{GateGap}, theorems include integer Walsh inversion, flag cancellation, the swap relation, the error bound for perturbed paths, sign preservation and the scalar inequality for count recovery. The module \lean{Selector} checks the quadratic AND penalty, the balance of the four swaps, the conditional sum in \eqref{selid} and the scalar estimates for reading the count and testing a threshold. The module \lean{ForestRadius} proves the nonvanishing bound of Theorem~\ref{starbound} for recursively assembled complex conditional sums and constructs the matching star at equality. Its inputs include the angle before the first pole. The code and the proof objects are separate. The formalization does not certify the graph compiler, planarity, the complexity reductions as algorithms, the asymptotic and cycle-rank estimates or the literature comparison. See the \repo{lean/README.md}{proof index} and \repo{docs/transition.md}{reproduction guide}.
+
+\paragraph{Questions.}
+At the critical parameter the approximation guarantee is randomized. Can one give a deterministic scheme there? Can the leading constant in Theorem~\ref{fringe} be extended to arbitrary cycle rank? Does the forest exponent still hold with bounded column weights and many cycles? Finally, what is the fixed-angle classification if every nontrivial gate must act on exactly two qubits?
+
+These are AI-assisted working results. No priority claim or independent peer review is implied.

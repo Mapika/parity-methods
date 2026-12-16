@@ -1,0 +1,36 @@
+\section{Commuting gates and real polynomials}\label{quantum}
+
+Let $Z_S$ denote the product of Pauli $Z$ matrices on the qubits indexed by $S$ and put $|+\rangle=(|0\rangle+|1\rangle)/\sqrt2$. For a real angle $\theta$, consider
+\[
+ U_A(\theta)=\prod_{j=1}^m e^{\ii\theta Z_{A_j}},\qquad
+ \mathcal A_A(\theta)=\langle+|^{\otimes n}U_A(\theta)|+\rangle^{\otimes n}.
+\]
+The return probability in the $X$ basis is $|\mathcal A_A(\theta)|^2$. The weight-enumerator correspondence is classical \cite[Theorem 1]{Shepherd}. Expanding in the computational basis here gives, for $0\le\theta<\pi/2$,
+\begin{equation}\label{amplitude}
+ \mathcal A_A(\theta)
+  =\E_\sigma\exp\left(\ii\theta\sum_{j=1}^m\chi_{A_j}(\sigma)\right)
+  =(\cos\theta)^m P_A(\tan\theta).
+\end{equation}
+
+\begin{corollary}[One common gate angle]\label{iqp}
+Fix $r\ge3$ and a polynomial-time computable $\theta\in[0,\pi/2]$. Suppose each qubit occurs in at most $r$ gates. Write $\theta_r=\pi/(4(r-1))$.
+\begin{enumerate}
+\item For $\theta<\theta_r$ there is a deterministic fully polynomial relative approximation scheme for the return probability, and for $\theta=\theta_r$ a randomized one. At $\theta=\pi/4,\pi/2$ the probability is exactly computable in polynomial time.
+\item For $\theta_r<\theta<\pi/2$ with $\theta\ne\pi/4$, approximating the specified nonzero return probability within any fixed factor $K>1$ is $\shP$-hard under polynomial-time Turing reductions. It suffices to allow gates acting on at most three qubits, depth at most $3(r-1)+1$ and planar qubit--gate incidence.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+Use \eqref{amplitude} and Theorem~\ref{main}. At a fixed angle short of $\pi/2$, the positive factor $(\cos\theta)^{2m}$ is computable to relative error $\eps$ in time polynomial in $m+\log(1/\eps)$. Decreasing the requested errors by a fixed factor handles multiplication and squaring. For hardness a constant-factor change is harmless. At $\pi/4$ divide the squared modulus of the Gaussian integer by $2^m$. At $\pi/2$ the gates multiply to a phase times one Pauli product and the answer is zero or one. On hard instances a gate shares a qubit with at most $3(r-1)$ others, so a greedy coloring schedules the commuting gates in the asserted depth.
+\end{proof}
+
+The depth counts the commuting gates between preparation and measurement. Repeated supports and single-qubit gates are allowed. The planar incidence condition is combinatorial and does not specify a hardware layout. The probability may be exponentially small. Neither additive approximation, sampling the output distribution nor hardness for typical instances follows from this corollary.
+
+\begin{corollary}[Degree three already forces the incident constant]\label{load}
+For $f(\sigma)=\sum_{S\ne\varnothing}J_S\chi_S(\sigma)$ with real coefficients let
+$L(f)=\max_i\sum_{S\ni i}|J_S|$. For every $L>\pi/4$ there is a polynomial of degree at most three with $L(f)<L$ and $\E e^{\ii f}=0$. One may use an incidence tree of equal positive terms before collecting repeated supports. For each such $L$, approximating the nonzero magnitude within any fixed factor is $\shP$-hard under polynomial-time Turing reductions even at a fixed common rational coefficient before collection.
+\end{corollary}
+\begin{proof}
+Choose $r$ so large that $r\theta_r<L$, possible since $r\theta_r\to\pi/4$. For the zero choose $\theta$ strictly between $\theta_r$ and $\min(L/r,\pi/4)$ supplied by the density theorem after applying $\arctan$. For hardness take a fixed rational angle in the same interval. Put $f=\theta\sum_j\chi_{A_j}$. Its degree is at most three and its load at most $r\theta$. Collecting equal supports preserves the load. Apply \eqref{amplitude} and the two corresponding conclusions of Theorem~\ref{main} and Theorem~\ref{tree}.
+\end{proof}
+
+The coefficient norm is the one in Barvinok's Boolean-cube problem \cite{Barvinok}. The bound in \cite{radius} gives nonvanishing for $L(f)\le\pi/4$ even with complex coefficients and an exponent of modulus at most one multiplying $f$. The earlier sharp examples use terms of increasing degree. Corollary~\ref{load} supplies a matching obstruction with only linear, quadratic and cubic terms. For rational exponential interactions at incident load at most $\pi/4$, the randomized scheme of \cite{random} covers the boundary as well.

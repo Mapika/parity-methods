@@ -1,0 +1,74 @@
+\section{Amplification on trees}\label{amp}
+
+A rooted bit has two conditional sums, one for each value of that bit. A check with a designated parent bit has two sums according as the parity of its children is zero or one. We call such a check with its descendants an \emph{arm}. The ratio is always the second sum divided by the first. The first is called the prefactor. At a bit the ratios multiply, including its activity. At a check the two states combine by XOR convolution. For example, pairs $(E_1,\ii O_1)$ and $(E_2,\ii O_2)$ give
+\begin{equation}\label{xor}
+  (E_1E_2-O_1O_2,\ \ii(E_1O_2+O_1E_2)).
+\end{equation}
+For $E_j>0$ the angles $\arctan(O_j/E_j)$ add. If their sum lies in $(-\pi/2,\pi/2)$ the new prefactor is positive, and the ratio is $\ii$ times the tangent of that sum. This is just multiplication of the complex numbers $E_j+\ii O_j$.
+
+A path of $k$ equal bits, enforced by consecutive weight-two checks, has ratio $(\ii t)^k$. We use odd paths at leaves and bits with two child arms internally. In every compatible assignment the parity of the total Hamming weight below such a bit, including the bit, equals the bit itself. Indeed each arm contributes its parent bit modulo two. For a bit with a \emph{single} child arm this total parity is zero. This distinction will ensure that the final code is even.
+
+\begin{lemma}[Finite amplification]\label{amplifier}
+If $R_r<t<1$, there is an arm with ratio $\ii U$ where $U>1/t$, positive prefactor, at most $r-1$ children per check and at most two child checks per bit. For every $0<s\le t$ the same tree has positive prefactor and ratio $\ii U(s)$ with $0<U(s)\le U$.
+\end{lemma}
+\begin{proof}
+Put $\theta=\arctan t$ and let $p$ be the least integer with $p\theta>\pi/4$. Thus $2\le p\le r-1$ and $p\theta<\pi/2$. An arm of $p$ leaves has ratio $\ii U_0$ where $U_0=\tan(p\theta)>1$. Put two such arms on one bit. Its ratio is $-\ii b$ with $b=tU_0^2>t$. Take the least $j$ with $j\arctan b\ge\pi/4$. We have $j\le p$ and $j\arctan b<\pi/2$, also when $j=1$. The arm of $j$ copies of this bit has ratio $-\ii V$ for $V\ge1$. Fix this negative arm.
+
+Start with a bit of ratio $\ii a$, $a=t$. While $p\arctan a<\pi/2$, use $p$ copies under one check and the fixed negative arm under a second check at a new bit. This replaces $a$ by
+\begin{equation}\label{growth}
+ a'=tV\tan(p\arctan a)\ge U_0 a.
+\end{equation}
+For the inequality, $D_k(x)=\tan(k\arctan x)/x$ is nondecreasing for $x>0$ before the first pole. Indeed $D_1=1$ and $D_{k+1}=(D_k+1)/(1-x^2D_k)$ on that interval for $k+1$. Thus the loop stops after finitely many steps, since $p\arctan a\ge\pi/2$ once $a\ge1$. We never evaluate the tangent at a pole.
+
+Write $\phi=\arctan a$ at stopping and choose $k$ with
+$k\phi<\pi/2\le(k+1)\phi$. Then $1\le k<p$, and the deficit satisfies
+\[
+ 0<\pi/2-k\phi\le\frac{\pi}{2(k+1)}<(p-k+1)\theta.
+\]
+The strict inequality follows from $(k+1)(p-k+1)\ge2p$ and $p\theta>\pi/4$. Start an arm with $k$ copies. While the remaining deficit exceeds $\theta$, add an ordinary leaf. If it equals $\theta$, add instead a path of five equal bits, contributing $\arctan(t^5)\in(0,\theta)$. At most $p-k$ further children are used. The final angle lies strictly between $\pi/2-\theta$ and $\pi/2$, proving $U>\cot\theta=1/t$.
+
+At each check the child angles have the same sign. At a smaller positive argument the signs persist and the magnitudes can only decrease, by induction through the products and angle sums. Every check stays strictly before its pole and every prefactor stays positive.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/parity-routes.pdf}
+\caption{\textbf{\sffamily Two local constructions.}
+\textbf{\sffamily a,}~A tree on fourteen bits, including the blue bit of the path. Labels give ratios towards the left. The two short blue lines connect to the rest of the path through equality checks.
+\textbf{\sffamily b,}~Three XOR checks on five bits interchange the two wires. The two input bits and both output bits are on the outer face.}
+\label{fig:routes}
+\end{figure}
+
+For example, at $t=1/2$ we have $p=2$, $U_0=4/3$, $b=8/9$ and $V=144/17$. One step gives $a'=96/17$. A single copy under an equality check suffices. Attaching the arm to one more bit gives a real ratio $-48/17$ at that bit (Fig.~\ref{fig:routes}a).
+
+\subsection{The opposite side of one}
+
+For $t>1$ define
+\[
+ X_d=t^{4d+1},\qquad u_d=\frac{2X_d}{X_d^2-1}.
+\]
+Two equal paths of length $4d+1$ under a check give the pair $(1-X_d^2,2\ii X_d)$. Its ratio is $-\ii u_d$ and its prefactor is negative. Choose $D$ so large that $2t^3 u_D<1$. Attaching this arm to a bit gives a positive ratio $c=t u_D<1$. Whenever its prefactor matters we use an even number of copies. All checks have weight at most three.
+
+\subsection{Density of zeros}\label{dense}
+
+Take a path of equal bits, called the backbone. An attached arm uses the third available incidence at one of its bits. A bit without an arm is bare. With an even number of bare bits the entire code is even, by the parity calculation following \eqref{xor}.
+
+First fix $0<s<t<1$ with $t>R_r$. Let $E(x)$ be the prefactor from Lemma~\ref{amplifier}, and $G(x)=xU(x)$. Put $B=4k+2$ bare bits and $2n$ bits with independent copies of that arm on the backbone. The sum is
+\begin{equation}\label{smallzero}
+ E(x)^{2n}\big[1-x^B G(x)^{2n}\big]\qquad (s\le x\le t).
+\end{equation}
+Choose $k$ so large that $(s/t)^B G(t)^2<1$. Choose $n$ minimal with $t^B G(t)^{2n}>1$. This last product is at most $G(t)^2$, so the signs in \eqref{smallzero} at $s,t$ are opposite.
+
+Now take $1<s<t$. With $L=4D+1$, choose $D$ large enough that
+$c(x)=2x^{1-L}/(1-x^{-2L})<1$ on $[s,t]$. This function is positive and decreasing. The path with $B=4k+2$ bare bits and $n$ attenuating bits, $n$ even, has sum
+\[
+ (1-x^{2L})^n\big[1-x^B c(x)^n\big].
+\]
+The function
+\[
+ -\frac{\log c(x)}{\log x}
+ =L-1-\frac{\log 2-\log(1-x^{-2L})}{\log x}
+\]
+is strictly increasing for $x>1$ since the numerator in the fraction is positive and decreasing. Choose $B/n$ strictly between its endpoint values. Such ratios are dense in the positive reals since for any large even $n$ the mesh is $4/n$. The two endpoint signs again differ.
+
+All the constructions are connected incidence trees. The intermediate value theorem gives the desired zeros. At one, two equal bits already suffice. Together with Lemma~\ref{bound}, this proves the closure assertion in Theorem~\ref{tree}.

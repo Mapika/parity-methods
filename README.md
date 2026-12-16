@@ -8,6 +8,16 @@ How much can a single variable affect a counting problem? When can we sample a d
 
 ## New working drafts · 16 December 2026
 
+**[A sharp complexity transition for binary weight enumerators](preprints/A-sharp-complexity-transition-for-binary-weight-enumerators-December-16-2026/main.pdf)**
+
+Fix the largest check width $r\ge3$ and evaluate a binary code at a common imaginary activity $it$. The sharp radius $R_r=\tan(\pi/(4(r-1)))$ is also a threshold for relative approximation. The new draft gives a reduction above that radius. For every fixed polynomial-time computable $t>R_r$ except $t=1$, the sign is PP-hard and constant-factor magnitude is #P-hard under Turing reductions. The hard examples are even codes with nonzero values, planar incidence and at most three checks per bit. At one, a quadratic sum gives the exact answer.
+
+[![Algorithmic regimes by width and the first tree zero approaching the critical radius.](docs/transition.png)](preprints/A-sharp-complexity-transition-for-binary-weight-enumerators-December-16-2026/main.pdf#page=2)
+
+A second construction encodes an exact SAT count in the distance to the nearest complex zero of one graph. The [787-bit example](docs/transition.md#fixed-graph-varying-activity) checks all 16,777,216 codewords and isolates the nearest pair with integer arithmetic. This result uses high precision. [Coarser estimates](preprints/A-sharp-complexity-transition-for-binary-weight-enumerators-December-16-2026/main.pdf#page=31) of the nearest distance are tractable within a constant times $1/m$ of the threshold.
+
+At width three, a [second transition](preprints/A-sharp-complexity-transition-for-binary-weight-enumerators-December-16-2026/main.pdf#page=25) occurs at $R_3+C/m$ for graphs with sublinear cycle rank. Randomized relative approximation works below the leading constant $C_*\approx0.516297$. Above it, the interval contains hard instances. For forests with arbitrary column degrees, the [exact radius calculator](docs/transition.md#the-optimal-radius-on-forests) needs just the bit budget and row width. The [commuting-circuit application](preprints/A-sharp-complexity-transition-for-binary-weight-enumerators-December-16-2026/main.pdf#page=31) concerns multiplicative error for one specified return probability.
+
 **[Counting and perfect sampling by randomized deletion](preprints/Counting-and-perfect-sampling-by-randomized-deletion-December-16-2026/main.pdf)**
 
 How can a random cutoff with infinite mean give an efficient counting algorithm? The deletion procedure often finishes well before the cutoff. One draw estimates a logarithm with at most $(m+2)^2$ branch decisions in expectation for $m$ remaining columns. Independent draws give a relative approximation to a complex count. The method also gives perfect samples of spins with real activities and of kernel words with nonnegative activities.
@@ -23,12 +33,14 @@ Local bounds sharpen the deterministic log estimate. The same eight coefficients
 ### Try it with Python 3.12
 
 ```sh
+python3 src/transition/window.py examples/gap.json --depth 2 --threshold 1
+python3 benchmarks/transition/nearest.py
 python3 src/deletion/certify.py examples/parity.json
 python3 src/deletion/count.py examples/complex.json --plan
 python3 src/deletion/randomized.py words examples/saturated.json --count 3
 ```
 
-These examples need only the standard library. See the [counting guide](docs/counting.md), [sampling guide](docs/randomized.md) and [Lean proof map](lean/README.md).
+These examples need only the standard library. See the [transition guide](docs/transition.md), [counting guide](docs/counting.md), [sampling guide](docs/randomized.md) and [Lean proof map](lean/README.md).
 
 ## Two main papers from version 1.0
 
@@ -75,6 +87,6 @@ With elan installed, run `make lean-cache` and then `make lean-replay` for the f
 
 [Version 1.0](https://github.com/Mapika/parity-methods/tree/867ece0c8a81a1950482ee498e32567153e4ccfb) dates from 14 December 2026. AI tools assisted with mathematical development, proof checks, literature searches, code and writing. These manuscripts have not been independently peer reviewed.
 
-[Lean](lean/README.md) checks the sharp radii, packing and remainder estimates, and the first two moments of the ideal counting procedure, among other results. The bit costs, full sampling procedures and implementations have separate arguments and tests. The [technical supplement](preprints/Verification-and-priority-for-the-theory-papers-December-14-2026/main.pdf) covers the original edition. Formal proofs do not establish priority.
+[Lean](lean/README.md) checks the sharp radii, packing and remainder estimates, the first two moments of the ideal counting procedure, tree amplification and the scalar circuit reductions. The complete complexity proofs and the nearest-zero argument are in the manuscript. The bit costs, full sampling procedures and implementations have separate arguments and tests. The [technical supplement](preprints/Verification-and-priority-for-the-theory-papers-December-14-2026/main.pdf) covers the original edition. Formal proofs do not establish priority.
 
 Cite the relevant paper using [citations.bib](citations.bib). The short note and counting paper present overlapping results. See [reuse terms](LICENSE.md) for the collection.

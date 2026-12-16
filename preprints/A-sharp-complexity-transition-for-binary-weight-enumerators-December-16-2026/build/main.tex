@@ -1,0 +1,52 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{booktabs,microtype,xcolor,graphicx,caption}
+\captionsetup[figure]{name=Fig.,labelfont={bf,sf},labelsep=space,font=small,justification=raggedright,singlelinecheck=false,skip=7pt}
+\definecolor{linkblue}{RGB}{28,70,105}
+\usepackage[colorlinks=true,linkcolor=linkblue,citecolor=linkblue,urlcolor=linkblue]{hyperref}
+\hypersetup{pdftitle={A sharp complexity transition for binary weight enumerators},pdfauthor={Mark Marosi}}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\input{macros}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\shP}{\mathsf{\#P}}
+\newcommand{\PP}{\mathsf{PP}}
+\newcommand{\gapP}{\mathsf{GapP}}
+\newcommand{\sat}{\mathsf{\#SAT}}
+\newcommand{\hardset}{\mathcal H_r}
+\newcommand{\repo}[2]{\href{https://github.com/Mapika/parity-methods/blob/main/#1}{#2}}
+\newcommand{\lean}[1]{\repo{lean/FourierInference/#1.lean}{\texttt{#1}}}
+\AtBeginDocument{\setlength{\abovedisplayskip}{8pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{5pt}}
+\title{A sharp complexity transition\\for binary weight enumerators}
+\author{Mark Marosi}
+\date{December 16, 2026\quad\textperiodcentered\quad Working draft}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $A$ be a binary matrix with at most $r\ge3$ ones per row. We study $\sum_{Ax=0}(\ii t)^{|x|}$ for fixed real $t\ge0$. The zero-free radius $R_r=\tan(\pi/(4(r-1)))$ is also a computational threshold. Earlier deletion algorithms give relative approximation up to and including $R_r$. For every polynomial-time computable $t>R_r$ except $t=1$, determining the sign is $\PP$-hard and approximating the magnitude within any constant factor is $\shP$-hard under Turing reductions. This holds for nonzero real sums on even codes with planar incidence graphs and at most three ones per column. At $t=1$ exact evaluation is polynomial.
+
+The construction uses a tree to turn one imaginary activity into a tunable real weight. Zeros on incidence trees are dense above the threshold. For row and column bounds three the smallest possible excess over the radius on trees with at most $m$ bits is of order $m^{-3/4}$. With unrestricted columns we find the exact finite forest radius. We encode an exact SAT count in the distance to the nearest complex zero of one planar code, even at the leading constant in this forest bound. For incidence graphs with sublinear cycle rank, randomized approximation and hardness meet at a sharp leading constant on the $1/m$ scale. The results give an angle threshold for approximating a specified return probability of commuting gates and show that the incident load constant $\pi/4$ is already sharp for real cubic polynomials on the Boolean cube.
+\end{abstract}
+\input{sections/01-results}
+\input{sections/02-easy}
+\input{sections/03-trees}
+\input{sections/04-weights}
+\input{sections/05-gap}
+\input{sections/06-reduction}
+\input{sections/07-finite}
+\input{sections/07-selector}
+\input{sections/07-cycles}
+\input{sections/08-circuits}
+\input{sections/09-checks}
+\input{references}
+\end{document}

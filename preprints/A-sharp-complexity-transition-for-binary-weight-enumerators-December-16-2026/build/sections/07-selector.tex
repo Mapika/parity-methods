@@ -1,0 +1,311 @@
+\section{A count in the nearest zero}\label{selector}
+
+The preceding reduction used many independently tuned weights and a short description of $t$. With more precision in one common parameter, a \emph{single} pair of trees suffices. This also lets us recover the exact count from one zero, without a sequence of magnitude queries. Write
+\[
+  \rho(A)=\min\{|z|:W_A(z,\ldots,z)=0\}.
+\]
+We only consider matrices with a nonconstant enumerator. This is the distance to the nearest complex zero of the ordinary univariate polynomial.
+
+\begin{theorem}[Resolution near the threshold]\label{sharpwindow}
+Fix $r\ge3$. Take either of the following column regimes, with the indicated exponent $\nu$.
+\[
+ \begin{array}{c|c}
+ \text{column bound three}&\nu=\beta_r\\
+ \text{arbitrary column weights}&\nu=1
+ \end{array}
+\]
+There are positive constants $a_r,b_r$ such that the following problems are hard even for connected planar incidence graphs, even codes and checks of weight between two and $r$.
+\begin{enumerate}
+\item Estimating $\rho(A)$ to absolute error $2^{-m}$ is $\shP$-hard by a reduction using one estimate, even when
+\begin{equation}\label{window}
+ a_r m^{-\nu}\le \rho(A)-R_r\le b_r m^{-\nu}
+\end{equation}
+and the only nearest zeros are the simple pair $\pm\ii\rho(A)$. The next larger modulus exceeds $\rho(A)$ by $\Theta(m^{-\beta_r})$ for the column-three construction and by $\Theta(m^{-2})$ for the unrestricted construction.
+\item With $t$ supplied as a dyadic rational satisfying the bounds in \eqref{window} in place of $\rho(A)$, the sign problem is $\PP$-hard and either magnitude problem of Theorem~\ref{main} is $\shP$-hard under Turing reductions. All evaluations are nonzero. The same matrix can be used for every query about the count.
+\end{enumerate}
+For either part one can impose girth at least $m^{1-\eps_0}$ for any fixed $\eps_0>0$. Alternatively, for any fixed $0<\eta<1$ the precision in part 1 can be weakened to $2^{-m^\eta}$ and the queries in part 2 can use $O(m^\eta)$ fractional bits.
+\end{theorem}
+
+The precision in part 1 is essential to the statement. In particular it is not hardness of estimating $\rho(A)$ within a fixed relative error. The order $1/m$ in the unrestricted case will also have an algorithmic counterpart in Section~\ref{outside}.
+
+\subsection{Two slices of a planar code}\label{rail}
+
+Start with a circuit whose number of accepting inputs is $N$. There is an integer quadratic polynomial $F$ on $f$ Boolean variables, nonnegative on the cube, with exactly $N$ zeros there and polynomially bounded coefficients. Indeed use AND and NOT gates with a variable per wire. For $v=xy$ use the penalty
+\[
+ xy-2xv-2yv+3v .
+\]
+For $v=0$ it equals $xy$, and for $v=1$ its values on $00,01,10,11$ are $3,1,1,0$. For a negation use $(v+x-1)^2$, and impose output one by $1-v$. Add all penalties. Determinism gives one zero per accepting input. By $2xy=x+y-(x\oplus y)$ write
+\begin{equation}\label{cost}
+ 2F(z)=e_0+\sum_i e_i z_i+\sum_{i<j} e_{ij}(z_i\oplus z_j),
+ \qquad e_0=2F(0)\ge0 .
+\end{equation}
+We may assume $f\ge1$. Let $\ell$ be a large multiple of four. It will be polynomial in the circuit description.
+
+\begin{lemma}[Balanced pairs]\label{rails}
+There is a connected planar parity system with a designated selector bit $s$ on the outer face, one spare incidence at $s$, and exactly $2^f$ words on each slice $s=0,1$. It has check and column bounds three. The two conditional sums at $\ii t$ are
+\begin{equation}\label{slices}
+ Z_0(t)=1+B_0(t),\qquad \ii t^K Z_1(t)=\ii t^K(N+B_1(t)),
+\end{equation}
+where $K\equiv1\bmod4$, $K\ge\ell$ and $B_0,B_1$ have nonnegative integer coefficients, degree at least $\ell$ in each nonzero term and coefficient sum at most $2^f$ each. The size is $\ell$ times a polynomial in the circuit size, up to an additive constant. Every cycle has length at least $\ell/2$.
+\end{lemma}
+\begin{proof}
+Run $f$ copies of $s$ in an equality path along the input boundary. At copy $i$, a ternary check starts the adjacent wires $z_i,z_i\oplus s$. The $z_i$ are free. The first selector copy is the designated bit. On slice one there is exactly one occupied wire in each pair.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/paired-wires.pdf}
+\caption{\textbf{\sffamily Reading a count from a tree zero.}
+\textbf{\sffamily a,}~The left-hand check ties the two roots to the selector. The equality path copies its value to each pair of input wires. The long repetitions are suppressed.
+\textbf{\sffamily b,}~Each purple square denotes the entire planar swap of Fig.~2b. When the selector is one, its central bit has the indicated value. Two of the four central bits are occupied for every assignment.}
+\label{fig:rail}
+\end{figure}
+
+Reverse the order of the pairs using adjacent pair interchanges, each unordered pair meeting once. To exchange $(a,a')$ with $(b,b')$, perform four ordinary wire swaps \eqref{swap} at positions $2,1,3,2$ within the block, where position $j$ interchanges wires $j,j+1$. Every ordinary swap has two new input copies, its central XOR bit and two new outputs. When $s=1$, the four central bits in order are
+\[
+ 1-(a\oplus b),\quad a\oplus b,\quad a\oplus b,\quad 1-(a\oplus b).
+\]
+Each of the four wires participates twice. Thus the new input copies have total weight four, the outputs four and the central bits two. The twenty new bits have total weight ten independently of $a,b$ (Fig.~\ref{fig:rail}). Each step is planar by Fig.~\ref{fig:routes}b, with at most three checks per bit. Unused wire ends can simply terminate. Every bit is determined by $s,z_1,\ldots,z_f$.
+
+Assign each logical bit an initial integer length one in units of $\ell$. For $e_i>0$ add $e_i$ units to $z_i$, and for $e_i<0$ add $-e_i$ units to its partner. Do the same for $e_{ij}$ using either a central XOR or its complement at the meeting of $i,j$. Add $e_0$ units to the first selector copy. Replace each bit by the corresponding equality path, adding \emph{one extra physical bit} to the designated path. The paths can be drawn in small disks and the at most three incidences placed at their two ends and middle, using an end for the spare incidence. The distance between two ports in equality steps is at least $\lfloor(\ell-1)/2\rfloor$. Each step is two incidence edges. This gives the girth bound.
+
+For $s=1$ the physical Hamming weight is
+\[
+ K+2\ell F(z),\qquad
+ K=1+\ell\left(2f+10\binom f2+\sum_{e<0}|e|\right),
+\]
+where the sum uses the coefficients of \eqref{cost}. The first term $2f$ inside the parentheses counts the selectors and the occupied input wires. The complementary choices supply the constant shifts for negative coefficients. This proves the second formula in \eqref{slices}. For $s=0$ all weights are multiples of $\ell$ and only the all-zero word has weight zero. This proves the first formula.
+\end{proof}
+
+\subsection{Connecting a pair of trees}
+
+In the column-three regime take the two identical trees of Section~\ref{finite} at depth $d\ge1$. Replace their final equality by a single check on the two roots and $s$. In the unrestricted regime take instead two depth-one trees with $k\equiv2\bmod4$ child checks per root, $p=r-1$ leaves per check. In both regimes the two root subtrees have parity given by their respective roots. Thus after the new check the code is even. Each attached component is joined at only one point. The resulting graph is connected, planar and has the same girth bound.
+
+Write $E(t)$ for a tree's root prefactor and $-\ii A(t)$ for its ratio. In this section $A(t)$ denotes a scalar function, distinguished by its argument from the matrix $A$. With $T(x)=\tan(p\arctan x)$ we have
+\[
+ A(t)=a_d(t)\ \text{from \eqref{rec} with }h=2,
+ \qquad\text{or}\qquad A(t)=t T(t)^k
+\]
+respectively. Let $t_0,t_1$ denote the first crossings of $A=1,2$ and let $S$ count the bits in both trees. By Lemma~\ref{crossing} in the first case,
+\begin{equation}\label{levels}
+ t_0-R_r=\Theta(S^{-\nu}),\qquad t_1-t_0=\Theta(S^{-\nu}).
+\end{equation}
+In the second case $S=2(1+kp)$. For $A(t)=y$ use $k\log T(t)=\log(y/t)$. Since $T(R_r)=1$ and $T'(R_r)=2p/(1+R_r^2)>0$, the first solution tends to $R_r$ and
+\[
+ t-R_r\sim\frac{\log(y/R_r)}{kT'(R_r)},\qquad y=1,2 .
+\]
+This gives \eqref{levels} with $\nu=1$.
+
+Let $n$ now measure the circuit description. Choose $\ell$ of order $n^u$ with a fixed $u\ge2$ and $S$ at least $n$ times the size of the system in Lemma~\ref{rails}. The possible $S$ have bounded successive ratios, so initially choose the smallest such $S$. We have $S=\Theta(m)$, $K=o(m)$ and $m=O(\ell\, n^v)$ for a fixed $v$ independent of $u$. Choosing $u$ large relative to $v$ gives girth at least $m^{1-\eps_0}$. Alternatively we may increase $S$ to a sufficiently large polynomial in $n$ so that $K+\log m=o(m^\eta)$, keeping $\ell$ of order $n^2$. Both choices retain $S=\Theta(m)$. Suppress finitely many small sizes by fixed padding.
+
+XOR convolution of the two roots now gives the central identity
+\begin{align}
+ P_A(t)&=E(t)^2 H(t),\label{selid}\\
+ H(t)&=(1-A(t)^2)Z_0(t)+2 A(t)t^K Z_1(t).\nonumber
+\end{align}
+Choose a fixed $\tau$ strictly between $R_r$ and one so $t_1<\tau$ for large sizes. Uniformly for $|t|\le t_1$,
+\begin{equation}\label{leak}
+ |B_i(t)|\le 2^f\tau^\ell,\qquad
+ |t^K Z_1(t)|\le 2^f\tau^K .
+\end{equation}
+Even $2^{2f}\tau^\ell$ is smaller than every inverse polynomial in $m$, since $f=O(n)$ and $\ell=\Omega(n^2)$. In particular $H$ is positive on the real interval $[0,t_0]$ and negative at $t_1$. Write $\rho_*$ for its first positive real zero. Define
+\begin{equation}\label{decode}
+ J(t)=\frac{A(t)-1/A(t)}{2t^K}.
+\end{equation}
+At $\rho_*$ the identity gives
+\[
+ J(\rho_*)=\frac{N+B_1(\rho_*)}{1+B_0(\rho_*)},
+ \qquad |J(\rho_*)-N|\le (1+2^f)2^f\tau^\ell .
+\]
+It remains to show that no closer complex zero interferes, and that polynomially many bits suffice to read this value.
+
+\subsection{Excluding off-axis zeros}
+
+\begin{lemma}\label{nearest}
+The only zeros of $P_A$ of modulus at most $\rho_*$ are the simple pair $\pm\rho_*$. In particular $\rho(A)=\rho_*$. Every other zero has modulus at least $\rho_*+\Omega(m^{-\beta_r})$ with column bound three or $\rho_*+\Omega(m^{-2})$ for the stars.
+\end{lemma}
+\begin{proof}
+Before its first pole $T$ has a power series with nonnegative coefficients. This follows by successively adding $\arctan x$, expanding each denominator geometrically. The same proof gives absolute convergence on each smaller closed disk. In particular $T(x)=p x+b x^3+\cdots$ with $b>0$ since $p\ge2$. The recurrence for $A$ uses only nonnegative products and compositions of these series. All argument magnitudes at intermediate checks on $|z|\le t_1$ are bounded by their positive counterparts at $t_1$, strictly before the first pole. The prefactors $E(z)$ do not vanish there by \eqref{checkbound}. In particular $|A(z)|\le A(|z|)\le2$ and $H$ is analytic and bounded by an absolute constant on this disk.
+
+Write $\epsilon_m=2^f\tau^K$ and $\Delta=t_1-t_0$. At any zero $z$ with $|z|=s\le t_1$, \eqref{selid} and \eqref{leak} imply
+\[
+ |1-A(z)^2|=O(\epsilon_m),\qquad 1-O(\epsilon_m)\le |A(z)|\le A(s).
+\]
+Since $A(t)/t$ is nondecreasing for positive $t$, if $s<t_0$ then $A(s)\le s/t_0$. At $\rho_*\ge t_0$ we have $\rho_*/t_0\le A(\rho_*)=1+O(\epsilon_m)$. Thus $s\ge t_0-O(\epsilon_m)$ and $\rho_*=t_0+O(\epsilon_m)$.
+
+In both regimes $A(R_r)=R_r$, and convexity gives $A'(t_0)\ge (1-R_r)/(t_0-R_r)=\Omega(1/\Delta)$. Cauchy's estimates give $H''=O(\Delta^{-2})$ within $\Delta/2$ of $t_0$, and
+\[
+ H'(t_0)=-2 A'(t_0) Z_0(t_0)+O(\epsilon_m/\Delta)
+\]
+by applying the derivative estimate to the second term separately. Consequently $\Re H'<0$ throughout a disk of radius $c_0\Delta$ about $t_0$ for a fixed sufficiently small $c_0>0$. Integrating along the segment between any two points in this disk shows injectivity. Its one zero $\rho_*$ is simple. Evenness gives the corresponding conclusion about $-t_0$.
+
+We show that every zero with $s\le t_0+c\Delta^a$ lies in these two disks for small fixed $c>0$, taking $a=1$ for column bound three and $a=2$ for the stars. By the derivative estimate for $A$,
+\begin{equation}\label{ratioloss}
+ \frac{|A(z)|}{A(s)}\ge 1-O(c\Delta^{a-1}+\epsilon_m).
+\end{equation}
+For $z=s e^{\ii\phi}$, the linear and cubic terms of $T$ give
+\begin{equation}\label{phasedef}
+ T(s)^2-|T(z)|^2\ \ge\ 2pb s^4(1-\cos(2\phi))
+                   =4pb s^4\sin^2\phi .
+\end{equation}
+All omitted cross terms are nonnegative. On any compact subinterval of $(0,x_*)$, where $x_*=\tan(\pi/(2p))$, the fractional loss therefore controls $\sin^2\phi$ uniformly.
+
+\paragraph{Depth-one stars.}
+Put $v=|T(z)|/T(s)$. By \eqref{ratioloss}, $v^k\ge1-O(c\Delta+\epsilon_m)\ge 1/2$. Each term in the geometric sum of length $k$ is at least $1/2$. Hence
+\[
+ 1-v\le 2(1-v^k)/k=O(c\Delta^2+\epsilon_m\Delta).
+\]
+Here $s\to R_r\in(0,x_*)$. By \eqref{phasedef}, the distance to one of the centers $\pm t_0$ is at most $O(\sqrt c\,\Delta)+o(\Delta)$, as required.
+
+\paragraph{Iterated trees.}
+Put $v_j=|a_j(z)|/a_j(s)$. Positivity of the series gives $T(vx)\le v T(x)$ for $0\le v\le1$. Thus
+\[
+ 1\ge v_j^2\ge v_{j+1}\ge v_d\ge1-O(c+\epsilon_m),\qquad
+ \frac{|T(a_j(z))|}{T(|a_j(z)|)}\ge\sqrt{v_{j+1}}\quad(j<d).
+\]
+For large sizes $s>R_r$, so $a_j(s)$ increases with $j$. For $j<d$,
+$R_r\le a_j(s)\le T^{-1}(\sqrt{2/R_r})<x_*$ on the first branch. All the moduli $|a_j(z)|$, $j<d$, therefore stay in a compact subinterval of $(0,x_*)$. By \eqref{phasedef}, each argument $\phi_j=\arg a_j(z)$ is within $O(\sqrt{c+\epsilon_m})$ of a multiple of $\pi$.
+
+Reflect $z$ to $-z$ if necessary so that $\phi_0$ is near zero. For $x$ in this compact interval and $u=x e^{\ii\psi}$ with $\psi$ near zero,
+\[
+ \partial_\psi\arg T(u)=\Re\frac{uT'(u)}{T(u)}
+\]
+is uniformly positive and bounded. Hence $\arg T(u)$ has the same sign as $\psi$ and magnitude $O(|\psi|)$, with the continuous branch real at zero angle. Inductively, if $\phi_j$ is near zero, the next angle $\phi_0+2\arg T(a_j(z))$ lies in $(-\pi/4,\pi/4)$ for small enough $c$. It has the sign of $\phi_0$ and magnitude at least $|\phi_0|$ unless all angles vanish. For $j+1<d$ it must again be near zero by the uniform distance-to-$\pi\mathbb Z$ estimate. At the final step $|1-A(z)^2|=O(\epsilon_m)$ gives $|\phi_0|\le|\phi_d|=O(\epsilon_m)$. Thus the reflected point lies within $c\Delta+o(\Delta)$ of $t_0$. Taking $c$ small proves the claim in both regimes. Rotating back to $W_A$ gives the asserted nearest pair.
+\end{proof}
+
+\paragraph{Sharpness of the radial gaps.}
+For column bound three choose fixed $y_-<y_+$ between $x_*$ and $\tan(\pi/p)$, with the latter endpoint interpreted as infinity when $p=2$. Choose them so $R_r T(y_-)^2>2$ and $R_r T(y_+)^2<1/2$. At $t=t_{d-1}(y_\pm)$ all earlier levels are on the first branch. The two identical last checks are on the next branch, with nonzero prefactors and negative tangent. Their product still gives $A=tT(y_\pm)^2$. By \eqref{leak} (valid up to $\tau$ for the two slices), the full polynomial has opposite signs at these points. Both lie above $t_1$ since $a_{d-1}(t_1)<x_*$. By Lemma~\ref{crossing} they are $R_r+O(\Delta)$, giving a second positive zero within this distance.
+
+For two stars write $R=R_r$, $L_0=T'(R)$ and $x=k(z-R)$. Uniformly for bounded $x$,
+\[
+ A(R+x/k)=R e^{L_0x}+O(1/k),\qquad
+ t_0=R+\frac{\log(1/R)}{k L_0}+O(k^{-2}).
+\]
+These follow by Taylor expansion of $\log T$. In a small fixed disk about $x=(\log(1/R)+\ii\pi)/L_0$ the corresponding $z$ lies inside $|z|\le t_1$ for large $k$, since the real scaled coordinate of $t_1$ tends to $\log(2/R)/L_0$. There $H$ differs by $O(1/k)$ from $1-R^2 e^{2L_0x}$. The limiting zero is simple, so Rouch\'e's theorem on a circle of radius $C/k$ in $x$ for sufficiently large fixed $C$ gives a nonreal root whose modulus in $z$ is $t_0+O(k^{-2})$. Together with Lemma~\ref{nearest} this proves both gap estimates.
+
+\subsection{Reading and moving the zero}
+
+In a neighborhood of $t_0$ of radius a sufficiently small constant times $\Delta$, the positive real $A$ is bounded away from zero and $A'=O(\Delta^{-1})$ by Cauchy's estimates. There
+\[
+ |J'|\le 2^{O(K+\log m)}
+\]
+by \eqref{decode}, since $t$ is bounded away from zero. The first root is in this neighborhood. As $K+\log m=o(m)$, an estimate of $\rho(A)$ to absolute error $2^{-m}$ lets us evaluate $J$ with error less than $1/8$ for sufficiently large sizes. The leakage is also less than $1/8$. Rounding recovers $N$. The alternative padding above gives the same conclusion for $2^{-m^\eta}$. At a dyadic point evaluation uses rational arithmetic on trees of polynomial size, with polynomial bit length as in Proposition~\ref{replace}. This proves part 1 of Theorem~\ref{sharpwindow}.
+
+For part 2 choose a target $H_0+\omega$, where $H_0\in[0,2^f]$ is an integer and $0<\omega<1$ is fixed rational. We can find a dyadic $t\in(t_0,t_1)$ with $J(t)$ within any fixed small positive constant of that target. Indeed $J(t_0)=0$ and $J(t_1)=(3/4)t_1^{-K}>2^f+1$. Bisect with exact comparisons. Classify $A\le1$ as low, and $A\ge2$ or a preceding pole as high, using tangent addition to detect the first pole. Inside the interval classify by comparison to the target, stopping on reaching the desired tolerance. The search can start at zero and one. No monotonicity of $J$ is needed. When the endpoints lie outside $[t_0,t_1]$, clip them to that interval for the analysis. The clipped endpoints always straddle the target in value, so they retain a solution between them by continuity. At any solution $A-1=O(2^f\tau^K)$, so it lies within $O(2^f\tau^K)$ of $t_0$. The derivative bound just proved, valid on both sides of $t_0$, gives termination after $O(K+\log m)$ bits of bisection. More explicitly, choose the tolerance smaller than $\omega/2$ and $1/4$. Every sufficiently close midpoint in this neighborhood has $J>0$ and $A<2$, so it also passes the two range tests.
+
+Normalize \eqref{selid} by $E(t)^2\,2 A(t)t^K>0$. The resulting number is
+\begin{equation}\label{readout}
+ N-J(t)+B_1(t)-J(t)B_0(t).
+\end{equation}
+The last two terms are uniformly negligible by \eqref{leak}. Taking $\omega=1/2$ decides $N>H_0$ without a zero answer.
+
+For magnitude, all queries can use the same connected graph. After extracting a square root if necessary and dividing by the known positive scale, let $D_0>1$ be a fixed bound on the resulting approximation factor, including rounding. Take rational $0<\omega<1/(4D_0^2)$ and make the combined calibration and leakage error at most $\omega/2$. For a maintained upper bound $H_0\ge N$, put $g=H_0-N$. The true absolute normalized value lies in $[g+\omega/2,g+3\omega/2]$. Thus an estimate $y$ below $1/(2D_0)$ identifies $g=0$. Otherwise $g\ge1$ and
+\[
+ \frac{g}{2D_0^2}<\frac{y}{D_0}-\frac{3\omega}{2}\le g.
+\]
+Decrease $H_0$ by the ceiling of the middle expression. As in Section~\ref{recover}, polynomially many queries recover $N$. This completes Theorem~\ref{sharpwindow}.
+
+\subsection{The exact answer on forests with unrestricted columns}\label{freeforest}
+
+The constants on the $1/m$ scale have a useful reference point. With no column bound one can optimize over all forests at every size. Write $T_j(t)=\tan(j\arctan t)$, including $T_0=0$.
+
+\begin{theorem}[Exact forest radius]\label{starbound}
+Let $m\ge3$, $P=\min(r-1,m-1)$ and write $m-1=kP+b$ with $0\le b<P$. Among incidence forests of row width at most $r$ with at most $m$ bits, the minimum of $\max_j |z_j|$ at a zero is the unique root, before the first pole of $T_P$, of
+\begin{equation}\label{star}
+ t\,T_P(t)^k\max(1,T_b(t))=1.
+\end{equation}
+A tree with a single central bit and leaf groups of sizes $P$ and possibly $b$ attains the minimum. For one or two bits the minimum is one. As $m\to\infty$ at fixed $r$, the minimum is
+\begin{equation}\label{starconstant}
+ R+\frac{C_*}{m}+O(m^{-2}),\qquad
+ R=R_r,\qquad C_*=\frac{1+R^2}{2}\log(1/R).
+\end{equation}
+The same asymptotic formula holds for common imaginary activities on even codes.
+\end{theorem}
+
+\begin{proof}
+The left side of \eqref{star} is strictly increasing from zero to infinity. Its root exceeds $\tan(\pi/(4P))$ and is below one. Fix $0<t$ below this root and put $C_q=\max(1,T_q(t))$ for $0\le q\le P$. Let $B(s)$ be the largest product of such $C_q$ with the sum of indices at most $s$. Thus $B(0)=1$ and $B(a)B(b)\le B(a+b)$. The function
+$x\mapsto\max(0,\log\tan(x\arctan t))$ extended by zero at $x=0$ is convex on $[0,P]$. Indeed it is flat up to angle $\pi/4$ and has positive second derivative thereafter. Shifting a unit from the smaller of two positive indices to the larger until one is zero or the other is $P$ cannot decrease the product. Consequently
+\[
+ B(s)=C_P^{\lfloor s/P\rfloor} C_{s\bmod P},\qquad t B(m-1)<1 .
+\]
+The last inequality also holds when $T_P(t)<1$.
+
+Root each nonempty component at a bit. For $|z_j|\le t$ bound a bit ratio with $s$ bits in its subtree by $t B(s-1)$, and a check ratio with $s$ bits below it by $B(s)$. Bit updates follow by multiplication. An empty check below a parent bit has ratio zero. At a check with $q>0$ children of sizes $s_i$, put $y_i=B(s_i-1)$ and $y=\prod_i y_i$. Then $s=\sum_i s_i\le m-1$ and
+\[
+ C_q y\le B(s),\qquad 1\le y<1/(tC_q).
+\]
+Concentrate the excess in a single factor using
+\[
+ \arctan(t u)+\arctan(t v)\le\arctan t+\arctan(t u v)
+ \qquad(u,v\ge1,\ t u v<1).
+\]
+Indeed both tangents have denominator $1-t^2u v$ and $u+v\le 1+u v$. Also
+\[
+ \arctan C_q-\arctan t
+ \le \arctan(C_q y)-\arctan(t y).
+\]
+Taking tangents of the differences reduces this to $(y-1)(1-t C_q y)\ge0$. Since $q\arctan t\le\arctan C_q$, the two inequalities give
+\[
+ \sum_i\arctan(t y_i)\le(q-1)\arctan t+\arctan(t y)
+ \le\arctan(C_q y)\le\arctan B(s)<\pi/2.
+\]
+Use \eqref{checkbound} to complete the check update. The induction preserves nonzero prefactors and the final root ratio has modulus below one.
+
+At equality take $k$ groups of $P$ leaves and one group of $b$ leaves if $T_b(t)>1$. In each group put one check on the leaves and the center. For $l$ groups, give all leaves activity $\ii t$ and the center $-\ii^{-l}t$. The root ratio is $-1$ and the prefactor is positive. For $m\le2$, no checks are needed to attain one, and the only possible kernel factors besides one are $1+z_j$ and $1+z_1 z_2$.
+
+For large $m$ the root approaches $R$. The incomplete group then contributes one since $T_{p-1}(R)<1$. Use $k\log T_p(t)=\log(1/t)$ and $T_p'(R)=2p/(1+R^2)$ to obtain \eqref{starconstant}. Taking the largest $k\equiv1\bmod4$ that fits changes $k$ by at most three. With these full groups alone the prescribed central activity is $\ii t$, and the code is even since the occupied leaves in each group have parity equal to the center. The expansion is unchanged.
+\end{proof}
+
+\subsection{One large column suffices}\label{onestar}
+
+The two stars in Section~\ref{selector} have $m\sim 2kp$, hence $m(\rho(A)-R)\to2C_*$. The loss of two can be removed. The trick is to carry the selector through a short path while maintaining nearly unit gain at its last check.
+
+\begin{corollary}\label{onecol}
+In the unrestricted regime of Theorem~\ref{sharpwindow}, one can require at most one column of weight above three and
+\[
+ m(\rho(A)-R)\ \longrightarrow\ C_*,
+ \qquad m(t-R)\ \longrightarrow\ C_*
+\]
+for the distance and for every evaluation query. Thus every fixed $C>C_*$ suffices for hardness under the upper bound $R+C/m$.
+\end{corollary}
+
+\begin{proof}
+Use three extra selector copies in Lemma~\ref{rails} in place of one. This increases $K$ by two and the odd sum becomes $-\ii t^K Z_1$. Put $T=T_p$, $U=T_{p-1}(t)$, $V=T(t T(t)^2)$. Give the central bit $k\equiv0\bmod4$ ordinary checks with $p$ leaves each. Its ratio so far is $\ii B$, with $B=t T(t)^k$. One final check meets the center, $p-1$ leaves and the end of the following path.
+
+Start at the selector. Each of $l=\lceil\log_2 n\rceil$ new path bits has a check with the previous bit and $p-1$ leaves. It also has a check with $p$ children, each bearing two ordinary checks with $p$ leaves apiece. The latter attachment has ratio $-\ii V$. Apart from the center, all columns have weight at most three. At a path step the new bit, the $p-1$ leaves and the attachment together have parity equal to the sum of the previous and new bits modulo two. Adding along the path and including the last check, center and selector slice gives even total parity. The tree meets the code at just the selector. Its added size is $p(k+1)+2p(p+1)l$. Choose $k$ with the same padding rules as before, so $m\sim pk$.
+
+Represent two conditional sums by $(E,\ii O)$ and act on the column vector $(E,O)^{\mathsf T}$. Suppressing the ordinary positive prefactors of the attachments, each step acts by $M$ and the final check by $D$, where
+\[
+ M=\begin{pmatrix}1&-U\\t VU&t V\end{pmatrix},
+ \qquad D=\begin{pmatrix}1&-U\\U&1\end{pmatrix},
+ \qquad D M^l=\begin{pmatrix}a&b\\ c&d\end{pmatrix}.
+\]
+Indeed the check gives $(E-UO,UE+O)$ and the new bit multiplies the second coordinate by $tV$. Contract $(1,-B)$ against $D M^l(Z_0,-t^K Z_1)^{\mathsf T}$ and divide by $a$. The resulting analytic factor is
+\begin{equation}\label{newH}
+ \widetilde H=(1-G)Z_0+\frac{Bd-b}{a}t^K Z_1,\qquad
+ G=B J_l,\qquad J_l=c/a .
+\end{equation}
+
+We detail the uniform estimates since $l$ grows. The first-column ratio after a path step follows
+\[
+ F_t(x)=t V\,\frac{U+x}{1-Ux},\qquad x_0=0,\qquad x_{j+1}=F_t(x_j).
+\]
+At $R$ we have $V=1$, $U=(1-R)/(1+R)$, $F_R(R)=R$ and $F_R'(R)=w=2R/(1+R^2)<1$ (derivative in $x$). Iteration increases to $R$ since the only fixed points are $R$ and one. Thus $J_l(R)=(U+x_l)/(1-Ux_l)\to1$. Choose small fixed $h,\delta>0$ with $F_{R+\delta}(R+h)<R+h$, $U(R+\delta)(R+h)<1$ and all fixed auxiliary checks before their poles. All ratios in this recursion have nonnegative series. On $|t|\le R+\delta$ the iterates have modulus at most $R+h$, $J_l$ is uniformly bounded and the suppressed prefactors never vanish. Also $a$ is a product of $l+1$ factors $1-U x_j$ of modulus bounded below by a positive constant. Its reciprocal and all matrix entries grow at most exponentially in $l$, hence polynomially in $m$. On a smaller positive real interval about $R$, $J_l$ is bounded below and
+\[
+ q_0=\frac{ad-bc}{ac}>0
+\]
+is bounded below by an inverse polynomial, since $\det M=tV(1+U^2)$ and $\det D=1+U^2$. The quotients $q_0,d/c$, their derivatives and $1/q_0$ cost at most polynomial factors there.
+
+Use $G=1,2$ for the levels $t_0,t_1$. Monotonicity and the uniform derivative bound on $J_l$ from Cauchy's estimates give, for $y=1,2$,
+\[
+ t(y)=R+\frac{\log(y/(R J_l(R)))}{kT'(R)}+O(k^{-2}).
+\]
+Indeed on the scale $t=R+x/k$ with bounded $x$, $G=R J_l(R)e^{T'(R)x}+O(k^{-1})$. On $|t|\le t_1$ we have $|B|\le2/J_l(t_1)=O(1)$. The second term of \eqref{newH} is therefore bounded by $\mathrm{poly}(m)\epsilon_m$, still smaller than every inverse polynomial. Near the real levels use the exact rearrangement
+\[
+ \widetilde H=(1-G)\big[Z_0-(d/c)t^K Z_1\big]+q_0 t^K Z_1.
+\]
+The bracket is $1+O(\mathrm{poly}(m)2^f\tau^\ell)$ and positive. This avoids any sign assumption on $Bd-b$. The factor is positive at $t_0$ and negative at $t_1$, and has no earlier positive zero by this rearrangement near $R$ and by \eqref{newH} further below.
+
+For clarity, the proof of Lemma~\ref{nearest} applies with $1-G$ in place of $1-A^2$. Convexity still gives $G'(t_0)=\Omega(1/\Delta)$ since $G(R)\le R$, and Cauchy's estimates apply to the bounded factor \eqref{newH}. For the angular estimate use $|G(z)|/G(s)\le (|T(z)|/T(s))^k$. All leakage estimates allow the polynomial multiplier above. A second pair within $O(k^{-2})$ in modulus follows from the same scaled-circle argument with imaginary coordinate $2\pi/T'(R)$ and real coordinate $\log(1/(R J_l(R)))/T'(R)$. The leading exponential has derivative of fixed nonzero modulus there.
+
+Finally use $(G-1)/(q_0 t^K)$ as decoder and divide the displayed rearrangement by $q_0t^K$. The error in the readout \eqref{readout} changes by a quantity bounded by $\mathrm{poly}(m) 2^{2f}\tau^\ell$ near the targets. The derivative of the new decoder is at most $2^{O(K+\log m)}$ on the same real neighborhood of $t_0$. Its values at the levels still bracket all targets. Bisection can begin at zero and a fixed rational in $(R,R+\delta)$, using $G$ to test the levels before comparing the decoder. All prefactors for real evaluation are positive and can be evaluated by rational operations of polynomial bit length. This proves both reductions. The level expansion, $J_l(R)\to1$ and $m\sim pk$ give the claimed limit.
+\end{proof}

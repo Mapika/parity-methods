@@ -1,0 +1,62 @@
+\section{Encoding a signed count}\label{encode}
+
+Let $N$ be the number of accepting inputs of a Boolean circuit on $n_0$ bits. We will compare $N$ to any integer $0\le H\le2^{n_0}$. Our logical system is a binary matrix $L$ with weights in the fixed set
+\[
+ \mathcal D=\{-1\}\cup\{2^e:e\in\mathbb Z,\ -8\le e\le 8\}.
+\]
+The following bound on the \emph{whole word} will keep the precision small.
+
+\begin{lemma}\label{logical}
+In polynomial time one can construct a weighted parity system with rows of weight two or three and
+\begin{equation}\label{gap}
+ W_L(w)=\alpha[2(N-H)-1],\qquad \alpha=(255/256)^g,
+\end{equation}
+where $g$ is the number of local Boolean constraints used. All weights belong to $\mathcal D$. There are $2^f$ words for a known $f$, and each has weight of modulus at most one. The system may be chosen planar with every bit in at most three checks.
+\end{lemma}
+\begin{proof}
+Use a sign bit $b_0$ and a shared string $u$ of $n_0+2$ bits. For $b_0=0$ accept exactly when the original circuit accepts the low $n_0$ bits and the highest bit is zero. One bit is free. For $b_0=1$ accept if the integer $u$ is less than $2H+1$. The two accepted counts are $2N$ and $2H+1$, even for the extreme thresholds. Give the sign bit weight $-1$.
+
+Implement both branches by deterministic fan-in-two gates and impose acceptance. Each gate relation, including its output, has arity at most three. The output test can be unary. Every primary input has a unique assignment of gate outputs before imposing acceptance. Repeated inputs of a gate can be identified in its predicate. Let $F(v)\in\{0,1\}$ be one such predicate on $k\le3$ distinct bits, equal to one for a valid local assignment.
+
+\paragraph{One flag for each constraint.}
+Give a new free bit $d$ weight $-1$ and introduce the factor $2^{-8dF(v)}$. Summing its two states produces
+\begin{equation}\label{cancel}
+ \sum_{d=0}^1(-1)^d2^{-8dF(v)}= \frac{255}{256} F(v).
+\end{equation}
+To implement this factor by parity weights, write $\ell_S(y)\in\{0,1\}$ for the XOR of a subset of the coordinates of $y=(v,d)$. Then
+\begin{align}
+ -8dF(v)&=\sum_{\varnothing\ne S\subseteq[k+1]} e_S\,\ell_S(v,d),\label{walsh}\\
+ e_S&=2^{3-k}\sum_{a\in\{0,1\}^k} F(a)(-1)^{\ell_S(a,1)}.\nonumber
+\end{align}
+Indeed apply Walsh inversion to $dF(v)$ and subtract its value at the zero vector, using $(-1)^\ell-1=-2\ell$. The coefficients in \eqref{walsh} are integers of modulus at most eight. For each nonzero coefficient create a bit equal to $\ell_S$ with weight $2^{e_S}$. A singleton uses a copy check. Longer parities use a sequence of checks $x+y+z=0$, with intermediate bits of weight one. Each has a unique extension from its inputs.
+
+Summing flags now gives \eqref{gap}. The free dimensions before the parity extensions are the circuit variables, including all gate outputs, and the $g$ flags. In particular $f$ is their total number. For \emph{every} such assignment the absolute weight is the product of the original $2^{-8dF(v)}$ factors, so it is at most one. The positive exponents in \eqref{walsh} do not cause any growth in this estimate.
+
+\paragraph{Planar routing.}
+Place one wire for each incidence, ordered first in consecutive groups by bit and finally in consecutive groups by check. Within each initial group make a path of equality copies, using one copy per wire and retaining the original weight only at the start. Use adjacent transpositions to permute the wires. At a swap with input $a,b$ use the three checks
+\begin{equation}\label{swap}
+ a+b+c=0,\qquad a+c+d=0,\qquad c+d+e=0 .
+\end{equation}
+The unique extension is $c=a+b,\ d=b,\ e=a$. These checks fit in the triangles $abc,acd,cde$ with exposed ports in cyclic order $a,b,e,d$ (Fig.~\ref{fig:routes}b). Use fresh equality copies at the two incoming ends of each swap. The middle bit $c$ has three incidences. Each input and output has at most two inside the device and one outside. The initial paths, the parallel wires between swaps and the final check stars are planar. All new bits have weight one. The number of swaps is at most quadratic in the number of original incidences. This proves all assertions.
+\end{proof}
+
+\begin{proposition}[The physical gap]\label{physical}
+Under the hypotheses of Theorem~\ref{main} with $t\in\hardset$, a polynomial-time construction gives a matrix satisfying all the stated restrictions and a positive scale $C$ such that
+\begin{equation}\label{physicalgap}
+ P_A(t)= C\,\big[2(N-H)-1+\xi\big],\qquad |\xi|\le 1/64 .
+\end{equation}
+The scale is computable to any prescribed relative precision in polynomial time.
+\end{proposition}
+\begin{proof}
+Let $M$ be the number of logical bits after any routing. Choose a positive integer $b$ with
+\begin{equation}\label{precision}
+ 2^f M\,2^{-b}\le \alpha/64 .
+\end{equation}
+For instance take $b=f+6+\lfloor\log_2(M/\alpha)\rfloor+1$ when $M\ge1$. Since $g\le f\le M$, this is $O(M)$. Replace each logical bit by Proposition~\ref{replace}, using separate ports for separate incidences. The external check equations hold precisely when the common values on the paths form a word of $L$. Conditional on such a word, all replacements sum independently. Thus $P_A(t)=(\prod_j E_j)W_L(w')$ and $C=\alpha\prod_j E_j$. Each absolute word weight decreases by at most $M 2^{-b}$ by the product inequality $1-\prod_j(1-a_j)\le\sum_j a_j$ for $0\le a_j\le1$. Lemma~\ref{logical} and \eqref{precision} yield \eqref{physicalgap}. The prefactors can be computed with $O(\log(M+1))$ extra bits beyond the requested precision. The parity of every replacement is even on both states, so every physical word is even.
+
+A tree replacing a vertex can be drawn in a small disk around it. For at most three ports a rotation and a possible reflection realize any required cyclic order. All auxiliary arms attach at one point. To obtain large girth, space consecutive ports on each path by $M^h$ equality steps, for a fixed integer $h\ge2$. Every cycle must traverse a path between distinct ports, so its length is at least $M^h$. By Proposition~\ref{replace},
+\[
+ m=O(M^{h+1}+M^3).
+\]
+Choose $h/(h+1)>1-\eps_0$. This gives the claimed girth for sufficiently large $M$. A fixed amount of padding by deterministic gates whose outputs are ignored ensures this size if needed. No bit is isolated, since every backbone has at least two positions.
+\end{proof}

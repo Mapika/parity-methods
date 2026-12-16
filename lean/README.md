@@ -16,7 +16,7 @@ make lean-replay
 - `lean-cache` retrieves compiled dependencies for the imported mathlib modules. A fresh setup needs network access and several GB of disk space. Keep the pinned manifest for a reproducible build.
 - `lean-test` runs `lake build` and [Audit.lean](Audit.lean). The audit walks the imported `FourierInference` namespace and rejects dependencies outside `propext`, `Classical.choice` and `Quot.sound`. This includes admissions and extra axioms.
 - `lean-example` also uses Python 3 to generate and check `build/CheckedInput.lean`. Its theorem states the matrix, the rational activities, the exact enumerator and the error interval. The default example needs only the Python standard library.
-- `lean-replay` runs the audit and replays the project modules with Lean's own kernel checker. This is a second pass in the same proof system.
+- `lean-replay` runs the audit and replays the project modules with Lean's own kernel checker. This is a second pass in the same proof system. The Make target defaults to two Lean threads to limit memory use. For a smaller machine try `LEAN_NUM_THREADS=1 make lean-replay`.
 
 For the main counting theorem, open [Counting.lean](FourierInference/Counting.lean) and inspect `FourierInference.randomized_counting`. Its inputs are a finite binary check system, the trimmed angle inequalities and column moduli strictly below one. It gives a reduction trace, an exact scalar and a log estimator whose Poisson products have the required first and second moments for any positive rate at least the square of the remaining column count.
 
@@ -25,6 +25,22 @@ For a single module, run `cd lean && lake build FourierInference.Packing`. To in
 ## Correspondence with the papers
 
 The site type is finite. A column is a finite set of sites and the active indices form a finite set `B`. Distinct indices may have the same support. In the average, Boolean false denotes +1 and true denotes −1. The empty label of `moment` is the partition function. Moments are unnormalised until division is justified.
+
+### [A sharp complexity transition for binary weight enumerators](../preprints/A-sharp-complexity-transition-for-binary-weight-enumerators-December-16-2026/main.pdf)
+
+The following declarations are in `FourierInference.Transition`. The matrix-level nonvanishing results used on the algorithmic side are listed under the earlier papers below.
+
+| Part of the argument | Main declarations |
+|---|---|
+| Positive amplification up to the first pole | [Amplifier](FourierInference/Amplifier.lean) · `ratio_mono`, `negative_arm`, `reach_pole`, `finish_arm`, `amplifier` |
+| Conditional even and odd sums and stability at smaller arguments | [TreeSums](FourierInference/TreeSums.lean) · `Polar.xor`, `Polar.join`, `Cone.cons`, `fold_realize` |
+| Complex identities and a zero in every interval immediately below a supercritical $t<1$ | [TreeZeros](FourierInference/TreeZeros.lean) · `entry_xor`, `entry_join`, `chain_formula`, `choose_lengths`, `dense_zeros` |
+| A bounded number of corrections per scale, on both sides of one | [Tuning](FourierInference/Tuning.lean) · `geometric_tuning`, `tuning` and [HighActivity](FourierInference/HighActivity.lean) · `paired_arm`, `adjust_bounds`, `high_tuning` |
+| Integer Walsh expansion, flag cancellation, planar swap equations, composition of signed errors and sign recovery | [GateGap](FourierInference/GateGap.lean) · `parity_expansion`, `signed_circuit`, `interchange`, `compiler_gap`, `shrink_distance` |
+| Quadratic gate cost, four swaps on paired wires, tree selector and scalar decoder | [Selector](FourierInference/Selector.lean) · `penalty_nonnegative`, `balanced_swap`, `selector_formula`, `decode_zero`, `calibrated_gap` |
+| Exact radius for unrestricted column weights on an incidence forest, including the attaining star | [ForestRadius](FourierInference/ForestRadius.lean) · `Forest.Tree.nonzero`, `Forest.budget_caps`, `Forest.forest_radius`, `Forest.forest_sharp` |
+
+The formal `Tree` predicate generates a conditional-sum recursion. In `ForestRadius`, `Forest.Tree` separately describes weighted bit trees with arbitrarily many bounded-width checks per bit. `forest_radius` gives nonvanishing below the budget threshold and `forest_sharp` constructs a zero at equality, assuming the full group has gain at least one and the angles precede the first pole. The uniqueness of the crossing as a function of the activity has a written proof. The passage to incidence matrices, degree and planarity checks, the root-location argument for the whole graph, finite-size asymptotics, bit complexity and the full reductions have written proofs. The [finite checks](../docs/transition.md) exercise the programs separately. The theorem `compiler_gap` assumes a signed count and the perturbation budget, and `decode_zero` assumes the zero equation and leakage bound.
 
 ### [A sharp degree-independent radius](../preprints/A-sharp-degree-independent-radius-for-Boolean-partition-functions-December-14-2026/main.pdf)
 

@@ -22,6 +22,7 @@ figures:
 	mkdir -p build/figures
 	cp data/reference/*.csv build/figures/
 	cd build/figures && $(PYTHON) ../../src/threshold.py && $(PYTHON) ../../src/figs.py
+	cd build/figures && $(PYTHON) ../../src/transition/plot.py
 
 # Keep regenerated artwork separate until it is explicitly selected for the papers.
 sync-figures: figures
@@ -65,7 +66,7 @@ build/deletion/%: src/deletion/%.cpp
 	$(CXX) $(DELETION_FLAGS) -o "$@" "$<" -lgmpxx -lgmp
 
 .PHONY: theory-test deletion-test deletion-replay deletion-measure companion-test theory-replay
-theory-test: deletion-test certificate-test sampling-test
+theory-test: deletion-test certificate-test sampling-test transition-test
 	$(PYTHON) src/finite_checks.py
 	$(PYTHON) src/constant_checks.py
 
@@ -88,7 +89,18 @@ companion-test:
 	done
 	$(PYTHON) src/compare_companions.py
 
-theory-replay: deletion-replay companion-test certificate-replay sampling-replay
+theory-replay: deletion-replay companion-test certificate-replay sampling-replay transition-replay
+
+# Standard-library checks for imaginary activities and the nearest zero.
+.PHONY: transition-test transition-replay
+transition-test:
+	$(PYTHON) benchmarks/transition/test_transition.py
+	$(PYTHON) benchmarks/transition/trees.py
+	$(PYTHON) benchmarks/transition/forests.py
+
+transition-replay:
+	$(PYTHON) benchmarks/transition/nearest.py
+	$(PYTHON) benchmarks/transition/replay.py
 
 # All sampling commands use Python's standard library.
 .PHONY: sampling-test sampling-replay
@@ -110,6 +122,8 @@ lean-cache:
 lean-test:
 	cd lean && lake build && lake env lean -DwarningAsError=true Audit.lean
 
+# Kernel workers each load a large mathlib environment.
+lean-replay: export LEAN_NUM_THREADS ?= 2
 lean-replay: lean-test
 	cd lean && lake env leanchecker -v FourierInference
 

@@ -1,0 +1,20 @@
+\section{Sign, magnitude and exact recovery}\label{recover}
+
+The gap in \eqref{physicalgap} is an odd integer before a perturbation of at most $1/64$. It is always nonzero and positive exactly when $N>H$. Strict majority of the inputs of a circuit is a $\PP$-complete decision problem by the circuit characterization of $\PP$ \cite{gapclasses}. Taking $H=2^{n_0-1}$ for $n_0\ge1$ proves many-one hardness. Varying $H$ and using binary search also recovers the exact count from a sign oracle.
+
+\paragraph{Membership for algebraic parameters.}
+Evenness is checked by binary elimination. For fixed rational $t=a/b$, multiply by $b^m$. A word of weight $k$ contributes $(-1)^{k/2}a^k b^{m-k}$ when it belongs to the code, and zero otherwise. The sum is in $\gapP$ since one can guess the word and count a polynomial-bit integer multiplicity with the indicated sign. Its positivity is in $\PP$.
+
+For fixed real algebraic $t$ one can separate zero from all possible nonzero values by $2^{-O_t(m+1)}$. Indeed $P_A$ on an even code has integer coefficients with sum of absolute values at most $2^m$. If $P_A(t)\ne0$, its resultant with the fixed irreducible polynomial of $t$ is a nonzero integer. Each other conjugate contributes at most $2^m\max(1,|t'|)^m$ to the product formula for this resultant. The fixed leading coefficient contributes at most its absolute value to power $m$. This proves the separation with an effective constant. Choose a lower bound $\rho=2^{-C_t(m+1)}$ of that form. On $[t-1,t+1]$ the polynomial derivative is bounded by $m2^m(1+t)^m$. Compute a dyadic $s$ with $|P_A(s)-P_A(t)|\le\rho/4$, using polynomially many bits. The strict comparison $P_A(s)>\rho/2$ is equivalent to positivity at $t$, including when $P_A(t)=0$. Clearing denominators again gives a $\gapP$ sign. This proves part 2 of Theorem~\ref{main}.
+
+\paragraph{Loss of the sign.}
+Suppose an oracle gives a factor-$K$ estimate of $|P_A(t)|^\nu$ for fixed $\nu=1$ or $2$. Use a disjoint union of $q$ copies of the instance in \eqref{physicalgap}, for a fixed $q$ with $K^{1/(\nu q)}\le 11/10$. The weight enumerator multiplies. Increasing $h$ or the fixed padding in Proposition~\ref{physical} absorbs the constant factor $q$ in the girth condition. Take the positive $(\nu q)$-th root and divide by $C$, allowing a combined additional factor $11/10$ for rational rounding and approximation of $C$. All required precisions are polynomial. In particular $C$ and its reciprocal have at most exponentially large magnitudes in a polynomial of the input length, by the construction of Proposition~\ref{replace}. More explicitly, on the fixed compact parameter neighborhood the finite arm prefactors are bounded away from zero. The variable correction denominators have uniform positive lower bounds and the powers of a fixed base have at most exponential size and inverse size in their lengths. There are polynomially many factors. Together with the nonzero integer gap this also gives $2^{-\mathrm{poly}(m)}\le|P_A(t)|\le2^{\mathrm{poly}(m)}$ on the reduced instances. No such separation is assumed for arbitrary evaluations at a computable real. The estimates can be rounded by bisection. Since the relative perturbation from \eqref{physicalgap} is at most $1/64$, we obtain a rational $y$ with
+\begin{equation}\label{interval}
+ \frac34 D\le y\le\frac43 D,\qquad D=|2(N-H)-1|.
+\end{equation}
+
+Maintain an integer upper bound $H\ge N$, initially $2^{n_0}$. Then $D=2(H-N)+1$. If $y<2$ we have $H=N$ and stop. Otherwise $g_0=H-N\ge1$ and \eqref{interval} gives
+\[
+  \frac{g_0}{3}<\frac{3y/4-1}{2}\le g_0.
+\]
+Replace $H$ by $H-\lceil(3y/4-1)/2\rceil$. The upper bound is preserved and the excess shrinks by a factor at most $2/3$. Thus $O(n_0+1)$ queries recover $N$. Counting the inputs of Boolean circuits includes $\sat$ and is $\shP$-complete \cite{Valiant}. This proves part 3 of Theorem~\ref{main}. In particular the magnitude argument does not require the oracle to identify an exact zero.

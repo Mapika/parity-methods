@@ -1,0 +1,61 @@
+\section{From one activity to signed weights}\label{weights}
+
+A replacement for a logical bit consists of a backbone and attached arms, with distinct bare bits for connections to outside checks. Call these bits ports. All have the same value. If the two conditional sums are $E$ and $Ew'$, the replacement contributes the scalar $E$ and acts as a bit of weight $w'$. We require $E>0$ and use a one-sided error for $w'$.
+
+\begin{lemma}[Successive corrections]\label{greedy}
+Suppose $0<q<1$, $a>0$, $B>0$, and $1+a q^j\le Q_j\le1+Bq^j$ for $j\ge1$. Given $1\le h\le1+B$ and $l\ge1$, one can divide $h$ by a product of fewer than $Kl$ factors chosen from $Q_1,\ldots,Q_l$ to leave a remainder in $[1,1+B q^l]$, where $K$ is any integer with $Kaq>B$.
+\end{lemma}
+\begin{proof}
+At step $j$ divide by $Q_j$ while the quotient is at least one. Fewer than $K$ divisions occur because $Q_j^K\ge1+Ka q^j>1+B q^{j-1}$, the previous upper bound. The new remainder is less than $Q_j$.
+\end{proof}
+
+\begin{proposition}[Weight replacement]\label{replace}
+Fix $r\ge3$, a polynomial-time computable $t\in\hardset$ and a finite set of nonzero rational target weights. For a target $w$, a positive precision $b$ and $s$ prescribed initial bare positions, one can construct a tree with
+\[
+ E>0,\qquad 1-2^{-b}\le w'/w\le1
+\]
+using $O(s+b^2)$ bits. Every supported assignment on the tree has even total Hamming weight. Each of the $s$ initial bits can take one external incidence while keeping column weight at most three. Check weights are between two and $r$. Construction and relative approximation of $E$ to $b$ bits take time polynomial in $s+b$.
+\end{proposition}
+
+\begin{proof}
+First suppose the arithmetic is exact. We reserve slots on the backbone. An ordinary slot is a bit with a weight-two check to one leaf. It contributes ratio $-t^2$ and prefactor one.
+
+\paragraph{Below one.}
+Write $V_*=tU>1$ from Lemma~\ref{amplifier}. An amplified position contributes $-V_*$. Choose an even $B_0\ge\max(s,2)$ with $t^{B_0}V_*\le |w|$. With $B_0$ bare positions, $N$ amplified positions and $T$ ordinary slots, the effective ratio is
+\begin{equation}\label{baseline}
+ (-1)^{B_0/2+N+T}\,t^{B_0+2T} V_*^N .
+\end{equation}
+For any $T$, choose $N$ largest of the required parity with modulus at most $|w|$. At least one choice is available. The ratio $h$ of $|w|$ to the achieved modulus lies in $[1,V_*^2)$, and $N=O(B_0+T+1)$.
+
+Upgrade a slot by giving its check a second child, a path of $4j+1$ equal bits. By \eqref{xor} the prefactor stays positive. The ratio is multiplied by
+\begin{equation}\label{upgrade}
+ Q_j=\frac{1+t^{4j}}{1-t^{4j+2}},\qquad
+ 1+q^j\le Q_j\le1+\frac{2}{1-t^2}q^j,\quad q=t^4 .
+\end{equation}
+Choose $B\ge\max(V_*^2,2/(1-t^2))$ and $K$ as in Lemma~\ref{greedy}. Take $l=O(b)$ with $Bq^l\le2^{-b}$ and reserve $T=Kl$ slots \emph{before} choosing $N$. The lemma supplies all upgrades using this many slots. The final ratio of target to achieved modulus is in $[1,1+2^{-b}]$, which suffices. Each upgrade adds $O(l)$ bits.
+
+\paragraph{Above one.}
+Use the attenuating position of Section~\ref{amp}, with ratio $c=t u_D<1$. Choose $B_0\ge\max(2,s)$ congruent to zero or two modulo four for the required sign. Reserve $T$ pairs of ordinary slots. Starting with modulus $t^{B_0+4T}$, add pairs of attenuators until the modulus is at most $|w|$. Then increase $B_0$ in steps of four while staying at most $|w|$. The remaining ratio $h$ is in $[1,t^4)$. Only $O(s+T+1)$ positions have been used.
+
+For $d=D+j$, put two arms on an auxiliary bit. One arm is a single leaf under an equality check and the other is the two-path arm of ratio $-\ii u_d$. The bit has ratio $\ii t^2 u_d$ and negative prefactor. Add it as the second child at an ordinary slot. The additional convolution factor in the prefactor is $1-t^3u_d>1/2$. This gives one negative prefactor, so upgrade two slots alike. The pair multiplier is
+\begin{equation}\label{highupgrade}
+ Q_j=\left(\frac{1+t u_d}{1-t^3 u_d}\right)^2 .
+\end{equation}
+With $M=t^{4D+1}$ and $q=t^{-4}$ we have
+\[
+ \frac{q^j}{M}\le u_d=\frac{2M q^j}{M^2-q^{2j}}\le u_D q^j.
+\]
+The unsquared fraction in \eqref{highupgrade} lies between $1+u_d$ and $1+4t^3u_d<3$. Thus $1+q^j/M\le Q_j\le1+16t^3 u_D q^j$. Apply Lemma~\ref{greedy} with $B\ge\max(t^4,16t^3 u_D)$ and $T=Kl$ pairs. All negative prefactors occur in pairs and all upgrades preserve the sign. Both constructions have an even number of bare bits. The other positions have exactly one child arm whose child bits have odd-path parity as in Section~\ref{amp}. This proves the parity and size assertions.
+
+\paragraph{Bit complexity and real parameters.}
+For rational $t$ all comparisons are between rationals. A conditional sum on $m'$ bits has a common denominator dividing the denominator of $t$ to power $m'$ and at most $2^{m'}$ terms. Its bit length is $O(m'(1+\operatorname{bits}(t)))$. Products and ratios in the construction have polynomial bit length as well.
+
+For a fixed computable real $t$, fix the finite arm topology. Its pole avoidance and gain tests are strict. One may find a suitable topology by enumerating the finite candidates and testing those strict conditions with successively finer intervals in parallel. Equivalently it may be built into the algorithm for the fixed parameter. In the high case use the strict test $2t^3u_D<1$. Choose a compact neighborhood within the same regime where these properties persist and all constants above work uniformly. The arithmetical choices that could involve equality need only be made at a nearby rational.
+
+In detail let $\delta=2^{-b}$. At a rational $t'$ in this neighborhood target $(1-\delta/4)w$ with precision $b+3$, using the fixed topology. For the resulting \emph{fixed tree} the logarithmic derivative of its effective modulus throughout the neighborhood is $O(s+b^2+1)$. Indeed each basic position has bounded logarithmic derivative. In \eqref{upgrade} and \eqref{highupgrade} the denominators are bounded away from zero, and differentiating the powers costs $O(j+1)$ per upgrade, using inverse powers in the high case. The same bound holds for the absolute prefactor by multiplying the individual factors, with $\log|1-x^{2L}|$ contributing $O(L)$ above one. The sign is unchanged. Choose $t'$ close enough to give a relative change of at most $\delta/16$ in the modulus, using $b+O(\log(s+b+2))+O(1)$ bits. Then
+\[
+ (1-\delta/4)(1-\delta/8)(1-\delta/16)\ge1-\delta,
+ \qquad (1-\delta/4)(1+\delta/16)\le1 .
+\]
+This construction uses the original activity $\ii t$ on every physical bit. Evaluation of the prefactor at a suitably accurate rational approximation gives the required relative accuracy.
+\end{proof}

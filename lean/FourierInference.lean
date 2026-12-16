@@ -12,8 +12,12 @@ public import FourierInference.Implicit
 public import FourierInference.Thinning
 public import FourierInference.Dense
 public import FourierInference.Affine
+public import FourierInference.HighActivity
+public import FourierInference.Selector
+public import FourierInference.ForestRadius
 
 /-!
 Sharp radii, fractional cover and packing bounds, exact column remainders,
-randomized deletion, sampling identities and obstructions to changing checks.
+randomized deletion, sampling identities, obstructions to changing checks,
+tree amplification, tuning and signed circuit reductions.
 -/

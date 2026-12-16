@@ -1,0 +1,75 @@
+\section{Results}
+
+A zero-free disk gives a natural place to look for an approximation algorithm. Its optimality alone says little about where computation becomes hard. For instance, the zeros used in this paper occur on trees, where two conditional sums per edge suffice for exact evaluation at any rational point. We use the same local mechanism to encode a signed counting problem on graphs with cycles.
+
+Let $A$ have $n$ rows (checks) and $m$ columns (bits), with all operations on bits in $\F_2$. Write $A_j$ for the support of column $j$. Repeated supports are allowed. For independent uniform signs $\sigma_i$, put $\chi_S=\prod_{i\in S}\sigma_i$. Character orthogonality gives
+\begin{equation}\label{W}
+ W_A(z)=\sum_{x\in\ker A}\prod_{j:x_j=1}z_j
+       =\E_\sigma\prod_{j=1}^m(1+z_j\chi_{A_j}),\qquad
+ P_A(t)=W_A(\ii t,\ldots,\ii t).
+\end{equation}
+The incidence graph has a vertex for each bit and check, with edges for the ones of $A$. Its two maximum degrees are the column bound $c$ and the row width $r$. A code is \emph{even} if every word in $\ker A$ has even Hamming weight. Equivalently, the all-ones vector belongs to the row span. Then $P_A$ is real on the real axis.
+
+For $r\ge3$ define
+\[
+ R_r=\tan\frac{\pi}{4(r-1)},\qquad
+ \hardset=(R_r,1)\cup(1,\infty).
+\]
+We take $t\ge0$ since $P_A(-t)=\overline{P_A(t)}$. A fixed real parameter is polynomial-time computable if approximating it to absolute error $2^{-b}$ takes time polynomial in $b$. We use explicit sparse matrices and rational outputs, allowing a pair of rationals for a complex number. Approximation oracles return polynomial-length answers. Relative error means $|\widehat P-P|\le\eps |P|$. A factor-$K$ estimate of a nonnegative $v$ lies in $[v/K,Kv]$.
+
+\begin{theorem}[Fixed imaginary activity]\label{main}
+Fix $r\ge3$ and a polynomial-time computable $t\ge0$.
+\begin{enumerate}
+\item For $0\le t<R_r$ there is a deterministic fully polynomial relative approximation scheme for $P_A(t)$. At $R_r$ there is a randomized one. At $t=1$ exact evaluation takes polynomial time. These statements allow arbitrary column weights.
+\item For $t\in\hardset$ deciding $P_A(t)>0$ on even codes is $\PP$-hard by a polynomial-time many-one reduction. For algebraic $t\in\hardset$ this decision problem is $\PP$-complete.
+\item For $t\in\hardset$ and any fixed $K>1$, approximating either $|P_A(t)|$ or $|P_A(t)|^2$ within a factor $K$ is $\shP$-hard under polynomial-time Turing reductions.
+\end{enumerate}
+Both hardness results hold under the simultaneous restrictions
+\[
+ \ker A\text{ even},\quad P_A(t)\ne0,\quad
+ 2\le\text{row weights}\le r,\quad 1\le\text{column weights}\le3
+\]
+with planar incidence graph of girth at least $m^{1-\eps_0}$ for any fixed $\eps_0>0$. One may further promise $|P_A(t)|\ge 2^{-p_t(m)}$ for a fixed polynomial $p_t$ depending only on the fixed parameters.
+\end{theorem}
+
+The membership assertion is for the total positivity problem on even codes, with zero a no instance. The reductions avoid zeros even if an approximation oracle has no guarantee there. The real part of any relative estimate with error strictly below one gives the sign on these instances. A randomized polynomial-time algorithm with success probability at least $2/3$ for any of the hard tasks would place $\PP$ in $\mathsf{BPP}$ by repetition and a union bound. The threshold concerns worst-case approximation. It does not assert an unconditional separation of complexity classes.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/transition.pdf}
+\caption{\textbf{\sffamily Imaginary evaluations.}
+\textbf{\sffamily a,}~For $t=\tan\theta$, dots mark the randomized endpoints $\pi/(4(r-1))$. Blue ticks include the trivial angle zero, the quadratic phase at $\pi/4$ and the limiting gate angle $\pi/2$. Orange refers to multiplicative approximation of a magnitude or return probability.
+\textbf{\sffamily b,}~Each point brackets the first zero on a pair of identical trees of width and column bound three. The line has the proved exponent and is normalized at depth 16.}
+\label{fig:transition}
+\end{figure}
+
+\begin{theorem}[Zeros and finite trees]\label{tree}
+For each $r\ge3$ the positive zeros of $P_A$ from even codes on incidence trees of width at most $r$ and column weight at most three have closure $[R_r,\infty)$. Put $p=r-1$ and
+\[
+ \beta_r=\frac{\log(2p\sin(\pi/(2p)))}{\log(2p)} .
+\]
+Among these trees with at most $m$ bits, the smallest positive zero exceeds $R_r$ by $\Theta_r(m^{-\beta_r})$ as $m\to\infty$. The lower bound continues to hold for arbitrary complex activities, with the largest modulus in place of $t$.
+\end{theorem}
+
+For $r=3$, $R_3=\sqrt2-1$ and $\beta_3=3/4$. Section~\ref{finite} also gives the exponent for any fixed column bound $c\ge2$ in the multivariate problem. A computational consequence is that the hardness survives for a rational parameter supplied with the input under the promise $0<t-R_r\le m^{-\gamma}$, for every fixed $0<\gamma<\beta_r$. These instances have $O(\log m)$-bit parameters. With polynomially many bits Theorem~\ref{sharpwindow} reaches the scale $m^{-\beta_r}$ itself. For unrestricted columns Theorem~\ref{starbound} determines the exact multivariate optimum on forests at every size. The optimum on general incidence graphs with cycles remains open.
+
+\paragraph{The nearest zero carries a count.}
+A second construction encodes an exact SAT count in the \emph{distance to the nearest complex zero} of a single ordinary weight enumerator. Estimating that distance to absolute error $2^{-m}$ is $\shP$-hard by one query, even on planar even codes with only two simple nearest zeros. We can make the distance exceed $R_r$ by order $m^{-\beta_r}$ with column bound three, or by order $1/m$ if larger columns are allowed. The proof excludes closer zeros off the imaginary axis. In the latter regime a second transition occurs at the leading constant $C_*=(1+R_r^2)\log(1/R_r)/2$. For graphs with sublinear cycle rank we give randomized relative approximation up to $R_r+C/m$ for every fixed $C<C_*$ and hardness in this interval for every fixed $C>C_*$ (Theorem~\ref{fringe}). The cycle rank is the number of edges outside a spanning forest. In the $1/m$ interval, inverse-polynomial absolute accuracy for the nearest distance is achievable in randomized polynomial time (Corollary~\ref{grid}). The gap in modulus between the nearest pair and the remaining zeros is of order $m^{-\beta_r}$ and $m^{-2}$ in the respective constructions.
+
+\paragraph{How the reduction works.}
+A bit at activity $\ii t$ penalizes a long repetition when $t<1$. Just above $R_r$, an attached check can overcome this penalty. A finite tree supplies a real multiplier with modulus above one, a second family gives small corrections, and the length controls the sign. Above one a pair of long chains supplies the reverse adjustment. These devices approximate signed powers of two to exponentially small error. They make it possible to enforce an arbitrary Boolean gate by cancellation while using only parity checks. A deliberate odd offset separates the intended answer from zero.
+
+\paragraph{What was already known.}
+Barvinok and Regts \cite{BR} study sparse weighted systems. The zero-free and algorithmic results used here come from the binary deletion arguments in \cite{radius,det,random}. Their extremal example for the uniform disk has one column incident to every row. The present construction needs at most three. Goldberg and Jerrum study approximation for binary matroids and weight enumerators \cite{GJ} and the sign of the Tutte polynomial \cite{sign}. Vyalyi \cite{Vyalyi} proves hardness for additive accuracy on unrestricted codes, including evaluation at $e^{\ii\pi/4}$. The sign on an even word is $(-1)^{\binom{|x|}{2}}$, so these sums also fit the framework of quadratically signed weight enumerators of Knill and Laflamme \cite{KL}. Their decision results involve additional promises.
+
+The closest comparison for width is the zero-field Ising model. When \emph{every} column has weight two, regard it as an edge of $G$. Give a monochromatic edge weight $b$ and any other edge weight one. Then
+\[
+ b=\frac{1+\ii t}{1-\ii t},\qquad
+ P_A(t)=2^{-n}(1-\ii t)^m Z_{\rm Ising}(G;b),\qquad
+ \left|\frac{b-1}{b+1}\right|=t .
+\]
+In this setting Galanis, Goldberg and Herrera-Poyatos \cite[Theorem 1 and Corollary 2]{GGH} already give the disk of radius $R_r$ and an interior approximation scheme at algebraic parameters. Their Theorem 3 gives norm hardness for algebraic $b\notin\R\cup\{\pm\ii\}$ when $t>1/\sqrt{r-1}$. Patel, Regts and Stam \cite{PRS} enlarge the graph disk to asymptotic radius $(1-o(1))/(r-1)$. Theorem~\ref{main} allows arbitrary columns on the algorithmic side and uses columns of weights one, two and three for matching hardness. It leaves the exactly-two classification open.
+
+Peters and Regts \cite{PR} analyze iterations on trees for the Ising model. Buys, Galanis, Patel and Regts \cite{BGPR} relate Lee--Yang zeros to a sharp approximation threshold in the external field. Effective interactions and cancellations also play key roles in \cite{GG,GGH}. For the independence polynomial, Harvey, Srivastava and Vondr\'ak \cite[Appendix E]{HSV} use a tunable vertex in reductions for sign and high-precision membership in the multivariate Shearer region. Here the nearest-zero oracle returns one distance for a homogeneous, univariate polynomial. The reduction must rule out every competing complex zero in a disk. Prakash and Sharma \cite{PS} study separation of the least-modulus root for independence polynomials. Our two constructions have different sharp power laws for the radial gap.
+
+Shepherd \cite{Shepherd} relates uniform-angle quantum amplitudes to binary codes. Fujii and Morimae \cite{FM} relate commuting circuits to imaginary Ising models, including hardness on planar lattices. Mann and Minko \cite{MM} give algorithms for quantum amplitudes close to the identity. Their Theorem 9 uses parallel edges to transfer Ising hardness to angles of order $1/r$. Section~\ref{quantum} gives a pointwise threshold for a common angle as a function of the number of gates meeting a qubit.

@@ -1,0 +1,200 @@
+\section{How many cycles can the approximation tolerate?}\label{outside}
+
+Write $g$ for the cycle rank of the incidence graph, the number of edges minus the number of vertices plus the number of connected components. Put $R=R_r$. We now match the constant in Corollary~\ref{onecol} on a class containing the hard examples.
+
+\begin{theorem}[A transition on the $1/m$ scale]\label{fringe}
+Fix $r\ge3$ and allow arbitrary column weights.
+\begin{enumerate}
+\item For every fixed $0<C<C_*$ there exist $\delta>0$ and $m_0$ such that for $g\le\delta m$, $m\ge m_0$,
+\[
+ W_A(z)\ne0\quad\text{if}\quad\max_j |z_j|\le R+C/m.
+\]
+On rational complex inputs in this region there is a fully polynomial randomized relative approximation scheme.
+\item For every fixed $C>C_*$ the hardness conclusions of Theorem~\ref{sharpwindow} hold for $R<t\le R+C/m$, and the nearest-zero hardness for $R<\rho(A)\le R+C/m$, even with $g\le m^\xi$ for any fixed $\xi>0$. The incidence graph can be planar with girth at least $m^{1-\eps_0}$ for any fixed $\eps_0>0$, with at most one column of weight above three.
+\item Without any restriction on cycles, part 1 holds for all $m\ge1$ and $0<C\le(1-R)\log2$.
+\end{enumerate}
+\end{theorem}
+
+For example, at width three the transition for $g=o(m)$ is at $C_*=0.51629669\ldots$ in the sense of parts 1 and 2. The result concerns a promise interval for an input parameter. The computational question at $C=C_*$ remains open. Nonvanishing already fails on a subsequence at that constant. Indeed for $m=kp+1$, $k\equiv1\bmod4$, expanding $\log t+k\log T_p(t)=0$ one order further gives
+\[
+ t=R+\frac{C_*}{m}+\frac{C_*}{2m^2}
+ \left[R\log(1/R)-\frac{(1-R)^2}{R}\right]+O(m^{-3}).
+\]
+The bracket is negative by $\log(1/R)<(1-R)/R$ and $R<1/2$. Without a cycle restriction, part 3 reaches $0.40603621\ldots$.
+
+Part 2 follows from Corollary~\ref{onecol}. The initial selector and the pairs form a tree. Each ordinary swap adds five bits, five checks and thirteen edges, increasing $g$ by three. Repetitions and the tree attachments do not affect $g$. Thus $g=12\binom f2$. Increasing the fixed padding exponent $u$ ensures both promised bounds. Alternatively, omitting the girth requirement gives a sharper location for every fixed $0<\xi<1$. Choose $k$ so the entire selector system of Lemma~\ref{rails} has $O(k^\xi)$ bits. Take $l=O_r(\log k)$ long enough that $w^l\le1/k$. Since $0\le F_R'(x)\le w<1$ on $[0,R]$, $J_l(R)=1+O(1/k)$. All estimates of Corollary~\ref{onecol} still apply with polynomial losses. Then $m=kp+O(m^\xi)$ and both the nearest distance and the query parameters are
+\[
+ R+C_*/m+O(m^{-2+\xi}).
+\]
+The cycle rank can still grow as a small power of $m$. When $g=O(\log m)$, one can fix a bit on each of the $g$ edges outside a spanning forest and evaluate the residual forests by exact summation in polynomial time.
+
+A second bound interpolates between the forest exponent of Theorem~\ref{finitebound} and the general scale of part 3.
+
+\begin{theorem}[Bounded column weights]\label{tradeoff}
+Fix $r\ge3,c\ge2$ and let $\beta$ be as in Section~\ref{finite}. For a constant $a>0$ depending only on these bounds, nonvanishing and a fully polynomial randomized relative approximation scheme hold for
+\begin{equation}\label{trade}
+ \max_j |z_j|\le R+\frac{a}{m^\beta(g+1)^{1-\beta}},\qquad m\ge1 .
+\end{equation}
+The algorithm uses rational complex inputs.
+\end{theorem}
+
+For planar incidence graphs of girth at least $L>4$, the cycle rank satisfies $g\le 4m/(L-4)$. Indeed remove vertices of degree below two repeatedly. In a remaining connected component let $m'$ count bits, $e$ edges and $g'$ cycles in a cycle basis. All remaining checks have degree at least two, so $e\le2(m'+g'-1)$. Euler's formula gives $g'+1$ faces, each of boundary length at least $L$ since its boundary walk has no immediate reversal. Thus $L(g'+1)\le2e$. Summing gives the assertion. Consequently part 1 above holds on planar graphs of sufficiently large fixed girth depending on $C,r$. For $4<L\le m$, \eqref{trade} gives a margin of order at least $(L-4)^{1-\beta}/m$.
+
+\subsection{The core after pruning}
+
+The \emph{core} consists of the vertices remaining after the removals just described. A component with empty core is a tree. In the other components the removed subtrees can be evaluated from the leaves towards the core. At a core bit absorb the attached check ratios into its activity. At a core check retain the root of each attached bit tree as a single pendant bit, with activity given by its ratio. This leaves an incidence graph $K$ with its core and possibly some pendant bits at core checks. Up to nonzero factors, the remaining polynomial is the partition function of $K$. Write $s_j$ for the number of original bits represented by bit $j$ of $K$, so $\sum s_j\le m$. We will always justify nonvanishing of the removed factors by the corresponding rooted-tree bounds.
+
+\begin{lemma}[Stability of the core]\label{core}
+For such a graph $K$ with row bound $r$, there is a partition of its variables into at most $b_r g$ groups and a factorization
+\[
+ W_K(z)=D(z)\Phi(z)
+\]
+with the following properties. On the polydisk of radius $R+\eta_r$, $D$ is nonvanishing and computable exactly at rational inputs in polynomial time, and $\Phi$ is analytic. For $\max|z_j|\le R$ and changes bounded by $h_i\le\eta_r/2$ on the respective groups,
+\begin{equation}\label{corestab}
+ \left|\frac{\Phi(z')}{\Phi(z)}-1\right|
+ \le\exp\left(b_r\sum_i h_i\right)-1.
+\end{equation}
+Here $b_r,\eta_r>0$ are fixed constants. In particular $W_K$ is zero-free in a polydisk of radius $R+d_r/(g+1)$ for some $d_r>0$.
+\end{lemma}
+
+\begin{proof}
+\emph{Paths between bits.}
+In each core component mark every bit of core degree at least three, and every bit adjacent to a check of core degree at least three. On a component consisting of a cycle mark one bit. There are $O_r(g)$ such bits in total. Indeed the sum of core degrees minus two per vertex is $2g'-2$ per component, and the sum of degrees at vertices of degree at least three is at most three times this sum. The marks adjacent to branching checks that contribute no excess have degree two. It follows that the sum of marked bit degrees is also $O_r(g)$.
+
+Keep the branching checks as parity constraints. All other core checks belong to paths between marked bits, possibly returning to the same bit. Each path alternates checks of core degree two and unmarked bits of core degree two, beginning and ending with checks. There are $O_r(g)$ paths. One group consists of the internal bits of a path and all pendant bits at its checks. Each marked bit and each pendant bit at a branching check is a singleton group. Omit empty groups, retaining their constant factors.
+
+\emph{Uniform normalization.}
+For a path let $P$ be its two-by-two matrix of conditional sums for the endpoint values, excluding the endpoint bit weights. It is an alternating product
+\[
+ P=E_1 L(u_1)\operatorname{diag}(1,z_1)E_2 L(u_2)\cdots E_k L(u_k),
+ \qquad L(u)=\begin{pmatrix}1&u\\u&1\end{pmatrix}.
+\]
+For $k=1$ the product is just $E_1 L(u_1)$. The even and odd sums over the pendant bits at a check are $E_j$ and $E_j u_j$. Since there are at most $p-1$ such bits, \eqref{checkbound} gives $E_j\ne0$ and $|u_j|\le T_{p-1}(R+\eta_r)$ throughout a slightly enlarged disk.
+
+Let $U=T_{p-1}(R)=(1-R)/(1+R)$. Choose $R<y<1$. Then
+\[
+ R\frac{U+y}{1-Uy}<y
+\]
+since the equality points are $R$ and one. For a sufficiently small fixed $\eta_r>0$ the strict inequality persists with the prefactor $R$ replaced by $R+\eta_r$ and $U$ by $T_{p-1}(R+\eta_r)$, and the denominator stays positive. Apply $P$ to $(1,x)^{\mathsf T}$ with $|x|\le y$, starting at the right. After each check the ratio of the second to the first coordinate is bounded by a fixed $Q$, and after each following bit it is at most $y$. No first coordinate vanishes. Thus $P_{00}\ne0$ and the function
+\[
+ x\longmapsto\frac{P_{10}+P_{11}x}{P_{00}+P_{01}x}
+\]
+is bounded by $Q$ on $|x|\le y$. The absence of a denominator zero gives $|P_{01}/P_{00}|\le1/y$. Evaluating at zero and at $\pm y$ bounds the other entries of $P/P_{00}$ by $Q$ and $2Q/y$. These are uniform bounds independent of path length.
+
+Take $D$ to be the product of all $P_{00}$ and replace each path in the contraction by $P/P_{00}$. The resulting contraction is $\Phi$. For rational activities the products have polynomial bit lengths by clearing the individual denominators once and bounding sums over assignments. On a complex line in the direction of a group change, scaled to maximum coordinate modulus one, Cauchy's estimate bounds each normalized entry change by $O_r(h_i)$. A singleton factor $(1,z_j)$ has the same property.
+
+\emph{Expansion in changed factors.}
+Expand $\Phi(z')$ multilinearly in these changes. Choose $j>0$ changed groups. Let $Y$ consist of the two endpoints of every changed path and all changed singletons, counting a shared bit once. Thus $|Y|\le2j$. Fix the values of $Y$, giving at most $4^j$ assignments. A changed path now contributes a scalar change of magnitude $O_r(h_i)$, as does each changed singleton. All other fixed bit weights have modulus at most one.
+
+To bound the remaining contraction, remove the changed path interiors with their checks and pendant bits, and delete the columns $Y$ from what remains. With the fixed values zero the outside sum, including all unchanged path normalizations, is exactly $W_{K\setminus Y}(z)/D(z)$. Indeed each removed path with zero endpoints would have supplied its old $P_{00}$. With any other values the outside sum uses a syndrome supported on checks losing at least one column of $Y$. It is admissible, so Lemma~\ref{bound} bounds the modulus by the zero-syndrome value in modulus. This reasoning also covers a path whose endpoint bits coincide, in which case only diagonal entries occur. Finally
+\[
+ |W_{K\setminus Y}(z)/D(z)|\le (1-R)^{-|Y|}|\Phi(z)|
+\]
+by successive deletion. Summing over assignments and subsets bounds the relative change by $\prod_i(1+b_r h_i)-1$ after increasing $b_r$. This proves \eqref{corestab}. Choosing uniform changes small enough compared with $1/(g+1)$ proves the disk assertion.
+\end{proof}
+
+\subsection{Two ways to use the core bound}
+
+\paragraph{Unrestricted columns.}
+Choose a constant $J=J_r$ sufficiently large. We claim nonvanishing at the explicit radius
+\begin{equation}\label{leading}
+ t=R+\frac{C_*}{m+J(g+1)} .
+\end{equation}
+We will use this claim also with $2J$ in place of $J$. Write $h=t-R$. Take $J$ so large that $T_{p-1}(t)<1$, $T_p$ has no pole up to $t$, and
+\[
+ \log T_p(R+h)\le \frac{2p}{1+R^2}h .
+\]
+The last inequality follows by Taylor expansion since the second derivative of $\log T_p$ at $R$ is $-4pR/(1+R^2)^2<0$. Put $B(s)=T_p(t)^{\lfloor s/p\rfloor}$. This is the budget from the proof of Theorem~\ref{starbound}, using the full width $p$ even if a component is smaller. Then
+\[
+ \log(t B(m-1))\le -\log(1/R)+h/R+\frac{2m}{1+R^2}h<0
+\]
+for large enough $J$, since $2C_*=(1+R^2)\log(1/R)$. The rooted-tree proof therefore applies. All tree components are nonzero and the effective activities on the core graph are bounded by $t B(s_j-1)$.
+
+A zero-free polynomial on each of finitely many closed polydisks about zero is zero-free at the coordinatewise geometric means of their radii, with common convex weights. Indeed expand its reciprocal at zero. The series converges absolutely at the respective radius vectors since compactness gives slightly larger zero-free polydisks. H\"older's inequality gives absolute convergence at the geometric means. Multiplying by the polynomial gives one throughout that polydisk.
+
+For $K$ we have the uniform box of radius $R$, the enlarged box of Lemma~\ref{core}, and, for each bit separately, a box allowing that bit any fixed modulus $\rho<1$ and all the others modulus at most $R$. The last assertion follows by deleting the distinguished bit and applying Lemma~\ref{bound}. Use a weight $\log(t/R)/\log(1+d_r/[R(g+1)])$ for the enlarged box and weights $\log B(s_j-1)/\log(\rho/R)$ for the individual boxes. As $\rho\uparrow1$ their total is at most
+\[
+ A_r(g+1)h+\frac{m h}{C_*}
+\]
+for a fixed $A_r$, using $\log(1+x)\ge x/(1+x)$ and $\sum_j(s_j-1)\le m$. This is strictly below one when $J>A_r C_*$. Hence some $\rho<1$ works, with the remaining weight on the original box. The geometric means are exactly $t B(s_j-1)$. This proves \eqref{leading}.
+
+\paragraph{Bounded columns.}
+Here put
+\[
+ H=m^{-\beta}(g+1)^{\beta-1}.
+\]
+In each tree with $s$ bits representing a retained activity, the proof of Theorem~\ref{finitebound} bounds the modulus of that activity by $R+O_{r,c}(\alpha)$ on the polydisk of radius $R+\alpha s^{-\beta}$ for any fixed sufficiently small $\alpha>0$. This includes a root with $c$ incident checks. All absorbed prefactors are nonzero there. In particular at radius $R$ the effective modulus is at most $R$.
+
+Consider a line of original activities $x\nu_j$ with $|\nu_j|\le1$. For any real $0\le x_0\le R$, the effective activity is analytic and bounded in $|x-x_0|\le\alpha s^{-\beta}$. By Cauchy's estimate, for $|x-x_0|\le\alpha s^{-\beta}/2$ its change is bounded by $C_{r,c}s^\beta|x-x_0|$. In core group $i$ let $S_i$ be the sum of the sizes $s_j$ in that group. Thus for $|x-x_0|\le a_0 H$, with $a_0$ sufficiently small, the maximum change in group $i$ is at most $C_{r,c}a_0 S_i^\beta H$. By concavity,
+\[
+ \sum_i S_i^\beta\le (b_r g)^{1-\beta}m^\beta .
+\]
+If the core is empty use $\Phi=1$. Otherwise Lemma~\ref{core} now gives a factorization along the original line
+\begin{equation}\label{normalized}
+ W_A(x\nu)=D_*(x)\Phi_*(x),\qquad
+ \left|\frac{\Phi_*(x)}{\Phi_*(x_0)}-1\right|\le 1/2
+ \quad\text{for } |x-x_0|\le a_0 H .
+\end{equation}
+Here $D_*$ includes all complete tree components, absorbed prefactors and path normalizations. They are nonzero by the same tree and path bounds. At rational points and rational $\nu$ these factors are computable exactly with polynomial bit length by tree and path contraction. One may keep the two unnormalized conditional sums until dividing, clearing original denominators once per subtree. This proves nonvanishing in \eqref{trade} with $a\le a_0$ by taking $x_0=R$. It also explains why normalizing the paths matters. At this larger scale we cannot afford an interpolation error factor exponential in $mH$.
+
+\subsection{Approximation near a zero-free point}
+
+We give the algorithmic details including the role of precision. The following observation does not require the entire enlarged disk to be zero-free. Distance to zeros is measured in one complex variable along the indicated line. Use infinite distance for a nonzero constant polynomial.
+
+\begin{proposition}[Separation at the evaluation point]\label{separated}
+Fix $C,L>0$. Let $P(x)=W_A(x\nu)$ with rational complex $|\nu_j|\le1$. For rational $0\le t\le R+C/m$ there is a fully polynomial randomized relative approximation scheme at $t$ under the promise
+\[
+ \operatorname{dist}(t,\{x:P(x)=0\})\ge m^{-L}.
+\]
+More generally any inverse-polynomial lower bound in the input length, with fixed polynomial, suffices.
+\end{proposition}
+\begin{proof}
+Take a positive dyadic $s<R$ with $s\ge R/2$ and $R-s=\Theta_r(1/m)$. At rational $x\le s$, $x\ge0$, use Section~\ref{easy} with the activities $x\nu_j$. Replace the multipliers $\ii,-\ii$ in the table by $\nu_j,-\nu_j$ for the selected column and use $q=x/u$ for rational $s<u<R$ with $u-s=\Theta_r(1/m)$. The samples still have modulus at most one. Truncating the whole experiment by its work bound as before keeps rational bit lengths polynomial. This handles $t\le s$ directly.
+
+For $t>s$ put $v=m(t-s)=O(1)$ and $F(z)=P(s+z/m)/P(s)$. By \eqref{stability}, valid on this line since $|\nu_j|\le1$, we have $|F(z)|\le e^{2|z|}$. To control $F(v)$ take fixed $D>4\max(1,v)$ uniformly over all inputs. For every zero $a$ of $F$ with $|a|\le D/2$, counting multiplicities, divide out
+\[
+ B_a(z)=\frac{D(z-a)}{D^2-\bar a z}.
+\]
+These factors have modulus one on $|z|=D$. The quotient $G$ is analytic on the disk, with $|G|\le e^{2D}$ there. Since $F(0)=1$, we have $2^k\le |G(0)|$ for $k$ removed factors, hence $k\le2D/\log 2$. On $|z|<D/2$, $2D-\log|G|$ is nonnegative harmonic. Harnack's inequality bounds its value at $v$ by three times its value at zero. Thus $|G(v)|\ge e^{-4D}$. Each removed factor has modulus at least $8|v-a|/(9D)$ at $v$. The separation promise therefore gives the lower bound
+\[
+ |F(v)|\ge e^{-4D}\min\big(1,8m^{1-L}/(9D)\big)^{\lceil2D/\log 2\rceil}.
+\]
+Take an inverse-polynomial rational lower bound $\kappa$ for this expression. No zeros need to be found.
+
+For use also in \eqref{normalized}, write the function we want to evaluate as $Q(x)$ and put $w=t-s>0$. Suppose
+\[
+ f(z)=Q(s+w z)/Q(s),\qquad
+ \max_{|z|\le4}|f(z)|\le M,\qquad |f(1)|\ge\kappa
+\]
+with $f$ analytic, $M$ constant and $\kappa$ at least inverse polynomial. For $Q=P$ this follows from $f(z)=F(vz)$. Take a fixed rational $0<b<1/8$ sufficiently small that $s-bw\ge0$ throughout. Interpolate at $z_j=-bj/d$, $0\le j\le d$. The contour formula on $|z|=4$ bounds the interpolation error for $f(1)$ by
+\[
+ \frac{4M}{3}\left(\frac{1+b}{4-b}\right)^{d+1}.
+\]
+Indeed integrate $f(z)\prod_j(1-z_j)/((z-1)\prod_j(z-z_j))$ and sum residues. The absolute Lagrange weights sum to
+\[
+ L_d\le\bigg(\frac{d(1+b)}b\bigg)^d
+ \sum_{j=0}^d\frac1{j!(d-j)!}
+ \le\left(\frac{2e(1+b)}b\right)^d .
+\]
+Take $d=O(1+\log(1/(\eps\kappa)))$ to make the contour error below $\kappa\eps/4$. The weight bound is polynomial. Evaluate $Q(s+w z_j)$ to relative tolerance $\kappa\eps/(4M L_d)$ with failure probability at most $1/(4(d+1))$ per node. Use coordinatewise medians of $O(\log(d+1))$ independent trials at half this tolerance. A strict majority of successful trials suffices for both coordinates. Sum the actual values with the interpolation weights. Normalization by $Q(s)$ is only for the analysis. With probability at least $3/4$ the normalized absolute error is below $\kappa\eps/2$, which suffices.
+\end{proof}
+
+\paragraph{Completion of the two schemes.}
+For a rational complex input vector $z$, select a rational $t\ge\max |z_j|$ with excess at most a prescribed inverse polynomial, and set $\nu=z/t$, handling the zero vector directly. For \eqref{leading} use $2J$ in the input bound and $J$ in the zero-free bound. The difference is at least inverse polynomial, since $g$ is at most the graph size. Use less than half the difference for rounding. Proposition~\ref{separated} applies by radial inclusion. This gives part 1 of Theorem~\ref{fringe} since $C<C_*$, by choosing $\delta$ small and $m_0$ large. For part 3, the first inequality of \eqref{stability} about $R$ gives nonvanishing for all increments of modulus strictly below $(1-R)(2^{1/m}-1)$. This exceeds $(1-R)\log(2)/m$ by at least $(1-R)(\log 2)^2/(2m^2)$, supplying the required separation even at equality.
+
+For Theorem~\ref{tradeoff}, $H=\Omega_{r,c}(1/m)$ because $g\le cm$. Choose the input constant $a$, the rounding excess and $R-s=\Theta_{r,c}(1/m)$ small enough that $4(t-s)\le a_0H$. If $t>s$, apply the same interpolation directly to $Q=\Phi_*$ using \eqref{normalized} at $x_0=s$, with $M=3/2$ and $\kappa=1/2$. Obtain the values at the interior nodes by dividing estimates of $W_A$ by the exactly computed $D_*$. At the target multiply back by $D_*(t)$. If $t\le s$, the direct interior algorithm suffices. This completes the proof.
+
+Proposition~\ref{separated} is consistent with the hardness in Theorem~\ref{sharpwindow}. In its unrestricted construction the evaluation points are superpolynomially close to a root. The low relative accuracy required for magnitude hardness coexists with high precision in the input parameter.
+
+\begin{corollary}[Locating the nearest zero at coarser precision]\label{grid}
+Fix $C,L>0$. Under the promise $\rho(A)\le R+C/m$ there is a randomized polynomial-time algorithm estimating $\rho(A)$ to absolute error $m^{-L}$ with probability at least $3/4$. It allows arbitrary column weights and no restriction on the arguments or multiplicities of the zeros.
+\end{corollary}
+\begin{proof}
+Put $W(z)=W_A(z,\ldots,z)$. Choose a rational $T$ in $[R+(C+1)/m,R+(C+2)/m]$ (enlarging $C$ to an integer if necessary). Consider grid points $z$ with $T/2\le |z|\le T$. For large $m$ this annulus contains the entire promised range with a buffer of at least $1/m$ on both sides. Use the common direction $\nu=z/T$ and the point $s$ in Proposition~\ref{separated}. For
+\[
+ \mathcal V(z)=W(z)/W(s\nu)
+\]
+we have two uniform facts from its proof. First, if $z$ has distance at least $m^{-L}/4$ from every zero, then $|\mathcal V(z)|\ge\kappa$ for some fixed inverse polynomial. Indeed the zeros on the rescaled line $x\mapsto W(x\nu)$ are at least that far from $T$. Second, throughout the annulus $|\mathcal V(z)|$ can be estimated to \emph{absolute} error $\kappa/8$ in randomized polynomial time, with no separation promise. Use the interpolation calculation for additive error on the normalized function, dividing by a relative estimate at $s$. Use the $L_d$ bound for interpolation noise. For the division use $|F|\le e^{2D}$ and relative tolerance $\kappa e^{-2D}/64$ for the denominator, reporting zero on a failed denominator estimate of zero.
+
+If $z$ lies within $c\kappa/m$ of a zero, its scaled distance in the variable of $F$ is at most $2c\kappa$. Cauchy's derivative estimate for $F$ on the same fixed disk gives $|\mathcal V(z)|\le\kappa/8$ for sufficiently small fixed $c>0$. Use the coarsest dyadic square mesh finer than both $c\kappa/(2m)$ and $m^{-L}/8$. Amplify by repetition so that all estimates are simultaneously accurate with probability at least $3/4$. Keep estimates below $\kappa/2$ and return the smallest retained point modulus, rounded to error below $m^{-L}/4$. Some point near a nearest zero is kept, and every kept point lies within $m^{-L}/4$ of a zero. This proves the claim. Bounded small sizes can be handled by direct polynomial root isolation.
+\end{proof}
