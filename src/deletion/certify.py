@@ -2,7 +2,7 @@
 
 Input JSON has two fields, rows (lists of distinct, zero-based indices) and
 activities (integers, decimal numbers, or strings such as "-3/80").
-The error bounds are proved in FourierInference.SharpTail, .Boundary and .Delayed.
+The error bounds are proved in FourierInference.Envelope, .SharpTail, .Boundary and .Delayed.
 """
 
 import argparse
@@ -22,6 +22,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 ACTIVE = ROOT / "build/deletion/active"
 GRID = 10**24  # Every rounding in the packing bound is upward.
+# Proved lower endpoints in FourierInference.ThresholdValues.
+UNIFORM_LIMIT = Fraction(767148751, 10**9)
+BOUNDARY_LIMIT = Fraction(796812130, 10**9)
 
 
 def rational(value):
@@ -254,19 +257,76 @@ def log_factor(ticks):
     return Fraction(math.ceil(GRID * 2 * total / (2 - x)), GRID)
 
 
+def scalar_tail_upper(x, skip):
+    """Bound sum(x**k / k, k > skip), including very nearly unit x."""
+    if not 0 <= x < 1 or skip < 0:
+        raise ValueError("the log tail needs a radius in [0,1) and a nonnegative order")
+    if x <= Fraction(1, 2):
+        ticks = math.ceil(x * GRID)
+        if not skip:
+            return x * log_factor(ticks)
+        # Keep the leading power exact even when it is below grid precision.
+        cap = Fraction(ticks, GRID)
+        total, power, k = Fraction(0), Fraction(1), skip + 1
+        while power * GRID > 1:
+            total += power / k
+            power *= cap
+            k += 1
+        total += power / (k * (1 - cap))
+        return x ** (skip + 1) * Fraction(math.ceil(GRID * total), GRID)
+
+    # Factor 1-x = 2^(-m) (1-y), with 0 <= y < 1/2. Neither log
+    # evaluation has a slow series and no radius gets rounded to one.
+    gap = 1 - x
+    m = gap.denominator.bit_length() - gap.numerator.bit_length()
+    if gap * (1 << m) > 1:
+        m -= 1
+    y = 1 - gap * (1 << m)
+    total = m * log_factor(GRID // 2) / 2 + y * log_factor(math.ceil(y * GRID))
+    power = x
+    for k in range(1, skip + 1):
+        total -= power / k
+        power *= x
+    return total
+
+
+def code_envelope(peak, q, order, delay):
+    """Maximize over repetition lengths using the first of each equal quotient.
+
+    For fixed floor(order / length), larger lengths can only decrease the
+    numerator and increase the denominator. There are O(sqrt(order)+1) blocks.
+    """
+    limit = BOUNDARY_LIMIT if q == 1 else UNIFORM_LIMIT
+    if peak <= limit:
+        length = max(order, delay) + 1
+        return scalar_tail_upper(peak * q**length, 0) / length
+    best = Fraction(0)
+    length = delay + 1
+    while True:
+        skip = order // length
+        candidate = scalar_tail_upper(peak * q**length, skip) / length
+        best = max(best, candidate)
+        if not skip:
+            return best
+        length = order // skip + 1
+
+
 def sharp_tail(groups, peaks, q, order):
-    """Block bound when applicable, falling back to first passage."""
+    """Binary-code envelope and independent first-passage comparison."""
     result = Fraction(0)
     for d, budget in groups.items():
         degree = max(d, order) + 1
         discount = q**degree
         peak = peaks[d]
-        factor = 1 / (1 - peak * q ** (d + 1))
+        passage = discount / (degree * (1 - peak * q ** (d + 1)))
         if peak <= Fraction(1, 2):
-            # For tiny discounts the earlier rational expression can beat
-            # rounding the improved multiplier to the next grid point.
-            factor = min(factor, log_factor(math.ceil(GRID * peak * discount)))
-        result += budget * discount * factor / degree
+            # For small caps the last length attains the maximum.
+            sharp = discount * log_factor(math.ceil(GRID * peak * discount)) / degree
+        else:
+            # Each monomial after dividing by peak has nonnegative powers
+            # of peak. Their maximum is therefore also increasing.
+            sharp = code_envelope(peak, q, order, d) / peak
+        result += budget * min(passage, sharp)
     return result
 
 
@@ -537,7 +597,7 @@ def main():
         "--bound",
         choices=["sharp", "passage", "delayed"],
         default="sharp",
-        help="block estimate (default), first passage, or earlier bound for q < 1",
+        help="code envelope (default), first passage, or earlier bound for q < 1",
     )
     parser.add_argument(
         "--max-order", type=int, default=12, help="Taylor order cap (default 12)"

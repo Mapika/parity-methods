@@ -12,6 +12,8 @@ How can a random cutoff with infinite mean give an efficient counting algorithm?
 
 The test is local. Require $|z_j|<1$. In each nonempty check, leave out its smallest activity by modulus. The sum of $\arctan|z_j|$ over the others must be at most $\pi/4$. The randomized algorithm allows equality and has no fixed bound on row or column weights.
 
+[Section 9](preprints/Counting-and-perfect-sampling-by-randomized-deletion-December-16-2026/main.pdf#page=15) gives the exact worst log remainder for one column given a bound on its absolute series mass and its first possible degree. A repetition code attains the bound. The [two-bit example](docs/counting.md#when-the-last-length-loses) shows why the maximizing length matters.
+
 **[Fractional covers and packings for Boolean partition functions](preprints/Fractional-covers-and-packings-for-Boolean-partition-functions-December-16-2026/main.pdf)**
 
 Local bounds sharpen the deterministic log estimate. The same eight coefficients for 163,850 variables give an error bound of $3.07\times10^{-9}$. The randomized deletion paper gives a further deterministic refinement to $2.64\times10^{-9}$ after choosing the scale. The [comparison table](benchmarks/deletion/README.md#reusing-the-archived-coefficients) keeps the input and order fixed.

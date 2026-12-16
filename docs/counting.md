@@ -82,7 +82,19 @@ With `--bound sharp` the planner also considers the following when $P_d\le1/2$.
 
 $$\frac{C_d q^\ell}{\ell} F(P_d q^\ell),\qquad F(x)=\frac{-\log(1-x)}x,\quad F(0)=1.$$
 
-The multiplier is increasing. The code rounds its argument upwards, evaluates a positive atanh series with a geometric remainder and rounds the result upwards. It takes the smaller valid bound for each group. Summing the group bounds gives `log_error_bound`. The first-passage comparison is always reported as `passage_bound_at_order`.
+The multiplier is increasing. The code rounds its argument upwards, evaluates a positive atanh series with a geometric remainder and rounds the result upwards.
+
+For larger $P_d$, [Theorems 12 and 13](../preprints/Counting-and-perfect-sampling-by-randomized-deletion-December-16-2026/main.pdf#page=15) give the sharp binary bound. With $R_h(x)=\sum_{k\ge h}x^k/k$, the group contributes at most
+
+$$
+\frac{C_d}{P_d}\max_{d+1\le r\le\ell}\frac{R_{\lfloor K/r\rfloor+1}(P_d q^r)}{r}.
+$$
+
+Here $r$ ranges over possible repetition lengths. A single column can realize this worst case. Using a common peak for the group may lose precision. The planner checks only the first length with each distinct quotient $\lfloor K/r\rfloor$. For a fixed quotient every later length gives a value no larger.
+
+The last length always wins up to a peak of 0.767148751. At $q=1$ the cutoff used is 0.796812130. These are [proved lower endpoints](../lean/FourierInference/ThresholdValues.lean) for the two thresholds, rounded down to nine decimal places. Above the applicable endpoint, the planner checks the finite maximum. For arguments close to one it first writes $1-x=2^{-m}(1-y)$ with $0\le y<1/2$. This avoids rounding $x$ to one.
+
+The planner takes the smaller of the rounded sharp and first-passage bounds per group. Summing gives `log_error_bound`. The first-passage comparison is always reported as `passage_bound_at_order`.
 
 For $q<1$, `--bound delayed` reproduces the [earlier estimate from Theorem 7](../preprints/Fractional-covers-and-packings-for-Boolean-partition-functions-December-16-2026/main.pdf#page=5), $\sum_d C_d q^\ell/(\ell(1-q))$. The field `delayed_bound_at_order` gives this comparison even when using the default. `packing_bound_at_order` sets all delays to zero. `degree_bound_at_order` also replaces the packing sum by the number of variables. These three comparisons are omitted at $q=1$. The field `activity_budget` uses $\sum_j |z_j|$ without packing.
 
@@ -96,6 +108,16 @@ make lean-example INPUT=examples/boundary.json CERTIFY_FLAGS="--epsilon 1/8"
 ```
 
 For the single check with activities $1/2,1/3,-1/4$, omitting the smallest magnitude leaves $\arctan(1/2)+\arctan(1/3)=\pi/4$. The exact value is $23/24$. The default bound meets the requested error at order 8, the first-passage bound at order 10. The delayed bound requires strict slack and cannot certify this case.
+
+## When the last length loses
+
+```sh
+python3 src/deletion/certify.py examples/equal-pair.json --q 1 --epsilon .851
+python3 src/deletion/certify.py examples/equal-pair.json --q 1 --epsilon .851 --bound passage
+make lean-example INPUT=examples/equal-pair.json CERTIFY_FLAGS="--q 1 --epsilon .851"
+```
+
+The [two bits](../examples/equal-pair.json) must agree, so $W(t)=1-0.81t^2$. At order three the actual log error at one is $-\log(0.19)-0.81$, about 0.850731. The length-two candidate gives exactly that error before rounding. Using the length-four candidate alone would underestimate it at about 0.830366. The default certifies the requested tolerance at order three. The first-passage bound needs order ten.
 
 ## Two examples with no Taylor coefficients
 

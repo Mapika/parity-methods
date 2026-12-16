@@ -64,6 +64,10 @@ For an example without exhaustive enumeration, [Repetition.sixty_four](FourierIn
 | Deletion in absolute Taylor norm | [Wiener](FourierInference/Wiener.lean), [Absolute](FourierInference/Absolute.lean) · `response_summable`, `contribution_mass` |
 | First passage and closed-disk log estimate | [FirstPassage](FourierInference/FirstPassage.lean) · `first_passage`, [Boundary](FourierInference/Boundary.lean) · `boundary_log_certificate`, `IsLogBranch.weighted_summable` |
 | Sharp integrated remainder and equality | [Block](FourierInference/Block.lean) · `block_window`, [SharpTail](FourierInference/SharpTail.lean) · `sharp_log_certificate`, [Repetition](FourierInference/Repetition.lean) · `Repetition.sharp_attained` |
+| Theorem 12, equality or small mass | [Components](FourierInference/Components.lean) · `equalBits_factor`, `markedRatio_cases` |
+| Theorem 12, exact worst case per column | [Monomial](FourierInference/Monomial.lean) · `multipleTail_sum`, [Envelope](FourierInference/Envelope.lean) · `envelope_log_certificate`, [Attainment](FourierInference/Attainment.lean) · `Repetition.envelope_attained` |
+| Theorem 13, sharp criteria | [Threshold](FourierInference/Threshold.lean) · `boundary_threshold`, [Discount](FourierInference/Discount.lean) · `discountGap_high`, [Critical](FourierInference/Critical.lean) · `uniform_threshold` |
+| Theorem 13, decimal brackets | [ThresholdValues](FourierInference/ThresholdValues.lean) · `discountLimit_bracket`, `boundary_bracket` |
 | Reduction by singleton and pair equations | [Contraction](FourierInference/Contraction.lean) · `enumerator_merge`, `Trimmed.merge`, [Reduction](FourierInference/Reduction.lean) · `reduce_to_core`, `Reduction.angular`, `Reduction.value` |
 | Finite trees, coefficient signals, work | [Lottery](FourierInference/Lottery.lean) · `Lottery.signal_fork`, [Draw](FourierInference/Draw.lean) · `drawable_feedback`, [Sampling](FourierInference/Sampling.lean) · `draw_log_certificate` |
 | Uniform estimate on reduced inputs | [Core](FourierInference/Core.lean) · `trimmed_triple`, `core_budget`, `core_sampling` |
@@ -75,6 +79,8 @@ For an example without exhaustive enumeration, [Repetition.sixty_four](FourierIn
 | From row signs to a kernel word | [Thinning](FourierInference/Thinning.lean) · `joint_spin`, `joint_retained`, `joint_word` |
 | Real exponential rule estimates | [Implicit](FourierInference/Implicit.lean) · `Implicit.proposal`, `Implicit.geometric_envelope`, `Implicit.thin_linear`, `Implicit.urn_red`, `Implicit.urn_white` |
 | Dense family and all valid parity checks | [Dense](FourierInference/Dense.lean) · `Dense.width`, `Dense.Valid.lower` |
+
+The proof of Theorem 12 groups bits agreeing on every kernel word. It proves that the ratio for a marked column has small absolute coefficient mass or is a single monomial. The finite maximum uses delay `b`, one less than the first possible positive degree. `Repetition.envelope_attained` gives a length and activities achieving the integrated absolute coefficient bound at every column of that repetition code. Theorem 13 determines when the last term of the maximum suffices at every order.
 
 The series formalization uses one complex variable. The finite lotteries distinguish failure, a hit with a degree and a bounded multiplier, and probabilistic branching. The infinite estimator is expressed through convergent sums over the cutoff and Poisson length. `LogDraw.steps` evaluates products by iterating the same expectation with independent coordinates. The `safe` and `effort` fields respectively bound the work along a path and in expectation over the cutoff. The theorem concerns this mathematical procedure. A separate rational implementation samples individual branches on demand.
 
@@ -98,6 +104,12 @@ To test equality in the angular condition with the [boundary input](../examples/
 
 ```sh
 make lean-example INPUT=examples/boundary.json CERTIFY_FLAGS="--epsilon 1/8"
+```
+
+The [equal pair](../examples/equal-pair.json) tests a peak above both thresholds. At order three its actual error exceeds what the last candidate alone would predict.
+
+```sh
+make lean-example INPUT=examples/equal-pair.json CERTIFY_FLAGS="--q 1 --epsilon .851"
 ```
 
 ## Scope

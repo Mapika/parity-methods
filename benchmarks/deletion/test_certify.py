@@ -6,6 +6,7 @@ import random
 import subprocess
 import sys
 import unittest
+from decimal import Decimal, localcontext
 from fractions import Fraction as F
 from pathlib import Path
 from unittest.mock import patch
@@ -17,11 +18,12 @@ sys.path.insert(0, str(ROOT / "src/deletion"))
 import certify  # noqa: E402
 
 
-def log_enclosure(w):
+def log_enclosure(w, terms=25):
     # log w = 2 atanh x. Bound the remainder for either sign of x.
     x = (w - 1) / (w + 1)
-    estimate = 2 * sum(x ** (2 * j + 1) / (2 * j + 1) for j in range(25))
-    error = 2 * abs(x) ** 51 / (51 * (1 - x * x))
+    estimate = 2 * sum(x ** (2 * j + 1) / (2 * j + 1) for j in range(terms))
+    omitted = 2 * terms + 1
+    error = 2 * abs(x) ** omitted / (omitted * (1 - x * x))
     return estimate - error, estimate + error
 
 
@@ -95,6 +97,112 @@ class CertificateTests(unittest.TestCase):
                 self.assertLessEqual(exact + x**120 / (121 * (1 - x)), bound)
         with self.assertRaises(ValueError):
             certify.log_factor(certify.GRID // 2 + 1)
+
+    def test_code_envelope(self):
+        # Exhaust *all* candidate lengths. Compute each scalar log independently
+        # of the grid and the quotient grouping, at 90 decimal digits.
+        with localcontext() as ctx:
+            ctx.prec = 90
+            for peak in (
+                F(1, 2),
+                F(13, 17),
+                certify.UNIFORM_LIMIT,
+                certify.UNIFORM_LIMIT + F(1, 10**9),
+                certify.BOUNDARY_LIMIT,
+                certify.BOUNDARY_LIMIT + F(1, 10**9),
+                F(81, 100),
+                1 - F(1, 2**512),
+            ):
+                for q in (F(1), F(9, 10), F(1, 2)):
+                    for order in (0, 1, 3, 7, 16, 29):
+                        for delay in (0, 1, 3, 8):
+                            best = F(0)
+                            for length in range(delay + 1, max(order, delay) + 2):
+                                x = peak * q**length
+                                gap = 1 - x
+                                value = -F(
+                                    (
+                                        Decimal(gap.numerator)
+                                        / Decimal(gap.denominator)
+                                    ).ln()
+                                )
+                                value -= sum(
+                                    x**k / k for k in range(1, order // length + 1)
+                                )
+                                best = max(best, value / length)
+                            bound = certify.code_envelope(peak, q, order, delay)
+                            self.assertLessEqual(best, bound + F(1, 10**80))
+                            self.assertLessEqual(bound, best + F(1, 10**20))
+                            sharper = certify.sharp_tail(
+                                {delay: peak}, {delay: peak}, q, order
+                            )
+                            self.assertLessEqual(best, sharper + F(1, 10**80))
+                            self.assertLessEqual(sharper, bound)
+        with self.assertRaises(ValueError):
+            certify.scalar_tail_upper(F(1), 0)
+
+    def test_mixed_groups(self):
+        # The same delay can combine different caps. Compare against exact
+        # power-series coefficients and an independent 160-term log enclosure.
+        rows = [[0, 1], [2, 3], [4, 5, 6], [7, 8], [8, 9, 10]]
+        values = [
+            "-9/10",
+            "9/10",
+            "7/8",
+            "1/12",
+            "1/2",
+            "1/3",
+            "-1/4",
+            "17/20",
+            "9/10",
+            "1/40",
+            "-1/30",
+            "1/7",
+        ]
+        data = system(rows, values)
+        # For a large activity, the other angles on its row need to be tiny.
+        self.assertTrue(data.admissible(F(1)))
+        _, groups, peaks = data.passage_profile(F(1))
+        self.assertGreater(groups[1], peaks[1])
+        self.assertGreater(peaks[1], certify.BOUNDARY_LIMIT)
+        value = sum(
+            certify.enumerate_polynomial(rows, list(map(F, values)), len(values))
+        )
+        lower, upper = log_enclosure(value, terms=160)
+        coefs = certify.enumerate_derivative(rows, list(map(F, values)), 8)
+        center = F(0)
+        for k in range(9):
+            if k:
+                center += coefs[k - 1] / k
+            err = certify.sharp_tail(groups, peaks, F(1), k)
+            self.assertLessEqual(center - err, lower)
+            self.assertGreaterEqual(center + err, upper)
+            self.assertLessEqual(err, certify.passage_tail(groups, peaks, F(1), k))
+
+    def test_large_repetition(self):
+        # After truncation at degree three the next term has degree four.
+        # At radius .81 the extremizer has length two instead of length four.
+        data = system([[0, 1]], ["-9/10", "9/10"])
+        result = certify.certificate(data, "0.851", q="1")
+        self.assertEqual(result["order"], 3)
+        self.assertEqual(result["log_estimate"], "-81/100")
+        self.assertEqual(result["passage_bound_at_order"], "81/38")
+        self.assertEqual(
+            certify.certificate(data, "0.851", q="1", bound="passage")["order"], 10
+        )
+        lower, upper = log_enclosure(F(19, 100), terms=120)
+        bound = F(result["log_error_bound"])
+        self.assertLessEqual(-lower - F(81, 100), bound)
+        self.assertLessEqual(bound, -upper - F(81, 100) + F(1, 10**22))
+        self.assertGreater(-upper - F(81, 100), -lower / 2)
+        # The threshold at q=1 cannot be used throughout the disk.
+        peak = F(78, 100)
+        for q, expected in [(F(9, 10), 2), (F(1), 4)]:
+            candidates = {
+                k: certify.scalar_tail_upper(peak * q**k, 3 // k) / k for k in (2, 3, 4)
+            }
+            self.assertEqual(max(candidates, key=candidates.get), expected)
+            self.assertEqual(certify.code_envelope(peak, q, 3, 1), candidates[expected])
 
     def test_signed_random(self):
         rng = random.Random(1601226)

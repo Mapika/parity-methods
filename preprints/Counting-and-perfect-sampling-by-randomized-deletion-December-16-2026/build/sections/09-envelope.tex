@@ -1,0 +1,81 @@
+\section{Which binary codes give the largest remainder?}\label{envelope}
+
+Return to the original matrix and radial parameter of Section~\ref{tails}, before any contractions. We can now solve the extremal problem left by Theorem~\ref{sharp} for all $\delta<1$. The argument uses the structure of the kernel. For $0\le x<1$ put
+\[
+ R_h(x)=\sum_{k\ge h}\frac{x^k}{k},\quad h\ge1,\qquad
+ R_1(x)=-\log(1-x).
+\]
+
+\begin{theorem}[Exact column bound]\label{optimal}
+Fix $0\le\delta<1$, integers $a\ge1$, $K\ge0$, and $0\le q\le1$. Among all binary systems satisfying \eqref{trim} and marked columns $j$ with $\W{H_j}\le\delta$ and $\operatorname{ord}H_j\ge a$, the maximum integrated absolute tail is
+\begin{equation}\label{env}
+ \max_{A,z,j}\sum_{n>K}\frac{q^n}{n}\abs{\trm n f_j}
+ =\mathcal B(\delta,a,K,q):=
+ \max_{a\le d\le\ell}\frac{R_{\lfloor K/d\rfloor+1}(\delta q^d)}{d},
+ \qquad \ell=\max(a,K+1).
+\end{equation}
+The maximum is attained by a repetition code. In particular
+\[
+  \sum_{n>K}q^n\abs{\trm n L}\le
+  \sum_j\mathcal B(\delta_j,a_j,K,q)
+\]
+for the packings in \eqref{delta}. This is a separate worst case per column.
+\end{theorem}
+
+\begin{proof}
+Join bits required to agree by checks of width two. Let $C$ be the connected component of the marked bit. For any $k\in C$, setting bit $k$ to zero removes exactly the same words as setting bit $j$ to zero. Since
+\[
+ 1+H_k=W/W_{[m]\setminus\{k\}},
+\]
+we have $H_k=H_j$ as formal series. If any bit in $C$ has a singleton check, $H_j=0$. If some $k\in C$ meets a check of width at least three, the single-row calculation in Lemma~\ref{triple} applies at that check without any restriction on the other checks. Thus $\W{H_j}\le\sqrt2-1$. With the smaller of this and $\delta$, the first bound of Theorem~\ref{sharp} applies. It is at most the $d=\ell$ entry of \eqref{env}.
+
+In the remaining case only pair checks touch $C$. Its bits can be zero or one together, independently of the rest. Hence
+\[
+ H_j=t^d\prod_{k\in C} z_k,\qquad d=|C|.
+\]
+For a nonzero product we have $d\ge a$. Expanding $H_j/(1+H_j)$ gives exactly the displayed scalar tail with the product modulus in place of $\delta$. If $d>\ell$ its value is at most the entry at $\ell$. Conversely every candidate is attained by $d$ equal bits with product $-\delta$ and individual moduli $\delta^{1/d}$. This includes a single free bit. At $t=q$ all nonzero terms of the log have the same sign, so these examples also attain equality after summing the column bounds with the same order information.
+\end{proof}
+
+For fixed $\lfloor K/d\rfloor$ the first length maximizes the term. The number of distinct quotients is $O(\sqrt K+1)$ by separating lengths below and above $\sqrt K$. Also $\mathcal B(\delta,a,K,q)/\delta$ is increasing in $\delta>0$ since each candidate divided by $\delta$ is a series with nonnegative coefficients. For a group of columns with common $a$, sum of caps $C$ and peak cap $P>0$, one can use $(C/P)\mathcal B(P,a,K,q)$.
+
+\subsection{Two sharp thresholds}
+
+The last candidate $R_1(\delta q^\ell)/\ell$ gives a short formula. The range in which it always wins depends on whether the discount is fixed at one.
+
+\begin{theorem}\label{threshold}
+At $q=1$ the last candidate is a maximum for every $a,K$ if and only if $-\log(1-\delta)\le2\delta$. The positive threshold is approximately $0.79681213$.
+
+For all $0\le q\le1$ and all $a,K$, the corresponding necessary and sufficient condition is
+\[
+ \delta\le D=1-y+y^2\simeq0.76714875,
+ \qquad (1-y)(1-y+y^2)e^{2y}=1,\quad 1/2<y<2/3 .
+\]
+\end{theorem}
+
+\begin{proof}
+For a length $d$ let $h=\lfloor K/d\rfloor+1$ and $x=q^d$. Since $hd\ge\ell$, it suffices to show
+\begin{equation}\label{short}
+ h R_h(\delta x)\le R_1(\delta x^h).
+\end{equation}
+This is also necessary when testing all orders, by taking $K=hd-1$ and $a=d$. At $x=1$ we have
+\[
+ (h+1)R_{h+1}(\delta)-hR_h(\delta)=R_{h+1}(\delta)-\delta^h.
+\]
+The condition at $h=2$ in \eqref{short} says $R_2(\delta)\le\delta$. It makes all the differences nonpositive since $R_{h+1}(\delta)\le\delta^{h-1}R_2(\delta)$. This proves the first assertion.
+
+For the uniform assertion write $G_h(x)$ for the right side of \eqref{short} minus the left. With $u=\delta x$,
+\[
+ G_h'(x)=\frac{h\delta x^{h-1}}{(1-\delta x^h)(1-\delta x)}
+          (1-u+u^h-\delta^{h-1}).
+\]
+The function $(1-y)(1-y+y^2)e^{2y}$ has derivative $y^2(1-2y)e^{2y}$, exceeds one at $1/2$ and is below one at $2/3$. Thus the specified root exists and is unique, with $y<D<7/9$.
+
+For $h=2$ and $\delta=D$, the last factor is $(u-y)(u-(1-y))$. Starting at zero, $G_2$ rises, falls and rises again. At the second stationary point $x=y/D$ we have $1-Dx^2=(1-y)/D$, so the root equation gives $G_2(y/D)=0$. This proves \eqref{short} for $h=2$ at $D$. For fixed $u=\delta x$ the right side $R_1(u^2/\delta)$ decreases with $\delta$. Thus all smaller positive $\delta$ work too, and every larger $\delta$ fails at $x=y/\delta$. The case $\delta=0$ is immediate.
+
+Finally $1-u+u^h\ge\delta^{h-1}$ for $h\ge3$, $0\le u\le1$ and $\delta\le7/9$. For $h=3$ the minimum is $1-2/(3\sqrt3)>(7/9)^2$. Given the inequality for $h$, set $v=\delta^{h-1}$. Then
+\[
+ 1-u+u^{h+1}=(1-u)^2+u(1-u+u^h)\ge(1-u)^2+uv
+ \ge v(1-v/4)\ge v\delta.
+\]
+Hence $G_h$ is nondecreasing from zero. The case $h=1$ is equality.
+\end{proof}

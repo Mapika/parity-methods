@@ -51,6 +51,8 @@ The test target compares the CLI with exact signed enumeration, recomputes [comp
 | B | 49,161 | 8 | $4.93\times10^{-9}$ | 0.058841 | $4.41\times10^{-9}$ |
 | C | 6,647 | 12 | $3.15\times10^{-8}$ | 0.185556 | $2.91\times10^{-8}$ |
 
+The [certificate tests](test_certify.py) compare the optimized repetition-length search with all candidate lengths using 90-digit logarithms. They cover 576 combinations of peak, scale, order and delay, including both sides of each [threshold](../../lean/FourierInference/ThresholdValues.lean). The [equal-pair check](../../docs/counting.md#when-the-last-length-loses) has an independent Lean proof of its numerical interval.
+
 ## Wide checks and high-order interactions
 
 [boundary.py](boundary.py) constructs signed examples that attain equality on every row. On the dense input with 96 rows and 4,561 columns, every nonempty equivalent check on the same variables has width at least 96. Grouping by the number of negative spins and correcting the triangle weights gives an exact value. Its log rounds to $-1.733815$. For the simplex family we sum over all 512 sign assignments. The [record](reference/boundary.json) includes directed enclosures and the seeded estimates.
