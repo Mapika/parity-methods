@@ -1,0 +1,34 @@
+\clearpage
+\section{Equality and rational evaluation}
+The earlier geometric remainder \cite{FI} uses $m=|B|$ in place of $\budget$. Even zero packing weights give $\budget=\sum_j|z_j|$. A good choice can be exponentially smaller.
+
+\paragraph{Repetition code.}
+On $m\ge2$ bits impose $x_j=x_k$ for every pair. Then $W(t)=1+t^m\prod_j z_j$. After deleting $j$, the rows $(j,k)$ have pairwise disjoint residual supports $\{k\}$. Give each such row weight one. Its residual tangent is $|z_k|$, so
+\[
+ \budget=m\prod_j|z_j|=\abs{[t^m]\big(tL'(t)\big)} .
+\]
+At $K=0$, \eqref{delaybound} uses $d_j=m-1$ and gives $\prod_j |qz_j|/(1-|q|)$. For 64 bits with target activities $1/4$ at $q=1/2$, \eqref{tailineq} gives $2^{-58}$ and \eqref{delaybound} gives $2^{-127}$. At $q=0.250001$ the refined bound is below $4\times10^{-39}$, compared with the exact $\log(1+4^{-64})$. The degree-only bound needs orders 41 and 20 respectively to reach $10^{-12}$.
+
+\paragraph{Exact angle test.}
+For target real rational activities $y_j$ choose $0<q<1$ and take $z_j=y_j/q$. Check $|z_j|<1$. In each row omit a smallest $|z_j|$. For each remaining $x=|z_k|$ update $u\gets(u+x)/(1-ux)$ from $u=0$, checking $1-ux>0$ and $u+x\le1-ux$ at each step. The arctangent addition formula proves \eqref{trim}. This tests partial sums to avoid crossing a pole. All other residual tangents in the row can be computed by removing one factor from $\prod_k(1+\ii|z_k|)$ and dividing imaginary part by real part.
+
+At each column, scan the incident rows by increasing residual tangent. In separate scans accept rows while every residual column occurs at most once or at most twice. Give each accepted row weight one or one half respectively. Use the smaller product and the larger rounded-up mass, capping the latter at 64 to limit rational sizes. Round tangents and products upwards on a $10^{-24}$ grid, using a $10^{-48}$ grid before an upward integer square root for half weights. For signed real inputs $W(q)>0$ by continuity along $[0,q]$, so $\operatorname{Re}L(q)=\log W(q)$.
+
+\paragraph{Same coefficients, tighter intervals.}
+The table compares the degree bound and \eqref{tailineq} at fixed $q$ and $K$. Families A and B use the original order-eight coefficients \cite{FI}. Family C is described in Section~\ref{affine}. Entries in the last two columns are rounded up.
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Family & $m$ & $q$ & $K$ & $\budget$ upper & Degree bound & Packing bound\\
+\midrule
+A & 2,570 & .048 & 8 & 291 & $4.06\times 10^{-10}$ & $4.59\times 10^{-11}$\\
+A & 10,250 & .048 & 8 & 1,205 & $1.62\times 10^{-9}$ & $1.91\times 10^{-10}$\\
+A & 40,970 & .048 & 8 & 4,868 & $6.47\times 10^{-9}$ & $7.69\times 10^{-10}$\\
+A & 163,850 & .048 & 8 & 19,403 & $2.59\times 10^{-8}$ & $3.07\times 10^{-9}$\\
+B & 3,081 & .060 & 8 & 279 & $3.68\times 10^{-9}$ & $3.32\times 10^{-10}$\\
+B & 12,297 & .060 & 8 & 1,064 & $1.47\times 10^{-8}$ & $1.27\times 10^{-9}$\\
+B & 49,161 & .060 & 8 & 4,402 & $5.86\times 10^{-8}$ & $5.25\times 10^{-9}$\\
+C & 6,647 & .187 & 12 & 1,197 & $2.16\times 10^{-7}$ & $3.88\times 10^{-8}$\\
+\bottomrule
+\end{tabular}
+\end{center}

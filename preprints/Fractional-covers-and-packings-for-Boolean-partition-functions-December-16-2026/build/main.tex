@@ -1,0 +1,39 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{booktabs,microtype,xcolor}
+\definecolor{linkblue}{RGB}{28,70,105}
+\usepackage[colorlinks=true,linkcolor=linkblue,citecolor=linkblue,urlcolor=linkblue]{hyperref}
+\hypersetup{pdftitle={Fractional covers and packings for Boolean partition functions},pdfauthor={Parity Methods}}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\input{macros}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\setminusj}{\mathbin{\setminus}\{j\}}
+\newcommand{\budget}{\mathcal C}
+\newcommand{\repo}[2]{\href{https://github.com/Mapika/parity-methods/blob/main/#1}{#2}}
+\AtBeginDocument{\setlength{\abovedisplayskip}{8pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{5pt}}
+\title{Fractional covers and packings\\for Boolean partition functions}
+\author{Parity Methods}
+\date{December 16, 2026\quad\textperiodcentered\quad Working draft}
+\begin{document}
+\maketitle
+\begin{abstract}
+A fractional cover of the interactions strengthens the cosine lower bound for a Boolean partition function. A fractional packing gives a product bound on Walsh moments and a lower bound on their first possible degree. For binary parity checks, applying this bound after each column deletion replaces the variable count in the Taylor remainder by a sum of local quantities. We exhibit equality in the coefficient bound and test the resulting log certificates on eight instances. We also construct width-five codes for which an earlier sparsity criterion remains weak under every binary change of checks on the same variables. We give Lean proofs of the analytic bounds and a finite separation.
+\end{abstract}
+\input{sections/01-results}
+\input{sections/02-cover}
+\input{sections/03-packing}
+\input{sections/04-logarithm}
+\input{sections/05-delays}
+\input{sections/06-computations}
+\input{sections/07-representations}
+\input{sections/08-affine}
+\input{references}
+\end{document}

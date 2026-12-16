@@ -1,0 +1,59 @@
+\section{Sharp remainders for the logarithm}\label{tails}
+
+Set $w_j=t z_j$. Take the branch $L(t)=\log W(tz)$ with $L(0)=0$. This branch exists on a disk of radius greater than one by nonvanishing and compactness. In this section $-=[m]\without$ in the term indexed by $j$. Logarithmic differentiation gives
+\begin{equation}\label{logder}
+ tL'(t)=\sum_j f_j(t),\qquad f_j=\frac{H_j}{1+H_j}=H_j-H_j f_j,
+ \qquad H_j=t z_j M_{-,A_j}.
+\end{equation}
+Indeed, marking $j$ in the numerator of the derivative leaves the other factors unchanged, and \eqref{den} divides out $W_-$. For each $j$ choose two packings $p$ and $w$ on $A_j$ after deleting $j$. Define
+\begin{equation}\label{delta}
+ \delta_j=s_j\prod_{i\in A_j}(\tan\theta_i(-))^{p_i},\quad
+ d_j=\left\lceil\sum_{i\in A_j}w_i\right\rceil,\quad
+ a_j=1+d_j,\quad b_j=\frac{\delta_j}{1-\delta_j}.
+\end{equation}
+By Proposition~\ref{packing}, $\W{H_j}\le\delta_j<1$ and $\operatorname{ord}H_j\ge a_j$. Thus $\W{f_j}\le b_j$ and
+\begin{equation}\label{dermass}
+ \sum_{n\ge1} n\abs{\trm n L}\le\sum_j b_j .
+\end{equation}
+
+\begin{theorem}[Two tail bounds]\label{sharp}
+For an integer $K\ge0$ and $|t|=q\le1$, put $\ell_j=\max(K+1,a_j)$. Then
+\begin{equation}\label{tail}
+ \sum_{n>K}q^n\abs{\trm n L}\ \le\ \sum_j
+ \begin{cases}
+ -\log(1-\delta_j q^{\ell_j})/\ell_j &\text{if }\delta_j\le1/2,\\[2pt]
+ \displaystyle\frac{\delta_j q^{\ell_j}}{\ell_j(1-\delta_j q^{a_j})}&\text{otherwise.}
+ \end{cases}
+\end{equation}
+The second expression holds for all $\delta_j<1$. The first is sharp even for a single column contribution with only the stated mass and order information.
+\end{theorem}
+
+\begin{proof}
+Fix $j$ and omit its subscript. Its contribution is bounded by $\sum_{n\ge\ell} q^n\abs{\trm n f}/n$. Write $h_n=|\trm n H|$. In the absolute majorant of $H-H^2+H^3-\cdots$, a term is a sequence of positive jumps, with weight the product of their $h_n$. First consider the shortest prefix reaching degree at least $\ell$. The total weight of all such prefixes is at most $\delta$. Indeed, if $\delta>0$, draw jumps with probabilities $h_n/\delta$ and stop on the missing mass. The first crossings are disjoint events, and each original weight has an extra factor $\delta^k\le\delta$ for a prefix of length $k\ge1$. Zero mass is trivial. On crossing, the discount is at most $q^\ell$ and the reciprocal degree at most $1/\ell$. Each additional jump costs at most $\delta q^a$ in total discounted mass. Geometric summation gives the second expression.
+
+For the first expression, let $P$ be the polynomial of $f$ through degree $\ell-1$ and put $G=H(1-P)-P$. Equations \eqref{logder} give
+\[
+ G=(1+H)(f-P),\qquad f-P=G(1-f).
+\]
+In particular $G$ starts in degree at least $\ell$. Since $P$ and $G$ have disjoint degrees, their masses $C=\W P$ and $D=\W G$ satisfy $C+D=\W{H(1-P)}\le\delta(1+C)$. Hence $D\le\delta$ and
+\[
+ D(1+C)\le\delta+(2\delta-1)C-(1-\delta)C^2\le\delta
+ \qquad(\delta\le1/2).
+\]
+For $0\le x\le1$ let $T(x)=\sum_{n\ge\ell}x^n|\trm n f|$. Taking discounted masses in $f-P=G(1-f)$ yields
+\[
+ T(x)\le x^\ell D(1+C+T(x))\le\delta x^\ell(1+T(x)).
+\]
+Integrate $T(x)/x$ from zero to $q$ to obtain the first expression. Equality holds for $H=-\delta t^\ell$.
+\end{proof}
+
+\paragraph{Equality on a code.}
+Take $\ell$ bits with all pairwise equality checks, so the only words are the all-zero and all-one words. Choose $\prod_j z_j=-\delta$, $s_j=|z_j|$ and $0<\delta\le1/2$. For any $j$ all $\ell-1$ incident rows become disjoint singletons on deletion. Both packings can use all of them. Then $H_j=-\delta t^\ell$, $W(tz)=1-\delta t^\ell$, and for every $K<\ell$ the first expression summed over the columns is exactly the error at $t=q$. This example includes $\ell=1$.
+
+\paragraph{Computable bounds.}
+To estimate $W(y)$ one may use $z=y/q$ at $0<q\le1$. For many columns, group by $d$ and store $C_d=\sum_{j:d_j=d}\delta_j$ and $P_d=\max_{j:d_j=d}\delta_j$, or rigorous upper bounds. At $P_d\le1/2$ use
+\[
+ \frac{C_d q^\ell}{\ell}F(P_d q^\ell),\qquad
+ F(x)=\frac{-\log(1-x)}x=\sum_{k\ge0}\frac{x^k}{k+1}.
+\]
+The series shows monotonicity and gives $F(0)=1$. The rational implementation evaluates $2\atanh(x/(2-x))/x$ with a geometric remainder and outward rounding. It can always use the smaller of this estimate and the grouped first-passage estimate. No search for strict slack is required.

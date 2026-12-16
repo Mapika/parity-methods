@@ -11,7 +11,28 @@ python -m pip install -r requirements.txt
 make test
 ```
 
-The checks use stored data and locally generated instances. They need no network access after installation. All run outputs go under `build/` unless you explicitly run `make sync-figures`.
+The checks use stored data and locally generated instances. They need no network access after installation. The numerical checks write under `build/`. Lean keeps dependencies and compiled modules in `lean/.lake/`.
+
+## Counting, sampling and Lean
+
+These small examples use only the standard library. The [deterministic guide](counting.md) and [randomized guide](randomized.md) give the input conventions and guarantee for each command.
+
+```sh
+python3 src/deletion/certify.py examples/boundary.json --epsilon 1/8
+python3 src/deletion/count.py examples/complex.json --plan
+python3 src/deletion/randomized.py spins examples/tetrahedron.json --count 3
+python3 src/deletion/exponential.py spins examples/interactions.json --count 3
+```
+
+The [Lean project](../lean/README.md) uses elan and a separate pinned mathlib installation. Initial setup needs network access and several GB of space.
+
+```sh
+make lean-cache
+make lean-example
+make lean-replay
+```
+
+`make lean-test` builds the library and audits its axiom dependencies. `make lean-example` also generates and checks a statement of the exact count and log enclosure for a small input. `make lean-replay` performs the audit and rechecks the compiled declarations in Lean’s kernel. The [main counting theorem](../lean/FourierInference/Counting.lean) treats the mathematical estimator. The implementations, cost analysis and complete sampling procedures have separate tests or written proofs.
 
 ## Exact checks
 
@@ -20,14 +41,20 @@ The checks use stored data and locally generated instances. They need no network
 | Target or file | Comparison |
 |---|---|
 | `make deletion-test` | 90 irregular signed binary systems and seven small asymmetric instances against enumeration, 96 additional integer or cyclic checks and 60 tests of geometric weights. |
+| `make certificate-test` | Small signed inputs and boundary cases, seven reversible row changes, the order-12 classification of family C and eight comparisons at fixed order. |
+| `make sampling-test` | Rational branching, interpolation, spin and word probabilities, exponential rules, urn identities, exact references and seeded diagnostics. |
 | [finite_checks.py](../src/finite_checks.py) | A compact-group example on $S_3\times S_3$, 1,458 pinned Walsh norms and all 7,776 five-step schedules in the two-bit fair-coin example. |
 | [constant_checks.py](../src/constant_checks.py) | Rational enclosures for the Pauli branching estimates, expansion probability and sparse and dense mixing bounds. |
 
 ## Full-size and numerical replays
 
-`make theory-replay` runs both of the following targets. Run them separately to measure elapsed time without competition from another target.
+`make theory-replay` runs the following four targets. Run them separately to measure elapsed time without competition from another target.
 
 **`make deletion-replay`** rebuilds the seven inputs using their seeds. The [replay script](../benchmarks/deletion/replay.py) checks their hashes and incidence structure, calls the [active-row recursion](../src/deletion/active.cpp) and compares all eight integer coefficients and the exact rational truncation intervals with the [archive](../benchmarks/deletion/reference). The timing table goes to standard output. The original measurements include a separate comparison with the [inverse recursion](../src/deletion/inverse.cpp). Use `make deletion-measure` to regenerate those measurements in `build/deletion/output/`. The [benchmark guide](../benchmarks/deletion/README.md) describes the input format, timing conventions and limits of each certificate.
+
+**`make certificate-replay`** runs the GMP recursion on family C and the smallest two rewritten systems. The [affine calculation](../benchmarks/deletion/affine.py) independently classifies the words of weight at most twelve.
+
+**`make sampling-replay`** repeats [wide binary checks](../benchmarks/deletion/reference/boundary.json) and [dense exponential interactions](../benchmarks/deletion/reference/fields.json). The fixed seed checks implementation behaviour. Probability guarantees require independent bits.
 
 **`make companion-test`** executes six programs in `build/companions/` and [compares](../src/compare_companions.py) eleven reference tables. It skips runtime columns. The tolerances are $10^{-8}$ relative and $10^{-10}$ absolute. These are numerical regression checks. Mathematical exactness of the samplers assumes ideal arithmetic and exact random draws.
 
@@ -48,7 +75,7 @@ make papers gallery
 make figures
 ```
 
-- `make papers` compiles the six manuscripts and [overview](../overview.tex) twice. Rebuilt PDFs go to `build/papers/`. Each paper also builds independently with two pdfLaTeX passes from its own `build/` directory.
+- `make papers` compiles all eight manuscripts and [overview](../overview.tex) twice. Rebuilt PDFs go to `build/papers/`. Each paper also builds independently with two pdfLaTeX passes from its own `build/` directory.
 - `make gallery` extracts the five figure inputs and their captions from the checked-in papers. Output goes to `build/figures/gallery.pdf`.
 - `make figures` regenerates the [sharpness data](../data/reference/sharp.csv) and produces a vector PDF, editable SVG and 400 dpi PNG for each figure. The [threshold script](../src/threshold.py) computes explicit zeros. The [remaining plots](../src/figs.py) use the reference tables and seeded constructions.
 - `make sync-figures` explicitly replaces the five PDF inputs in the source directories. To typeset the new artwork, run `make papers gallery` afterward.

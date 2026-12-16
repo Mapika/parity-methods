@@ -29,6 +29,7 @@ def verify():
         print(n,'cubic exact OK')
 
 def experiment():
+    out.mkdir(exist_ok=True)
     rec=[]
     for n in (1024,4096,16384):
         h=3

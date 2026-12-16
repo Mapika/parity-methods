@@ -1,0 +1,42 @@
+\clearpage
+\section{A smaller remainder for the logarithm}
+Let the $A_j$ be the column supports of a binary check matrix. In the expansion of $P_B$, a monomial has nonzero mean precisely when its columns sum to zero over $\F_2$. Hence
+\[
+ W(t)=W_A(tz)=\E\prod_{j\in B}(1+tz_j\chi_{A_j})
+ =\sum_{x\in\ker A} t^{|x|}\prod_{j:x_j=1}z_j .
+\]
+Assume \eqref{trim} and $|z_j|<1$ throughout. Lemma~\ref{single} gives nonvanishing for $|t|\le1$. Let $L$ be the analytic logarithm with $L(0)=0$ on the open unit disk.
+
+\begin{theorem}\label{tail}
+For each $j$ choose weights $b_{ji}\ge0$ on $A_j$ satisfying $\sum_{i\in A_j\cap A_k}b_{ji}\le1$ for every $k\ne j$. Set
+\[
+ \delta_j=|z_j|\prod_{i\in A_j}\tan\theta_i(B\setminusj)^{b_{ji}},
+ \qquad \budget=\sum_{j\in B}\delta_j .
+\]
+Then $|n[t^n]L|\le\budget$ for every $n\ge1$. For $|q|<1$ and $K\ge0$,
+\begin{equation}\label{tailineq}
+ \abs{L(q)-\sum_{n=1}^{K}[t^n]L\,q^n}
+ \le \frac{\budget |q|^{K+1}}{(K+1)(1-|q|)} .
+\end{equation}
+\end{theorem}
+
+We give the coefficient estimate used in the proof. For $0<d<1$ it also follows from Wiener's coefficient inequality \cite[Lemma~2.1]{W} applied to $F=d+(1-d^2)f/d$. Indeed, $|f|\le d|1-f|$ gives $|F|\le1$ by completing the square. Since $F(0)=d$, the classical estimate $|[t^n]F|\le1-d^2$ gives the claim. The following direct proof includes both endpoints.
+\begin{lemma}\label{wiener}
+Let $f$ be analytic on a neighbourhood of the closed unit disk, $f(0)=0$, and $|f|\le d|1-f|$ on the circle, where $0\le d\le1$. Then $|[t^n]f|\le d$ for $n\ge1$.
+\end{lemma}
+\begin{proof}
+Write $a=[t^n]f$, $p=at^n$ and $g=(1+p)f$. The circle inequality gives $|g|^2\le d^2|1-(g-p)|^2$. Expanding and discarding the nonnegative term $(1-d^2)|g-p|^2$ yields
+\[
+ 2\operatorname{Re}\big(\overline p\,g+d^2(g-p)\big)\le |a|^2+d^2.
+\]
+The circle mean of $g-p$ is zero. That of $\overline p\,g$ is $|a|^2$, since $[t^n]g=a$. Thus $|a|^2\le d^2$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{tail}]
+Write $W_j^-$ and $N_{A_j}^-$ for the deleted averages at $tz$. Differentiation and \eqref{erase} give
+\[
+ tL'(t)=\sum_j f_j(t),\qquad f_j=\frac{tz_jN_{A_j}^-}{W},\qquad
+ 1-f_j=\frac{W_j^-}{W}.
+\]
+Each $f_j$ vanishes at zero and is analytic near the closed disk. On $|t|=1$, Proposition~\ref{linearpacking} gives $|f_j|\le\delta_j|1-f_j|$. Apply Lemma~\ref{wiener} and add. Summing $\budget |q|^n/n$ over $n>K$ gives \eqref{tailineq}.
+\end{proof}

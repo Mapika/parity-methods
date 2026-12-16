@@ -1,0 +1,72 @@
+\section{Sampling a derivative coefficient}\label{tree}
+
+We next turn the proof of the absolute bounds into a random procedure. Two issues require some care. A factor with $s_j$ close to one could make $b_j$ enormous. Also, a product in \eqref{del} must cost one shared degree budget.
+
+\subsection{Reducing the checks}\label{reduce}
+At the target activities, set a bit of zero activity to zero. A check of width one also forces a zero. A check on two bits forces equality, so replace them by one bit, multiply their activities and radii, and take the symmetric difference of their supports. Drop empty rows. Extract every column of empty support as a scalar $1+z_j$. Repeat until each remaining column is incident to a row and every row has width at least three. Write $F_0$ for the product of extracted factors and call the remaining system the core.
+
+These operations preserve the value in \eqref{partition} after accounting for $F_0$. They need not preserve the original radial polynomial. Each new bit represents a disjoint group of old bits. For any one row, each incident new bit has an old representative in that row with at least its radius. Omitting the representative of the deleted bit proves \eqref{trim} for the reduced system. We now use $m$ for the number of core columns and $L$ for the radial log of the core.
+
+\begin{lemma}[Uniform column bound]\label{triple}
+On the core, one can take $\delta_j\le\sqrt2-1$ and $b_j\le1/\sqrt2$ for every $j$, using just one site in the packing for each $\delta_j$.
+\end{lemma}
+\begin{proof}
+Choose an incident row $i$ and two other columns $k,l$ there. Write $x=\theta_i([m]\without)$ and $\alpha_h=\arctan s_h$. Deleting $k$ gives $x+\alpha_j-\alpha_k\le\pi/4$, and likewise for $l$. Since $\alpha_k+\alpha_l\le x$, addition yields $x+2\alpha_j\le\pi/2$. Also $x\le\pi/4$. The singleton packing therefore gives
+\[
+ \delta_j=s_j\tan x\le\min\{s_j,(1-s_j^2)/2\}\le\sqrt2-1 .
+\]
+The two bounds cross at $\sqrt2-1$. Substitution gives the claim for $b_j$.
+\end{proof}
+
+\subsection{The branching rule}
+A call with cap $c\ge0$, series $g$ and budget $K$ either fails or returns a degree $D\le K$ and a complex multiplier $V$ of modulus at most one. Set $V=0$, $D=0$ on failure. Its specification is
+\begin{equation}\label{signal}
+ c\,\E[V\,\mathbf{1}_{D=n}]=\trm n g\qquad(0\le n\le K).
+\end{equation}
+A charge adds one to the degree and multiplies the running value by the displayed multiplier. Fail immediately if a charge would exceed the budget. Zero caps can always fail. At a fork run the first child, then the second with the degree budget left by the first. Use fresh random bits and stop on the first failure.
+
+For an admissible response $M_{B,S}$ the empty query returns $(0,1)$ at cap one. An untouched queried site fails. Otherwise select $i\in S$, an incident $j\in B$, and take the cap $c$ to be either $v=\tan\theta_i(B)$ or 1. Put $u=\tan\theta_i(-)$, $s=s_j$, $\phi=z_j/s$ with $-=B\without$. Here and below a triple lists a column set, a query and a cap.
+\begin{center}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Move & Probability & Charge & Calls in order\\
+\midrule
+Skip & $u/c$ & none & $(-,S,u)$\\
+Switch & $s/c$ & $\phi$ & $(-,S\sym A_j,1)$\\
+Fork & $su$ & $-\phi$ & $(-,A_j,u)$, then $(B,S,c)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+A cap $u$ on a child keeps site $i$ as its witness. The sum of the probabilities is at most one by \eqref{add}. Missing probability means failure.
+
+For the outer call on $f_j$, let $h$ be the cap on $M_{-,A_j}$ giving $\delta_j=s_j h$ in Lemma~\ref{triple}. With cap $b_j$ take a positive branch of probability $1-\delta_j$ or a negative branch of probability $\delta_j$. Both charge one degree and run $(-,A_j,h)$. The positive branch uses $\phi$ and ends there. The negative branch uses $-\phi$ and follows with a fresh call on $f_j$. Equivalently, with cap one, use probability $\delta_j$ for each branch and fail on the remainder.
+
+\begin{proposition}\label{draw}
+The response and column procedures meet \eqref{signal}. With at most $m$ columns, either uses at most $m(K+1)$ branch decisions. On success at degree $d$ it uses at most $m(d+1)$.
+\end{proposition}
+\begin{proof}
+Use induction on $(K,m)$ in lexicographic order. A skip reduces $m$ and each other move charges before recursion. Conditional on the first child returning degree $i$, the second child has enough budget for every degree up to $K-1-i$. Thus a fork contributes the convolution shifted by one, with the displayed phase. Multiplying by $c$ cancels the normalizations of the skip and switch. For a fork, $c(su)(-\phi)/(uc)=-z_j$ when $u>0$. If $u=0$ the term vanishes. These are precisely the three terms of \eqref{del}. For the outer rule use $b_j(1-\delta_j)=\delta_j=s_j h$ and \eqref{logder}.
+
+For work, a skip uses at most $1+(m-1)(K+1)$ decisions. After a fork whose first child succeeds at degree $i$, the bound is
+\[
+ 1+(m-1)(i+1)+m(K-i)\le m(K+1).
+\]
+An early failure or a switch only needs the first part of this allowance. The same induction with the degrees actually returned proves the success bound.
+\end{proof}
+
+\paragraph{Packing several sites.}
+In the proof of Proposition~\ref{packing}, use the product cap $c$, the two smaller caps $a,b$ and the witness $u$ for the fork. The probabilities become $a/c,s_j b/c,s_j u$, respectively. The packing inequality gives the required sum, and the same cancellation proves \eqref{signal}. If a packing is strengthened before a move, one may keep the original larger $c$. For the algorithm it suffices to use an integral packing $T$. While $T\ne\varnothing$ select $i\in T$. The other packed sites see no change at this pivot, so the probabilities are $u/v,s/v,su$. Keep $T$ on a skip, remove $i$ on a switch, and use only $i$ for the first child of a fork. An empty packing uses cap one. Every success for a response has degree at least $|T|$ since only a switch can finish a packed site.
+
+\subsection{One branch by hand}\label{worked}
+
+The \repo{examples/boundary.json}{single check} with activities $(1/2,1/3,-1/4)$ attains equality in \eqref{trim}. Its nonzero words select exactly two columns. Thus $W(tz)=1-t^2/24$. For the first column
+\[
+ H_1=\frac{t^2/24}{1-t^2/12},\qquad f_1=\frac{t^2/24}{1-t^2/24}.
+\]
+We can recover the leading coefficient directly from the random choices. The residual tangent is $v=7/11$, so $\delta_1=7/22$ and $b_1=7/15$. Given the positive outer branch, pivot on column two. Now $s=1/3$ and $u=1/4$, so the probabilities of skip, switch and fork are $11/28,11/21,1/12$. A switch ends the call with a positive sign. After a skip the last column switches with certainty and gives a negative sign. Either fork, inner or outer, would need degree greater than two. At any budget $K\ge2$ we therefore obtain
+\[
+ b_1\,\E[V\mathbf{1}_{D=2}]
+ = b_1(1-\delta_1)\left(\frac{11}{21}-\frac{11}{28}\right)
+ = \frac16-\frac18=\frac1{24}.
+\]
+The two terms are the weights of the two words containing column one. Summing over the three possible marked columns counts each pair twice. The next step removes this multiplicity by a random choice of budget.

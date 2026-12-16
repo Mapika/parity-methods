@@ -1,0 +1,25 @@
+\section{Relative approximation by a Poisson product}\label{poisson}
+
+We prove Theorem~\ref{main}. Use independent copies of a rational estimator $X$ of the core log, with $|X|\le A$ for a known rational $A$ of polynomial magnitude. For example take $A=m$ for real inputs or $A=2m$ for complex inputs in Theorem~\ref{cutoff}. The exact prefix permits the smaller bound $|\Re C_2|+|\Im C_2|+2S_0$ with rational envelopes, replacing $2S_0$ by $S_0$ in the real case. If $A=0$, return $F_0$.
+
+For an integer $\lambda\ge1$ independent of the draws, sample $P$ of Poisson law with mean $\lambda$ and form the Poisson estimator \cite{FPR}
+\begin{equation}\label{product}
+ Y=F_0\prod_{i=1}^{P}\left(1+\frac{X_i}{\lambda}\right).
+\end{equation}
+Set $\mu=\E X$ and $\nu=\E|X|^2$. Using $\E a^P=\exp(\lambda(a-1))$ twice gives
+\[
+ \E Y=F_0 e^\mu=W,\qquad
+ \E|Y|^2=|F_0|^2\exp(2\Re\mu+\nu/\lambda)
+        =|W|^2 e^{\nu/\lambda}.
+\]
+Thus $\lambda=\lceil 2A^2\rceil$ gives relative variance at most $e^{1/2}-1<1$. Also $\lambda>A$, so all factors are strictly positive in the real case.
+
+A Poisson variable of integer mean is the sum of $\lambda$ independent Poisson variables of mean one. For each, propose $k\ge0$ with probability $2^{-k-1}$, accepting with probability $2^{k-1}/k!$. These probabilities are at most one, the accepted mass at $k$ is $1/(4k!)$, and a trial has expected constant bit cost. The exact product has polynomial expected bit cost. Indeed, the factors have polynomially bounded moments of their bit lengths by Theorem~\ref{cutoff}. Conditional on $P=p$, their total length has every fixed moment bounded by a polynomial in $p$ and the input length. The same holds after averaging since $P$ has polynomial moments in $\lambda$. Integer arithmetic on unnormalized real and imaginary numerators with a common denominator suffices. Generating the factors costs $\lambda$ times their expected individual cost.
+
+\paragraph{Amplification.}
+Choose $\lambda=\lceil A^2(1+8/\eps^2)\rceil$. Since $e^x-1\le x/(1-x)$ for $0\le x<1$, the relative variance is at most $\eps^2/8$. Markov's inequality for $|Y-W|^2$ gives success within $\eps|W|/\sqrt2$ with probability at least $3/4$. For an odd number of independent products, take the two coordinate medians. A strict majority of successful products puts the result in the required disk. Hoeffding's inequality gives failure probability at most $\eta$ for at least $8\log(1/\eta)$ products. For a real result replace 8 in the rate by 4 and use tolerance $\eps|W|$ for each product. The median need not be unbiased.
+
+This algorithm has a polynomial expected time bound. To obtain bounded time, cap each independent product calculation at eight times a polynomial upper bound for its expected cost from the preceding proof. Return zero on such a timeout. The chance of failure of one attempt is at most $3/8$, so an odd number of at least $32\log(1/\eta)$ attempts suffices. The uncapped sampler retains the exact identity \eqref{product}.
+
+\paragraph{Estimating just the logarithm.}
+For real activities the exact-prefix version gives a sample in $[C_2-S_0,C_2+S_0]$. For $T$ independent samples the mean has absolute sampling error at most $S_0\sqrt{2\log(2/\eta)/T}$ except with probability $\eta$. Add the possible hard-cutoff bias from Section~\ref{improvements} and a directed enclosure for $\log F_0$. This gives a statistical interval. The deterministic interval in Theorem~\ref{sharp} requires actual Taylor coefficients.

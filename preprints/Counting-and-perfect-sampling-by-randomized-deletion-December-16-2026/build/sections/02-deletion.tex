@@ -1,0 +1,57 @@
+\section{Deletion in absolute coefficient norm}\label{deletion}
+
+For $B\subseteq[m]$ put
+\[
+ N_{B,S}=\E_\sigma\chi_S(\sigma)\prod_{j\in B}(1+w_j\chi_{A_j}(\sigma)),
+ \qquad W_B=N_{B,\varnothing},\qquad M_{B,S}=N_{B,S}/W_B .
+\]
+Here the expectation is uniform. The $w_j$ are series with zero constant terms in finitely many indeterminates. For a series $g$, let $\W g$ be the sum of its absolute coefficients and $\W g^{(K)}$ denote this sum through total degree $K$. We use $\W{w_j}\le s_j$. Taking $w_j=z_j t$ gives the radial case. Taking distinct indeterminates $w_j=s_j t_j$ bounds the full multivariate expansion before any cancellations between monomials of equal degree.
+
+For $j\in B$ write $-=B\without$ and $\Delta=S\sym A_j$. Expanding one factor gives two identities in the ring of formal series.
+\begin{align}
+ W_B&=W_-(1+w_j M_{-,A_j}), \label{den}\\
+ M_{B,S}&=M_{-,S}+w_j M_{-,\Delta}-w_j M_{-,A_j}M_{B,S}.\label{del}
+\end{align}
+Call $S$ admissible for $B$ when $\theta_i(B)\le\pi/4$ at every $i\in S$. In \eqref{del}, if $S$ is admissible and $i\in S\cap A_j$, then $S,\Delta,A_j$ are all admissible for $-$. This is where trimming enters.
+
+\begin{lemma}[One queried site]\label{single}
+For admissible $S$, write $v_i=\tan\theta_i(B)$. Then $\W{M_{B,S}}\le v_i$ for each $i\in S$, and $\W{M_{B,S}}\le1$ including the empty query.
+\end{lemma}
+\begin{proof}
+Use induction on $|B|$ at fixed cutoff $K$. The empty query gives 1. A queried site with no remaining factor gives zero by averaging its sign. Otherwise delete an incident $j$ and put $s=s_j$, $u=\tan\theta_i(-)$, $v=v_i$. The tangent addition formula gives
+\begin{equation}\label{add}
+ u+s=v(1-su),\qquad 0\le u,\quad 0\le v\le1,\quad su\le1/4 .
+\end{equation}
+Indeed $u+s\le1$ and $4su\le(u+s)^2$. Submultiplicativity at cutoff $K$ and \eqref{del} give
+\[
+ (1-su)\W{M_{B,S}}^{(K)}\le u+s .
+\]
+This proves the claim uniformly in $K$.
+\end{proof}
+
+A packing on $S$ has $p_i\ge0$ and $\sum_{i\in S\cap A_k}p_i\le1$ for every $k\in B$. A set of queried sites no two of which meet a common remaining column gives an integral packing.
+
+\begin{proposition}[Packing]\label{packing}
+Under the hypotheses of Lemma~\ref{single}, for any packing on $S$,
+\begin{equation}\label{pack}
+ \W{M_{B,S}}\le \prod_{i\in S}v_i^{p_i},\qquad
+ \operatorname{ord} M_{B,S}\ \ge\ \left\lceil\sum_{i\in S}p_i\right\rceil .
+\end{equation}
+We use $0^0=1$ and $\operatorname{ord}0=\infty$.
+\end{proposition}
+\begin{proof}
+The argument for a pointwise packing bound in \cite{Pack} applies to \eqref{del}. For clarity, again work by induction at fixed cutoff. Unless the query is empty or a site is untouched, increase one weight until an incident column $j$ is tight. This only decreases the product. Write $I=S\cap A_j$, $u_i=\tan\theta_i(-)$ and $u=\min_{i\in I}u_i$. Keep all weights on the skip query and only those on $S\setminus I$ on the switched query. Their caps are
+\[
+ a=b\prod_{i\in I}u_i^{p_i},\qquad b=\prod_{i\in S\setminus I}v_i^{p_i}.
+\]
+The shifted geometric mean inequality and \eqref{add} imply
+\[
+ a+s_j b\ \le\ b\prod_{i\in I}(u_i+s_j)^{p_i}
+       \ \le\ (1-s_j u)\prod_{i\in S}v_i^{p_i}.
+\]
+For the first inequality apply weighted AM--GM to $u_i/(u_i+s_j)$ and $s_j/(u_i+s_j)$, then add. The case $s_j=0$ is immediate. Bound the third query in \eqref{del} by $u$ using Lemma~\ref{single} and rearrange.
+
+Every contributing set of columns in $N_{B,S}$ has symmetric difference $S$. It must cover each queried site at least once, so its cardinality is at least the packing mass. Each factor costs at least one degree. Dividing by a series of constant term 1 preserves this lower bound.
+\end{proof}
+
+In particular each factor in \eqref{den} has an absolutely convergent inverse, since $s_j<1$ and the deleted query is admissible. Successive deletions justify nonvanishing throughout the closed polydisk and absolute evaluation of the ratios there.

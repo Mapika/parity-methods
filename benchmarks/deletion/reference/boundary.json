@@ -1,0 +1,77 @@
+[
+  {
+    "family": "simplex",
+    "rows": 9,
+    "width": 256,
+    "columns": 511,
+    "system_sha256": "2c06076f5c5e12299d5daacc400a0ad07361f0ec450e691802c90db881f7d20b",
+    "log_exact_lower": "0.1554889888346602",
+    "log_exact_upper": "0.1554889888346603",
+    "trials": 10000,
+    "seed": 16122026,
+    "log_radius_upper": "0.0217244736870614",
+    "log_lower": "0.1320574584372893",
+    "log_upper": "0.1755064058114122",
+    "outcomes": {
+      "-1": 76,
+      "0": 7479,
+      "1": 2445
+    },
+    "work": {
+      "decisions": 930390,
+      "charges": 28412,
+      "steps": 0,
+      "skipped": 888555
+    }
+  },
+  {
+    "family": "dense",
+    "rows": 48,
+    "width": 48,
+    "columns": 1129,
+    "system_sha256": "2fcb3fff42c070f0dfd85a1fa57d242b16c24feee797d66a37bcff3d8899e329",
+    "log_exact_lower": "-0.8670139189346144",
+    "log_exact_upper": "-0.8670139189346143",
+    "trials": 25000,
+    "seed": 16122026,
+    "log_radius_upper": "0.0754097178468914",
+    "log_lower": "-0.9119491195473816",
+    "log_upper": "-0.7611296838535987",
+    "outcomes": {
+      "-1": 5872,
+      "0": 19126,
+      "1": 2
+    },
+    "work": {
+      "decisions": 1010075,
+      "charges": 72232,
+      "steps": 0,
+      "skipped": 906995
+    }
+  },
+  {
+    "family": "dense",
+    "rows": 96,
+    "width": 96,
+    "columns": 4561,
+    "system_sha256": "23c6c5b344df0bc6b9605d40103bbeb0d3845c1edbb08c1b6412b138f5e72e11",
+    "log_exact_lower": "-1.7338146156928875",
+    "log_exact_upper": "-1.7338146156928874",
+    "trials": 100000,
+    "seed": 16122026,
+    "log_radius_upper": "0.0751377678167887",
+    "log_lower": "-1.8114775005447166",
+    "log_upper": "-1.6612019649111391",
+    "outcomes": {
+      "-1": 24461,
+      "0": 75534,
+      "1": 5
+    },
+    "work": {
+      "decisions": 7999856,
+      "charges": 289592,
+      "steps": 0,
+      "skipped": 7585398
+    }
+  }
+]

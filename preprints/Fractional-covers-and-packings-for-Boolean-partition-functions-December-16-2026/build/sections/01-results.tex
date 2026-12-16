@@ -1,0 +1,23 @@
+\section{How many sites should contribute?}
+Let $\sigma_i$ be independent uniform signs on a finite set $V$, write
+$\chi_A=\prod_{i\in A}\sigma_i$, and set
+\[
+ f=a_0+\sum_{j\in B}w_j\chi_{A_j},\qquad
+ x_i=|t|\sum_{j:\,i\in A_j}|w_j|,\qquad
+ Z=\E e^{tf}.
+\]
+The coefficients and $t$ may be complex. The finite family of nonempty supports $A_j$ may have repetitions. Our starting point is the degree-independent disk $x_i\le\pi/4$ at every site \cite{FI}. Its usual quantitative bound pays one cosine for each site. A single interaction on a thousand sites shows the cost of this choice. With $f=\chi_V$ and $t=\ii\pi/4$, the exact modulus is $2^{-1/2}$ and the all-sites bound is $2^{-500}$.
+
+\begin{theorem}\label{exp}
+Suppose every $x_i\le\pi/4$. For nonnegative weights $p_i$ with $\sum_{i\in A_j}p_i\ge1$ for every $j$,
+\begin{equation}\label{cover}
+ |Z|\ \ge\ e^{\operatorname{Re}(ta_0)}\prod_{i\in V}\cos(x_i)^{p_i}>0 .
+\end{equation}
+For a query $S\subseteq V$ and nonnegative weights $b_i$ with $\sum_{i\in A_j\cap S}b_i\le1$ for every $j$,
+\begin{equation}\label{packing}
+ \abs{\frac{\E[\chi_S e^{tf}]}{Z}}\ \le\ \prod_{i\in S}\tan(x_i)^{b_i}.
+\end{equation}
+We use $0^0=1$ throughout.
+\end{theorem}
+
+If every interaction has at least $d$ sites, set $p_i=1/d$. This takes the $d$th root of the cosine product. Disjoint supports of size $d$ with purely imaginary $tw_j$ attain equality. Taking $S$ to be their union and $b_i=1/d$ also gives equality in \eqref{packing}, by independence.

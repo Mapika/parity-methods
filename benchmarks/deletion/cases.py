@@ -6,7 +6,6 @@ from fractions import Fraction as F
 import csv,hashlib,random,subprocess,sys,time,json,math
 from pathlib import Path
 out=Path('output')
-out.mkdir(exist_ok=True)
 def run(rows,a,K,exe='active'):
     data=encode(rows,a,K).encode()
     t=time.perf_counter()
@@ -93,6 +92,7 @@ def decimal(x,up=False,s=16):
     return ('-' if v<0 else '')+str(abs(v)//10**s)+'.'+str(abs(v)%10**s).zfill(s)
 
 def measure():
+    out.mkdir(exist_ok=True)
     records=[];expected={}
     for n in (1024,4096,16384,65536):
         h=5;rows,a,perm=make(n,h,781+n);m=len(a)

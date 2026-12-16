@@ -1,0 +1,39 @@
+\clearpage
+\section{Where does each remainder start?}
+In the counting recursion a collection of disjoint rows rules out terms of low degree \cite{FI}. Fractional packings extend this test. They also tell us how far to delay the geometric sum for each column.
+
+\paragraph{The active row.}
+Write $a_T=\triangle_{j\in T} A_j$, $z_T=\prod_{j\in T}z_j$, and evaluate all moments at $tz$. Put $M_S(B)=N_S(B)/W_B$ where defined. For $i\in S$, let $E$ be the incident columns of $B$ and $D=B\setminus E$. Then
+\[
+ M_S(B)=
+ \frac{\sum_{T\subseteq E,\ |T|\ \mathrm{odd}}
+             t^{|T|} z_T M_{S\triangle a_T}(D)}
+      {\sum_{T\subseteq E,\ |T|\ \mathrm{even}}
+             t^{|T|} z_T M_{a_T}(D)} .
+\]
+Indeed, expand the factors in $E$. Coordinate $i$ is untouched in $D$, so any term retaining $i$ in the label vanishes. Divide both sums by $W_D$. Both normalisers are nonzero near zero.
+
+\paragraph{The first possible degree.}
+Full expansion gives $N_S(B)=\sum_{T\subseteq B:\,a_T=S}t^{|T|}z_T$. Let $w$ be a fractional packing on $S$. Each $i\in S$ is touched by an odd number of columns in such a $T$. Therefore
+\[
+ \sum_{i\in S}w_i
+ \ \le\ \sum_{k\in T}\sum_{i\in A_k\cap S}w_i\ \le\ |T|.
+\]
+It follows that $N_S(B)$ is divisible by $t^{\lceil\sum_{i\in S}w_i\rceil}$. The quotient $M_S(B)$ vanishes to at least the same order since $W_B(0)=1$.
+
+\begin{theorem}\label{delay}
+Under the hypotheses of Theorem~\ref{tail}, independently choose a second feasible packing $w_{ji}$ for each $j$. Set
+\[
+ d_j=\left\lceil\sum_{i\in A_j}w_{ji}\right\rceil,\quad
+ D_j=\max\{K,d_j\}.
+\]
+The right side of \eqref{tailineq} may be replaced by
+\begin{equation}\label{delaybound}
+ \sum_{j\in B}\frac{\delta_j |q|^{D_j+1}}{(D_j+1)(1-|q|)} .
+\end{equation}
+\end{theorem}
+\begin{proof}
+For column $j$ apply the degree test to the query $A_j$ on $B\setminusj$. The numerator of $f_j$ has an extra factor $t$, and $W(0)=1$. Thus $[t^n]f_j=0$ for $n\le d_j$. Sum the majorant $\delta_j|q|^n/n$ only for $n>D_j$.
+\end{proof}
+
+Suppose the three rows incident to $j$ have residual supports $\{a,b\},\{b,c\},\{a,c\}$. An integral packing takes only one. Half weights on all three give $d_j=2$ and, for equal residual tangents $u$, the factor $u^{3/2}$ in place of $u$.

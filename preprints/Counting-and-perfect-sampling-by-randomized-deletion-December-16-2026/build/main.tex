@@ -1,0 +1,50 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{booktabs,microtype,xcolor}
+\definecolor{linkblue}{RGB}{28,70,105}
+\usepackage[colorlinks=true,linkcolor=linkblue,citecolor=linkblue,urlcolor=linkblue]{hyperref}
+\hypersetup{pdftitle={Counting and perfect sampling by randomized deletion},pdfauthor={Parity Methods}}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\input{macros}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\W}[1]{\left\lVert #1\right\rVert_{\!1}}
+\newcommand{\prob}{\mathbb P}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\trm}[1]{\mathop{[t^{#1}]}}
+\newcommand{\without}{\mathbin{\setminus}\{j\}}
+\newcommand{\sym}{\mathbin{\triangle}}
+\newcommand{\repo}[2]{\href{https://github.com/Mapika/parity-methods/blob/main/#1}{#2}}
+\newcommand{\lean}[1]{\repo{lean/FourierInference/#1.lean}{\texttt{#1}}}
+\AtBeginDocument{\setlength{\abovedisplayskip}{8pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{5pt}}
+\title{Counting and perfect sampling\\by randomized deletion}
+\author{Parity Methods}
+\date{December 16, 2026\quad\textperiodcentered\quad Working draft}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study a binary kernel with complex activities of modulus below one. At each check, require the sum of the arctangents of the moduli to be at most $\pi/4$ after removing any incident column. We give a randomized polynomial-time relative approximation throughout this region, allowing equality and unbounded row and column weights. For real activities we obtain perfect samples from the associated spin law, and for nonnegative activities from the weighted kernel. The key is a bounded unbiased estimate of a logarithm. Each successful deletion tree yields one Taylor monomial. An independent cutoff of infinite mean integrates the series, yet the expected number of branch decisions is quadratic. We obtain a sharp deterministic log bound. For real exponential interactions of incident load at most $\pi/4$, a second perfect sampler uses at most four expected parity substitutions per incidence, counting isolated spins once. Lean checks the series estimates and the mean and second moment of the ideal counting procedure.
+\end{abstract}
+\input{sections/01-results}
+\input{sections/02-deletion}
+\input{sections/03-tail}
+\input{sections/04-tree}
+\input{sections/05-cost}
+\input{sections/06-counting}
+\input{sections/06-interpolation}
+\input{sections/07-sampling}
+\input{sections/08-exponential}
+\input{sections/08-implicit}
+\input{sections/09-checks}
+\clearpage
+\input{references}
+\end{document}

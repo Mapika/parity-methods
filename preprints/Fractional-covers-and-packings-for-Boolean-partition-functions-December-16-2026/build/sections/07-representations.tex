@@ -1,0 +1,28 @@
+\clearpage
+\section{How much can a change of checks help?}
+For binary parity checks, the comparison radius from Barvinok and Regts \cite[Theorem~1.6]{BR} is $0.46/(r\sqrt c)$, where $r$ and $c$ are the maximum row and column weights. The trimmed disk gives $\tan(\pi/(4(r-1)))$ for $r\ge2$, with equality allowed for $r\ge3$ \cite{FI}. An important distinction is that $r,c$ describe a presentation of a code.
+
+\paragraph{Rewriting families A and B.}
+Mark the columns of weight greater than 64 and group rows by their set of marked columns. In each group retain input order and replace rows $b_1,\ldots,b_s$ by
+\[
+ b_1,\ b_2+b_1,\ b_3+b_2,\ \ldots,\ b_s+b_{s-1}
+ \quad\text{over }\F_2 .
+\]
+Prefix sums recover the rows, so this preserves the entire multivariate enumerator. All marked columns cancel from the differences. On the four A instances, $(r,c)$ changes from $(5,c)$ with $328\le c\le19{,}889$ to $(6,16)$ for the first three and $(6,20)$ for the last. All three B instances go from width six and $373\le c\le5{,}591$ to $(8,4)$. Each activity lies outside the comparison disk before the change and inside afterwards. For the largest A instance the degree-based geometric remainder at the transformed comparison radius requires order 44 to meet the old order-eight tolerance. Here the comparison uses $q=\max_j|y_j|\,r\sqrt c/0.46$ after the row change. Direct integer comparisons bracket this $q$ between successive multiples of $10^{-3}$. Both endpoints give the same order. No runtime comparison follows from this calculation.
+
+\paragraph{A family resisting all such changes.}
+Let $G$ be a simple graph with $v$ vertices, average degree $d>0$, and girth at least an integer $g\ge5$. Give each vertex three bits and each edge a private bit. For every edge impose one check using its private bit and any two bits at each endpoint. All checks have width five. The private identity submatrix gives rank $n=dv/2$.
+
+\begin{proposition}\label{obstruction}
+Every binary check matrix with the same kernel on these same labelled bits satisfies, with $h=3v$,
+\[
+ c\ \ge\ D:=\frac{4gn}{4n+(g-1)h}=\frac{2gd}{2d+3(g-1)},
+ \qquad r\sqrt c\ \ge\ \min\{g\sqrt D,\ 5\sqrt{2d/3}\}.
+\]
+If $r<g$, then $r\ge5$ and $c\ge 2d/3$.
+\end{proposition}
+\begin{proof}
+With vertex bits zero, the new checks must distinguish the $2^n$ private assignments since their kernel there is trivial. Thus at least $n$ rows involve private bits. In each such row write $t>0$ for the number of private bits and $u$ for the number of vertex bits. Substituting the original equations shows that the vertex support is the binary sum of the $t$ corresponding edge supports. If $t<g$ these edges form a forest. Two leaves force $u\ge4$. Hence $4g\le4t+(g-1)u$ in both cases. Summing gives $4gn\le(4n+(g-1)h)c$. If $r<g$ all these rows have $u\ge4$, giving $r\ge5$ and $hc\ge4n$.
+\end{proof}
+
+Both $g$ and $d$ can grow. For fixed $g$, sample edges independently with probability $v^{-1+1/(2g)}$. The expected number of edges is of order $v^{1+1/(2g)}$. Counting ordered lists of fewer than $g$ vertices bounds the expected number of short cycles by $O_g(\sqrt v)$. Some outcome retains at least the difference of these expectations after deleting one edge per short cycle. For successive $g$ choose $v$ large enough to have $d\ge g^3$. Then $D\ge g/2$, so the best comparison radius on the same bits is $O(g^{-3/2})$, while the original rows keep $\tan(\pi/16)$. The argument allows redundant checks and excludes auxiliary variables.

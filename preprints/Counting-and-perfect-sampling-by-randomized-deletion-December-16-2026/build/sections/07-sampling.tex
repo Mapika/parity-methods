@@ -1,0 +1,39 @@
+\section{Perfect sampling}\label{sampling}
+
+We prove Theorem~\ref{sample}. All conditional products in \eqref{partition} are positive. Pinning a spin deletes its row, multiplying the incident activities by the chosen sign. The hypothesis on the remaining rows is unchanged. For the next spin, let $W_+,W_-$ denote the two normalized counts over the remaining spins. The required probability of a positive sign is
+\[
+ \frac{W_+}{W_++W_-}=\frac{e^\Delta}{1+e^\Delta},\qquad
+ \Delta=\log W_+-\log W_-.
+\]
+We give a fair-bit procedure. Its dependence on the range of a log-odds estimate is quadratic even if one of the counts is exponentially small.
+
+\subsection{An exact signal for the log odds}
+Apply the reduction and Theorem~\ref{cutoff} independently to both problems. The difference of their core estimates has the desired mean up to the logarithm of the ratio of their free factors. Write this positive rational ratio as $2^h u$ with $1\le u<2$. Both $|h|$ and the bit length of $u$ are polynomially bounded since the factors have polynomial total bit length.
+
+For $1\le v\le2$, draw $d\ge1$ with probability $2^{-d}$ and return one with conditional probability $[2(1-1/v)]^d/d$, else zero. This is a coin with mean $\sum_{d\ge1}(1-1/v)^d/d=\log v$. It has polynomial expected bit cost. Add $h$ times such a coin for $v=2$ and one coin for $v=u$. We now have a rational variable $Z$ with $\E Z=\Delta$, $|Z|\le M$ for an integer $M$ of polynomial magnitude. One can instead select just one summand proportionally to its bound and return a normalized signed signal, adding zero probability mass to reach $M$. If $M=0$, take a fair sign.
+
+\subsection{An exponential race and a walk}
+For $M\ge1$, propose a direction $\sigma\in\{-1,1\}$ uniformly. Obtain an $x_\sigma$-coin by drawing a fresh $Z$ and tossing a coin of probability $(1-\sigma Z/M)/2$, so $x_\sigma=(1-\sigma\Delta/M)/2\in[0,1]$. Accept the proposal with probability $\exp(-x_\sigma)$. To implement this, at index $k=1,2,\ldots$ continue with probability $1/k$ times an independent $x_\sigma$-coin. Stop at the first failed continuation and accept if the number of continuations is even. The chance of at least $k$ continuations is $x_\sigma^k/k!$, so the alternating series gives exactly the desired probability \cite{CKS}. The expected number of tests is bounded by $e$. Repeat proposals until accepted. This two-way exponential race \cite{DHK} has expected at most $e$ proposals and its accepted direction has odds
+\[
+ \frac{\prob(+1)}{\prob(-1)}
+ =\exp(-x_++x_-)=e^{\Delta/M}.
+\]
+
+We use a gambler's ruin construction, a technique also used in Bernoulli factories \cite{Huber}. Start a walk at zero with fresh accepted steps until it reaches $+M$ or $-M$. Return the corresponding sign. To verify the probability and cost, let $p$ be the up probability and $\rho=(1-p)/p$. Shift the interval to $[0,2M]$. With either boundary absorbing, the function
+\[
+ h(i)=\frac{1-\rho^i}{1-\rho^{2M}}
+\]
+solves the hitting-probability recurrence with boundary values 0 and 1 when $p\ne1/2$. For the fair walk use $i/(2M)$. At $i=M$ this gives $1/(1+\rho^M)$, as required. Absorption has finite mean since each block of $2M$ steps has a positive chance of going entirely in one direction. For $p\ne1/2$ the expected time from $M$ is
+\[
+ \frac{M(2h(M)-1)}{2p-1}
+ =M\frac{\tanh(Ma)}{\tanh a}\le M^2,\qquad
+ a=\tfrac12|\log(p/(1-p))|.
+\]
+The first formula follows by summing the expected drift up to absorption. The inequality follows from concavity of $\tanh$ on the positive half-line. For $p=1/2$ the recurrence has solution $i(2M-i)$, giving $M^2$. The conditional expected cost of each step is polynomial. Iterating over the rows samples the original spin law exactly, including spins in empty rows.
+
+\subsection{From spins to words}
+Suppose $z_j\ge0$. Given a spin sample, independently retain column $j$ with probability $2z_j/(1+z_j)$ if $\chi_{A_j}=1$, and with probability zero otherwise. Call the retained set $R$. This is a binary random-cluster coupling \cite{GrJ,HJK}. An unretained column contributes $1-z_j$ to the joint weight for either sign of its character. A retained column contributes $2z_j$ with the constraint $\chi_{A_j}=1$. The constraints have uniform probability $2^{-\rank A_R}$ over spins. Consequently
+\[
+ \prob(R)=\frac{|\ker A_R|}{W(z)}\prod_{j\in R}z_j\prod_{j\notin R}(1-z_j).
+\]
+Choose a uniform element of $\ker A_R$ by binary elimination and set all other bits to zero. For any kernel word with support $T$, summing over $R\supseteq T$ cancels the kernel size and gives $\prod_{j\in T}z_j/W(z)$. This last step works on the original labels, irrespective of how pinned counting problems were simplified.

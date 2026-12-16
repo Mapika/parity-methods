@@ -1,0 +1,50 @@
+[
+  {
+    "spins": 16,
+    "arity": 15,
+    "load": "392699/500000",
+    "log_reference": "0.0219224309161687",
+    "gap_lower": "0.020762112012",
+    "expected_rules_upper": 784,
+    "seed": 16122026,
+    "samples": 8,
+    "rules": 4400,
+    "terms": 6915,
+    "log_trials": 2048,
+    "log_lower": "-0.0406818338931584",
+    "log_upper": "0.0832242255598251",
+    "log_rules": 6725
+  },
+  {
+    "spins": 64,
+    "arity": 63,
+    "load": "392699/500000",
+    "log_reference": "0.0049732147414815",
+    "gap_lower": "0.005046982450",
+    "expected_rules_upper": 12736,
+    "seed": 16122026,
+    "samples": 8,
+    "rules": 88916,
+    "terms": 139411,
+    "log_trials": 2048,
+    "log_lower": "-0.0551070620411032",
+    "log_upper": "0.0628987088665001",
+    "log_rules": 9566
+  },
+  {
+    "spins": 256,
+    "arity": 255,
+    "load": "392699/500000",
+    "log_reference": "0.0012142510960507",
+    "gap_lower": "0.001241479111",
+    "expected_rules_upper": 206336,
+    "seed": 16122026,
+    "samples": 8,
+    "rules": 1608848,
+    "terms": 2527093,
+    "log_trials": 2048,
+    "log_lower": "-0.0583087338602275",
+    "log_upper": "0.0583087338602275",
+    "log_rules": 10684
+  }
+]

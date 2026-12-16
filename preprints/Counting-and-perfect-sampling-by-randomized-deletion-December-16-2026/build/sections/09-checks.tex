@@ -1,0 +1,72 @@
+\section{Examples, independent checks and limitations}\label{examples}
+
+\paragraph{Beyond a conditional Walsh test.}
+On any simple cubic graph with a specified perfect matching, use its vertices as rows and its edges as columns. Give matching edges magnitude $3/7$ and other edges magnitude $2/5$, with arbitrary signs. Since $\arctan(3/7)+\arctan(2/5)=\pi/4$, every row attains equality in \eqref{trim}. For a vertex let $x_i$ be the neighbouring spins with the edge signs absorbed and $a=(3/7,2/5,2/5)$. Its conditional mean is $(P_+-P_-)/(P_++P_-)$ with $P_\pm=\prod_{i=1}^3(1\pm a_i x_i)$. Expanding on the eight points gives
+\[
+ \frac{88827 x_1+81200(x_2+x_3)-24000 x_1x_2x_3}{263263}.
+\]
+Its absolute Walsh sum is $275227/263263>1$ at every vertex, outside the strict contraction test of \cite{Fast}. This compares two sufficient conditions. It gives no lower bound for heat-bath dynamics. The file \repo{examples/tetrahedron.json}{\texttt{tetrahedron.json}} uses the complete graph on four vertices.
+
+\paragraph{Wide checks that cannot be narrowed.}
+For a multiple $n$ of six, use all edges of the complete graph on $n$ vertices and one column on all vertices. The row width is $r=n$. A nonempty parity check valid for every word must contain an edge. Indeed the all-one word belongs to the kernel, so a valid check has even size. For an edge in the check, each of the $n-2$ triangles containing it is a kernel word and forces one further edge in the check. These edges are distinct, giving at least $n-1$ entries, hence at least $n$ by parity. This argument allows arbitrary redundant checks on the same variables.
+
+As a second family, use all nonzero binary vectors of length $n$ as columns. Here every nonempty valid check has size $r=2^{n-1}$, since it is a nonzero row combination and a nonzero linear functional is one on exactly half the vectors. We call the families dense and simplex, respectively.
+
+For both families partition the vertices into triples and distinguish all three edges of each triple. Each row then meets two distinguished columns of magnitude $a=3/8$, the full column of weight $b$ and $r-3$ light columns of weight $t$, where
+\[
+ t=\frac1{32(r-4)},\qquad
+ b=\tan\big(\pi/4-2\arctan a-(r-4)\arctan t\big).
+\]
+These are rational by addition of tangents. We have $t<b<a$ since $\tan(\pi/4-2\arctan a)=7/103$ and $(r-3)t\le3/64<\arctan(7/103)$. Omitting one light column gives equality in \eqref{trim} on every row. Use activity $-a$ on the dense triangles and $+a$ on the simplex triangles.
+
+\paragraph{Exact comparison.}
+For the simplex example we sum directly over $2^9$ spins. For the dense family first put $t$ on every edge and correct each triangle. Write $u=(1-a)/(1+t)$ and $v=(1+a)/(1-t)$. The polynomial
+\[
+ \sum_k c_k X^k=\big[u^3(1+X^3)+3uv^2(X+X^2)\big]^{n/3}
+\]
+groups these corrections by the number $k$ of negative spins. Write $D_k=k(n-k)$. Then
+\[
+ 2^n W=\sum_{k=0}^n c_k (1+t)^{\binom n2-D_k}(1-t)^{D_k}(1+(-1)^k b).
+\]
+This gives a short exact calculation even when direct enumeration is infeasible.
+
+\begin{center}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Family & $n$ & $r$ & $m$ & Draws & $\log W$ & Sample mean\\
+\midrule
+Simplex & 9 & 256 & 511 & 10\,000 & $0.155489$ & $0.153782$\\
+Dense & 48 & 48 & 1\,129 & 25\,000 & $-0.867014$ & $-0.836539$\\
+Dense & 96 & 96 & 4\,561 & 100\,000 & $-1.733815$ & $-1.736340$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The \repo{benchmarks/deletion/reference/boundary.json}{replay record} uses seed 16122026. At failure parameter $0.01$ the planned log radii are below $0.02173$, $0.07541$ and $0.07514$, respectively. These seeded diagnostics carry no random-bit guarantee. The examples test saturation and width, and their symmetry helps verification. They do not measure performance on generic inputs.
+
+\paragraph{Implicit rules on large interactions.}
+For even $n$ take one interaction on the complement of each singleton with alternating signs and common magnitude $J=0.785398/(n-1)$. The binary incidence matrix $I+\mathbf1\mathbf1^\top$ squares to the identity. Its parities are independent under the uniform measure, so $Z=\cosh(J)^n$. On $n=256$ spins each row has 255 terms, each of order 255. The \repo{benchmarks/deletion/reference/fields.json}{rational proposal bounds} certify at most 206\,336 substitutions in expectation per sample. Eight seeded samples used 1\,608\,848 substitutions in total. The implementation uses the incident lists directly.
+
+\paragraph{Reusing old coefficients.}
+On the 163\,850-variable input of \cite{FI}, eight stored coefficients with $q=0.048$ gave error at most $2.59\cdot10^{-8}$. The bound of \cite{Pack} gives $3.07\cdot10^{-9}$ and Theorem~\ref{sharp} gives $2.92\cdot10^{-9}$ at that scale. Choosing $q=0.047213$ gives $2.64\cdot10^{-9}$. The \repo{benchmarks/deletion/reference/bounds.csv}{rational comparisons} keep the target activities, coefficients and order fixed.
+
+\paragraph{A complex input at high precision.}
+Take $\gamma=2^{-512}$, rows $\{1,2,3\},\{3,4\}$ and
+\[
+ z=\left(3/7-\gamma+\ii\gamma,\ 2/5,\ -2/5,\ 3/4,\ -1+\gamma\right).
+\]
+Here $|z_1|<3/7$ so \eqref{trim} holds. Rounding $|z_1|$ upwards to the nearest multiple of $2^{-256}$ crosses $3/7$, failing the direct test. Indeed the distance from $3/7$ to the next smaller grid point is at least $2^{-256}/7$. Contracting the pair and extracting the free column first gives
+\[
+ W(z)=\gamma\left(22/25+z_1/10\right).
+\]
+The \repo{benchmarks/deletion/test_randomized.py}{interpolation test} checks the inner radii, all four node values and their weighted sum with rational arithmetic. The small prefactor never enters the interpolation error.
+
+\paragraph{Independent finite checks.}
+For a small matrix one can integrate all outcomes of each finite decision tree through a chosen order, keeping the probabilities of the signs separate. We compare this result with the formal logarithmic derivative obtained by enumerating the kernel and dividing power series. These checks cover Section~\ref{worked}, both prefix settings, pinned subproblems and complex phases before rounding. For the conversion to words we sum over all spins, retained subsets and free bits on three examples. The \repo{benchmarks/deletion/test_fields.py}{exponential tests} expand the modified linear and cubic rules, including coincident supports, and check the urn probabilities directly.
+
+\paragraph{Proof and software scope.}
+The \repo{lean/README.md}{Lean project} checks the univariate absolute estimates, the two log bounds, equality examples, finite decision trees, random integration, the expected decision bound and Lemma~\ref{perturb} at a fixed centre. In \lean{Counting}, the theorem \texttt{randomized\_counting} starts with the original matrix. It composes check reduction, finite decision trees, a countable cutoff mixture and iterated expectations of independent factors. It proves normalization, the exact mean and the second-moment bound for the ideal estimator. Separate modules check the pinned probabilities, their joint spin law, the walk recurrences, the thinning identities and the dense width obstruction. The module \lean{Implicit} checks the proposal bounds, linear thinning polynomial and urn recurrences for the exponential model. The bit-complexity arguments, rational interpolation algorithm, full sampling procedures and implementations are outside this formalization. The \repo{docs/randomized.md}{implementation guide} describes the exact-rational software, its use of sufficient upper radii for complex input, and the difference between seeded checks and sampling with independent bits.
+
+\paragraph{Limits and questions.}
+The decision bound in Theorem~\ref{cutoff} is for one log draw. A count may need many such draws, and the walk can use quadratically many accepted steps in the range of its signal. It would be useful to bound these costs by quantities that can be read from a sparse input. Another question is whether one can obtain deterministic relative approximation at the angular boundary without a fixed bound on the row width.
+
+These are AI-assisted working results. No priority claim or independent peer review is implied.

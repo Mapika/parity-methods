@@ -1,0 +1,21 @@
+\section{Exponential interactions}\label{expmodel}
+
+\begin{corollary}\label{expthm}
+Let $J_j\in\Q(\ii)$ and $A_j\ne\varnothing$. Suppose
+\begin{equation}\label{explimit}
+ \max_i\sum_{j:i\in A_j}|J_j|\le\pi/4.
+\end{equation}
+The conclusions of Theorem~\ref{main} hold for $Z=\E_\sigma\exp(\sum_j J_j\chi_{A_j})$. For real $J_j$ one can perfectly sample the spin law in expected polynomial bit cost.
+\end{corollary}
+\begin{proof}
+Drop zero terms. Split each interaction into two equal parts and use
+\[
+ e^{J_j\chi_{A_j}}=\cosh(J_j/2)^2
+ \big(1+\tanh(J_j/2)\chi_{A_j}\big)^2 .
+\]
+Each copy has a valid radius $s_j=\tan(|J_j|/2)\le\tan(\pi/8)=\sqrt2-1$. Indeed the Taylor coefficients of $\tan$ at zero are nonnegative by the differential equation $y'=1+y^2$, and the series converges for modulus less than $\pi/2$. Apply $\tanh w=-\ii\tan(\ii w)$. The full angular load at each site is at most $\pi/4$ by \eqref{explimit}. Every outer call can use $\delta_j\le s_j<1/2$ even with an empty packing, so use the uniform column rule without any check reduction. The bound also holds when rows are pinned and columns become empty.
+
+The elementary functions used in these probabilities and phases are computable to absolute error $2^{-b}$ in polynomial time. For example, on $|w|\le\pi/8$ the exponential series has a geometrically bounded tail, and both $\cosh w$ and $\cos w$ lie within $1/10$ of 1. The latter follows by bounding $\sum_{k\ge1}0.4^{2k}/(2k)!$ geometrically. The nonzero radii are at least $|J_j|/2$, so the uniform comparison and rounding proof in Section~\ref{bitcost} applies. To the log estimate add an independent unbiased rounding of $2\sum_j\log\cosh(J_j/2)$, using the log series about 1. Rounding each term to neighbours on a fixed mesh by the same bracketing construction gives a rational output of modulus $O(m)$, real for real input. Exponentiating the mean restores $Z$. Section~\ref{poisson} now gives the counting conclusions. For real couplings the scalar factors cancel between the pinned alternatives. The bounded real estimates therefore suffice in Section~\ref{sampling}.
+\end{proof}
+
+The load \eqref{explimit} is the sharp uniform zero-free threshold of \cite{FI} for this normalization, in the setting of \cite{Barvinok}. Here the algorithms allow equality in that bound. The split into two copies removes any dependence on the distance of an individual modulus from one. A constant interaction can be carried as an external exponential factor and omitted in sampling. Including an arbitrary binary-encoded constant in an ordinary rational output could itself require exponentially many bits.

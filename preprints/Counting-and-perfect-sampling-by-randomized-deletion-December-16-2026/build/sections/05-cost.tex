@@ -1,0 +1,55 @@
+\section{An unbiased logarithm at the boundary}\label{bitcost}
+
+\begin{theorem}[Random integration]\label{cutoff}
+There is a random variable $X$ with $\E X=L(1)$ and $|X|\le B_0:=\sum_j b_j\le m/\sqrt2$. It uses at most $(m+2)^2$ branch decisions in expectation after choosing the column. With rational real input, $X$ can be rational and the expected bit cost is polynomial. For Gaussian rational input a rational complex version has bound $2m$ and expected polynomial bit cost.
+\end{theorem}
+
+\begin{proof}
+If $B_0=0$ return zero. Otherwise choose a column $j$ with probability $b_j/B_0$. Independently choose an integer $K\ge1$ with
+\begin{equation}\label{survival}
+ \prob(K=k)=\frac1{k(k+1)},\qquad \prob(K\ge d)=1/d\quad(d\ge1).
+\end{equation}
+Call the column procedure with cap $b_j$ and budget $K$ and return $X=B_0 V$. By \eqref{signal}, conditioning on $K$ and summing over the columns gives the polynomial of $tL'(t)$ through degree $K$ evaluated at one. Averaging over $K$ divides its degree-$d$ coefficient by $d$. Equation \eqref{dermass} justifies interchange and $L(0)=0$ gives the result. Including the factor $t^D$ in the payoff gives $L(t)$ on the whole closed disk.
+
+\paragraph{Counting decisions.}
+Random truncation is a general tool for debiasing \cite{McL}. Here the reciprocal degree in the antiderivative gives exactly the desired survival law. The mean of $K$ is infinite. We need a second work bound. For fixed budget, write $E_r=2^{r+1}-2$ for a bound at depth parameter $r$, the number of columns available to a response. Take $r=m+1$ for the outer call. A decision makes at most one call at parameter $r-1$ and has probability at most $1/2$ of also calling itself with a smaller budget, by \eqref{add} and Lemma~\ref{triple}. Induction on the budget and then on $r$ works because
+\[
+ 1+E_{r-1}+\tfrac12 E_r=E_r,\qquad E_0=0 .
+\]
+This bound applies even when a failed path makes no contribution. Combining with Proposition~\ref{draw}, split the expectation at $H=2^{r+1}$ to obtain
+\[
+ \sum_{k\ge1}\frac{\min\{r(k+1),E_r\}}{k(k+1)}
+ \le r\sum_{k=1}^H\frac1k+\frac{E_r}{H+1}
+ \le r(r+2)+1=(r+1)^2 .
+\]
+The harmonic bound follows by grouping the terms between successive powers of two.
+
+\paragraph{Size of the computation.}
+Let $N$ denote the length of the explicit input. Choose the integer $h\ge0$ with probability $2^{-h-1}$ by fair bits. Conditional on $h$, select $2^h\le K<2^{h+1}$ by binary search using the telescoping probabilities in \eqref{survival}. This takes expected $\operatorname{poly}(h+1)$ bit operations. A rational coin can be sampled by drawing a uniform integer below its denominator by rejection from a power of two.
+
+For rational real data use singleton packings. Computing the signs, products and tangent sums on any subset costs $\operatorname{poly}(N)$ bits and operations. In particular the tangent is the ratio of imaginary and real parts of $\prod(1+\ii s_j)$ at every queried site. Products and sums of the polynomially many rational probabilities used in preprocessing have polynomial bit length. Store active sets explicitly on a stack. Each decision, including integer counters and stack operations, takes expected $\operatorname{poly}(N,h+1)$ bit cost conditional on its history. No stack of size $K$ is allocated in advance. The total expected cost is polynomial since
+\begin{equation}\label{bits}
+ \sum_{h\ge0}2^{-h-1}\min\{r2^{h+1},2^{r+1}\}
+              \operatorname{poly}(N,h+1)=\operatorname{poly}(N).
+\end{equation}
+Split the sum at $h=r$. The second part is a geometrically weighted sum of polynomial values.
+
+\paragraph{Algebraic radii.}
+For complex input use the true moduli $s_j$, a uniform column, the cap-one outer call and multiplier $m$. Use one witness site chosen by incidence alone. No comparison of algebraic tangent sums to a threshold is needed under the promise. All choices of pivots and tests for an untouched site are combinatorial. Zero activities are recognized exactly. Nonzero products of input moduli are at least $2^{-\operatorname{poly}(N)}$. At a queried site the real part of $\prod(1+\ii s_j)$ is at least $1/\sqrt2$, and the tangent used as a divisor is at least one incident radius. Thus all the probabilities and phases are computable to absolute error $2^{-b}$ in $\operatorname{poly}(N,b)$ time by integer square roots and interval arithmetic. Intermediate products have size at most $2^{O(m)}$, so polynomially many guard bits suffice. Compare a fresh uniform binary fraction to successive approximations to each cumulative probability. At precision $b$ the chance of needing refinement is $O(2^{-b})$, with ties a null event. This preserves the per-decision bound in \eqref{bits}.
+
+\paragraph{Keeping the output short.}
+An exact phase product could cost too many bits. The branch choices do not use that product. After charge $d$, round each coordinate of the running product with its conditional mean unchanged, making an error of at most $1/(2(d+1)^2)$ per coordinate. For rational phases, round between the two adjacent grid points of that spacing. For computable phases take half that spacing, enclose the true coordinate to within half a mesh of an approximation, and use the two grid neighbours of the grid point nearest the approximation. They bracket the true value. Choose between them with the linear interpolation probabilities by the same uniform comparison. This avoids an equality test at a grid point. Each multiplication has norm at most one as a linear map, so the total error is at most
+\[
+ \frac{\sqrt2}2\sum_{d\ge1}\frac1{(d+1)^2}<1 .
+\]
+Conditional on the entire sequence of moves, iterated expectation preserves the exact product. The output has modulus at most $2m$ and bit length $\operatorname{poly}(N,h+1)$. In particular all fixed moments of the output length are polynomially bounded.
+\end{proof}
+
+\subsection{Two practical improvements}\label{improvements}
+After reduction the core has no columns of empty support. Therefore the degree-one coefficient of $L$ vanishes and its degree-two coefficient is
+\[
+ C_2=\sum_{j<k:A_j=A_k}z_j z_k .
+\]
+It is inexpensive to compute by grouping equal supports. For each column take an integral packing $T_j$ in the deleted query. Put $l_j=\max(3,1+|T_j|)$ and $S_0=\sum_j b_j/l_j$. Select $j$ with probability $(b_j/l_j)/S_0$, use the corresponding packed cap, and replace the survival probability by $\min(1,l_j/d)$. Discard degrees at most two and return $C_2+S_0 V$ with the discarded contribution set to zero. This also covers $S_0=0$ by returning $C_2$. Every retained success has degree at least $l_j$, so the mean is unchanged and the expected work increases by at most $\max_j l_j$. The cutoff can be implemented lazily by stopping at charge $d>l_j$ with conditional probability $1/d$. A separate hard cap $K\ge2$ then incurs absolute bias at most $\sum_j b_j/\max(K+1,l_j)$.
+
+For an integral packing with a fixed packed pivot, a run of skips telescopes. The probability of skipping a given prefix is the final tangent divided by the initial one. Binary search with one uniform point finds the first charged move. Given this move, the odds of fork to switch are $uv$. This can save many rational operations on a wide row.

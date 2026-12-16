@@ -1,0 +1,49 @@
+\clearpage
+\section{Deletion and the cover bound}
+For complex $z_j$ put $\phi_j=\arctan|z_j|$ and define
+\[
+ P_B=\prod_{j\in B}(1+z_j\chi_{A_j}),\quad
+ N_S(B)=\E[\chi_S P_B],\quad W_B=N_\varnothing(B),\quad
+ \theta_i(B)=\sum_{j\in B:\,i\in A_j}\phi_j.
+\]
+We allow empty supports in this section except where a cover is required. Write $B^-=B\setminusj$ for a chosen deletion. Call $B$ \emph{trimmed} if
+\begin{equation}\label{trim}
+  \theta_i(B\setminusj)\le\pi/4\qquad(j\in B,\ i\in A_j).
+\end{equation}
+A query $S$ qualifies on $B$ if $\theta_i(B)\le\pi/4$ for every $i\in S$. Both conditions persist under further deletions. The following form of the deletion estimate \cite{FI} avoids division.
+
+\begin{lemma}\label{single}
+If $B$ is trimmed and $S$ qualifies, then for every $i\in S$,
+\[
+ |N_S(B)|\le \tan\theta_i(B)\,|W_B|\le |W_B|.
+\]
+If also $|z_j|<1$ for all $j$, then $W_B\ne0$.
+\end{lemma}
+\begin{proof}
+Induct on $|B|$. An untouched $i\in S$ gives zero by independence, including at the base case. Otherwise take $j$ incident to $i$ and use
+\begin{equation}\label{erase}
+ N_S(B)=N_S(B^-)+z_j N_{S\triangle A_j}(B^-).
+\end{equation}
+All three labels $S,A_j,S\triangle A_j$ qualify on $B^-$. Write $s=|z_j|$ and $u_i=\tan\theta_i(B^-)$. Applying the induction hypothesis also to the empty-label expansion gives
+\[
+ |N_S(B)|\le(u_i+s)|W_{B^-}|,\qquad
+ |W_B|\ge(1-su_i)|W_{B^-}|.
+\]
+Here the coarse bound for the empty query is equality. For any qualifying incident $i$ the addition formulas give
+\begin{equation}\label{step}
+ \frac{\cos\theta_i(B)}{\cos\theta_i(B^-)}
+  =\cos\phi_j(1-su_i)>0,\qquad
+ (1-su_i)\tan\theta_i(B)=u_i+s .
+\end{equation}
+This proves the claim. For nonvanishing, deleting any $j$ gives $|W_B|\ge(1-s)|W_{B^-}|$ since $A_j$ qualifies after deletion. Iterate down to $W_\varnothing=1$.
+\end{proof}
+
+\begin{proposition}\label{linearcover}
+If every $\theta_i(B)\le\pi/4$ and $p$ is a fractional cover as in Theorem~\ref{exp}, then
+\[
+ |W_B|\prod_{j\in B}\cos\phi_j\ \ge\ \prod_i \cos\theta_i(B)^{p_i}.
+\]
+\end{proposition}
+\begin{proof}
+On inserting $j$, let $D$ be the largest cosine ratio in \eqref{step} over $i\in A_j$. The cover guarantees this set is nonempty. Lemma~\ref{single} at a maximiser gives $|W_B|\cos\phi_j\ge D|W_{B^-}|$. The right side in the proposition changes by a factor at most $D^{\sum_{i\in A_j}p_i}\le D$, since $0<D\le1$. Both sides start at one.
+\end{proof}

@@ -1,0 +1,105 @@
+# Machine-checked Boolean partition functions
+
+The project uses Lean 4.35.0 and mathlib v4.35.0, pinned in [lean-toolchain](lean-toolchain) and [lake-manifest.json](lake-manifest.json). Open this directory as the Lean project in an editor. The Python and C++ experiments run independently.
+
+## Build and replay
+
+With [elan](https://github.com/leanprover/elan) and GNU Make available, run these commands from the [repository root](../README.md).
+
+```sh
+make lean-cache
+make lean-test
+make lean-example
+make lean-replay
+```
+
+- `lean-cache` retrieves compiled dependencies for the imported mathlib modules. A fresh setup needs network access and several GB of disk space. Keep the pinned manifest for a reproducible build.
+- `lean-test` runs `lake build` and [Audit.lean](Audit.lean). The audit walks the imported `FourierInference` namespace and rejects dependencies outside `propext`, `Classical.choice` and `Quot.sound`. This includes admissions and extra axioms.
+- `lean-example` also uses Python 3 to generate and check `build/CheckedInput.lean`. Its theorem states the matrix, the rational activities, the exact enumerator and the error interval. The default example needs only the Python standard library.
+- `lean-replay` runs the audit and replays the project modules with Lean's own kernel checker. This is a second pass in the same proof system.
+
+For the main counting theorem, open [Counting.lean](FourierInference/Counting.lean) and inspect `FourierInference.randomized_counting`. Its inputs are a finite binary check system, the trimmed angle inequalities and column moduli strictly below one. It gives a reduction trace, an exact scalar and a log estimator whose Poisson products have the required first and second moments for any positive rate at least the square of the remaining column count.
+
+For a single module, run `cd lean && lake build FourierInference.Packing`. To inspect the public statements, import [FourierInference.lean](FourierInference.lean) and use `#check FourierInference.log_certificate` or `#print axioms FourierInference.expMean_sharp`.
+
+## Correspondence with the papers
+
+The site type is finite. A column is a finite set of sites and the active indices form a finite set `B`. Distinct indices may have the same support. In the average, Boolean false denotes +1 and true denotes −1. The empty label of `moment` is the partition function. Moments are unnormalised until division is justified.
+
+### [A sharp degree-independent radius](../preprints/A-sharp-degree-independent-radius-for-Boolean-partition-functions-December-14-2026/main.pdf)
+
+| Result | Main declarations |
+|---|---|
+| Finite average, characters and independent signs | [Cube](FourierInference/Cube.lean) · `mean_prod`, `chi_symmDiff`, `moment_erase`, `moment_untouched` |
+| Deletion and the trigonometric identity | [Angles](FourierInference/Angles.lean) · `angle_step`, `Trimmed` and [Deletion](FourierInference/Deletion.lean) · `Trimmed.controlled`, `Trimmed.nonzero` |
+| Quantitative exponential disk, including equality | [Exponential](FourierInference/Exponential.lean) · `tendsto_repeated`, `expMean_lower`, `expMean_ne_zero` |
+| Real-coefficient zeros above every larger constant | [Spike](FourierInference/Spike.lean) · `spikeMean_zero`, `expMean_sharp` |
+| Actual sum over binary kernel words and both parity disks | [Parity](FourierInference/Parity.lean) · `weightEnumerator_eq_moment`, `weightEnumerator_open`, `weightEnumerator_closed` |
+| Width-two boundary zero and larger-width common-activity zeros | [SharpParity](FourierInference/SharpParity.lean) · `weightEnumerator_two_zero`, `weightEnumerator_sharp` |
+
+The local hypothesis at each site is equivalent to the paper's maximum-load condition on nonempty cubes and also covers the empty cube. For sharpness the proof chooses an angle strictly between π/4 and the proposed constant and then a sufficiently large dimension congruent to 1 mod 4. This proves optimality without requiring a particular convergence rate for the plotted sequence.
+
+### [Fractional covers and packings](../preprints/Fractional-covers-and-packings-for-Boolean-partition-functions-December-16-2026/main.pdf)
+
+| Result | Main declarations |
+|---|---|
+| Theorem 1 and Propositions 3–4 | [Cover](FourierInference/Cover.lean) · `partition_cover`, [Packing](FourierInference/Packing.lean) · `Trimmed.packing`, [Exponential](FourierInference/Exponential.lean) · `expMean_lower_cover`, `expMean_lower_root`, `expMoment_packing` |
+| Coefficient estimate and analytic logarithm | [Coefficient](FourierInference/Coefficient.lean) · `norm_coeff_le`, [LogSeries](FourierInference/LogSeries.lean) · `exists_logBranch`, `truncation_error`, `IsLogBranch.column_budget` |
+| Theorem 5 for complex activities | [LogCertificate](FourierInference/LogCertificate.lean) · `sum_contribution`, `contribution_disk`, `log_certificate` |
+| Theorem 7 and the active-row identity | [ActiveRow](FourierInference/ActiveRow.lean) · `moment_words`, `active_row`, `IsPacking.syndrome_le` and [Delayed](FourierInference/Delayed.lean) · `contribution_coeff_zero`, `delayed_log_certificate`, `delayed_real_certificate` |
+| Rational angle recurrence, uniform row packings and positive real value | [Rational](FourierInference/Rational.lean) · `checkAngles_spec`, `radius_of_check`, `trimmed_of_min`, `packing_of_capacity`, `packing_of_disjoint`, `real_log_certificate` |
+| Repetition code equality | [Repetition](FourierInference/Repetition.lean) · `Repetition.enumerator`, `Repetition.budget_attained`, `Repetition.order_zero`, `Repetition.sixty_four` |
+| Proposition 8 under the small-set incidence hypothesis | [Checks](FourierInference/Checks.lean) · `Represents.degree_bound`, `Represents.narrow` and [Incidence](FourierInference/Incidence.lean) · `UsesPairs.fourUnique`, `NoSquares.expansion` |
+| Family C on the field of order 17 | [Affine](FourierInference/Affine.lean) · `all_presentations`, `comparison_lt`, `width`, `common_disk`, `nonzero` |
+| Independent small-input verifier | [Exact](FourierInference/Exact.lean) · `cast_exactValue`, `log_enclosure`, `check_certificate` |
+
+For the incidence construction, the general proof starts with the property that each nonempty set of fewer than $g$ edges touches more vertices than edges. A forest has this property. For family C the development proves it directly over the field of order 17. It then treats **every** binary check system with the same kernel on these coordinates, allowing redundant checks. Each has $r^2c \ge 180$ for maximum row and column weights $r,c$. The original width-five rows certify the closed disk of radius $37/187$ for every choice of omitted bits.
+
+For an example without exhaustive enumeration, [Repetition.sixty_four](FourierInference/Repetition.lean) derives $|\log(1+4^{-64})|<4\times10^{-39}$ at order zero. The proof uses the packing on the 63 checks incident to each bit, then bounds each series starting at degree 64.
+
+### [Counting and perfect sampling by randomized deletion](../preprints/Counting-and-perfect-sampling-by-randomized-deletion-December-16-2026/main.pdf)
+
+| Result | Main declarations |
+|---|---|
+| Deletion in absolute Taylor norm | [Wiener](FourierInference/Wiener.lean), [Absolute](FourierInference/Absolute.lean) · `response_summable`, `contribution_mass` |
+| First passage and closed-disk log estimate | [FirstPassage](FourierInference/FirstPassage.lean) · `first_passage`, [Boundary](FourierInference/Boundary.lean) · `boundary_log_certificate`, `IsLogBranch.weighted_summable` |
+| Sharp integrated remainder and equality | [Block](FourierInference/Block.lean) · `block_window`, [SharpTail](FourierInference/SharpTail.lean) · `sharp_log_certificate`, [Repetition](FourierInference/Repetition.lean) · `Repetition.sharp_attained` |
+| Reduction by singleton and pair equations | [Contraction](FourierInference/Contraction.lean) · `enumerator_merge`, `Trimmed.merge`, [Reduction](FourierInference/Reduction.lean) · `reduce_to_core`, `Reduction.angular`, `Reduction.value` |
+| Finite trees, coefficient signals, work | [Lottery](FourierInference/Lottery.lean) · `Lottery.signal_fork`, [Draw](FourierInference/Draw.lean) · `drawable_feedback`, [Sampling](FourierInference/Sampling.lean) · `draw_log_certificate` |
+| Uniform estimate on reduced inputs | [Core](FourierInference/Core.lean) · `trimmed_triple`, `core_budget`, `core_sampling` |
+| Random integration and expected branch decisions | [Cutoff](FourierInference/Cutoff.lean) · `cutoff_work`, `cutoff_integral`, `unbiased_core` |
+| Product estimator on the original input | [Moments](FourierInference/Moments.lean) · `LogDraw.HasMean.moments`, [Poisson](FourierInference/Poisson.lean) · `poisson_relative_variance`, [Counting](FourierInference/Counting.lean) · `reduced_log_draw`, `randomized_counting` |
+| Simultaneous perturbation at a point in the polydisk | [Perturb](FourierInference/Perturb.lean) · `mixed_coefficient`, `simultaneous_perturbation`, `core_perturbation` |
+| Exponential race and stopping walk | [Race](FourierInference/Race.lean) · `alternating_exp`, `race_probability`, `race_duration` |
+| Pinning and the joint spin law | [Pinning](FourierInference/Pinning.lean) · `Trimmed.pin`, `pin_race`, `spinPath_mass`, `spinPath_normalized`, `log_coin` |
+| From row signs to a kernel word | [Thinning](FourierInference/Thinning.lean) · `joint_spin`, `joint_retained`, `joint_word` |
+| Real exponential rule estimates | [Implicit](FourierInference/Implicit.lean) · `Implicit.proposal`, `Implicit.geometric_envelope`, `Implicit.thin_linear`, `Implicit.urn_red`, `Implicit.urn_white` |
+| Dense family and all valid parity checks | [Dense](FourierInference/Dense.lean) · `Dense.width`, `Dense.Valid.lower` |
+
+The series formalization uses one complex variable. The finite lotteries distinguish failure, a hit with a degree and a bounded multiplier, and probabilistic branching. The infinite estimator is expressed through convergent sums over the cutoff and Poisson length. `LogDraw.steps` evaluates products by iterating the same expectation with independent coordinates. The `safe` and `effort` fields respectively bound the work along a path and in expectation over the cutoff. The theorem concerns this mathematical procedure. A separate rational implementation samples individual branches on demand.
+
+## Checking one numerical answer
+
+```sh
+make lean-example INPUT=examples/parity.json CERTIFY_FLAGS="--epsilon 1e-6"
+```
+
+For the [six-variable example](../examples/parity.json) the checker recomputes $W=11999987/12000000$ over the rationals. A separate atanh enclosure proves the printed log interval, the absolute error of the estimate and the tolerance. The generated premises use `decide +kernel`. No external numerical result is taken as an axiom.
+
+For another small input, change `INPUT` and inspect the generated columns and activities. The proof checks the numbers in the generated statement. Conversion from an input file to that statement is ordinary Python. Exact enumeration costs exponentially many subsets. The generator accepts up to 20 variables and 128 terms in the independent log enclosure, and kernel reduction may reach resource limits sooner.
+
+The [triangle example](../examples/triangle.json) also exercises the half-weight packing at order zero.
+
+```sh
+make lean-example INPUT=examples/triangle.json CERTIFY_FLAGS="--q 1/2 --epsilon 0.026"
+```
+
+To test equality in the angular condition with the [boundary input](../examples/boundary.json), run
+
+```sh
+make lean-example INPUT=examples/boundary.json CERTIFY_FLAGS="--epsilon 1/8"
+```
+
+## Scope
+
+The mathematical proofs and the generated numerical statements are checked separately. No proof here identifies a Python or C++ execution with the abstract procedure. The bit-cost analysis, concentration and amplification, random-bit source, complete sampler implementation, rational interpolation algorithm and large benchmark data have separate arguments or tests. The exponential sampler has formal checks on the proposal inequalities and scalar identities. Its full sampling and integration argument is in the paper. The probabilistic graph construction and the other manuscripts are outside this development. Formal checking establishes the stated implications without establishing priority.

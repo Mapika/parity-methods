@@ -1,0 +1,56 @@
+\subsection{An implicit rule for real interactions}\label{implicit}
+
+There is a shorter route for real couplings. It gives a concrete update count and avoids evaluating transcendental functions. The endpoint cancellation and the sequential substitution sampler are from \cite[Section 3]{Fast}. The issues addressed here are how to sample the expansions without a Walsh table, how to charge the cost to individual rows, and how to integrate their responses using rational decisions.
+
+\begin{theorem}[Real exponential model]\label{rules}
+Under \eqref{explimit} with real rational couplings, let $d_i$ be the number of nonzero interactions at site $i$, or one if there are none. Perfect sampling uses at most $4\sum_i d_i$ expected parity substitutions. An unbiased draw of $\log Z$ has absolute value at most $B_1=\sum_j |J_j|$ and uses at most $4\max_i d_i$ expected substitutions when $B_1>0$. Each substitution uses a bounded expected number of interaction labels. All decisions use rationals, with polynomial expected bit cost.
+\end{theorem}
+\begin{proof}
+Fix a site and abbreviate $d=d_i$. Put $v_j=|J_j|$ on its incident terms and write $x_j$ for the sign of the coupling times the parity on the remaining sites of that term. Let
+\[
+ T=\sum_j v_j,\qquad Q=\sum_j v_j^2,\qquad h=\sum_j v_j x_j.
+\]
+At inverse temperature $t\in[0,1]$ the conditional mean of this spin is $\tanh(th)$. An empty row uses a fresh fair sign. For $T>0$, write $\tan x=\sum_{k\ge0}a_k x^{2k+1}$. Here
+\[
+ a_0=1,\qquad (2k+1)a_k=\sum_{\ell=0}^{k-1}a_\ell a_{k-1-\ell},
+ \qquad 0<a_k\le 2^{-k}.
+\]
+The bound follows by induction from the recurrence. The expansion of $\tanh$ has an extra sign $(-1)^k$.
+
+\paragraph{Drawing one rule.}
+First take $t=1$. At degree $2k+1$ offer mass $a_k T^{2k+1}$, with the linear mass reduced from $T$ to $T(1-Q/3)$. Conditional on a degree, draw that many independent incident labels with probabilities $v_j/T$. Return $(-1)^k$ times the product of their $x_j$, with one exception. In a cubic tuple $(j,l,l)$ return a fresh fair sign. Use a fresh fair sign also on all missing mass. The omitted cubic terms had signed expectation $-h Q/3$, exactly offsetting the reduction of the linear mass. The resulting signed parity rule therefore has the required mean even with coincident labels or pinned sites.
+
+The total mass offered is $\tan T-TQ/3$. The mass of rules other than refreshes is $\tan T-2TQ/3$. Since $Q\ge T^2/d$, these are at most
+\[
+ 1-\frac{\pi^3}{192d},\qquad 1-\frac{\pi^3}{96d},
+\]
+respectively. Indeed $\tan T-cT^3/d$ is increasing up to $\pi/4$ for $0\le c\le2/3$, since $\sec^2 T\ge1+T^2$.
+
+For a finite rational proposal, keep the modified offers through $k<K$ and assign a tail mass $T(T^2/2)^K/(1-T^2/2)$, where $K\ge2$ is the first index making this at most $1/(64d)$. Then $K=O(\log(d+1))$. In this tail take $k-K$ geometrically with successive ratio $T^2/2$, and keep it with probability $2^k a_k$. A rejection refreshes. If the total proposal mass is $U$, then
+\[
+ U\le1,\qquad \delta_i:=1-U+TQ/3\ge 1/(4d).
+\]
+Both inequalities follow from the preceding bounds and $\pi>3$. These rational checks with $T\le1$ are sufficient on their own. The geometric envelope gives a constant expected degree, including rejected offers.
+
+\paragraph{Parity substitution.}
+To estimate a nonempty parity, choose a site in it, replace that sign by its rule, multiply in the known sign and cancel duplicate spins. Return zero on a refresh and the accumulated sign when no variables remain. Pinned signs are evaluated immediately. At each substitution, taking expectations under the desired law preserves the current expected parity by conditional expectation. The chance of continuing decays geometrically, so the returned value has exactly the desired mean. A singleton estimate becomes a spin draw upon replacing zero by a fair sign.
+
+Reveal sites in order of \emph{increasing} $\delta_i$. When revealing $i$, every remaining site has refresh probability at least $\delta_i$. All substitutions in this query therefore cost at most $1/\delta_i$ in expectation, including those involving other sites. Summation gives the first assertion by the chain rule. Pinned incident terms keep their original labels throughout.
+
+\paragraph{Integrating with one urn.}
+For a draw of the log, differentiate the partition function along the straight path of couplings \cite{GM} to get
+\begin{equation}\label{path}
+ \log Z=\int_0^1\sum_j J_j\,\E_t\chi_{A_j}\,\dd t .
+\end{equation}
+Choose $j$ proportionally to $|J_j|$, estimate its parity at one uniform $t$, and multiply the signal by $B_1\sgn J_j$. Return zero if $B_1=0$.
+
+Use the same proposals as before. Thin ordinary degree-$k'$ offers by $t^{k'}$, and the modified linear offer by $t(3-Qt^2)/(3-Q)$. For the latter, toss three $t$-coins. With $s$ successes accept with probability $s/(3-Q)$ for $s<3$ and one for $s=3$. The binomial formula gives the required probability. All thinning failures refresh. The non-refresh mass $\tan(tT)-2t^3 TQ/3$ is increasing in $t$ since its derivative is at least $T(1-t^2T^2)$. The same gap bound holds.
+
+The $t$-coins in one path must share their parameter. Use a P\'olya urn starting with one red and one white ball, returning each draw with one more ball of that colour. The probability of any fixed ordered string with $a$ red and $b$ white draws is
+\[
+ \frac{a!b!}{(a+b+1)!}=\int_0^1t^a(1-t)^b\,\dd t .
+\]
+This proves the required mixture for every finite transcript, including adaptive use of the coins. Each query terminates almost surely with the claimed mean cost. Computing the first $k$ coefficients and all coin probabilities costs polynomially many bit operations in the input length and $k$ since $(2k+1)!\,a_k$ is integral by the recurrence. The exponential tails of the degree and the geometric bound on substitutions give polynomial expected bit cost. This proves \eqref{path} with an exact rational implementation.
+\end{proof}
+
+Since every support is nonempty, $B_1\le n\pi/4$. Thus the last draw can be used directly in \eqref{product}, with $F_0=1$, to give positive unbiased counts. The linear bound in the theorem counts substitutions. Costs of bit sets, preprocessing and exact arithmetic are separate.

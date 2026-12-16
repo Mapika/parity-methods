@@ -1,0 +1,22 @@
+\clearpage
+\section{A finite test using affine incidence}\label{affine}
+For family C, take the bipartite graph on $17^2$ points $(x,y)$ and $17^2$ nonvertical lines $y=sx+b$ over $\F_{17}$. It is 17-regular with no four-cycle since two distinct points cannot share two lines. Apply the construction above. At each vertex, omit its three bits on respectively six, six and five incident edges, in shuffled order. We have $n=4{,}913$ private bits and $h=1{,}734$ vertex bits of column weights 11 or 12.
+
+\paragraph{A finite obstruction.}
+Proposition~\ref{obstruction} gives $c\ge204/49>4$ at every width. For $r<6$ it gives $r\ge5$ and $c\ge34/3$, hence $c\ge12$. Thus $r^2c\ge180$ in every presentation and every comparison radius is less than $0.034287$. This holds for any choice of omitted bits. The generator uses seed 16122026 and distinct target activities $y_j$ in $[0.035,0.037]$. They all exceed this threshold. For the original rows, at $q=0.187$ each $y_j/q\le37/187$. The rational test for four remaining entries gives
+\[
+  \tan(4\arctan(37/187))=\frac{232478400}{234367439}<1 .
+\]
+
+\paragraph{Independent coefficients.}
+Vertex bits determine the private bits uniquely. If all vertex triples are constant, their generating polynomial is $\prod_v(1+c_v t^3)$ with $c_v$ the product of the three target activities. Otherwise let $s$ be the number of nonconstant triples. Each has one exceptional bit. It forces a change on 11 or 12 edges before any cancellations. An edge within those $s$ vertices cancels at most twice. Bipartiteness bounds their internal edges by $\lfloor s^2/4\rfloor$. The word weight is therefore at least $12s-2\lfloor s^2/4\rfloor$, which exceeds 12 for $2\le s\le12$. Larger $s$ already forces more than 12 vertex bits. For $s=1$ only a single one of degree 11 and its 11 private bits can enter at weight 12. All other triples must be zero.
+
+This determines the enumerator through degree 12 and therefore its log coefficients. Direct classification and the deletion solver agree exactly. With the packing bound, outward rounding gives
+\[
+ 0.0270017089383716\ \le\ \log W_A(y)\ \le\ 0.0270017863447300 .
+\]
+
+\paragraph{Scope.}
+The \repo{lean/README.md}{Lean development} checks the deletion estimates, Theorems~\ref{exp}, \ref{tail} and~\ref{delay}, the repetition example and the rational angle test. It derives the incidence bounds in Proposition~\ref{obstruction} assuming small nonempty edge sets touch more vertices than edges. It verifies this hypothesis and both radius estimates for the affine construction. The probabilistic construction, word classification and software are outside that verification. The \repo{benchmarks/deletion/README.md}{benchmark guide} gives seeds, integer checks and replay commands.
+
+This AI-assisted working draft has not been independently peer reviewed. Formal verification does not establish priority.

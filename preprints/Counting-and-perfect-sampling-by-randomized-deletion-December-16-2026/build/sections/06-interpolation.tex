@@ -1,0 +1,42 @@
+\subsection{Rational tests suffice even for complex input}\label{inner}
+
+For a Gaussian rational with an irrational modulus, a rounded upper radius may be too large. We give an alternative to the computable-real algorithm in Section~\ref{bitcost}. It uses only rationals, has no false rejections under the hypothesis of Theorem~\ref{main}, and certifies its own sufficient conditions even on other inputs.
+
+\begin{lemma}[Stability under simultaneous perturbations]\label{perturb}
+Let $y$ satisfy $|y_j|\le s_j$ with radii as in \eqref{trim}. Use any $\delta_j$ from \eqref{delta}. For any complex increments $w$,
+\begin{equation}\label{perturb-eq}
+ \left|\frac{W(y+w)}{W(y)}-1\right|
+ \le\prod_{j=1}^m\left(1+\frac{|w_j|}{1-\delta_j}\right)-1.
+\end{equation}
+In particular the enlarged polydisk with radii $s_j+e_j$, $e_j\ge0$, is zero-free if $\prod_j(1+e_j/(1-\delta_j))<2$.
+\end{lemma}
+\begin{proof}
+Expand in the increments on a nonempty set $D$ of columns. Its coefficient is $N_{[m]\setminus D,S}(y)$ where $S$ is the symmetric difference of their supports. Each site of $S$ has lost at least one incident column, so the response has modulus at most one by Lemma~\ref{single}. Delete $D$ in any order. At each step the original packing for $j$ remains valid and the angles can only decrease. By \eqref{den} and Proposition~\ref{packing}, the ratio of the absolute partition function after that deletion to the one before it is at most $(1-\delta_j)^{-1}$. Multiply these bounds and sum over nonempty $D$. For the disk assertion clip each coordinate to modulus at most $s_j$ and apply \eqref{perturb-eq}.
+\end{proof}
+
+First check $|z_j|<1$ by squaring and reduce at the target, keeping $F_0$ exact. If the core is empty we are done. Choose a desired relative variance $0<\tau\le1$ and define
+\[
+ H=\left\lceil64(1+1/\tau)\right\rceil,\qquad
+ D=Hm(1+Hm^2),\qquad t_i=1-\frac{1+Hi^2}{D}\quad(0\le i\le m).
+\]
+Choose rational radii $t_0|z_j|\le s_j\le |z_j|$ on the core by rounding each modulus down on a dyadic mesh finer than $\max(|\Re z_j|,|\Im z_j|)/D$. The mesh has polynomial bit length. Check \eqref{trim} on $s$ by rational tangent addition. The test passes under the theorem's promise. From now on its success suffices.
+
+Put $P(t)=W_{\rm core}(tz)$, a polynomial of degree at most $m$. In \eqref{perturb-eq} use $y=t_0 z$ and the singleton bounds of Lemma~\ref{triple}. For $t_m\le t\le1$ every increment has modulus at most $1/(Hm)$, so
+\[
+ |P(t)/P(t_0)-1|\le e^{2/H}-1\le 2/(H-2).
+\]
+In particular $P(1)\ne0$ and $|P(t_i)/P(1)|\le 1/(1-4/H)$. The Lagrange weights in $P(1)=\sum_i w_iP(t_i)$ are
+\[
+ w_0=\prod_{j=1}^m\left(1+\frac1{Hj^2}\right),\qquad
+ \frac{w_i}{w_0}=\frac{2(-1)^i}{1+Hi^2}\,
+       \frac{\binom{2m}{m+i}}{\binom{2m}{m}}\quad (i>0).
+\]
+Indeed, divide the product $\prod_{j\ne i}(1-t_j)/(t_i-t_j)$ by $w_0$ and factor $j^2-i^2$. Since $\sum_{j\ge1}j^{-2}\le2$, their absolute sum satisfies $U\le(1+4/H)/(1-2/H)$.
+
+Choose $i$ with probability $|w_i|/U$, form an independent Poisson product $Y_i$ at that point, and return $F_0\,U(-1)^i Y_i$. All points use the same rational radii. A bound $A$ for the log draws can be shared, since the magnitude of the exact quadratic prefix is largest at $t_0$ and the other caps are unchanged. Use $\lambda=\lceil 2A^2(1+1/\tau)\rceil$ for $A>0$. The output is unbiased. Its second moment divided by $|W(z)|^2$ is at most
+\[
+ \left(\frac{U}{1-4/H}\right)^2 e^{A^2/\lambda}
+ \le \frac{1}{(1-20/H)(1-\tau/(2+2\tau))}
+ \le 1+\tau .
+\]
+Here $U/(1-4/H)\le1/(1-10/H)$ and $20/H\le\tau/(2+2\tau)$. For $\tau=1$ this gives the single-product guarantee. Taking $\tau=\eps^2/8$ permits the same median argument as before. All interpolation weights have polynomial bit length. Only one evaluation is needed per draw.

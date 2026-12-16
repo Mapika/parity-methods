@@ -65,7 +65,7 @@ build/deletion/%: src/deletion/%.cpp
 	$(CXX) $(DELETION_FLAGS) -o "$@" "$<" -lgmpxx -lgmp
 
 .PHONY: theory-test deletion-test deletion-replay deletion-measure companion-test theory-replay
-theory-test: deletion-test
+theory-test: deletion-test certificate-test sampling-test
 	$(PYTHON) src/finite_checks.py
 	$(PYTHON) src/constant_checks.py
 
@@ -88,4 +88,49 @@ companion-test:
 	done
 	$(PYTHON) src/compare_companions.py
 
-theory-replay: deletion-replay companion-test
+theory-replay: deletion-replay companion-test certificate-replay sampling-replay
+
+# All sampling commands use Python's standard library.
+.PHONY: sampling-test sampling-replay
+sampling-test:
+	$(PYTHON) benchmarks/deletion/test_randomized.py
+	$(PYTHON) benchmarks/deletion/boundary.py
+	$(PYTHON) benchmarks/deletion/test_fields.py
+	$(PYTHON) benchmarks/deletion/fields.py
+
+sampling-replay:
+	$(PYTHON) benchmarks/deletion/boundary.py --replay
+	$(PYTHON) benchmarks/deletion/fields.py --replay
+
+# Independent from the C++ and Python toolchains. Fetch only imported mathlib modules.
+.PHONY: lean-cache lean-test lean-replay lean-example
+lean-cache:
+	cd lean && lake exe cache get $$(sed -n 's/^public import \(Mathlib\..*\)/\1/p' FourierInference/*.lean | sort -u)
+
+lean-test:
+	cd lean && lake build && lake env lean -DwarningAsError=true Audit.lean
+
+lean-replay: lean-test
+	cd lean && lake env leanchecker -v FourierInference
+
+# The direct proof re-enumerates the input inside the kernel. Use small examples.
+lean-example: lean-test
+	mkdir -p build
+	$(PYTHON) src/deletion/certify.py "$(INPUT)" $(CERTIFY_FLAGS) --lean > build/CheckedInput.lean
+	cd lean && lake env lean -DwarningAsError=true ../build/CheckedInput.lean
+
+INPUT ?= examples/parity.json
+CERTIFY_FLAGS ?=
+.PHONY: certify certificate-test certificate-replay
+certify:
+	$(PYTHON) src/deletion/certify.py "$(INPUT)" $(CERTIFY_FLAGS)
+
+certificate-test: build/deletion/active
+	$(PYTHON) benchmarks/deletion/test_certify.py
+	$(PYTHON) benchmarks/deletion/affine.py
+	$(PYTHON) benchmarks/deletion/comparison.py
+	$(PYTHON) benchmarks/deletion/bounds.py
+
+certificate-replay: build/deletion/active
+	$(PYTHON) benchmarks/deletion/affine.py --replay
+	$(PYTHON) benchmarks/deletion/comparison.py --replay
