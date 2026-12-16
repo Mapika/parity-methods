@@ -1,6 +1,6 @@
 # [Counting and perfect sampling by randomized deletion](main.pdf)
 
-**Project byline** · Parity Methods
+**Author** · Mark Marosi
 
 **Date** · December 16, 2026
 
@@ -43,8 +43,8 @@ The [guide](../../docs/randomized.md) describes the input, the independent-bit a
 ## Citation
 
 ```bibtex
-@misc{ParityMethods2026RandomizedDeletion,
-  author = {{Parity Methods}},
+@misc{Marosi2026RandomizedDeletion,
+  author = {Marosi, Mark},
   title = {{Counting and perfect sampling by randomized deletion}},
   howpublished = {Parity Methods, working draft},
   year = {2026},

@@ -1,5 +1,7 @@
 # Parity Methods
 
+**Author** · Mark Marosi
+
 **[Overview](overview.pdf)** · [Manuscripts](CONTENTS.md) · [Figures](docs/figures.pdf) · [Reproduction](docs/reproduction.md) · [BibTeX](citations.bib)
 
 How much can a single variable affect a counting problem? When can we sample a distribution efficiently even though a circuit needs exponentially many gates to approximate it? The papers below approach both questions using parity functions.
@@ -71,7 +73,7 @@ With elan installed, run `make lean-cache` and then `make lean-replay` for the f
 
 ## Research notes
 
-Mark Marosi’s [version 1.0](https://github.com/Mapika/parity-methods/tree/867ece0c8a81a1950482ee498e32567153e4ccfb) dates from 14 December 2026. The two later drafts use the project byline Parity Methods. AI tools assisted with mathematical development, proof checks, literature searches, code and writing. These manuscripts have not been independently peer reviewed.
+[Version 1.0](https://github.com/Mapika/parity-methods/tree/867ece0c8a81a1950482ee498e32567153e4ccfb) dates from 14 December 2026. AI tools assisted with mathematical development, proof checks, literature searches, code and writing. These manuscripts have not been independently peer reviewed.
 
 [Lean](lean/README.md) checks the sharp radii, packing and remainder estimates, and the first two moments of the ideal counting procedure, among other results. The bit costs, full sampling procedures and implementations have separate arguments and tests. The [technical supplement](preprints/Verification-and-priority-for-the-theory-papers-December-14-2026/main.pdf) covers the original edition. Formal proofs do not establish priority.
 

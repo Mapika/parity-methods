@@ -1,6 +1,6 @@
 # [Fractional covers and packings for Boolean partition functions](main.pdf)
 
-**Project byline** · Parity Methods
+**Author** · Mark Marosi
 
 **Date** · December 16, 2026
 
@@ -26,8 +26,8 @@ The [randomized deletion paper](../Counting-and-perfect-sampling-by-randomized-d
 ## Citation
 
 ```bibtex
-@misc{ParityMethods2026Fractional,
-  author = {{Parity Methods}},
+@misc{Marosi2026Fractional,
+  author = {Marosi, Mark},
   title = {{Fractional covers and packings for Boolean partition functions}},
   howpublished = {Parity Methods, working draft},
   year = {2026},
