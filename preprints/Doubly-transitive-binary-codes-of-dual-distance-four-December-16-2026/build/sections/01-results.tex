@@ -1,0 +1,124 @@
+\section{How many bits, and how many ways to read one?}
+
+A binary linear code can have many ways to read a missing bit from three other positions. Two costs go in opposite directions. More checks can supply more choices of helpers, but they leave fewer information bits. We ask how the two quantities can vary when the code has the same symmetries at every ordered pair of positions.
+
+Write $m$ for the length, $k$ for the dimension and $D=\log_2 m$. A permutation group on the coordinates preserving the code is \emph{doubly transitive} if it acts transitively on ordered pairs of distinct coordinates. We call the code doubly transitive if it admits such a group. We also treat \emph{pair transitivity}, the usual $2$-homogeneity condition of transitivity on unordered pairs. For now suppose the minimum weight $d^\perp$ of a nonzero dual word is four.
+
+A \emph{repair} of $j$ is a subset of other positions determining $j$ on the code. By linearity, the coordinate functional at $j$ then belongs to the span of the corresponding coordinate functionals. We may therefore take an XOR of a subset. Shrinking a repair this way preserves disjointness and any upper bound on its size. Equivalently, we remove $j$ from the support of a dual word containing $j$. Write $\nu_b$ for the maximum number of pairwise disjoint repairs using at most $b$ helpers each, and $\nu$ for the unrestricted maximum. These are \emph{single-coordinate} availabilities. They are the same at each $j$. The families chosen for different targets need not be disjoint from one another.
+
+\subsection{The results}
+
+For $g\ge2$ let $Q=2^g$. A \emph{plane check} on $\F_Q^d$ consists of the four corners of an affine binary plane inside an affine $\F_Q$-line. In formulas its support is
+\begin{equation}\label{eq:plane}
+ \{z,z+x,z+cx,z+(1+c)x\},\qquad x\ne0,\quad c\in\F_Q\setminus\{0,1\}.
+\end{equation}
+Let $\lift_{g,d}$ be the binary code cut out by these checks. Its words are precisely the functions whose restriction to each such line is affine over $\F_2$. Say a code has \emph{line geometry over $\F_Q$} if, after a relabeling by $\F_Q^d$, its weight-four dual supports are exactly \eqref{eq:plane}. This condition specifies the shortest checks only.
+
+\begin{theorem}[Dimension and rigidity]\label{th:dim}
+For pair-transitive binary linear codes with $d^\perp=4$, one of the following holds.
+\begin{enumerate}
+\item The dimension is at most $1+3D/2$, or the code is the $[28,9]$ dual of the incidence code of the Ree unital.
+\item The length is $m=Q^d$ for some $Q=2^g$, $g\ge2$, and the code has line geometry over $\F_Q$. In the same labeling,
+\[
+ \RM(1,gd)\ \subseteq\ C\ \subseteq\ \lift_{g,d},
+ \qquad k\le 1+\frac D2+\frac{D^2}{2g}.
+\]
+\end{enumerate}
+At every length,
+\begin{equation}\label{eq:sharp}
+ k\le 1+\frac D2+\frac{D^2}4,
+\end{equation}
+with equality precisely for $\lift_{2,d}$ on $m=4^d$ positions, up to permutation.
+\end{theorem}
+
+Here $\RM(1,gd)$ denotes the binary affine functions. When $g=2$, the planes are the entire four-point lines. The value $d^2+d+1$ for their dual incidence code is classical \cite{CKR}. Theorem~\ref{th:dim} gives an upper bound and characterizes equality without specifying the check design, the length, or an affine action in advance. In particular for $D\ge6$ every example exceeding $1+D/2+D^2/6$ is a subcode of that same four-point-line construction and has its geometry. A bound on the leading coefficient alone would give a weaker conclusion about equality, as we see in Section~\ref{sec:limits}.
+
+\begin{corollary}[Three queries]\label{cor:lcc}
+Let $m\ge4$. Every pair-transitive binary linear code that permits local correction with at most three queries and success probability strictly above $1/2$ in the presence of one adversarial error satisfies \eqref{eq:sharp}. Equality holds exactly for the full lifts $\lift_{2,d}$ at lengths $4^d\ge16$. These codes achieve radius $1/12$ and success at least $2/3$.
+\end{corollary}
+
+\begin{proof}
+A corrector must work at every codeword and on every received string within the allowed Hamming distance. If $d^\perp>4$, any four coordinates of a uniform codeword are independent unbiased bits. Set the target coordinate to zero. Fixing the coins of even an adaptive algorithm, a transcript depends on at most three other coordinates. Conditional on it, the target bit remains uniform. This contradicts the guarantee.
+
+Dual distance one or two gives respectively the zero code or the repetition code by symmetry. For dual distance three, the nonzero distinct generator columns are closed under sums of distinct pairs, since every pair extends to a dual triple. Adjoining zero gives the entire column space, so $k=\log_2(m+1)$. Theorem~\ref{th:dim} applies in the remaining case. The $[4,3,2]$ equality code cannot correct one error, since two words at distance two have a common one-error neighbor. For any code in that theorem, choose uniformly among weight-four checks through the target. Each other position is read with probability $3/(m-1)$ by symmetry. The union bound gives failure probability at most $3(m/12)/(m-1)\le1/3$ for $m\ge4$.
+\end{proof}
+
+\begin{theorem}[Joint spectrum]\label{th:joint}
+Set $n=m-1$. Over sequences of doubly transitive binary linear codes with $d^\perp=4$ and $m\to\infty$, the possible limits of
+\[
+  \left(\frac{\nu_3}{n},\ \frac{\nu}{n},\ \frac{k}{D^2}\right)
+\]
+are exactly
+\begin{align*}
+ &\{(1/3,1/3)\}\times[0,1/4]\\
+ &\quad{}\cup\!
+ \bigcup_{\substack{g\ge3\\g\ {\rm odd}}}
+ \left\{\left(\frac13-\frac{4}{3(2^g-1)},\
+              \frac13-\frac{8}{15(2^g-1)}\right)\right\}
+             \times[0,1/(2g)] .
+\end{align*}
+In fact $\nu_5=\nu$ at every length.
+\end{theorem}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/repair-spectrum.pdf}
+\caption{\textbf{Dimension and disjoint repairs.}
+\textbf{a}, Each segment consists of attainable limits for doubly transitive binary linear codes of dual distance four. The horizontal coordinate permits unrestricted repairs. The red segment includes the entire range at density $1/3$. The blue segments show degrees $g=3,5,7,9$ from left to right. Higher odd degrees accumulate at $(1/3,0)$.
+\textbf{b}, At each fixed odd field degree shown, raising the helper limit from three to five removes three fifths of the asymptotic gap to $1/3$. The vertical scale is logarithmic.}
+\label{fig:spectrum}
+\end{figure}
+
+For example, the smallest limiting unrestricted density $9/35$ and the smallest limiting three-helper density $1/7$ occur together. The next unrestricted value $49/155$ comes from $\F_{32}$. Thus even a measurement of one asymptotic repair density can bound how many information bits the code can carry (Fig.~\ref{fig:spectrum}).
+
+We give two finite statements behind the spectrum. For a doubly transitive code, let $\lambda$ be the number of weight-four dual supports through any given pair. It is positive and independent of the pair. Two distinct supports cannot meet in three points, since their sum would have weight two.
+
+\begin{theorem}[Sparse pairs force line geometry]\label{th:rigid}
+Let $d^\perp=4$ and $C$ be pair-transitive. If $m>28$ and
+\[
+ m>(\lambda+1)^2 ,
+\]
+then the second alternative of Theorem~\ref{th:dim} holds with $Q=2\lambda+2$, except for one $[64,10]$ code with $\lambda=3$. The strict inequality is sharp at infinitely many lengths.
+\end{theorem}
+
+\begin{theorem}[Exact availability]\label{th:exact}
+Let $C$ have dual distance four, contain the all-ones word and have line geometry over $\F_Q$ on $m=Q^d$ positions. No symmetry assumption is needed. Put $h=(m-1)/(Q-1)$. At every coordinate the following hold.
+\begin{enumerate}
+\item If $g$ is even, then $\nu_3=\nu=(m-1)/3$.
+\item If $g$ is odd, put $T=h(Q-5)/3$. Then
+\begin{equation}\label{eq:exact}
+ \nu_3=\nu_4=T,\qquad
+ \nu_5=\nu=T+\left\lfloor\frac{4h}5\right\rfloor
+          -\1_{\{h\bmod5\in\{2,4\}\}} .
+\end{equation}
+\end{enumerate}
+The lower bounds use only single plane checks and sums of two plane checks.
+\end{theorem}
+
+In both cases the fractional packing optimum is $(m-1)/3$. Giving each triple weight $1/\lambda$ fills all helper capacities, and every repair uses at least three. In contrast, the integral optimum depends on both the field and the number of rays. For $Q=8$ formula~\eqref{eq:exact} becomes
+\[
+ \nu=\left\lfloor\frac{9(8^d-1)}{35}\right\rfloor-\1_{\{d\equiv2\bmod4\}} .
+\]
+At length $64$, nine triples can be supplemented by six five-sets. The fractional optimum is $21$. The naive count of helper slots permits $16$ integral repairs, one more than is actually possible.
+
+\begin{theorem}[Five helpers]\label{th:fiveall}
+Every pair-transitive binary linear code of dual distance four contains the all-ones word and satisfies
+\[
+  \nu_3=\nu_4,\qquad \nu_5=\nu .
+\]
+The complete finite formulas are given in Theorem~\ref{th:exact} and Table~\ref{tab:others}.
+\end{theorem}
+
+Our main structural result, Theorem~\ref{th:list}, lists the codes up to equivalence. In particular at length $64$ there are two inequivalent $[64,10]$ codes with three checks per pair. One gives $9$ disjoint triples and $15$ unrestricted repairs. The other gives $18$ triples and $19$ unrestricted repairs. The pair counts do not determine the answer.
+
+\subsection{Context and proof plan}\label{sec:prior}
+
+Kothari and Manohar obtained exponential lower bounds for linear three-query correction \cite{KM1} and sharper bounds under design assumptions \cite{KM2}. Janzer and Manohar \cite{JM} proved $k=O((\log m)^2)$ at constant radius for arbitrary binary linear three-query locally correctable codes. Our sharp coefficient and equality assertion use double transitivity. For a fixed Steiner $2$-design with block size four, the dimension question is a binary incidence-rank problem. Kantor's classification of doubly transitive linear spaces \cite{Kantor} already makes the large $\lambda=1$ case very restrictive. The structural issue here is that $\lambda$ can be larger and can grow with the length. The proof is independent of the general asymptotic bounds on local correction. A fourth moment controls the small lengths and dense designs. A random ordering of the columns handles two further group families.
+
+Under the full one-dimensional affine group, the local-constraint bound of Ben-Sasson and Sudan \cite[Theorem 2]{BSS} already forces binary degree at most two for a weight-four constraint. Guo, Kopparty and Sudan \cite{GKS} developed the lift construction and its degree description. The weight-four checks on the graph of a Gold monomial are also known \cite{Li}. Hawtin and Praeger \cite[Lemmas 4.3--4.4, Theorem 4.5]{HP} give the distance estimate used below and classify minimal subcodes under a related transitivity condition. At $m\ge11$ their framework applies here since the minimum distance is at least five. Their results include the binary affine subcode and strong lower bounds in the unitary and Ree cases. Gill, Gillespie and Semeraro \cite[Theorems A and C, Proposition 5.7]{GGS} construct the symplectic check systems and study their incidence codes. Hawtin and Praeger \cite[Problem 5.5.24]{HP24} ask for the permutation submodules with minimum distance four for $2$-homogeneous groups. This is precisely the dual form of our classification. Hawtin and \'O Cath\'ain \cite{HO} classify regular $q$-graphs with flag transitivity or stronger symmetry. The graphs arising here in characteristic two have subspaces as neighborhoods. The natural hypothesis yields transitivity on vertices, which need not give flag transitivity. Lemma~\ref{lem:characters} deals with proper transitive semilinear subgroups, where the full scalar action can be missing.
+
+Disjoint recovering sets have been studied for locally repairable codes and for Reed--Muller codes in particular \cite{Baum}. Their relation with integral and fractional service rates is developed in \cite{Kazemi,Ly}. Our count excludes reading the target itself. Choosing the target as a systematic coordinate and removing its singleton service gives the fractional value $n/3$ directly from \cite[Corollary 1]{Ly}. The single-ray partial spread calculation is classical \cite{HK,KY}. The issue in \eqref{eq:exact} is how to use the points left on different rays without spending any helper twice.
+
+The classification gives a further application to vectorial bent functions. Ding, Munemasa and Tonchev \cite[Conjecture 17, Theorem 18]{DMT} asked how quickly the number of inequivalent codes grows and what fraction are doubly transitive. They proved the scalar case. Section~\ref{sec:bent} gives the vectorial classification, the exact orbit count, and a short counting argument independent of the classification.
+
+Section~\ref{sec:geometry} describes the basic lift. Sections~\ref{sec:list}--\ref{sec:catalog} give the list, prove exhaustiveness and determine equivalence and dimensions. For the finite packing results alone one can go directly from the list to Sections~\ref{sec:packing}--\ref{sec:other}. Section~\ref{sec:limits} derives the joint limits. We finish with the checks and the scope of the formal proof.

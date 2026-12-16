@@ -1,0 +1,53 @@
+\section{All limits and the role of the assumptions}\label{sec:limits}
+
+\begin{proof}[Proof of Theorem~\ref{th:joint}]
+First consider a sequence with $\lambda\to\infty$. In the line cases $Q=2\lambda+2\to\infty$ and Theorem~\ref{th:exact} gives both densities tending to $1/3$. In the other families Table~\ref{tab:others} gives $\nu_3=n/3+O(1)$ and the same for $\nu$.
+
+In this case $k/D^2\to0$. Indeed the first alternative of Theorem~\ref{th:dim} gives an $O(1/D)$ bound, while in the second $2^g=2\lambda+2\to\infty$ and \eqref{eq:k} applies.
+
+If $\lambda$ is fixed, Theorem~\ref{th:rigid} applies eventually. Thus $Q=2\lambda+2$ is a fixed power of two, $d\to\infty$, and the affine functions in $C$ include the constant word. For even $g$, Theorem~\ref{th:exact} gives both densities $1/3$. For odd $g$ we have
+\begin{align*}
+ \frac Tn&=\frac{Q-5}{3(Q-1)}=\frac13-\frac{4}{3(Q-1)},\\
+ \frac{\nu}{n}&=\frac Tn+\frac{4}{5(Q-1)}+O(1/n)
+               =\frac13-\frac{8}{15(Q-1)}+O(1/n).
+\end{align*}
+The dimension ratio is bounded in the limit by $1/(2g)$. Any convergent sequence of triples of statistics admits a subsequence with $\lambda$ constant or tending to infinity. This proves necessity. The final assertion follows from Theorem~\ref{th:fiveall}.
+
+To attain the whole segment at a fixed $g$, let $D=gd$, $d\ge3$, and identify the positions with $E=\F_{2^D}$. For any $1\le r<d/2$ take all binary affine functions together with all binary components of
+\begin{equation}\label{eq:tune}
+  X^{1+2^{jg}},\qquad 1\le j\le r.
+\end{equation}
+The span is preserved by $X\mapsto aX+b$ for $a\ne0$, hence is doubly transitive. The term $j=1$ forces the specified line geometry, as in Section~\ref{sec:geometry}. Every other term respects those same checks, since $\F_Q$ is fixed by all the indicated Frobenius powers.
+
+The dimension is exactly $1+D+rD$. To see this, extend scalars to $E$. The binary components of an $E$-valued function span over $E$ the same space as its $D$ Frobenius powers. Indeed both the coordinate projections and the Frobenius powers are bases of the $E$-space of binary linear maps $E\to E$. A power of a monomial in \eqref{eq:tune} rotates the two set bits in its exponent. The shorter cyclic distance between them is $jg<D/2$, so the orbit has $D$ members. Different $j$ give disjoint orbits, all disjoint from the constant and linear terms. Independence follows from uniqueness of reduced polynomials.
+
+Thus $k/D^2=1/D^2+1/D+r/(gd)$. By choosing $r/d$ tending to any number in $[0,1/2]$, we obtain every required dimension ratio. For the common repair endpoint $(1/3,1/3)$ it suffices to take $g=2$.
+\end{proof}
+
+\subsection{Finite consequences}
+
+The first gap in the spectrum has a finite version.
+
+\begin{corollary}\label{cor:extremal}
+Every pair-transitive binary linear code with $d^\perp=4$ has $\nu_3\ge n/7$, with equality exactly for line geometry over $\F_8$. In all other cases
+\[
+  \nu\ \ge\ 49n/155-8/5.
+\]
+At every length $m=8^d$, $d\ge1$, the smallest possible $\nu$ equals
+$\lfloor9(m-1)/35\rfloor-\1_{\{d\equiv2\bmod4\}}$ and is attained precisely by codes with this geometry. The largest possible limiting fractional-minus-integral gap per helper is $8/105$.
+\end{corollary}
+\begin{proof}
+Table~\ref{tab:others} gives both inequalities directly for the cases it covers, strictly for the first. On field lines the only losses occur at odd $g$. Among these, $g=3$ gives $\nu_3=n/7$. At $g\ge5$ we have $\nu_3/n\ge9/31>9/35$, and the unrestricted formula loses at most $8/5$ to rounding and the residue correction together. Its coefficient before rounding is at least $49/155$. At lengths $8^d$ the remaining non-line possibilities from the table are the plane products, with density $1/3$, and $\mathcal E$ at 64, with $19$ repairs. For $\F_8$ the sum $h=1+8+\cdots+8^{d-1}$ takes residues $1,4,3,0$ modulo five and repeats. Use Theorem~\ref{th:exact}, and subtract the limiting density $9/35$ from $1/3$ for the final claim.
+\end{proof}
+
+For the smallest information dimension on a limiting segment, the constructions still need at least order $\log m$ bits of information. All generator columns are distinct nonzero vectors, giving $k\ge\log_2(m+1)$. At the other end, taking $g=2$ and $r$ within a constant of $d/2$ in \eqref{eq:tune} can leave a proper subcode while $k/D^2\to1/4$. Thus equality in the finite upper bound is stronger than asymptotic equality in its leading term.
+
+\subsection{Why the constant matters}
+
+The assumptions on $C$ in Theorem~\ref{th:exact} cannot simply be replaced by its weight-four checks. Take $d\ge5$ and impose on the full lift one extra check with support $B=\{e_1,\ldots,e_5\}$, the first five coordinate unit vectors over $\F_Q$. The old dual is even, so the new coset is odd and does not change the weight-four supports. No smaller weight appears. Indeed, every old dual support $S$ satisfies
+\[
+ \sum_{v\in S}vv^{\mathsf T}=0
+\]
+over $\F_Q$, since each binary component of every coordinate product belongs to the lift. The matrix sum for $B$ has rank five. Every support in its coset has the same matrix sum and therefore has size at least five.
+
+Yet $e_1$ is now recovered by the other four points of $B$. In offsets from $e_1$ these lie on four distinct rays. For odd $g$, choose the unused four-set on each ray to include its corresponding helper, by Lemma~\ref{lem:spread}. We get $\nu_4\ge T+1$ at $e_1$. This example has lost the constant word. In contrast, the symmetry conclusion of Theorem~\ref{th:rigid} supplies this word automatically.

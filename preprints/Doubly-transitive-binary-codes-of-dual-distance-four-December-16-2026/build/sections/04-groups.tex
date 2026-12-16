@@ -1,0 +1,200 @@
+\section{Every length and the remaining groups}\label{sec:groups}
+
+We first give two estimates using only the number of checks on a pair. The first is especially useful at small lengths, where an unspecified constant in a dimension bound could obscure the extremizers.
+
+\subsection{Two moments and a random basis}
+
+\begin{lemma}[Fourth moment]\label{lem:dense}
+Let $d^\perp=4$, with exactly $\lambda$ four-checks on each pair. Write $n=m-1$ and $r=2\lambda+2$. Then
+\begin{equation}\label{eq:div}
+  r\mid mn,\qquad 3\mid n\lambda,\qquad 12\mid mn\lambda.
+\end{equation}
+Every word of weight $0<w<m$ satisfies
+\[
+  \min(w,m-w)\ge(m+2)/3,\qquad \lambda+1\mid w(m-w).
+\]
+If $|m-2w|\le L$ for all such words and $m+rn>L^2$, then
+\begin{equation}\label{eq:fourth}
+  2^{k-1}\le\frac{m(m^2-L^2)}{m+rn-L^2}.
+\end{equation}
+In particular, for $m\ge28$ and $r\ge m/4$ one has $k<D+4<1+D/2+D^2/4$.
+\end{lemma}
+
+\begin{proof}
+The columns of a full-rank binary generator matrix are distinct. Every sum of two distinct columns has exactly $\lambda+1$ unordered representations. These consist of the original pair and the complements of that pair in its four-checks. Hence each nonzero pair sum occurs $r$ times in order. This proves the first divisibility. Counting checks on a point and in total gives the other two.
+
+The distance estimate is \cite[Lemma 4.4]{HP} applied to the dual. For completeness, each point of the support of a word is in $n\lambda/3$ checks. Each of these checks needs at least one further point of the support, and every such point can occur only $\lambda$ times. The complement meets the same checks evenly, so the argument applies to it too, whether or not the complement is a codeword. The $w(m-w)$ pairs across this cut are precisely the pairs whose column sum evaluates to one on the message. They therefore occur in classes of $\lambda+1$.
+
+For a uniform message, put $F=m-2w$. This is a sum of the $m$ signs given by the columns as binary characters. Orthogonality gives
+\[
+ \mathbb E F^2=m,\qquad \mathbb E F^4=m^2+rn m .
+\]
+Indeed the fourth moment counts equal ordered sums, with zero represented $m$ times and $mn/r$ other sums represented $r$ times each. Only the two possible constant words can contribute positively to $\mathbb E(F^4-L^2F^2)$. This gives \eqref{eq:fourth}. In the last assertion take $L=m/3$. The denominator exceeds $m^2/8$, so $2^{k-1}<8m$. The remaining comparison holds already at $D=\log_2 28$ and increases thereafter.
+\end{proof}
+
+Here is the complete small calculation. For each $4\le m\le28$ retain $1\le\lambda\le(m-2)/2$ obeying \eqref{eq:div}. Use $L=m-2\lceil(m+2)/3\rceil$ in \eqref{eq:fourth}. The largest possible integer upper bounds, grouped by length, are
+\[
+\begin{array}{c|rrrrrrrr}
+ m&4&7\text{--}9&10&13\text{--}15&16&17\text{--}24&25\text{--}27&28\\ \hline
+ k\ \text{at most}&3&4&5&6&7&7&8&9 .
+\end{array}
+\]
+Lengths 5, 6, 11, 12, 18 and 23 fail \eqref{eq:div}. The bounds are strictly below \eqref{eq:sharp} except at $4,16$, where meeting it requires $\lambda=1$. At $32$ and $64$ with $\lambda\ge3$ the same calculation gives $k\le8$ and $k\le11$, respectively. All entries use just integer divisions and comparisons with powers of two. See \repo{benchmarks/repair/dimension.py}{\texttt{dimension.py}} for an independent way to reproduce them.
+
+\begin{lemma}[Random order]\label{lem:order}
+Under the same hypotheses, for every $0<B\le\lambda$,
+\[
+ \frac{k}{m}\le
+ \frac{2\pi}{3\sqrt3}\left(\frac{3}{nB}\right)^{1/3}
+ +\frac3n\log(1+nB/3),
+\]
+where $\log$ denotes the natural logarithm.
+\end{lemma}
+
+\begin{proof}
+We adapt the random-order method for disjoint recovering sets \cite[Lemma 2.1]{TB} to the overlapping triples here. Order the generator columns by independent uniform times in $[0,1]$ and greedily build a basis. For a fixed column arriving at time $t$ let $X$ count its repair triples already present. The column can enter only if $X=0$. There are $n\lambda/3$ triples. Two distinct triples intersect in at most one place, and $n\lambda(\lambda-1)$ ordered pairs intersect. Thus, conditionally on $t$,
+\[
+ \mu=\mathbb E X=n\lambda t^3/3,\qquad
+ \operatorname{Var}X\le\mu+n\lambda(\lambda-1)t^5 .
+\]
+By Cauchy--Schwarz, $\Pr(X>0)\ge\mu^2/\mathbb E X^2$ for $t>0$. Hence
+\[
+ \Pr(X=0)\le\min\left(1,\frac{1+3\lambda t^2}{1+n\lambda t^3/3}\right)
+ \le\frac{1+3B t^2}{1+nB t^3/3}.
+\]
+The ratio decreases with the multiplicity when $nt\ge9$ and is at least one otherwise. Integrate over $t$ and sum over the columns. For the constant numerator term extend the integral to infinity and use $\int_0^\infty(1+x^3)^{-1}\dd x=2\pi/(3\sqrt3)$. The other term integrates to the displayed logarithm.
+\end{proof}
+
+\subsection{The actions on projective and unitary points}
+\begin{lemma}[Projective action]\label{lem:projective}
+If $G$ contains $\PSL(a,q)$ in its action on the points of $\PG(a-1,q)$, $a\ge3$, then $2\lambda\ge m-q-1$.
+\end{lemma}
+\begin{proof}
+The stabilizer of two points is transitive off the line through them. Extend representatives of any noncollinear triple to a basis and rescale a vector to correct the determinant. If a check contains a noncollinear triple, the orbit of the third point is therefore among the $2\lambda$ other points in checks through the fixed pair.
+
+Suppose all checks are collinear. Each line contains a check, since any pair does. Its stabilizer induces the full projective linear group of the line, by determinant correction on a complement. This group is transitive on ordered triples of distinct points. Consequently the generator columns on any line are closed under sums of three distinct members. Translating one of them to zero gives a binary vector space, by closure under pair sums. There are at least four columns, so their sum is zero and their number $q+1$ is even.
+
+In any projective plane sum the line identities through one point $p$. Each point other than $p$ occurs once, and $p$ occurs an even number of times. Thus the sum of all the columns of the plane equals the column at $p$. Varying $p$ contradicts distinctness.
+\end{proof}
+
+\begin{lemma}\label{lem:rankone}
+For $d^\perp=4$ and $m>28$, the natural doubly transitive actions of $\PSU(3,q)$, the Suzuki groups and the small Ree groups are impossible.
+\end{lemma}
+
+\begin{proof}
+For even $q$, the number of positions other than a chosen point $p$ is a power of two, namely $q^3$ or $q^2$. A Sylow $2$-subgroup of $G_p$ is transitive on them. Indeed take one containing a Sylow $2$-subgroup of a two-point stabilizer and apply orbit--stabilizer. The subspace of words vanishing at $p$ has positive dimension since the columns are nonzero and distinct. A $2$-group acting on this subspace fixes a nonzero word, by counting orbits modulo two. It must be one on all positions other than $p$. Transitivity and addition then put all weight-two words in $C$. Its dual cannot have distance four at $m>4$.
+
+Suppose $q$ is odd, so $m=q^3+1$ and $q\ge5$. We give the unitary coordinates explicitly. Over $\F_{q^2}$ write $\bar z=z^q$ and choose $\bar\delta=-\delta\ne0$. Use the Hermitian form with ones on the antidiagonal and zeros elsewhere. The following matrices belong to $\mathrm{SU}(3,q)$ for $a\in\F_{q^2}$, $c\in\F_q$, $z\in\F_{q^2}^*$.
+\[
+ S(a,c)=\begin{pmatrix}1&a&\delta c-a\bar a/2\\0&1&-\bar a\\0&0&1\end{pmatrix},
+ \qquad H(z)=\operatorname{diag}(z,\bar z/z,1/\bar z).
+\]
+
+\emph{Orbits on third points.}
+Fix the isotropic directions of $e_1,e_3$. On their projective line the remaining isotropic points are $(\delta c,0,1)$ for $c\ne0$. Off the line all three entries are nonzero, so each orbit under the $H(z)$ has size
+\[
+  t=(q^2-1)/\gcd(3,q+1).
+\]
+Indeed only scalar matrices can fix such a point. The norm-one subgroup fixes the line pointwise but fixes no off-line isotropic point in common, since $q+1>3$. Thus a check through the pair with a third point on the line would have its unique fourth point on the line too.
+
+No such check is possible. Fix $e_1$ and label the other $q$ points of the line by $c\in\F_q$. The matrices $S(0,b)$ and $H(z)$ induce all translations and all nonzero scalings on these labels. Differences of translates of the supposed check give a nonzero invariant subspace of the even-weight words on the $q$ labels, supported there in the dual. Indeed the three labels cannot be invariant under all translations. The character argument of Lemma~\ref{lem:binary} for odd characteristic gives the entire even-weight subspace, contradicting dual distance four. Consequently $2\lambda$ is a positive multiple of $t$.
+
+For a Ree group here $q=3^{2a+1}\ge27$. The remaining orbits of a two-point stabilizer have size $q-1$ or $(q-1)/2$ \cite[Table 1]{BB}. The latter is odd. Since the $2\lambda$ other points in checks through the fixed pair form a union of orbits, $2\lambda\ge q-1$ in both families.
+
+\emph{A representation lower bound.}
+In either family $k\ge q(q-1)$. The minimal-submodule results in \cite[Theorem 4.5, Table 1]{HP} already yield this estimate. We give a short direct argument. The action on $C$ is faithful since generator columns are distinct. In the unitary case take the images of the abelian group $A=\{S(b,c): b,c\in\F_q\}$ and its subgroup $Z=\{S(0,c)\}$. The torus $H(z)$ acts on $Z$ by all nonzero norm scalars. Conjugation by $S(\delta u,0)$, $u\in\F_q$, fixes $b$ and shifts $c$ by $-2ub$ in the convention $X\mapsto SXS^{-1}$. In the Ree notation of \cite[(3.10)--(3.13)]{Ree}, use $A=\{S(0,b,c)\}$ and $Z=\{S(0,0,c)\}$. Again $A$ is abelian, the torus acts on $Z$ by all nonzero scalars, and conjugation by $S(u,0,0)$ or its inverse gives shifts $c\mapsto c+ub$.
+
+Extend the binary scalars to a splitting field. Since $A$ has odd order its action is simultaneously diagonalizable. Some nontrivial $Z$-character occurs by faithfulness, and the torus supplies all $q-1$ of them. Multiplication by any scalar $s\ne1$ cannot fix a nontrivial additive character because multiplication by $s-1$ is onto. In each such character space take an $A$-eigenvector. The $q$ conjugating elements just described give $q$ vectors with distinct $A$-characters, since the difference of two distinct shifts ranges over all of $\F_q$ as $b$ varies. This proves the lower bound.
+
+\emph{Contradiction.}
+For $q\ge19$ use $B=9q/19\le(q-1)/2$ in Lemma~\ref{lem:order}. It yields
+\[
+ \frac{k}{q^2}\le(1+q^{-3})
+  \left(\frac94 q^{-1/3}+\frac{12\log q}{q^2}\right)<1-\frac1q .
+\]
+Indeed $(2\pi/(3\sqrt3))(19/3)^{1/3}<9/4$, and $1+nB/3\le q^4$. The last comparison holds at $19$ using $19^{1/3}>8/3$ and $\log19<3$. The left bound decreases thereafter.
+
+The six smaller odd prime powers need only the unitary case. For each, the smallest multiple $2\lambda=jt$ passing \eqref{eq:div} is $2(q^2-1)$. To check this one tries $1\le j\le2\gcd(3,q+1)$. Using this minimum in \eqref{eq:fourth} with $L=m/3$ gives
+\[
+\begin{array}{c|rrrrrr}
+q&5&7&9&11&13&17\\ \hline
+\lambda\ \text{at least}&24&48&80&120&168&288\\
+k\ \text{at most}&9&11&13&15&16&20 .
+\end{array}
+\]
+Every entry contradicts $k\ge q(q-1)$.
+\end{proof}
+
+In particular the large unitary code in \cite[Table 1, line 9 and Remark 1.3]{HP} cannot have minimum distance four. Apply Lemma~\ref{lem:rankone} to its dual. This addresses the question raised there for $q\equiv1\bmod4$, $q\ge5$.
+
+\subsection{Exhaustion outside the affine case}\label{sec:nonaffine}
+
+First we can dispense with the distinction between pair and double transitivity for $m>10$. Suppose a pair-transitive group $G$ is not doubly transitive. It has odd order since an involution reverses a pair, and $m$ is odd since $G$ is transitive on points. Let $L$ be the even-weight space and $U=C\cap L$. This is a nonzero proper subspace of $L$, since $C$ has distinct nonzero generator columns and $C^\perp$ contains a four-check.
+
+Average a projection $L\to U$ over $G$ in the binary field. This gives an equivariant projection $P$, which we extend by zero on the constants. Its matrix is constant on the three orbits on ordered pairs, the diagonal and two opposite off-diagonal orbits. The two off-diagonal entries differ, for otherwise the restriction to $L$ would be scalar. Thus $P+P^{\mathsf T}$ is the identity on $L$, where the dot product is nondegenerate. It follows that $U$ is its own perpendicular within $L$, since the kernel of $P^{\mathsf T}$ there is the image of $P$. Every weight-four dual word belongs to $U$, contradicting Lemma~\ref{lem:dense} when $m>10$.
+
+Now suppose $m>28$. We need only the almost simple actions of \cite[Section 2]{Kantor}. Write $A$ for the generator columns and $R=A+A$. If $r>m/2$, then $R$ is a subspace. Indeed for any $s,t\in R$ the two subsets $A\cap(A+s)$ and $A\cap(A+t)$ have sizes greater than $m/2$, so intersect, giving $s+t\in R$. In this case $A$ lies in one coset of $R$, necessarily different from $R$ since $A\cap R=\varnothing$ by dual distance. Hence the code is the restriction of all affine functions to the corresponding subset of $R$. In particular $r=m$ gives precisely $\RM(1,D)$.
+
+The alternating action gives $r=m$ by triple transitivity. For $\PSL(2,q)$, the remaining orbits of a pointwise pair stabilizer have size at least $(q-1)/2$ on the $m=q+1$ points. Thus $r>m/2$ and $k<D+2$, since $|R|=1+mn/r<2m$. Even $q$ is excluded by the Sylow argument in Lemma~\ref{lem:rankone}. For odd $q$, restrict to the additive subgroup of upper unitriangular matrices and use its characters as in that proof. The diagonal subgroup acts by all nonzero squares, freely on the nontrivial characters, so $k\ge(q-1)/2$, impossible for $m>28$.
+
+For $\PSL(a,q)$ with $a\ge3$, the stabilizer of two points is transitive both off their line and on the remaining points of their line. By Lemma~\ref{lem:projective}, $r=m$ or $r=m-q+1>m/2$. In the latter case $r\mid mn$ gives $r\mid(q-1)(q-2)$. Since $r\ge q^2+2$, we get $q=2$. This gives $|R|=m+1=2^a$, hence $\mathcal P_a$.
+
+The unitary, Suzuki and Ree actions are excluded by Lemma~\ref{lem:rankone}. For the remaining sporadic actions at degrees 276 and 176 the orbit lengths on third points are respectively $112,162$ and $12,72,90$ \cite[Table 1]{BB}. The $2\lambda$ points in checks through a fixed pair form a union of these orbits. Using \eqref{eq:div} and excluding $r=m$ since neither length is a power of two leaves only $m=176$, $\lambda=6$. Here the smaller of $w,m-w$ for a nonconstant word is at least 60. Since $7\mid w(176-w)$ it is at least 63. Taking $L=50$ in \eqref{eq:fourth} gives $k\le16$, whereas the Higman--Sims action requires $k\ge21$ by \cite[Theorem 4.5, Table 1]{HP}.
+
+\begin{lemma}[Symplectic actions]\label{lem:quad}
+For $a\ge3$ the natural actions of $\Sp(2a,2)$ on $2^{2a-1}\pm2^{a-1}$ points give only $\mathcal S_a^\epsilon$.
+\end{lemma}
+\begin{proof}
+Use the labels $S=\{x:Q(x)=0\}$ from Section~\ref{sec:list}. Consider a check through $0,x,y$. Its unique fourth point $v$ is fixed by the pointwise stabilizer of the three. We claim $v\in L=\langle x,y\rangle$. Otherwise the affine space
+\[
+  Y=\{u\in L^\perp:B(v,u)=1\}
+\]
+is nonempty. If $Q$ vanished on $Y$, then $B$ would vanish on its direction space $U=(L+\langle v\rangle)^\perp$. This is impossible for $a>3$ since $\dim U=2a-3>a$. At $a=3$ we would have $U=U^\perp=L+\langle v\rangle$, so adding $v$ preserves $Y$ but toggles $Q$. Thus some $u\in Y$ has $Q(u)=1$. The orthogonal transvection $z\mapsto z+B(z,u)u$ fixes $0,x,y$ and moves $v$, a contradiction.
+
+It follows that $v=x+y$, so $B(x,y)=0$. Conversely all such pairs of distinct nonzero singular vectors occur by transitivity of the stabilizer of $0,x$ on the indicated third points \cite[Section 3.8]{BB}. As the full action is affine on the labels, all binary planes lying in $S$ are checks.
+
+For any $h,t$ in the ambient space there is an $x$ with $x,x+h,x+t\in S$. The two equations $B(x,h)=Q(h)$ and $B(x,t)=Q(t)$ are consistent even if $h,t$ are dependent. Their solution space has dimension at least $2a-2>a$, so $Q$ cannot be constant there. For any codeword $f$, the sum $f(x)+f(x+h)$ depends only on $h$ by the plane checks. The common choice of $x$ just proved makes this function of $h$ additive. Thus $f$ extends to an affine function.
+
+The projection of $C$ onto linear parts is nonzero and invariant under the full symplectic group, hence onto by transitivity on nonzero linear forms. If the projection were injective, the generator columns would form an invariant subset of nonzero vectors for the natural linear action, by duality. There are fewer than $2^{2a}-1$ columns, a contradiction. Thus the constants occur too.
+\end{proof}
+
+\subsection{Through length 28}\label{sec:small}
+
+We give a short calculation that also handles small exceptional group actions without naming them. Put $C'=C+\langle\mathbf1\rangle$ and $s=\dim C'-1$. Its four-checks are unchanged. Take a generator of $C'$ with first row all ones and label its columns by the remaining $s$ bits, giving a set $A\subseteq\F_2^s$. The pair sums in $A+A$ have the same multiplicities as before. Thus $H=1+mn/r\le2^s$. If $H=2^s$, then $C=C'$. Indeed, if $C$ had codimension one in $C'$, restriction of the column functionals to $C$ would be injective on the hyperplane of functionals vanishing at $\mathbf1$, and the pair sums would exhaust the whole dual space of $C$, contrary to $d^\perp=4$.
+
+Repeat the calculation following Lemma~\ref{lem:dense} for $C'$, now restricting $L$ to the maximum $m-2w$ for
+\[
+  \lceil(m+2)/3\rceil\le w\le m/2,\qquad \lambda+1\mid w(m-w).
+\]
+Skip empty ranges. Keep $H\le2^s$ as well as the upper bound \eqref{eq:fourth} on $2^s$. The entire list of survivors is
+\[
+\begin{array}{c|rrrrrrrrrrr}
+ m & 4&7&8&10&15&16&16&16&28&28&28\\
+ \lambda &1&2&3&2&6&1&3&7&1&2&5\\
+ s &2&3&3&4&4&6&5&4&8&7&6\\
+ H &4&8&8&16&16&61&31&16&190&127&64 .
+\end{array}
+\]
+For $H=m$ or $H=m+1=2^s$ the labels already give the full or punctured affine codes.
+
+At $m=16$, if $C$ omitted the constant then $F=16-2w$ on $C$ would be $16$ once and otherwise $0,\pm4$. This contradicts $\mathbb E(F^3-16F)=0$, since the nonzero distinct columns have no zero triple sum. For $\lambda=1$ the four-checks are the lines of $\AG(2,4)$ by \cite[Theorem 1]{Kantor}. The dimension gives the full lift. For $\lambda=3$ the nonzero difference missing from $A+A$ generates a binary line. The set $A$ is a transversal to its cosets, hence a graph over four bits. Its binary function has all Walsh magnitudes four, since the nonzero differences other than the missing one all occur eight times. The support meets every affine hyperplane evenly, by summing the two relevant Walsh coefficients. Therefore the function has degree at most two, by taking third differences. Its polar is nonsingular, since every nonzero derivative is balanced by the difference counts. This gives $\mathcal B(2,\varnothing,Z)$ with $\dim Z=1$ in a symplectic basis.
+
+At $m=28,\lambda=2$ there would be just one missing difference $h$ in $\F_2^7$. For a character $\chi$ with $\chi(h)=-1$,
+\[
+   \left(\sum_{x\in A}\chi(x)\right)^2=28-6(1+\chi(h))=28 ,
+\]
+which is impossible. At $m=28,\lambda=1$, the 255 nonconstant complementary word pairs of $C'$ have smaller weights $10,12,14$ with counts $84,63,108$, respectively, by the second and fourth moments. If $C$ lacked $\mathbf1$, it would pick one word per pair. Write $a,b$ for the excess numbers of weights 10 over 18 and 12 over 16. The first and third moments give
+\[
+  28+8a+4b=0,\qquad 28^3+512a+64b=0 .
+\]
+This forces $b=105>63$. So $C=C'$ has dimension nine. The four-checks are a $2$-$(28,4,1)$ design of binary rank at most 19. By McGuire, Tonchev and Ward \cite{MTW} equality holds and this is the Ree unital. Thus $C=\mathcal R$.
+
+It remains to identify $(m,s)=(10,4),(28,6)$. Here $H=2^s$, and the difference counts imply that the indicator of $A$ is bent, meaning all Walsh magnitudes are $2^{s/2}$. Indeed each nontrivial character sum over $A$ has square $m-r$, and the constant coefficient of the sign function is $2^s-2m$. The permutation group of $C$ acts on $A$ by affine maps since the first generator row is fixed. Their linear parts act transitively on all nonzero differences. We show directly that the indicator is quadratic.
+
+Every affine $(s/2+1)$-flat meets $A$ evenly. Indeed its intersection size is the average, with signs, of the character sums over its annihilator. At $s=4$ this is $(10\pm2)/2$, and at $s=6$ it is $(28\pm4\pm4\pm4)/4$. Thus $f=\mathbf1_A$ has degree at most $s/2$. Suppose $s=6$ and the degree is three. Its third differences give a nonzero alternating trilinear form $T$ invariant under the linear parts of the group. The contractions $T_v$ for nonzero $v$ all have the same rank, two or four.
+
+Rank two is impossible. Choose a three-space $U$ on which $T$ is a volume form. The vectors annihilating all pairs in $U$ give a complementary three-space $W$. Every contraction by a nonzero vector of $U$ already has rank two on $U$ and has no mixed terms, so vanishes on $W\times W$. Thus $T$ is the sum of its restrictions to $U,W$. The second restriction either vanishes, giving a radical, or some contraction has rank four.
+
+In rank four the two-dimensional radicals $R_v$ of $T_v$ partition the nonzero vectors after removing zero and repetitions. Indeed $w\in R_v\setminus\{0,v\}$ forces $R_w=R_v=\langle v,w\rangle$. The derivative $\Delta_v f$ is balanced since $2m-2r=32$. It must be nonconstant along its radical $R_v$, for otherwise it induces a nonsingular quadratic on the quotient, which is unbalanced. The last fact follows by squaring the sign sum and using cancellation for every nonzero derivative. Since $\Delta_v f$ has period $v$, it follows that $\Delta_w\Delta_v f=1$. Every translate of every $R_v$ meets $A$ oddly. Through a point of $A$ these planes would partition the other 27 points of $A$ into pairs. This contradiction proves quadraticity.
+
+Finally the balanced derivatives force a nonsingular polar. Completing the square and using the size of $A$ identifies the quadric of the required sign. This finishes the proof that the list is exhaustive.

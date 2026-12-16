@@ -15,9 +15,11 @@ public import FourierInference.Affine
 public import FourierInference.HighActivity
 public import FourierInference.Selector
 public import FourierInference.ForestRadius
+public import FourierInference.RepairFractional
 
 /-!
 Sharp radii, fractional cover and packing bounds, exact column remainders,
 randomized deletion, sampling identities, obstructions to changing checks,
-tree amplification, tuning and signed circuit reductions.
+tree amplification, tuning, signed circuit reductions, fractional matchings,
+and exact disjoint repair sets for the affine plane code.
 -/

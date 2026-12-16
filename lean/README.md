@@ -1,4 +1,4 @@
-# Machine-checked Boolean partition functions
+# Machine-checked partition functions and code repairs
 
 The project uses Lean 4.35.0 and mathlib v4.35.0, pinned in [lean-toolchain](lean-toolchain) and [lake-manifest.json](lake-manifest.json). Open this directory as the Lean project in an editor. The Python and C++ experiments run independently.
 
@@ -131,3 +131,19 @@ make lean-example INPUT=examples/equal-pair.json CERTIFY_FLAGS="--q 1 --epsilon 
 ## Scope
 
 The mathematical proofs and the generated numerical statements are checked separately. No proof here identifies a Python or C++ execution with the abstract procedure. The bit-cost analysis, concentration and amplification, random-bit source, complete sampler implementation, rational interpolation algorithm and large benchmark data have separate arguments or tests. The exponential sampler has formal checks on the proposal inequalities and scalar identities. Its full sampling and integration argument is in the paper. The probabilistic graph construction and the other manuscripts are outside this development. Formal checking establishes the stated implications without establishing priority.
+
+## Exact availability over the eight-element field
+
+The [dimension and repair paper](../preprints/Doubly-transitive-binary-codes-of-dual-distance-four-December-16-2026/main.pdf) has a second proof of its exact finite formula at $g=3$ for the full line lift. The code is the set of all binary functions satisfying the translated plane checks. Helpers are offsets from the requested coordinate. Each helper set determines the target value by XOR on every word in this code.
+
+| Statement | Location in `FourierInference.Repair` |
+|---|---|
+| Unrestricted maximum at every target and dimension | [RepairExact](FourierInference/RepairExact.lean) · `exact_availability` |
+| Locality three, four and at least five | [RepairLocal](FourierInference/RepairLocal.lean) · `local_short`, `local_long` |
+| Fractional maximum with unit helper capacities | [RepairFractional](FourierInference/RepairFractional.lean) · `exact_fractional` |
+| Cardinality formula and arbitrary-dimensional lower bound | [RepairLower](FourierInference/RepairLower.lean) · `optimum`, `exists_batch`, `lower` |
+| Four finite templates, compressed distinctness test and decoding | [RepairTemplates](FourierInference/RepairTemplates.lean), [RepairCheck](FourierInference/RepairCheck.lean), [RepairBase](FourierInference/RepairBase.lean) |
+| The field, repair equations and recursive lift | [RepairField](FourierInference/RepairField.lean), [RepairRows](FourierInference/RepairRows.lean), [RepairLift](FourierInference/RepairLift.lean) |
+| Necessary conditions on every XOR repair and the bound on triples | [RepairMoments](FourierInference/RepairMoments.lean), [RepairRays](FourierInference/RepairRays.lean) |
+
+The independent [templates in Python](../src/repair/packing.py) use the same arithmetic and seed lists. Lean checks the small tables by kernel reduction and proves the recursion, the upper bound against arbitrary disjoint recoveries and the special rounding loss. This proof covers the full code over eight elements. The classification of group actions, sharp dimension theorem, constructions over other fields and implementation correctness remain outside Lean.

@@ -2,7 +2,7 @@
 from pathlib import Path
 import re
 
-ORDER = ('transition', 'parity-routes', 'paired-wires', 'codefig', 'mixfig', 'threshold', 'pauli', 'recovery')
+ORDER = ('repair-spectrum', 'repair-packets', 'transition', 'parity-routes', 'paired-wires', 'codefig', 'mixfig', 'threshold', 'pauli', 'recovery')
 PREAMBLE = r"""\documentclass[11pt]{article}
 \usepackage[T1]{fontenc}
 \usepackage[letterpaper,margin=1in]{geometry}

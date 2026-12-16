@@ -1,0 +1,168 @@
+\section{Rigidity under an affine group}\label{sec:affine}
+
+We first work with unordered-pair symmetry strengthened to double transitivity. For this section take $m>28$. Fix a doubly transitive group $G$ preserving $C$. We use the classification in Kantor \cite[Sections 2--4]{Kantor}, which depends on the classification of finite simple groups. First suppose $G$ has a regular elementary abelian normal subgroup. Identify positions with $V=\F_p^a$ using this subgroup as translations. Then $G=V\rtimes H$, with $H$ a linear group transitive on $V\setminus\{0\}$.
+
+\begin{lemma}\label{lem:binary}
+For $m>4$ and $d^\perp=4$, one has $p=2$ and $\RM(1,D)\subseteq C$.
+\end{lemma}
+\begin{proof}
+If $p$ is odd, extend the binary scalars to a splitting field for the characters of $V$. Translation-invariant subspaces are spanned by subsets of the characters. Indeed, one can project onto each character by averaging, since $|V|$ is odd. The action of $H$ on nontrivial characters is transitive. By the orbit-counting lemma there are as many orbits on the character group as on $V$, since a linear map and its inverse transpose have the same fixed-space dimension. This gives only zero, constants, the sum-zero space and the whole space. None has dual distance four for $m>4$.
+
+Suppose $p=2$. Take a nonconstant word, written as a multilinear polynomial in binary coordinates. Choose a monomial of largest degree $r$. Taking differences in $r-1$ distinct coordinate directions of this monomial gives a nonconstant affine word. Its remaining variable has coefficient one, and no term of smaller degree can cancel this coefficient. One further difference supplies the constant one. The linear forms now in $C$ have $H$-invariant common kernel. Since $H$ is transitive on nonzeros and at least one such form is nonzero, this kernel is zero. Hence the forms span the full dual space.
+\end{proof}
+
+For $x\ne0$ define
+\[
+ P_x=\{y\in V : \Delta_y\Delta_x f(z)=0\text{ for every }f\in C,\ z\in V\}.
+\]
+It is a binary subspace, the common group of periods of the functions $\Delta_x f$. By translation invariance it suffices to test $z=0$. Lemma~\ref{lem:binary} forces every weight-four support to be an affine binary plane. Thus $P_x$ contains $0,x$ and exactly two more vectors per check through $0,x$. In particular
+\begin{equation}\label{eq:Px}
+ |P_x|=2\lambda+2,\qquad P_{hx}=hP_x\quad(h\in H),
+ \qquad y\in P_x\ \Longleftrightarrow\ x\in P_y\quad(y\ne0).
+\end{equation}
+The corresponding regular binary $q$-graph has nonzero vectors as points and the binary planes through zero as edges, in the terminology of \cite{HO}.
+
+\subsection{The one-dimensional semilinear case}
+
+The field of the acting group can be much larger than the field of the geometry. A scalar subgroup of index at most $D$ suffices to separate the degrees needed below, with one small case requiring a further action.
+
+\begin{lemma}[Low weights]\label{lem:characters}
+Let $D=5$ or $D\ge7$, $E=\F_{2^D}$, and $H\le\Gamma L(1,E)$ be transitive on $E^*$. Let $W$ be an $E$-linear space of functions $E\to E$ invariant under precomposition by $H$. If $f\in W$ is a linear combination of reduced monomials $X^e$ with at most three set bits in $e$, then each monomial with nonzero coefficient belongs to $W$.
+\end{lemma}
+
+\begin{proof}
+Put $N=2^D-1$, let $A=H\cap E^*$ be the subgroup of scalar multiplications and set $s=N/|A|$. The index $[H:A]$ divides $D$, and $N$ divides $|H|$ by transitivity. Therefore $s\mid\gcd(D,N)$. Averaging over $A$ with inverse character $a\mapsto a^{-e}$ extracts the terms with exponent congruent to $e$ modulo $|A|$. The averaging is legitimate in characteristic two since $|A|$ is odd.
+
+For $D=5$ the scalar index is one and all exponents here are below $N$. For $D\ge37$, take two strings of length $D$ with at most three set bits apiece. Their union has a cyclic gap of at least $\lceil D/6\rceil-1$ empty positions, by averaging distances between successive occupied positions. Rotate both strings so this gap is at the top. This multiplies both residues by the same power of two modulo $N$, hence preserves equality modulo $|A|$. Both integers are now below $N/D$, since $2^{\lceil D/6\rceil-1}>D$ for $D\ge37$. Thus congruence implies equality.
+
+For completeness the entire smaller calculation follows. In $7\le D\le36$ the only pairs $(D,\gcd(D,N))$ with second entry larger than one are
+\[
+ (12,3),(18,9),(20,5),(21,7),(24,3),(30,3),(36,9).
+\]
+The same gap estimate works with the gcd in place of $D$ except at $12$ and $18$. The following exhaustive rule yields no collisions at $12$ and exactly three pairs at $18$. Here $[D]=\{0,\ldots,D-1\}$.
+\begin{quote}\small
+Start with empty bins. For each subset $I$ of $[D]$ of size at most three, put $I$ in the bin numbered $\sum_{i\in I}2^i\bmod (N/\gcd(D,N))$. Keep bins of size at least two.
+\end{quote}
+The nontrivial bins at $18$ are
+\[
+ \big\{\{i,i+6,i+12\},\{i+3,i+9,i+15\}\big\},\qquad i=0,1,2.
+\]
+There are only $1+18+153+816$ subsets to test at $18$. The check is reproduced in \repo{benchmarks/repair/independent.py}{\texttt{independent.py}}.
+
+Write $e=2^i(1+2^6+2^{12})$ for the first exponent. Since $(8e-e)/N=2^i/9$, a collision requires $s=9$. In that case $H/A$ is a cyclic field-automorphism group of order $9$ or $18$. A generator lifts to $h(X)=\alpha X^{2^u}$ with $u=2$ or $1$, respectively, by choosing the generator with least positive Frobenius exponent. On $E^*/A\simeq\mathbb Z/9$ it induces the transitive map $t\mapsto b+2^u t$, with $\alpha$ the $b$-th power of a primitive element. Modulo three, $u=1$ gives a fixed point and is impossible. Thus $u=2$ and $3\nmid b$. Now $h^3(X)=\alpha^{21}X^{64}$. On the two monomials in the bin the Frobenius shift by six fixes both exponents modulo $N$. The two diagonal entries differ because
+\[
+  \frac{21b(8e-e)}{N}=\frac{21b\,2^i}{9}\notin\mathbb Z .
+\]
+Applying $h^3$ and taking linear combinations separates the two terms. This finishes the small cases.
+\end{proof}
+
+\begin{proposition}[Semilinear rigidity]\label{prop:semilinear}
+For $D=5$ or $D\ge7$, if $H\le\Gamma L(1,2^D)$ then $C$ is in family $\mathcal A$.
+\end{proposition}
+\begin{proof}
+Extend scalars in $C$ to $E$. Each second-difference equation is linear with binary coefficients, so vanishing on all codewords is equivalent to vanishing on the extension. Write its elements uniquely as polynomials with exponents $0,\ldots,N$.
+
+Suppose some polynomial has a term of maximum binary weight $r\ge3$. Choose $r-3$ of the set bits of its exponent, and let $I$ be the integer with precisely these bits. The coefficient of $T^I$ in $f(X+T)$ belongs to the extended code. Indeed, as a function of $X$ each evaluation at $T=t$ belongs to the code by translation, and coefficient extraction is a linear combination of the $2^D$ evaluations by interpolation in $T$. Since
+\[
+  (X+T)^e=\prod_{i\,:\, e_i=1}(X^{2^i}+T^{2^i})
+\]
+for the binary expansion $e=\sum e_i2^i$, coefficient extraction simply erases the chosen bits from every exponent containing them and kills the other terms. The chosen exponent survives without cancellation. Thus a polynomial of maximum binary weight three occurs, and Lemma~\ref{lem:characters} supplies a pure monomial $X^{2^i+2^j+2^l}$ with three distinct positions.
+
+Take $b\in P_1\setminus\{0,1\}$, possible by \eqref{eq:Px}. In $\Delta_1\Delta_b X^{2^i+2^j+2^l}$ the coefficient at $X^{2^i}$ is $b^{2^j}+b^{2^l}$, and likewise at the other two powers. Vanishing forces the three conjugates equal to some $c$. The constant term is then
+$1+c^3+(1+c)^3=c+c^2$, nonzero. This is a contradiction.
+
+All polynomials therefore have binary degree at most two, and again each monomial occurs separately. For $x\ne0$ write $y=bx$. A monomial $X^{2^i+2^j}$ gives exactly the condition $b^{2^i}=b^{2^j}$ on $P_x$, and affine terms give no conditions. The common solution is a subfield $\F_Q$, possibly all of $E$. Equation~\eqref{eq:Px} gives $Q=2\lambda+2\ge4$. The set of quadratic exponents is closed under cyclic rotation, since the extended code is the scalar extension of a binary code and is closed under squaring values. By the component calculation of Section~\ref{sec:list} the full code is $\mathcal A(D,J)$ for the occurring spacings $J$.
+\end{proof}
+
+\subsection{Groups containing a transitive linear subgroup}
+
+Suppose now $D\ge5$ and the semilinear case does not apply. By the affine part of the classification \cite[Section 2]{Kantor}, write $V=\F_q^a$, $q=2^b$, $ab=D$. The group $H$ contains an $\F_q$-linear subgroup $J$ transitive on nonzero vectors, of one of the following types.
+\[
+ \SL(a,q)\quad(a\ge2),\qquad \Sp(a,q)\quad(a\ge4\text{ even}),\qquad
+ G_2(q)'\quad(a=6).
+\]
+Here $\Sp(2,q)=\SL(2,q)$, and we defer $G_2(2)'$ to Section~\ref{sec:six}. The smaller exceptional binary actions do not occur at these lengths.
+
+When $a$ is even in the linear and symplectic families we may reduce at once to $\SL(2,K)$ with $K=\F_{2^{D/2}}$. Identify $V$ with $K^2$ over $\F_q$. The determinant of the action over $\F_q$ is the field norm of its determinant over $K$, and the trace to $\F_q$ of the alternating determinant pairing on $K^2$ is nondegenerate. A symplectic change of basis therefore gives the subgroup in the symplectic case as well. In what follows we use $a=2$, $q=|K|$ for both reductions. We now have only special linear groups with $a$ odd or two, and $G_2(q)$ for $q\ge4$.
+
+\begin{lemma}\label{lem:orbits}
+For each $x\ne0$, every orbit of $J_x$ outside $\F_q x$ has size divisible by $q$.
+\end{lemma}
+\begin{proof}
+For $\SL(a,q)$ with $a\ge3$, complete the pair to a basis and correct the determinant on another vector. There is one orbit of length $m-q$. For $\SL(2,q)$ the nonzero determinant with $x$ specifies an orbit of length $q$. For $G_2(q)$ we use the divisibilities in \cite[p.~72]{Kantor}. The lengths outside the field line are divisible by one of $q(q+1),q^3(q+1),q^5$.
+\end{proof}
+
+\begin{lemma}\label{lem:groupfield}
+If $P_x\subseteq\F_q x$ for one $x\ne0$, then $P_y=\F_Q y$ for all $y\ne0$ and a common subfield $\F_Q\subseteq\F_q$. Otherwise $\F_q y\subseteq P_y$ for all $y\ne0$.
+\end{lemma}
+\begin{proof}
+In the first case, transitivity and $\F_q$-linearity give $P_y=B y$ with the same additive subgroup $B$ of $\F_q$ for all $y$. It contains one. For $c\in B\setminus\{0\}$, symmetry in \eqref{eq:Px} gives $y\in P_{cy}$, so $c^{-1}\in B$. A finite inverse-closed additive subgroup containing one in characteristic two is a subfield \cite{Mattarei}. Indeed
+\[
+ u^2v=u-\big(u^{-1}+(v^{-1}-u)^{-1}\big)^{-1}
+\]
+when $u,v,1-uv$ are nonzero. The other cases are immediate. Squaring therefore permutes $B$, giving closure under multiplication.
+
+In the second case $P_x$ contains a whole orbit off the field line. Its size, a power of two, is at least $q$. Subtract the orbit lengths off the line. The intersection with the line has size divisible by $q$ by Lemma~\ref{lem:orbits}, and contains zero. It must be the whole line. Transitivity finishes the proof.
+\end{proof}
+
+\subsection{Which quadratic spaces can occur?}\label{sec:modules}
+
+Call $B_f(x,y)=\Delta_x\Delta_y f(0)$ the polar form of a binary quadratic function $f$. On functions of degree at most two its kernel as a map $f\mapsto B_f$ is exactly the affine functions. Thus a quadratic code containing them is determined by the space $W$ of its polar forms.
+
+\begin{proposition}\label{prop:affine}
+In the cases of this subsection $C$ belongs to $\mathcal A$ or $\mathcal B$.
+\end{proposition}
+\begin{proof}
+All codes under consideration here are quadratic. Indeed if $P_x\subseteq\F_q x$, Lemma~\ref{lem:groupfield} puts $C$ in a lift over a subfield with at least four elements. Otherwise the same lemma gives all binary planes within $\F_q$-lines, and Lemma~\ref{lem:lift} again applies for $q\ge4$. At $q=2$ only $\SL(a,2)$ with $a\ge3$ remains. The single orbit off the field line gives $P_x=V$ and just the affine words.
+
+It remains to identify the possible subspaces $W$ of binary alternating forms. Compare Li and Zhu \cite[Lemmas 2.2, 2.5--2.6, 2.8]{LZ} for the exterior-square decomposition and its constituents. Their application concerns a transitive quotient of the same dimension as the natural module. We need the subspaces themselves, including all choices within the repeated trivial constituents.
+
+Write $q=2^h$ and extend scalars to an algebraic closure of $\F_2$. Write $U_i$ for the dual of the $a$-dimensional natural module with entries raised to $2^i$, $0\le i<h$. Splitting $\F_q$ into its $h$ embeddings decomposes the extended binary dual as $\bigoplus_i U_i$. Its exterior square therefore decomposes as
+\begin{equation}\label{eq:wedge}
+ \bigoplus_i\bigwedge\nolimits^2 U_i\
+  \oplus\!
+  \bigoplus_{0\le i<j<h} U_i\otimes U_j .
+\end{equation}
+The extended $W$ is a submodule. The diagonal terms are the exterior squares within one embedding. The cross terms pair two distinct embeddings.
+
+We use Steinberg's tensor product and restriction theorems \cite[Theorems 2.2--2.3]{Luebeck}. Each cross term is simple. Its highest weight has the natural dual fundamental weight in two different binary positions, and zeros elsewhere. Hence the cross terms are pairwise nonisomorphic and different from all constituents on the diagonal, described below. The weights here are $q$-restricted. In particular every cross term occurs in $W$ either in full or not at all. In a direct sum of simple modules, a simple submodule projects only into its own isomorphism type.
+
+For the special linear group with $a\ge3$, the diagonal terms are the simple second exterior powers with a fundamental highest weight in one position. They are pairwise distinct, so $W$ is a sum of entire summands in \eqref{eq:wedge}. Each is stable under $\GL(a,q)$. Thus $C$ admits this larger group, including the full scalar group of $\F_{2^D}$. The monomial argument of Proposition~\ref{prop:semilinear} now gives $\mathcal A$ directly, since full scalars separate all the degrees at issue even at $D=6$.
+
+For $G_2(q)$ the diagonal terms each split as a trivial line and a simple module of dimension 14. We give details, since a wrong decomposition here would leave room for extra codes. The group preserves a symplectic form. In the exterior square, contraction with its inverse splits off the form itself since $6/2$ is odd. The six-dimensional module is, up to a common Frobenius twist, the short fundamental module. This follows also from Steinberg's theorems and the degrees in \cite[Section 6.49]{Luebeck}. A nontrivial constituent must occur since the simple group cannot act faithfully by unitriangular matrices, and a constituent of dimension at most six must be a twist of this one. Shift the indices cyclically to remove the common twist.
+
+In the algebraic group write $\alpha,\beta$ for the short and long simple roots. The Weyl orbit of the short fundamental weight already accounts for all six weights, namely
+$\pm\alpha,\pm(\alpha+\beta),\pm(2\alpha+\beta)$. The highest two sum to $3\alpha+2\beta$, the long fundamental weight. This maximal weight of the exterior square therefore occurs as a highest weight of a composition factor. Its dimension in characteristic two is 14 \cite[Section 6.49]{Luebeck}. This fills the kernel of contraction and gives a simple module also after restriction, with distinct twists. Each such kernel, every cross term and every vector of the trivial summands are stable under the full $\Sp(6,q)$, the last vectors being fixed. Thus $W$ is invariant under $\Sp(6,q)$, and again we can restrict to $\SL(2,K)$.
+
+Finally take $a=2$, $q=2^b$. The diagonal terms are trivial and together descend to exactly the trace projections of the determinant. Any binary subspace there corresponds to some $Z$. The cross terms present are closed under shifting both indices by one modulo $b$, since $W$ was defined over $\F_2$. Taking one orbit of spacing $j$ gives precisely the polar forms of the four component products in $\mathcal B$ for that $j$. Indeed their scalar extensions give the four basic pairings between coordinates in the two embeddings, and all their simultaneous Frobenius shifts. The antipodal spacing gives the half orbit. The gcd restrictions follow from the computed pair counts since $r\ge4$. This proves the claimed description with $Z=0,K$ still allowed.
+
+To see the overlap with $\mathcal A$, use a $K$-basis of $E=\F_{2^{2b}}$. Each embedding of $K$ splits into the two embeddings of $E$ above it, indexed $i,i+b$. A full cross orbit of spacing $j$ over $K$ therefore gives all pairs of $E$-embeddings of spacings $j,b-j$. The entire diagonal gives spacing $b$. Thus for $Z=0,K$ one obtains $\mathcal A$ with spacings
+\begin{equation}\label{eq:overlap}
+  T\cup\{b-j:j\in T\},\qquad \text{adjoining } b\text{ exactly if }Z=K .
+\end{equation}
+This reflects the same splitting of \eqref{eq:wedge} under the full scalar group of $E$.
+\end{proof}
+
+\subsection{The exceptional length 64}\label{sec:six}
+
+Here $D=6$. Two groups require separate treatment. Let $W$ be the space of polar forms of the words of degree at most two in $C$. A word of degree at least three would yield a cubic by taking successive first differences in variables of a highest monomial. Some first difference of a cubic has nonzero quadratic part, and its polar has the direction of differencing in its radical, since $\Delta_v^2=0$.
+
+For a transitive $H$, an invariant space of alternating forms of dimension at most four contains no nonzero singular form in this dimension. If $N_i$ counts its forms of rank $i$, counting nonzero radical vectors with their forms gives
+\[
+ 63\mid 15N_2,\qquad 63\mid 3N_4 .
+\]
+Thus $21$ divides both counts, while the space has at most 15 nonzero elements.
+
+Suppose first $H\le\Gamma L(1,64)$. Its scalars contain the subgroup of order $21$ by the index argument of Lemma~\ref{lem:characters}. Split the binary quadratic parts into the three spacings $1,2,3$ as in Section~\ref{sec:list}. On extension of scalars the exponents reduced modulo 21 belong respectively to the disjoint doubling orbits
+\[
+ \{3,6,12\},\qquad \{5,10,20,19,17,13\},\qquad \{9,18,15\}.
+\]
+Thus the three projections of $W$ belong to $W$, by averaging and descent, and each is $H$-invariant. The last two orbits have multiplicity one, so each projection there is full or zero.
+
+If spacing two occurs, then $P_x\subseteq\F_4 x$ for every $x\ne0$, hence equality since $|P_x|\ge4$. The resulting lift has dimension 13, already filled by this spacing and the affine words. Otherwise consider spacing one. In the parametrization \eqref{eq:goldpolar} its coefficient space is stable under cubing the scalar subgroup, so is an $\F_8$-space. The whole six-dimensional space would give $P_x=\{0,x\}$ and is impossible. A nonzero proper space has the form $c\F_8$. By the radical count $c$ is a noncube. This case cannot coexist with spacing three. Indeed that spacing forces $y=tx$ with $t\in\F_8$, and spacing one then requires
+\[
+  (t+t^2)\Tr_{64/8}(cx^3)=0 .
+\]
+The trace factor is nonzero since $cx^3\notin\F_8$. Only $t=0,1$ remain. Consequently the remaining $W$ has dimension at most three. By the radical argument there are no higher-degree words. This leaves $\mathcal E$ or one of the field-power codes.
+
+Suppose instead $H$ contains $J=G_2(2)'$. The stabilizer $J_x$ has orbit lengths $6,24,16,16$ outside $\{0,x\}$ \cite[p.~72]{Kantor}. Thus $\lambda\ge3$, whence $k\le11$ by Lemma~\ref{lem:dense} below. Now $\dim W\le4$ and the same radical argument applies. The simple group $J$ of order $6048$ \cite{Atlas} acts trivially on $W$, since $27\nmid |\GL(4,2)|$. Two independent forms $A,B$ in $W$ would give an operator $L$ commuting with $J$ by $B(x,y)=A(Lx,y)$. Since $B,A+B$ are nonsingular, $Lx\notin\{0,x\}$ for $x\ne0$. This contradicts the orbit lengths. At most one extra quadratic remains, a single nondegenerate form giving the $u=1$ plane product construction after a change of symplectic basis.

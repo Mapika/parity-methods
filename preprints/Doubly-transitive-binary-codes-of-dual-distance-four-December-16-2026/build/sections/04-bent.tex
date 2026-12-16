@@ -1,0 +1,51 @@
+\section{Vectorial bent functions}\label{sec:bent}
+
+Let $D=2b$ and $1\le u\le b$. A binary function on $\F_2^D$ is \emph{bent} if
+\[
+  \left|\sum_x(-1)^{f(x)+L(x)}\right|=2^b
+\]
+for every binary linear functional $L$. A function $F:\F_2^D\to\F_2^u$ is \emph{vectorial bent} if every nonzero linear combination of its components is bent. Let $C_F$ be the code spanned by the components and the binary affine functions. We consider functions up to extended affine equivalence, allowing an invertible affine change of input, an invertible linear change of output and addition of a vector of affine functions.
+
+\begin{theorem}[Bent functions with doubly transitive codes]\label{th:bent}
+Put $K=\F_{2^b}$. Up to extended affine equivalence the vectorial bent functions with pair-transitive $C_F$ are precisely
+\begin{equation}\label{eq:bent}
+    (x,y)\in K^2 \longmapsto
+     \bigl(\Tr(z_1xy),\ldots,\Tr(z_u xy)\bigr),
+\end{equation}
+where $z_1,\ldots,z_u$ are binary independent, together with the exceptional map \eqref{eq:gold} for $(b,u)=(3,3)$. Two maps in \eqref{eq:bent} are equivalent precisely when the spans of their coefficients are related by \eqref{eq:z}. In particular all these functions are quadratic.
+\end{theorem}
+
+\begin{proof}
+For a bent function, every derivative in a nonzero direction is balanced. Indeed the autocorrelation of its sign has Fourier transform equal to the squared Walsh spectrum, which is constant. Thus every such derivative of $F$ is uniform over $\F_2^u$ by testing all its nontrivial characters. For $b\ge2$ every fiber of $F(x+h)+F(x)$ for fixed $h\ne0$ has size $2^{D-u}\ge4$, so two distinct pairs give a four-check of $C_F$. Smaller checks are excluded by the affine words. Also $k=1+D+u$, since no nontrivial component combination is affine. See also \cite[Theorem 5 and Section 5]{DMT} and \cite[Corollary 1.13]{MPP}.
+
+Here is a direct proof of the equivalence used in \cite[proof of Theorem II.4]{PP}. The constants and balanced words of $C_F$ are exactly $\RM(1,D)$. A permutation equivalence therefore pulls back each affine input coordinate to an affine function, so it is affine. Comparing bases of the quotient by $\RM(1,D)$ gives precisely extended affine equivalence of the maps. The converse is direct.
+
+Since $0<u\le D/2$, the table leaves only the plane product codes with $T$ empty, the antipodal spacing alone in $\mathcal A$ when $u=b$, and $\mathcal E$. Equation~\eqref{eq:overlap} accounts for the antipodal case. All the indicated maps are bent since each nonzero component combination has nonsingular polar, so every squared Walsh coefficient equals $2^D$ by summing over differences. Apply Theorem~\ref{th:list} for equivalence. For $b=1$ the bent functions are $xy$ plus affine functions by direct inspection. The associated full code has no nonzero dual word and is covered separately here.
+\end{proof}
+
+The scalar result was proved in \cite[Theorem 18]{DMT} and \cite[Theorem 2.3]{MPP}. At six variables \cite[Remark 2.5]{MPP} reported four doubly transitive classes by computer, using the representatives of \cite{PP}. Our exceptional class is the known code $C_2$ of \cite[Example 9]{DMT}. In the integer labels of Section~\ref{sec:catalog}, set
+\[
+ (v_1,\ldots,v_6)=(1,9,49,33,53,39).
+\]
+With $f_1,f_2,f_4$ as in that example, modulo affine functions the value of \eqref{eq:gold} at $\sum_i v_i x_i$ is $23f_1+22f_2+15f_4$, where the three field coefficients form a binary basis of $\F_8$. This identity can be checked on the fifteen off-diagonal polar entries.
+
+For $u=2$, Potapov and \"Ozbudak \cite[Theorem 1.3]{PO} give a stronger count of vectorial Maiorana--McFarland functions. Together with the equivalence above, their count already implies the growth assertion in this case. We give one bound uniform in $u$ and determine the symmetric classes exactly.
+
+\begin{corollary}[Counting and density]\label{cor:DMT}
+Let $N_{b,u}$ count the equivalence classes of codes $C_F$ arising from vectorial bent functions, and $M_{b,u}$ the doubly transitive classes. Write $G_{b,u}$ for the number of binary $u$-spaces in a $b$-space and let $\delta=\1_{\{(b,u)=(3,3)\}}$. Then
+\[
+  \frac{G_{b,u}}{b(2^b-1)}
+   \ \le\ M_{b,u}-\delta\ \le\ G_{b,u},\qquad
+  N_{b,u}\ \ge\ (2^b)!\,2^{u2^b-D^2-D-u^2-u(D+1)}.
+\]
+More precisely $M_{b,u}-\delta$ is the number of orbits of those subspaces under $\Gamma L(1,K)$. In particular $M_{b,u}/N_{b,u}\to0$ uniformly for $1\le u\le b$. Thus the growth is at least exponential, in fact doubly exponential in $b$, and the proportion vanishes as asked in \cite[Conjecture 17]{DMT}. Even the fraction admitting a transitive group tends to zero.
+\end{corollary}
+\begin{proof}
+The orbit description follows from Theorem~\ref{th:bent}, with bounds given by the group order. For the lower bound on $N_{b,u}$ fix a surjective binary linear map $\pi:K\to\F_2^u$ and consider
+\[
+    F(x,y)=\pi(x\sigma(y))+g(y)
+\]
+for arbitrary permutations $\sigma$ of $K$ and arbitrary $g:K\to\F_2^u$. This is a vectorial Maiorana--McFarland construction. For each nontrivial component combination and each Walsh coefficient, summation over $x$ kills every $y$ except the unique one canceling the linear term in $x$. This gives magnitude $2^b$. These give $(2^b)!\,2^{u2^b}$ different maps. Setting $x=0$ recovers $g$, and $x\mapsto\pi(xa)$ distinguishes the scalars $a$, since multiplication by a nonzero difference is onto. An extended affine equivalence class contains at most $2^{D^2+D+u^2+u(D+1)}$ maps by counting the three choices in its definition.
+
+In fact the qualitative density assertion has a short proof independent of the classification. For any transitive binary code with distinct columns in a full-rank $k$-row generator, the column set is one orbit of a subgroup of $\GL(k,2)$. At most $k^2$ generators suffice for such a subgroup, since adjoining an element outside the current subgroup at least doubles its order. Record these matrices, padding by identities, and one column. This determines the code up to permutation with at most $k^4+k$ bits. Since $k\le3b+1$, even this count divided by the lower bound tends to zero uniformly.
+\end{proof}

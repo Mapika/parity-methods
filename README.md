@@ -4,9 +4,17 @@
 
 **[Overview](overview.pdf)** · [Manuscripts](CONTENTS.md) · [Figures](docs/figures.pdf) · [Reproduction](docs/reproduction.md) · [BibTeX](citations.bib)
 
-How much can a single variable affect a counting problem? When can we sample a distribution efficiently even though a circuit needs exponentially many gates to approximate it? The papers below approach both questions using parity functions.
+How much can a single variable affect a counting problem? When can we sample a distribution efficiently even though a circuit needs exponentially many gates to approximate it? The papers below use parity functions to study these questions and how to recover a missing bit in a binary code.
 
 ## New working drafts · 16 December 2026
+
+**[Doubly transitive binary codes of dual distance four](preprints/Doubly-transitive-binary-codes-of-dual-distance-four-December-16-2026/main.pdf)**
+
+Which binary linear codes treat every pair of coordinates alike and have a shortest parity check of size four? The [classification](preprints/Doubly-transitive-binary-codes-of-dual-distance-four-December-16-2026/main.pdf#page=6) covers every length and gives a proposed solution to [Hawtin and Praeger’s Problem 5.5.24](https://arxiv.org/pdf/2407.09803#page=31) by duality. It yields a sharp limit of $D^2/4+D/2+1$ information bits, where $D=\log_2 m$ for length $m$. Equality identifies the affine point–line construction over the four-element field. The same list [classifies vectorial bent functions with doubly transitive codes](preprints/Doubly-transitive-binary-codes-of-dual-distance-four-December-16-2026/main.pdf#page=22).
+
+[![Attainable limiting repair densities and normalized dimensions.](docs/repair.png)](preprints/Doubly-transitive-binary-codes-of-dual-distance-four-December-16-2026/main.pdf#page=3)
+
+For one missing bit, how many disjoint sets of other bits can each recover it? Five helpers per set always suffice to reach the maximum. Two 64-bit codes have dimension 10 and three shortest checks through each pair. With three helpers the codes admit 9 and 18 disjoint repairs respectively. With five helpers they admit 15 and 19. The [calculator](docs/repair.md) lists the possibilities at a given length. [Lean](lean/FourierInference/RepairExact.lean) checks the exact maximum for the full lift over the eight-element field in every dimension.
 
 **[A sharp complexity transition for binary weight enumerators](preprints/A-sharp-complexity-transition-for-binary-weight-enumerators-December-16-2026/main.pdf)**
 
@@ -33,6 +41,7 @@ Local bounds sharpen the deterministic log estimate. The same eight coefficients
 ### Try it with Python 3.12
 
 ```sh
+python3 -m src.repair.spectrum -g 3 -d 2 -j 7 --index 5
 python3 src/transition/window.py examples/gap.json --depth 2 --threshold 1
 python3 benchmarks/transition/nearest.py
 python3 src/deletion/certify.py examples/parity.json
@@ -87,6 +96,6 @@ With elan installed, run `make lean-cache` and then `make lean-replay` for the f
 
 [Version 1.0](https://github.com/Mapika/parity-methods/tree/867ece0c8a81a1950482ee498e32567153e4ccfb) dates from 14 December 2026. AI tools assisted with mathematical development, proof checks, literature searches, code and writing. These manuscripts have not been independently peer reviewed.
 
-[Lean](lean/README.md) checks the sharp radii, packing and remainder estimates, the first two moments of the ideal counting procedure, tree amplification and the scalar circuit reductions. The complete complexity proofs and the nearest-zero argument are in the manuscript. The bit costs, full sampling procedures and implementations have separate arguments and tests. The [technical supplement](preprints/Verification-and-priority-for-the-theory-papers-December-14-2026/main.pdf) covers the original edition. Formal proofs do not establish priority.
+[Lean](lean/README.md) checks the sharp radii, packing and remainder estimates, the first two moments of the ideal counting procedure, tree amplification, the scalar circuit reductions and exact availability for the full lift over eight elements. The complete complexity proofs and the nearest-zero argument are in the manuscript. The bit costs, full sampling procedures and implementations have separate arguments and tests. The [technical supplement](preprints/Verification-and-priority-for-the-theory-papers-December-14-2026/main.pdf) covers the original edition. Formal proofs do not establish priority.
 
 Cite the relevant paper using [citations.bib](citations.bib). The short note and counting paper present overlapping results. See [reuse terms](LICENSE.md) for the collection.

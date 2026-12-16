@@ -1,0 +1,91 @@
+\section{The complete list}\label{sec:list}
+
+All codes here are spaces of binary functions on their coordinate sets. For a field-valued expression, taking its \emph{components} means adjoining all its binary linear projections. Write $\Tr$ for the absolute trace unless subscripts specify otherwise. Put
+\[
+  I_e=\{1,\ldots,\lfloor e/2\rfloor\},\qquad
+  w_e(J)=\sum_{j\in J}\bigl(1-\tfrac12\1_{\{2j=e\}}\bigr).
+\]
+In the first three families take $m=2^D$, $D\ge2$, and start with all binary affine functions. Adjoin the following functions.
+
+\begin{description}
+\item[Field powers $\mathcal A(D,J)$.] On $E=\F_{2^D}$ take the components of
+\[
+   X^{1+2^j}\quad(j\in J),\qquad J\subseteq I_D,\quad g=\gcd(D,J)\ge2 .
+\]
+Here and below the gcd includes the displayed integer, so $\gcd(D,\varnothing)=D$.
+
+\item[Plane products $\mathcal B(b,T,Z)$.] Put $D=2b$, $K=\F_{2^b}$, and use coordinates $(X_1,X_2)$ on $K^2$. Choose $T\subseteq I_b$, $\gcd(b,T)\ge2$, and a binary subspace $0<Z<K$ of dimension $u$. Adjoin
+\[
+ \text{the components of } X_i X_l^{2^j}\quad (i,l\in\{1,2\},\ j\in T),
+ \qquad \Tr(zX_1X_2)\quad(z\in Z).
+\]
+We allow $Z=0,K$ as auxiliary notation. Those choices already occur in $\mathcal A$.
+
+\item[The exceptional trace code $\mathcal E$.] Put $E=\F_{64}$, $K=\F_8$, choose a primitive $\alpha\in E$ and adjoin the components of
+\begin{equation}\label{eq:gold}
+      \Tr_{E/K}(\alpha X^3).
+\end{equation}
+\end{description}
+
+There are three further types. The first two are restrictions of all binary affine functions to a specified set of vectors.
+\begin{description}
+\item[Punctured affine codes $\mathcal P_a$.] Use the nonzero vectors of $\F_2^a$, $a\ge3$.
+\item[Quadric codes $\mathcal S_a^\epsilon$.] Use the zeros of a nonsingular binary quadratic form on $\F_2^{2a}$, including zero. Its sign $\epsilon=\pm1$ is chosen so that the number of zeros is $2^{2a-1}+\epsilon 2^{a-1}$. Take $a\ge3$ or $(a,\epsilon)=(2,+1)$.
+\item[The Ree code $\mathcal R$.] Use the dual of the binary point--block incidence code of the Ree unital on 28 points.
+\end{description}
+
+\begin{theorem}[Classification]\label{th:list}
+Up to coordinate permutation these are exactly the pair-transitive binary linear codes of dual distance four. Each is doubly transitive. The list is irredundant subject to the following rule. For fixed $b,T$, two choices $Z,Z'$ for $\mathcal B$ give equivalent codes precisely when
+\begin{equation}\label{eq:z}
+  Z'=cZ^{2^i}\qquad(c\in K^*,\ 0\le i<b).
+\end{equation}
+Table~\ref{tab:params} gives their parameters. Equivalently, the orthogonal complements of the listed codes are exactly the binary permutation submodules of minimum distance four for pair-transitive groups \cite[Problem 5.5.24]{HP24}.
+\end{theorem}
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Code & Length $m$ & Dimension $k$ & $r=2\lambda+2$\\
+\midrule
+$\mathcal A(D,J)$ & $2^D$ & $1+D+D w_D(J)$ & $2^{\gcd(D,J)}$\\
+$\mathcal B(b,T,Z)$, $T\ne\varnothing$ & $2^{2b}$ & $1+D+2D w_b(T)+u$ & $2^{\gcd(b,T)}$\\
+$\mathcal B(b,\varnothing,Z)$ & $2^{2b}$ & $1+D+u$ & $2^{D-u}$\\
+$\mathcal E$ & $64$ & $10$ & $8$\\
+$\mathcal P_a$ & $2^a-1$ & $1+a$ & $2^a-2$\\
+$\mathcal S_a^\epsilon$ & $2^{2a-1}+\epsilon 2^{a-1}$ & $1+2a$ & $2^{2a-2}+\epsilon 2^{a-1}$\\
+$\mathcal R$ & $28$ & $9$ & $4$\\
+\bottomrule
+\end{tabular}
+\caption{The pair count, including the two chosen positions. In $\mathcal B$ use $D=2b$ and $0<u<b$. The two length-64 codes with $k=10$ and $r=8$ are $\mathcal A(6,\{3\})$ and $\mathcal E$.}\label{tab:params}
+\end{table}
+
+Indeed coordinate permutations preserve the binary dot product, so a group preserves a code precisely when it preserves its dual.
+
+\subsection{Verifying the constructions}
+
+Each power-of-two construction is translation invariant because translating a quadratic changes it only by an affine function. A four-check must be an affine binary plane by the presence of the affine words. Test such a plane by its two directions $x,y$. For $\mathcal A$ the equations are
+\[
+   x^{2^j}y+xy^{2^j}=0\quad(j\in J).
+\]
+Thus $y/x\in\F_{2^g}$ for $x\ne0$, giving line geometry. All nonzero scalings preserve the code. For its dimension, extend scalars to $E$. The components of a field-valued function span the same space over $E$ as all its Frobenius powers, since the coordinate projections in a fixed binary basis and the Frobenius powers are two bases of the binary linear maps $E\to E$ over $E$. Squaring rotates the two set bits of $1+2^j$ cyclically. The orbit has size $D$ except for $2j=D$, when it has size $D/2$. Distinct spacings give disjoint orbits. The reduced monomials are independent, proving the first row.
+
+In $\mathcal B$ the cross terms for $j\in T$ impose
+\[
+ x_i y_l^{2^j}=y_i x_l^{2^j}\qquad(i,l\in\{1,2\}).
+\]
+With $x\ne0$ these say $y=cx$ with $c^{2^j}=c$. The trace terms require $\det(x,y)$ to be orthogonal to $Z$ under the trace pairing. Thus if $T$ is nonempty we again have line geometry. Otherwise $y\mapsto\det(x,y)$ is onto $K$ and the allowed space has binary codimension $u$. All these codes admit $\SL(2,K)$, transitive on nonzeros. Indeed this group preserves determinants and mixes the four products of a given spacing among themselves. Counting reduced monomials over $K$ gives $4b$ per spacing, halved when $2j=b$ because transposing the two factors then duplicates the same orbit. The trace terms give $u$ independent additional directions.
+
+For $\mathcal E$ the scalar multiplications by cubes and $X\mapsto\alpha X^4$ preserve the code. The latter cycles the three scalar cosets and sends \eqref{eq:gold} to its fourth power. For $c\in E^*$ the alternating form
+\begin{equation}\label{eq:goldpolar}
+ (x,y)\longmapsto\Tr(c(x^2y+xy^2))
+\end{equation}
+has a nonzero radical vector exactly when $c$ is a cube. Indeed the condition on $x$ is $cx^2+(cx)^{32}=0$, equivalent for $x\ne0$ to $cx^3=1$ after squaring. Every member of $K^*$ is a cube in $E$. The three independent trace components in \eqref{eq:gold} therefore give three independent equations on $y$ for each $x\ne0$, proving the row of the table. Any two noncube coefficients are related by scaling $X$ and applying Frobenius. This small example belongs to the six-variable classes computed in \cite[Remark 2.5]{MPP}, discussed further in Section~\ref{sec:bent}.
+
+For $\mathcal P_a$ the linear group is doubly transitive and every nonzero vector is a difference of two points in $2^a-2$ ordered ways. For $\mathcal S_a^\epsilon$ write $Q$ for the form, $B$ for its polar form and $S$ for its zero set. We use the usual model of the symplectic action \cite[Section 3.8]{BB}. The quadratic forms with polar $B$ and sign $\epsilon$ are $Q+B(x,\cdot)$, $x\in S$, since translating by $x$ changes $Q$ by $B(x,\cdot)+Q(x)$. The symplectic group acts doubly transitively on them, by affine maps of the labels with the natural linear parts. For $h\ne0$ the two signs $(-1)^{Q(x)}$ and $(-1)^{Q(x+h)}$ have zero correlation by nondegeneracy. Expanding the two indicators gives
+\[
+ |S\cap(S+h)|=2^{2a-2}+\epsilon2^{a-1}.
+\]
+Thus all nonzero differences occur. In both constructions this proves the dimension by affine spanning. Checks are precisely the four distinct points summing to zero. The stated difference multiplicities are at least four, giving the required dual distance and pair counts.
+
+Finally, the Ree unital is a doubly transitive $2$-$(28,4,1)$ design of binary rank 19 \cite{Kantor,MTW}. Its block span contains only even words and cannot contain any word of weight two, since then it would contain them all. Thus $\mathcal R$ has dual distance four. The finite calculation in Section~\ref{sec:small} implies $\lambda=1$ for any such code of dimension nine at length 28.

@@ -1,0 +1,40 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{booktabs,microtype,xcolor,graphicx,caption}
+\captionsetup[figure]{name=Fig.,labelfont={bf,sf},labelsep=space,font=small,justification=raggedright,singlelinecheck=false,skip=7pt}
+\definecolor{linkblue}{RGB}{28,70,105}
+\usepackage[colorlinks=true,linkcolor=linkblue,citecolor=linkblue,urlcolor=linkblue]{hyperref}
+\hypersetup{pdftitle={Doubly transitive binary codes of dual distance four},pdfauthor={Mark Marosi}}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\input{macros}
+\title{Doubly transitive binary codes\\of dual distance four}
+\author{Mark Marosi}
+\date{December 16, 2026\quad\textperiodcentered\quad Working draft}
+\begin{document}
+\maketitle
+\begin{abstract}
+We classify the doubly transitive binary linear codes of dual distance four up to coordinate permutation. By duality the classification answers Hawtin and Praeger's Problem~5.5.24 for groups transitive on unordered pairs. Two families cover the lengths $m=2^D>64$. One uses powers on a binary field and the other uses products on a plane over a binary field. We give an equivalence test within the list. At other lengths the additional codes come from punctured affine functions, quadrics, the Ree unital and a known six-variable bent function.
+
+At every length the dimension is at most $1+\frac12\log_2 m+\frac14(\log_2 m)^2$, with equality exactly for the duals of the affine point--line codes over $\F_4$. This gives a sharp bound for symmetric binary linear three-query correction. We classify vectorial bent functions with doubly transitive codes and prove the counting and density assertions of Ding, Munemasa and Tonchev's Conjecture~17.
+
+For each code we determine how many disjoint sets of other bits can recover a given bit. Five helpers per set always suffice for the unrestricted maximum. The smallest two limiting densities are $9/35$ and $49/155$. We give the joint spectrum with dimension and the three-helper count. The classification uses the classification of finite doubly transitive groups. The packing constructions are elementary.
+\end{abstract}
+\input{sections/01-results}
+\input{sections/02-geometry}
+\input{sections/02-list}
+\input{sections/03-affine}
+\input{sections/04-groups}
+\input{sections/04-catalog}
+\input{sections/04-bent}
+\input{sections/05-packing}
+\input{sections/06-directions}
+\input{sections/06-others}
+\input{sections/07-spectrum}
+\input{sections/08-checks}
+\input{references}
+\end{document}

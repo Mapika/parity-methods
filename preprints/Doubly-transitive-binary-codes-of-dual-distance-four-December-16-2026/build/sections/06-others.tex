@@ -1,0 +1,103 @@
+\section{Exact repair counts outside the line cases}\label{sec:other}
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Code & $\nu_3=\nu_4$ & $\nu_5=\nu$\\
+\midrule
+$\mathcal B(b,\varnothing,Z)$, $0<\dim Z<b$ & $n/3$ & $n/3$\\
+$\mathcal E$ & $18$ & $19$\\
+$\mathcal P_a$, $a$ even & $(n-2)/3$ & $(n-2)/3$\\
+$\mathcal P_a$, $a$ odd & $n/3-1$ & $n/3-1$\\
+$\mathcal S_a^\epsilon$, $\epsilon=(-1)^a$ & $n/3$ & $n/3$\\
+$\mathcal S_a^\epsilon$, $\epsilon=-(-1)^a$ & $(n-5)/3$ & $(n-2)/3$\\
+$\mathcal R$ & $9$ & $9$\\
+\bottomrule
+\end{tabular}
+\caption{Exact finite counts for the remaining codes, with $n=m-1$ helpers available. The exceptional trace code at length 64 is the only one of these cases where the upper bound from the number of helpers misses by two.}\label{tab:others}
+\end{table}
+
+All codes of Theorem~\ref{th:list} contain the all-ones word. For the Ree code this follows from the even block size. Thus every XOR repair has odd size and $\nu_3=\nu_4$. We prove Table~\ref{tab:others}, completing Theorem~\ref{th:fiveall}. We work at any one convenient target.
+
+For $\mathcal R$ the blocks on the target give nine disjoint triples. For $\mathcal P_a$, take offsets from the requested position. This leaves the nonzero vectors except one, say $v$. A repair is any odd set with vector sum zero. When $a$ is even drop the triple containing $v$ from a full spread, attaining the helper bound. When $a$ is odd the full helper set sums to $v$ and cannot be covered. Use Lemma~\ref{lem:spread} with four holes including $v$.
+
+\subsection{Plane products without cross terms}
+
+We have the whole plane $K^2$, with $|K|=2^b$. At zero a triple $x,y,x+y$ works when $\det(x,y)$ lies in the trace annihilator of $Z$. Choose a nonzero $c$ in this annihilator. It suffices to construct a partition using only determinants zero and one and then apply $\operatorname{diag}(c,1)$ to all the triples. For even $b$ just use $\F_4$-lines.
+
+For odd $b\ge3$ consider $(x,y)\mapsto(sx,s^{-1}y)$ for $s\in K^*$. On nonzero vectors all orbits are free and are indexed by the two punctured axes and the nonzero products $xy$. Partition $K^*$ into zero-sum triples with four holes $a,a+1,d,d+1$, choosing $1,a,d$ binary independent. For a triple of products $p,q,p+q$ choose as representatives the three multiples of $(1,1)$ by $\sqrt p,\sqrt q,\sqrt{p+q}$. For the four remaining products and two axes use
+\[
+  \{(1,0),(a,1),(a+1,1)\},\qquad
+  \{(0,1),(1,d),(1,d+1)\}.
+\]
+Each displayed triple has determinant one, and the previous ones have determinant zero. There is one representative of every orbit. Applying every diagonal group element to the chosen triples partitions the helpers.
+
+\subsection{The quadric codes}
+
+Use zero as the target. An XOR repair is any odd set of nonzero singular vectors summing to zero. For $\epsilon=(-1)^a$ take the form on $\F_4^a$ given by the sum of the coordinate norms to $\F_2$. Multiplication by $\F_4^*$ gives a partition into triples, a classical line spread \cite[Corollary 3.2]{RS}.
+
+For $\epsilon=-(-1)^a$ we have $a\ge3$ and $n\equiv2\bmod3$. The sum of the singular vectors is zero. In each bit this sum is the parity of a polynomial of degree at most three on $2a>3$ binary variables. Therefore a packing of triples cannot leave two points. We give a partition except for five points, which then form one more repair. We include the small certificates so that the construction can be checked without a search.
+
+Use the even-weight vectors in five binary positions with the form $\operatorname{wt}(x)/2\bmod2$, followed by $a-2$ coordinates in $\F_4$ with the sum of their norms. The four-dimensional first summand has five nonzero singular vectors, the words of weight four. Its polar is the dot product on the even subspace, which is nonsingular. The direct sum has the required sign. Reserve those five vectors with all later coordinates zero.
+
+For $a=3,4$ encode the five bits first, in the low positions, followed by successive two-bit field labels. Each six-digit hexadecimal string below lists two three-digit vectors $x,y$. Take $x,y,x+y$ and all five cyclic rotations of the low five bits, leaving the field labels fixed.
+\begin{center}\small
+\begin{tabular}{@{}cl@{}}
+$a=3$ & \texttt{023045 02504c}\\
+$a=4$ & \texttt{023045 02508a 04310c 06518a 08313d 0cf112 0ef177}
+\end{tabular}
+\end{center}
+For $a=4$ add the three $\F_4^*$-orbits with low bits zero and both field entries nonzero. Taking XORs gives respectively 30 and 114 distinct nonzero singular vectors outside the reserved set. These are all the required vectors in the two base cases.
+
+For the extension we need a permutation $\phi$ on the eight-dimensional base with both $\phi$ and $I+\phi$ bijective and preserving its form. We may change to any isometric model. On $\F_{256}$ take
+\[
+    Q(x)=\Tr_{16/2}(x^{17}).
+\]
+Its polar is nonsingular since for $x\ne0$ the map $y\mapsto x^{16}y+xy^{16}$ is onto $\F_{16}$. The norm fibers give $1+7\cdot17=120$ zeros, so this is the same sign. Use modulus $X^8+X^4+X^3+X+1$ and the binary coefficient labels as before. Let $G$ be the order-17 group generated by hexadecimal \texttt{08}. Set $\phi(0)=0$ and $\phi(tx)=ty$ for $t\in G$ and the following pairs of two-digit labels $x,y$.
+\begin{center}\small
+\begin{tabular}{@{}cl@{}}
+$Q=0$ & \texttt{033a 0536 c209 3a19 1927 098d e405}\\
+$Q=1$ & \texttt{0cba 0db7 e214 bbb6 b70c 1638 d20d bf16}
+\end{tabular}
+\end{center}
+In each row the $x$ labels, the $y$ labels and the XORs separately meet each of the nonzero orbits of that level once. This can be checked by comparing seventeenth powers. It proves both permutation properties.
+
+For $a>4$ add $\F_4^{a-4}$ with its sum of norms. Each nonzero $\F_4^*$-orbit $z,\omega z,\omega^2 z$ in the added summand has a common form value $i$. For each base point with $Q(x)=i$ use
+\[
+    (x,z),\qquad(\phi(x),\omega z),\qquad(x+\phi(x),\omega^2 z).
+\]
+These triples cover the required points over the three labels once. Keep the base packing at label zero, leaving exactly the five reserved points.
+
+\subsection{The exceptional trace code}\label{sec:exceptionpacking}
+
+Use the field element $\alpha$ of Section~\ref{sec:catalog} and target zero. For $i\in\mathbb Z/21$ put $A_i=\alpha^{3i}$, $B_i=\alpha^{3i+1}$, $C_i=\alpha^{3i+2}$. The triples are exactly the following three types, indexed by $i$.
+\[
+ \{A_i,A_{i+1},C_{i+10}\},\qquad
+ \{B_i,B_{i+4},A_{i+1}\},\qquad
+ \{C_i,C_{i+5},B_{i+8}\}.
+\]
+It suffices to check vector sum and trace sum for $i=0$ and multiply by cubes. There are $63$ distinct triples, the full count since $\lambda=3$. The starting indices
+\[
+  \{0,2,6,8,11,14,19\},\qquad
+  \{3,4,9,15,16,17\},\qquad
+  \{2,4,6,14,15\}
+\]
+respectively give 18 disjoint triples. One may add the five powers of $\alpha$ with exponents $17,19,34,39,53$. Their sum and the sum of their values under \eqref{eq:gold} are zero.
+
+Here is a finite certificate excluding 19 triples. If the three counts are $a,b,c$, then $a+b+c=19$ and $2a+b,2b+c,2c+a\le21$. The map $x\mapsto\alpha x^4$ cycles the types. Up to this rotation the possibilities are the rows of the following table.
+\[
+\begin{array}{ccc|rrr}
+ a&b&c&\text{first sets}&\text{admissible pairs}&\text{largest third set}\\\hline
+ 7&7&5&246&24&3\\
+ 7&6&6&246&326&5\\
+ 8&5&6&99&43&4
+\end{array}
+\]
+For reproducibility the entire enumeration rule is given below. All sets lie in $\mathbb Z/21$.
+\begin{enumerate}
+\item Keep $a$-subsets $I$ disjoint from $I+1$, choosing the lexicographically least sorted list among the translates of each.
+\item Take every $b$-subset $J$ avoiding $I\cup(I-1)$ and disjoint from $J+4$. These are exactly the compatible second choices.
+\item Delete $(I+10)\cup(I+5)\cup(J-8)\cup(J-4)$. On the remaining indices, third choices must have no two entries differing by five. Traverse the cycle in steps of five and add $\lceil l/2\rceil$ for each surviving run of length $l$. This is the exact maximum by alternating along each path. Take the largest result over the preceding pairs.
+\end{enumerate}
+Each maximum is below the required $c$. Finally 20 disjoint repairs would need at least 19 triples, since $18\cdot3+2\cdot5>63$. This proves the last missing entry of Table~\ref{tab:others}. The \repo{benchmarks/repair/finite.py}{finite verification} checks the table, the extra five-set and both quadric constructions.

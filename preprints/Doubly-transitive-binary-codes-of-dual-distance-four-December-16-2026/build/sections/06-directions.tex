@@ -1,0 +1,58 @@
+\section{Partitioning the directions}\label{sec:directions}
+
+The geometric task is to partition the $h$ projective points into collinear groups of five, with one small exception. We need some freedom to select the exceptional points. The arithmetic of $Q\bmod5$ makes a construction in four dimensions sufficient.
+
+\begin{lemma}[Grid with one point at infinity]\label{lem:grid}
+Let $g\ge3$ be odd and $Q=2^g$. The affine plane $\AG(2,Q)$ with one specified point at infinity can be partitioned into collinear sets of five.
+\end{lemma}
+\begin{proof}
+Use coordinates in which the extra point gives the vertical direction. Set $e=Q\bmod5$, so $e=2$ or $3$, and set $l=(Qe+1)/5$. Indeed $Q^2\equiv-1\bmod5$. Label the rows and columns in any order starting at zero. In row $i$ reserve $e$ cells for vertical sets, choosing their columns by the residues
+\[
+  ie,\,ie+1,\ldots,ie+e-1\pmod l .
+\]
+They are distinct since $l\ge e$. The first $l$ columns receive five marked cells each, except the last which receives four, since $Qe=5l-1$. Add the extra point to this last set. The unmarked cells in each row number $Q-e$, a multiple of five, and can be grouped horizontally.
+\end{proof}
+
+\begin{lemma}\label{lem:partition}
+For odd $g\ge3$, the projective points of $\PG(d-1,Q)$ can be partitioned into groups of five collinear points, apart from the following exceptional directions.
+\[
+\begin{array}{c|ccccc}
+ h\bmod 5&0&1&2&3&4\\
+ \text{Number left}&0&1&2&8&4
+\end{array}
+\]
+In the last two columns, the leftover set can be chosen to admit the corresponding construction of Lemma~\ref{lem:eight}.
+\end{lemma}
+\begin{proof}
+Dimension $d=1$ gives one point. For $d=2$ we have a line with $Q+1$ points. If $Q\equiv2\bmod5$, reserve the special eight points first. Otherwise reserve any four. Group the rest in fives.
+
+For $d=3$ take an affine plane and a line at infinity. Use Lemma~\ref{lem:grid} with one point of that line. Of the $Q$ remaining points reserve two if $Q\equiv2\bmod5$, and the special eight otherwise. In the latter case one can choose the eight before the grid, using the finite label zero of the projective line as the point assigned to the grid. This works even at $Q=8$. Group all other points on the line in fives.
+
+For $d=4$ fix a projective line $L$ in $\PG(3,Q)$. The $Q+1$ planes through $L$ partition the complement of $L$ into affine planes. Give each plane a distinct point of $L$ and use Lemma~\ref{lem:grid} in each. There are no exceptions.
+
+For $d>4$ split $V=U\oplus W$ with $\dim_{\F_Q} U=4$. For each five-ray group in $U$, let $P$ be its two-dimensional span. Choose a linear functional $l:P\to\F_Q$ nonzero on the five directions. At most five proper lines of the dual plane are excluded. For every $t\in W$ lift the whole group by
+\[
+  P\longrightarrow V,\qquad x\longmapsto(x,l(x)t).
+\]
+Its image stays in a plane. Every nonzero vector $(x,y)$ with $x\ne0$ has a unique starting group by the ray of $x$ and a unique $t=y/l(x)$. The choice of $t$ is unchanged on multiplying $(x,y)$ by a nonzero scalar. This partitions all rays outside $W$ into groups of five. Recurse in $W$, preserving the residue of $h$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:exact}]
+For odd $g$, apply Lemma~\ref{lem:five} to the ordinary groups from Lemma~\ref{lem:partition}. Distinct rays share no helpers. For one or two exceptional rays take just the maximum triples. For four or eight use Lemma~\ref{lem:eight}. The bookkeeping is as follows, with $h=5u+r$.
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$r$ & Ordinary groups & Triples used & Five-sets used & Unused helpers\\
+\midrule
+0 & $u$   & $T$   & $4u$   & 0\\
+1 & $u$   & $T$   & $4u$   & 4\\
+2 & $u$   & $T$   & $4u$   & 8\\
+3 & $u-1$ & $T-1$ & $4u+3$ & 0\\
+4 & $u$   & $T$   & $4u+2$ & 6\\
+\bottomrule
+\end{tabular}
+\end{center}
+In the third residue class $r=3$ we have $h\ge8$ by the construction. In every case the total meets the upper bound of Section~\ref{sec:packing}. This proves the formula. The even case was settled by Lemma~\ref{lem:spread}.
+\end{proof}
+
+The proof also gives direct access to one repair without listing the family. For fixed $g$, the number of four-dimensional splits is at most $\lceil d/4\rceil$. At each split a five-ray group has $Q^{d-4}$ lifts in the current dimension. All these lifts carry the same number of repairs. Division with remainder chooses a group, a lift, and a slot within the group. In the reverse direction, project a helper to the first nonzero block, identify the ray, and recover $t$ by the displayed rule. The grid uses consecutive blocks in a cyclic list, so its indices can also be inverted by division with remainder. Section~\ref{sec:checks} gives an implementation.

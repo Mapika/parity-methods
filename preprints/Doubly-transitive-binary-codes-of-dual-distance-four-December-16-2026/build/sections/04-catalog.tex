@@ -1,0 +1,54 @@
+\section{Equivalence and exact dimensions}\label{sec:catalog}
+
+\subsection{Equivalence of the listed codes}
+
+The parameters separate the non-power-of-two families from the others and from one another, including the two possibilities at 28. Indeed the quadric lengths lie strictly between consecutive powers of two and are even, whereas puncturing gives an odd length. At each power of two the dimensions separate $\mathcal A$ from the strict intermediate choices $0<u<b$ in $\mathcal B$ by reduction of $k-1-D$ modulo $D$. They also determine $u$ within $\mathcal B$.
+
+There is one coincidence with $\mathcal E$. To see that it is inequivalent to $\mathcal A(6,\{3\})$, use the sets $P_x$ from \eqref{eq:Px}. They can be recovered as the union of the checks on the pair $0,x$. In line geometry $y\in P_x\setminus\{0\}$ implies $P_y=P_x$. For $\mathcal E$, take $\alpha^6+\alpha+1=0$ and identify $\sum_{i=0}^5 b_i\alpha^i$ with the integer $\sum_i b_i2^i$. Direct substitution in \eqref{eq:gold} gives
+\[
+  P_1=\{0,1,8,9,48,49,56,57\},\qquad
+  P_8=\{0,1,2,3,8,9,10,11\}.
+\]
+Thus even their check systems differ. At $D\le6$ there are no other ties to resolve. Subspaces of a fixed dimension in $\F_4,\F_8$ are related by scalings, as follows for hyperplanes by the trace pairing.
+
+Let $D\ge7$. We can assume a permutation equivalence fixes zero by composing with a translation. With line geometry and $d\ge2$ the lines are the unions of the checks on each pair. The equivalence therefore gives a collineation, binary affine by the fundamental theorem of affine geometry. For $d=1$ the code consists of all affine functions and is alone at its dimension. For $\mathcal B$ with $T$ empty, the affine words are exactly the constants and the balanced words, meaning words of weight $m/2$. Indeed each nonzero trace quadratic has nonsingular polar, so every affine translate of it is unbalanced by the squared sign-sum calculation. Preserving the affine words forces the equivalence to be affine, by pulling back the coordinate functions. Thus the equivalences under consideration are linear after fixing zero.
+
+We use a Sylow conjugacy argument, related to those for equivalence of power functions and biprojective maps \cite[Section 4]{GK}. Identify both coordinate spaces with $E=\F_{2^D}$, using a fixed $K$-basis in the plane case. By Zsigmondy's theorem \cite[Notation 4.4]{GK} choose a prime $p$ with $\operatorname{ord}_p(2)=D$. Each field-power code admits all nonzero scalars. Each plane product code admits the norm-one group in $E/K$, since its elements have determinant one. In either case these groups contain the same full Sylow $p$-subgroup $P$ of $\GL(D,2)$, namely the $p$-part of $E^*$. Indeed among the factors $2^j-1$ for $1\le j\le D$ only the last contributes, and for $D=2b$ this contribution lies in $2^b+1$.
+
+If $L$ is a linear equivalence, then $P$ and $LPL^{-1}$ are Sylow subgroups of the target's linear automorphism group. After composing with a target automorphism we can take $L$ to normalize $P$. The scalars in $P$ generate $E$ as a binary algebra by the order condition. Thus conjugation by $L$ induces a field automorphism, and $L(X)=a X^{2^i}$ for some $a\ne0$.
+
+Such maps preserve each spacing in $\mathcal A$, so the set $J$ is determined. On $K^2$ they are semilinear over $K$ and preserve each cross-spacing space in $\mathcal B$. Distinct spacings are independent, so $T$ is determined. On the trace projections of the determinant the only changes are multiplication of coefficients by a common nonzero scalar and a common Frobenius power, as seen by taking polars. Conversely any such changes can be implemented by a diagonal matrix and componentwise Frobenius. This proves \eqref{eq:z} and completes Theorem~\ref{th:list}.
+
+\subsection{What can be read from the pair count?}
+
+\begin{proof}[Proof of Theorems~\ref{th:dim} and~\ref{th:rigid}]
+In the line cases of $\mathcal A,\mathcal B$ the affine subcode and the line constraints give the inclusions, and Lemma~\ref{lem:lift} gives the bound. The other cases are explicit in Table~\ref{tab:params}. For $\mathcal B$ with $T$ empty and $0<u<b$ the dimension is $1+D+u$, and $r\ge 2\sqrt m$. For $\mathcal E$ one has $k=1+3D/2$. Both strict dimension comparisons with \eqref{eq:sharp} hold, including $D=4$ in the first case.
+
+For $\mathcal P_a$ one has $a<3D/2$ and $k<1+D/2+D^2/4$ already at $a=3$, and the differences increase thereafter. For $\mathcal S_a^\epsilon$, $2a\le3D/2$ and the sharp upper bound is strict, by direct comparison at $a=2,3$ and $D>2a-2$ thereafter. The Ree code satisfies $9<1+D/2+D^2/4$ at length 28. Thus equality requires $g=2$ and the full lift. Conversely that lift gives equality.
+
+At $m>28$ the punctured and quadric families have $r\ge2\sqrt m$ by Table~\ref{tab:params}. This proves the claimed rigidity when $m>(\lambda+1)^2$, with precisely the stated exception. For sharpness take $\mathcal B(b,\varnothing,Z)$ with $u=b-1$, $b\ge3$. Then $r=2\sqrt m$. There is no line geometry since $b+1$ does not divide $2b$.
+\end{proof}
+
+There is a finer question even when the field is known. A code can lose some dimensions without changing a single shortest check. The next result gives all such losses.
+
+\begin{corollary}[Dimension spectrum at fixed geometry]\label{cor:residues}
+For the codes of Theorem~\ref{th:list} with line geometry over $\F_{2^g}$ and $m=2^{gd}$, $g\ge2$, put $D=gd$.
+\begin{enumerate}
+\item At $d\le3$ only the full lift occurs.
+\item At odd $d\ge3$ the dimensions are exactly
+\[
+     1+D+Dt,\qquad 1\le t\le(d-1)/2,\quad t\in\mathbb Z .
+\]
+\item At even $d\ge4$ they are
+\[
+     1+D+Dt+u,\qquad 1\le t\le d/2-1,\qquad 0\le u\le D/2 ,
+\]
+where $t,u$ are integers. The two endpoints for $u$ always occur. Strict intermediate $u$ occur precisely if $d=4$, or if $t\ge2$ and at least one of $t$ even and $4\mid d$ holds.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+A line geometry requires $r=2^g$ and $g\mid D$. The table and the exceptional neighborhoods leave only $\mathcal A$ and $\mathcal B$ with nonempty $T$ in the latter case. In $\mathcal A$, every spacing is divisible by $g$. If $d>1$ at least one is needed, and if $d>2$ the antipodal spacing alone does not suffice. All the indicated counts are realized by using spacing $g$, choosing further multiples below $D/2$, and using $D/2$ optionally when $d$ is even and exceeds two.
+
+In $\mathcal B$, $g\mid b$ forces $d$ even. Each spacing less than $b/2$ contributes two units of $D$. The spacing $b/2$ contributes one and is available only if $4\mid d$. If it is the only spacing, $g=b/2$ requires $d=4$. Otherwise first take spacing $g$, then as many other multiples as required, using the antipodal spacing for odd $t$. The subspace $Z$ is free to have any intermediate dimension. These choices give precisely the stated ranges, and the full dimension is forced at $d\le3$.
+\end{proof}

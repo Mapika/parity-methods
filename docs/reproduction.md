@@ -13,6 +13,19 @@ make test
 
 The checks use stored data and locally generated instances. They need no network access after installation. The numerical checks write under `build/`. Lean keeps dependencies and compiled modules in `lean/.lake/`.
 
+## Binary code repairs
+
+Run these from the root using the Python standard library.
+
+```sh
+python3 -m src.repair.catalog length 64
+python3 -m src.repair.spectrum -g 3 -d 2 -j 7 --index 5
+make repair-test
+make repair-replay
+```
+
+The [repair guide](repair.md) explains the classification tables, field representation and inverse queries. `make repair-test` also checks the [small lengths](../benchmarks/repair/dimension.py) and [exceptional constructions](../benchmarks/repair/finite.py). The [replay](../benchmarks/repair/README.md) checks each repair and every position of 20 finite families against the [reference counts and digests](../benchmarks/repair/reference/packings.json). The arbitrary-dimensional [Lean proof](../lean/FourierInference/RepairExact.lean) treats the full lift over eight elements.
+
 ## Counting, sampling and Lean
 
 These small examples use only the standard library. The [deterministic guide](counting.md) and [randomized guide](randomized.md) give the input conventions and guarantee for each command.
@@ -42,6 +55,7 @@ make lean-replay
 |---|---|
 | `make deletion-test` | 90 irregular signed binary systems and seven small asymmetric instances against enumeration, 96 additional integer or cyclic checks and 60 tests of geometric weights. |
 | `make certificate-test` | Small signed inputs and boundary cases, seven reversible row changes, the order-12 classification of family C and eight comparisons at fixed order. |
+| `make repair-test` | Dimension and orbit tables, affine line packings, the exceptional search and witnesses outside the line cases. |
 | `make transition-test` | [Both compilers](transition.md), 278 truth tables, the paired-wire costs, exact signed examples and 16 certified tree brackets. |
 | `make sampling-test` | Rational branching, interpolation, spin and word probabilities, exponential rules, urn identities, exact references and seeded diagnostics. |
 | [finite_checks.py](../src/finite_checks.py) | A compact-group example on $S_3\times S_3$, 1,458 pinned Walsh norms and all 7,776 five-step schedules in the two-bit fair-coin example. |
@@ -78,9 +92,9 @@ make papers gallery
 make figures
 ```
 
-- `make papers` compiles all nine manuscripts and [overview](../overview.tex) twice. Rebuilt PDFs go to `build/papers/`. Each paper also builds independently with two pdfLaTeX passes from its own `build/` directory.
-- `make gallery` extracts the eight figure inputs and their captions from the checked-in papers. Output goes to `build/figures/gallery.pdf`.
-- `make figures` regenerates the [sharpness data](../data/reference/sharp.csv) and produces a vector PDF, editable SVG and 400 dpi PNG for each figure. The [threshold script](../src/threshold.py) computes explicit zeros. The [transition figures](../src/transition/plot.py) pair the 16 tree brackets with [optimal forest radii](../src/transition/forest.py) at the same bit budgets. The intervals use directed rounding. Their widths are at most twice $10^{-18}$. Both series show midpoint excess over $R_3$ and the comparison uses the exponents proved in the paper. Other [plots](../src/figs.py) use the reference tables and seeded constructions.
-- `make sync-figures` explicitly replaces the eight PDF inputs in the source directories. To typeset the new artwork, run `make papers gallery` afterward.
+- `make papers` compiles all ten manuscripts and [overview](../overview.tex) twice. Rebuilt PDFs go to `build/papers/`. Each paper also builds independently with two pdfLaTeX passes from its own `build/` directory.
+- `make gallery` extracts the ten figure inputs and their captions from the checked-in papers. Output goes to `build/figures/gallery.pdf`.
+- `make figures` regenerates the [sharpness data](../data/reference/sharp.csv) and produces a vector PDF, editable SVG and 400 dpi PNG for each figure. The [threshold script](../src/threshold.py) computes explicit zeros. The [transition figures](../src/transition/plot.py) pair the 16 tree brackets with [optimal forest radii](../src/transition/forest.py) at the same bit budgets. The intervals use directed rounding. Their widths are at most twice $10^{-18}$. Both series show midpoint excess over $R_3$ and the comparison uses the exponents proved in the paper. The [code figures](../src/repair/plot.py) show the limiting spectrum and the finite eight-ray construction. Other [plots](../src/figs.py) use the reference tables and seeded constructions.
+- `make sync-figures` explicitly replaces the ten PDF inputs in the source directories. To typeset the new artwork, run `make papers gallery` afterward.
 
 The counting sensitivity plot uses the analytical tail bound $m(sq)^9/(9(1-sq))$ with multiplier $1\le s\le16$. The pairs $(m,q)$ are $(163850,0.048)$ and $(49161,0.060)$. The bias plot truncates after 80 nonconstant Taylor coefficients. The recovery plots time basis recognition. Error bars for the quantum estimates represent one estimated standard error.

@@ -1,0 +1,42 @@
+\section{Examples, algorithms and verification}\label{sec:checks}
+
+Table~\ref{tab:cases} records several finite cases. At $Q=32,d=2$, using the maximum number of disjoint triples would leave two unused helpers after the target number of five-sets. The complement check forbids this. The eight-ray construction gives up one triple and uses every helper. In the next dimension the exceptional group consists of just two rays. Here a naive count of the available slots overestimates the optimum by one.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{rrrrrrrr}
+\toprule
+$Q$ & $d$ & Length & $\nu_3$ & Triples & Five-sets & $\nu$ & Unused\\
+\midrule
+8&1&8&1&1&0&1&4\\
+8&2&64&9&9&6&15&6\\
+8&3&512&73&72&59&131&0\\
+8&4&4\,096&585&585&468&1\,053&0\\
+8&5&32\,768&4\,681&4\,681&3\,744&8\,425&4\\
+32&2&1\,024&297&296&27&323&0\\
+32&3&32\,768&9\,513&9\,513&844&10\,357&8\\
+32&4&1\,048\,576&304\,425&304\,425&27\,060&331\,485&0\\
+\bottomrule
+\end{tabular}
+\caption{A single target at each length. The two middle counts describe one optimal unrestricted family. The separate column $\nu_3$ uses only triples.}\label{tab:cases}
+\end{table}
+
+\paragraph{Direct access.}
+The \repo{docs/repair.md}{implementation guide} describes the integer representation and example queries. In \repo{src/repair/spectrum.py}{\texttt{spectrum.py}}, each field element is one $g$-bit polynomial digit and the first coordinate is least significant. A request returns the actual helpers and the one or two plane checks witnessing the repair. Conversely an inverse query finds the unique repair using a specified helper or reports that it is unused. The optimum for triples alone has its own indexing scheme.
+
+Given an irreducible polynomial, both queries take polynomial time in $gd=\log_2 m$, with no table of size $m$. The grid and dimension splits were described above. In Lemma~\ref{lem:five}, normalize $z_1=1$. At most six finite values of $z_2$ are excluded after this normalization and the last two entries follow by solving the two equations. For the eight-ray construction one fixed Fano matching suffices. For the partial spread, the matrix $A$ in Lemma~\ref{lem:spread} can be taken block diagonal with two- and three-dimensional blocks. The last two nonzero-level tags identify which of $I,A,I+A$ to invert. A basis change for the prescribed hole uses binary elimination. The optional search for an irreducible polynomial is separate from the query bound. These algorithms assume coordinates in the given geometry. We make no running-time claim for recognizing the geometry in an arbitrary generator matrix.
+
+\paragraph{Independent finite checks.}
+The \repo{benchmarks/repair/replay.py}{replay} runs two constructions, the general one and separate finite templates with a recursive lift for $Q=8$. In 20 indexed families it checks $610\,922$ repairs and $2\,026\,672$ inverse queries. A second arithmetic implementation tests polynomial products by convolution and long division. It checks zero sum and collinearity of every witnessing quadruple and checks disjointness of all helpers. The \repo{benchmarks/repair/test_repair.py}{tests} also compute binary ranks from line restrictions and enumerate short dual checks through zero from sums of generator columns on small instances. The proof of the line formula needs no computer search.
+
+For the other families, \repo{benchmarks/repair/finite.py}{\texttt{finite.py}} verifies the constructions and reproduces the exceptional search in Section~\ref{sec:other}. The \repo{src/repair/catalog.py}{catalogue} gives the possible dimensions and repair counts at a specified length. It also counts the orbits in Corollary~\ref{cor:DMT} by enumerating subspaces, which can be expensive.
+
+\paragraph{Formal scope.}
+For the full lift $\lift_{3,d}$ over $\F_8$, Lean proves the unrestricted maximum for XOR repairs at every coordinate in every dimension in
+\lean{RepairExact}, the locality thresholds in \lean{RepairLocal} and the fractional optimum in \lean{RepairFractional}. The formal lower bound checks a second set of constructions in dimensions one through four by kernel reduction (\lean{RepairTemplates}, \lean{RepairBase}). It lifts one repair at a time by a linear functional (\lean{RepairLift}). The upper bound uses binary projections of linear and quadratic functions in the lift to constrain every possible XOR repair (\lean{RepairMoments}). The reduction from general determining sets to XORs, the group and dimension arguments, other field degrees, the asymptotic spectrum and the correctness of the Python programs are outside the formal proof.
+
+\paragraph{Limits and questions.}
+The extremizers have low information rate. Even the maximum in \eqref{eq:sharp} gives $k/m\to0$. Is the same dimension bound valid if only the pair counts of the four-checks are uniform? Lemmas~\ref{lem:dense} and~\ref{lem:order} use just these counts. Most of the structural proof uses a permutation action on the code itself. Even the special case of arbitrary Steiner designs with block size four leads to a binary incidence-rank problem.
+
+\medskip
+\noindent\textit{Disclosure.} This working draft, its proofs and software were developed with AI assistance. The results have not undergone independent human peer review. No claim of priority is implied.

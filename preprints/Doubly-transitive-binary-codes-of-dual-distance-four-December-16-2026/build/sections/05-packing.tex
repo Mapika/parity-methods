@@ -1,0 +1,97 @@
+\section{How many helpers can be used?}\label{sec:packing}
+
+We now prove Theorem~\ref{th:exact}. This part uses no group classification. Assume only its geometric and coding hypotheses. Work in offsets from the requested position, so it has label zero. This relabels the checks without requiring the translation to be an automorphism of the entire code.
+
+\subsection{The obstruction on a ray}
+
+A set of four distinct binary vectors of sum zero is an affine binary plane. If none is zero it is a coset of a binary two-space inside a three-space. We use the standard partial spread count \cite{HK,KY}, with the following control of the unused points.
+
+\begin{lemma}\label{lem:spread}
+A $g$-dimensional binary space with zero removed can be partitioned into zero-sum triples if $g$ is even. For odd $g\ge3$ the maximum is $(2^g-5)/3$ disjoint triples. One can leave any prescribed four distinct nonzero points of sum zero. With one fewer triple one can leave all seven nonzero points of any prescribed three-space.
+\end{lemma}
+\begin{proof}
+For odd $g$, $2^g-1\equiv1\bmod3$. Exactly one unused point is impossible since all nonzero vectors sum to zero. In dimension three take one triple or none, and in dimension two take the unique triple.
+
+To pass from dimension $b\ge2$ to $b+2$, write the new space as $\F_2^b\oplus\F_2^2$. Choose a linear map $A$ of the first factor with both $A$ and $I+A$ invertible, for instance multiplication by a field element different from zero and one. For each $t\in\F_2^b$ take
+\[
+  (t,e_1),\qquad (At,e_2),\qquad ((I+A)t,e_1+e_2).
+\]
+These triples cover the complement of the first factor exactly once. Within that factor use the preceding construction. A binary basis change carries the initial unused points to the prescribed ones. Indeed for any four-set of the indicated kind three members are independent and the fourth is their sum.
+\end{proof}
+
+All triple repairs are confined to rays by Lemma~\ref{lem:directions}. The all-ones word in $C$ implies that every dual check has even weight, so every XOR repair has odd size. Lemma~\ref{lem:spread} proves the assertion for $\nu_3=\nu_4$ and settles even $g$. If $g$ is odd, at most $T$ repairs can be triples and each additional repair requires at least five helpers. This gives
+\[
+ r\le T+\lfloor 4h/5\rfloor
+\]
+for a family of $r$ disjoint repairs. There is one further obstruction.
+
+\begin{lemma}[The complement check]\label{lem:comp}
+The bound just displayed is unattainable if $h\equiv2,4\bmod5$.
+\end{lemma}
+\begin{proof}
+The full set of positions is a dual check, since cosets of a fixed binary plane inside a field line partition the space. Let $\ell$ be the number of unused helpers. XOR all the repair checks with this full check. The resulting dual support consists of the unused helpers and, exactly for $\ell$ odd, the target. Indeed $r\equiv n-\ell\bmod2$, and $n$ is odd. Thus $\ell=1,2$ give forbidden weight two. If $\ell=3$ there is an additional disjoint triple.
+
+At the displayed bound, $\ell$ is at most the least residue of $4h$ modulo five and differs from it by an even number. Replacing a triple by a larger repair or enlarging a five-set costs at least two helpers. For $h\equiv4$ the residue is one. For $h\equiv2$ it is three. Leaving three would require all $T$ triples already present, so the additional triple is impossible.
+\end{proof}
+
+\subsection{Five helpers across several rays}
+
+For the rest of the construction assume $g$ is odd and $g\ge3$. We need enough five-sets. The following operation explains why only two checks are needed. Take a plane check $\{a,b,c,e\}$ on a line missing zero, and replace $a$ by two distinct nonzero points $x,y$ of its ray satisfying $x+y=a$. The checks $\{0,x,y,a\}$ and $\{a,b,c,e\}$ sum to the requested repair check. We call $a$ the pivot. Only $x,y,b,c,e$ consume capacity. An occurrence of $a$ in the proof of the identity does not require reading it.
+
+Work in a two-dimensional $\F_Q$-space. Its rays are the points of a projective line. Write $Z$ for the vertical ray with direction $(0,1)$, and label all others by $s\in\F_Q$ using direction $(1,s^2)$. Any set of distinct rays can be written this way after choosing one as $Z$ and changing basis. Points on a ray are specified by their scalar multiples of the direction.
+
+\begin{lemma}[One row]\label{lem:row}
+Choose distinct labels $s,t,u$ and $z\ne0$. Use scalar $z$ on $Z$ and scalar
+\begin{equation}\label{eq:b}
+  \frac{z}{(s+t)(s+u)}
+\end{equation}
+on $s$, cyclically on $t,u$. The four points are a plane check.
+\end{lemma}
+\begin{proof}
+They all lie on $Y+(st+su+tu)X=z$ since $s^2+st+su+tu=(s+t)(s+u)$. The three first coordinates sum to zero, as one sees over the common denominator $(s+t)(s+u)(t+u)$. Hence the four second coordinates sum to zero too. Distinct rays ensure distinct points.
+\end{proof}
+
+We will often have three nonzero scalars $a,b,c$ summing to zero on one ray. To split $a$ as a pivot, choose $x$ outside the binary span of $b,c$ and take $x,x+a$. Together with $b,c$ these are four distinct nonzero points of sum zero. Reserve them for the construction and use Lemma~\ref{lem:spread} for the rest of the ray. Two distinct nonzero scalars $b,c$ alone can be extended to such a four-set in the same way. All these choices are possible since $Q\ge8$.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/repair-packets.pdf}
+\caption{\textbf{Packing the residual helpers.}
+Each row in \textbf{a} and \textbf{b} is one five-helper repair, with a square for a pair on one ray and three circles for single helpers. The vertical direction is $Z$.
+\textbf{a}, Five rays support four repairs. Row $i$ omits ray $i$.
+\textbf{b}, Eight rays support seven repairs. Each row uses the three points of one Fano line along with $Z$.
+\textbf{c}, Column totals in \textbf{b}. Omitting one triple on $Z$ makes seven helpers available there. Each other ray contributes four.}
+\label{fig:packets}
+\end{figure}
+
+\begin{lemma}[Any five rays]\label{lem:five}
+For odd $g\ge3$, five distinct rays on a projective line support four disjoint five-helper repairs in addition to the maximum number of triples on each ray. Every helper is used.
+\end{lemma}
+\begin{proof}
+Label the four finite directions $s_1,\ldots,s_4$. Choose nonzero, pairwise distinct $z_1,\ldots,z_4$ with
+\[
+ \sum_i z_i=0,\qquad \sum_i s_i z_i=0 .
+\]
+The solution space has dimension two over $\F_Q$. The four zero conditions and the three pair-equality conditions up to complementary pairs are proper subspaces. Indeed any nonzero vector in the span of $(1,1,1,1)$ and $(s_i)_i$ has at most one zero entry, while the individual forbidden functionals have at least two. At most seven proper lines cannot cover $\F_Q^2$.
+
+In row $i$ omit $s_i$ and use Lemma~\ref{lem:row} with $z=z_i$. On finite ray $j$ the three scalars have the form
+\[
+ \frac{z_i(s_j+s_i)}{\prod_{k\ne j}(s_j+s_k)},\qquad i\ne j.
+\]
+They sum to zero by the two equations, hence are distinct. Assign each row a different pivot ray by a derangement of $1,2,3,4$ (Fig.~\ref{fig:packets}a). Split the corresponding scalar as above. Each finite ray now uses a four-set of sum zero, as does $Z$ by construction. Fill the complements with triples.
+\end{proof}
+
+\begin{lemma}[Four and eight rays]\label{lem:eight}
+Let $g\ge3$ be odd. On any four rays of a projective line we can add two five-helper repairs while keeping the maximum number of triples on each. On eight suitably chosen rays we can add seven five-helper repairs at the cost of one triple in total.
+\end{lemma}
+\begin{proof}
+For four rays use the same three finite directions twice with distinct nonzero values of $z$. This gives two distinct values on each ray. Use different finite pivot rays in the two rows. On each such ray adjoin the sum of its two values, then split the pivot, leaving the sum unused. Extend the other two pairs to four-sets as well. This consumes ten of the sixteen reserved helpers.
+
+For eight rays choose $Z$ and finite directions indexed by $W\setminus\{0\}$, where $W\subseteq\F_Q$ is any binary three-space. For each of its seven binary lines $H=\{s,t,s+t\}$ put
+\[
+ b_H=st(s+t),\qquad z_H=b_H^2 .
+\]
+Use that line as the three finite directions in Lemma~\ref{lem:row}. The scalar on $s$ is $s b_H$. The three products $b_H$ on the lines through $s$ sum to zero by additivity in $t$ of $st(s+t)$. Any two Fano lines meet, so two products sum to the third product through their common point. They are nonzero and distinct, and on adjoining zero form a binary three-space. The same holds for the $z_H$.
+
+Assign each row a distinct incident finite direction as pivot. Such a choice follows from Hall's theorem since the incidence bipartite graph is regular of degree three. On each finite direction the three original scalars are nonzero and sum to zero, so the split and the filling by triples work as before. On $Z$ all seven nonzero elements of a three-space are used, which costs precisely one triple by Lemma~\ref{lem:spread}. Figure~\ref{fig:packets}b,c counts the helpers.
+\end{proof}

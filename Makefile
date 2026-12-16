@@ -23,6 +23,7 @@ figures:
 	cp data/reference/*.csv build/figures/
 	cd build/figures && $(PYTHON) ../../src/threshold.py && $(PYTHON) ../../src/figs.py
 	cd build/figures && $(PYTHON) ../../src/transition/plot.py
+	cd build/figures && $(PYTHON) ../../src/repair/plot.py
 
 # Keep regenerated artwork separate until it is explicitly selected for the papers.
 sync-figures: figures
@@ -66,7 +67,7 @@ build/deletion/%: src/deletion/%.cpp
 	$(CXX) $(DELETION_FLAGS) -o "$@" "$<" -lgmpxx -lgmp
 
 .PHONY: theory-test deletion-test deletion-replay deletion-measure companion-test theory-replay
-theory-test: deletion-test certificate-test sampling-test transition-test
+theory-test: deletion-test certificate-test sampling-test transition-test repair-test
 	$(PYTHON) src/finite_checks.py
 	$(PYTHON) src/constant_checks.py
 
@@ -89,7 +90,16 @@ companion-test:
 	done
 	$(PYTHON) src/compare_companions.py
 
-theory-replay: deletion-replay companion-test certificate-replay sampling-replay transition-replay
+theory-replay: deletion-replay companion-test certificate-replay sampling-replay transition-replay repair-replay
+
+# Classification tables and disjoint recovery at one coordinate.
+.PHONY: repair-test repair-replay
+repair-test:
+	$(PYTHON) benchmarks/repair/test_repair.py
+	$(PYTHON) benchmarks/repair/finite.py
+
+repair-replay:
+	$(PYTHON) benchmarks/repair/replay.py
 
 # Standard-library checks for imaginary activities and the nearest zero.
 .PHONY: transition-test transition-replay

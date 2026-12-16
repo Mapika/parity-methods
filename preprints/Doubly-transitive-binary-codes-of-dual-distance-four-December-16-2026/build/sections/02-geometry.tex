@@ -1,0 +1,38 @@
+\section{Line restrictions and shortest checks}\label{sec:geometry}
+
+A function on a binary vector space is affine if and only if it sums to zero on every affine binary plane. Indeed, subtracting its value at zero reduces the identities on planes through zero to additivity. Thus $\lift_{g,d}$ is the lift of the first-order binary Reed--Muller code on $\F_Q$. Write $\Delta_x f(z)=f(z+x)+f(z)$.
+
+\begin{lemma}[The lift]\label{lem:lift}
+On $V=\F_Q^d$, $g\ge2$, the code $\lift_{g,d}$ contains $\RM(1,gd)$, has dual distance four and has line geometry over $\F_Q$. It is doubly transitive and
+\begin{equation}\label{eq:k}
+ \dim_{\F_2}\lift_{g,d}=1+gd+g\binom d2
+ =1+\tfrac12D+\tfrac{1}{2g}D^2.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+All affine $\F_Q$-bijections preserve the code, and act doubly transitively. Binary affine words are present. They force every dual word to have even size and zero vector sum. Thus a four-check has form $\{z,z+x,z+y,z+x+y\}$ with distinct entries. If $x,y$ are independent over $\F_Q$, take linear forms $L,M$ over $\F_Q$ with
+\[
+  (L(x),M(x))=(1,0),\qquad (L(y),M(y))=(0,1).
+\]
+Choose a binary linear projection $\pi:\F_Q\to\F_2$ with $\pi(1)=1$. On every line $X=a+tb$ the product $L(X)M(X)$ is a combination of $1,t,t^2$. Therefore $\pi(LM)$ is in the code, yet its second difference along $x,y$ is one. This proves the geometry. Checks \eqref{eq:plane} exist, and smaller supports have already been excluded.
+
+For clarity we include the degree calculation, a specialization of the theory of lifts \cite{GKS}. Extend scalars to $\F_Q$. The dimension is unchanged since the defining equations are binary. Write functions as polynomials with individual degrees below $Q$, uniquely by interpolation. On one coordinate the binary-affine functions with values in $\F_Q$ are the span of $1$ and the powers $X^{2^i}$, $0\le i<g$. These functions are independent by degree and have the right dimension $1+g$ by evaluation on zero and a binary basis. Fixing every coordinate but one and using uniqueness in the others, each exponent in each variable must therefore be zero or a power of two.
+
+The diagonal action $X_j\mapsto a_jX_j$ for $a_j\in\F_Q^*$ gives distinct characters on these monomials, since all the exponents are below $Q-1$. Averaging against the inverse character extracts any monomial that occurs. In particular it must itself pass the line tests. If two exponents are distinct positive powers of two, setting those variables equal to $t$ and all others to one gives a forbidden exponent with two binary digits. This includes $t^{Q-1}$ when $Q=4$. If three exponents are the same positive power $2^i$, the same argument gives $t^{3\cdot 2^i}$, also forbidden. Its exponent reduced into $1,\ldots,Q-1$ modulo $Q-1$ has two set bits, by cyclic rotation. The remaining monomials are exactly
+\[
+ 1,\qquad X_j^{2^i},\qquad (X_jX_l)^{2^i}\quad(j<l).
+\]
+Each passes, giving \eqref{eq:k}.
+\end{proof}
+
+The lemma does not identify a code uniquely from its shortest checks. For example, identify $V$ additively with $E=\F_{Q^d}$ by a choice of $\F_Q$-basis. Take the span of the constant and all binary components of $X$ and $X^{1+Q}$. The second difference of the last monomial is $x^Qy+xy^Q$, vanishing for $x\ne0$ exactly when $y/x\in\F_Q$. These are the Gold vanishing flats of Li et al.~\cite[Theorem III.4]{Li}. The code can be much smaller than the full lift. Its dimension is at most $1+2D$.
+
+\begin{lemma}[Counting the directions]\label{lem:directions}
+For a code with line geometry over $\F_Q$, a pair lies on $\lambda=Q/2-1$ four-checks. At a fixed target the other $n$ positions fall into $h=n/(Q-1)$ rays of size $Q-1$. In offsets from the target, the triples from four-checks are precisely $\{x,y,x+y\}$ inside one ray.
+\end{lemma}
+\begin{proof}
+A ray is the set of nonzero vectors of a one-dimensional $\F_Q$-space. For fixed $x$, pairing $y$ with $y+x$ partitions the $Q-2$ other points of its ray. Formula~\eqref{eq:plane} gives the assertion.
+\end{proof}
+
+We will use two logically separate properties of the lift. The shortest checks specify where three-helper repairs can lie. The constant word forces all XOR repairs to have odd size. Theorem~\ref{th:exact} assumes this word explicitly. We return to the effect of dropping the assumption in Section~\ref{sec:limits}.
