@@ -71,7 +71,7 @@ make lean-replay
 
 ## Papers and figures
 
-Install TeX Live with pdfLaTeX, Latin Modern, AMS fonts, microtype, mathtools, booktabs, caption, hyperref, fancyhdr and preview. Use Liberation Sans for the plots. The [plot style](../src/figure_style.py) selects Arial or DejaVu Sans when Liberation Sans is unavailable. Fonts and TeX versions can change the layout and PDF bytes.
+Install TeX Live with pdfLaTeX, Latin Modern, AMS fonts, microtype, mathtools, booktabs, caption, hyperref, fancyhdr and preview. Use Liberation Sans for the plots. The [new figures](../src/print_style.py) use 180 mm artwork with embedded type and are scaled to the text width. They need Liberation Sans, Arial, Nimbus Sans or Helvetica. The [original figures](../src/figure_style.py) use 6.5-inch artwork. Fonts and TeX versions can change the layout and PDF bytes.
 
 ```sh
 make papers gallery
@@ -80,7 +80,7 @@ make figures
 
 - `make papers` compiles all nine manuscripts and [overview](../overview.tex) twice. Rebuilt PDFs go to `build/papers/`. Each paper also builds independently with two pdfLaTeX passes from its own `build/` directory.
 - `make gallery` extracts the eight figure inputs and their captions from the checked-in papers. Output goes to `build/figures/gallery.pdf`.
-- `make figures` regenerates the [sharpness data](../data/reference/sharp.csv) and produces a vector PDF, editable SVG and 400 dpi PNG for each figure. The [threshold script](../src/threshold.py) computes explicit zeros. The [transition figures](../src/transition/plot.py) use the signed tree brackets and the constructions from the new paper. Other [plots](../src/figs.py) use the reference tables and seeded constructions.
+- `make figures` regenerates the [sharpness data](../data/reference/sharp.csv) and produces a vector PDF, editable SVG and 400 dpi PNG for each figure. The [threshold script](../src/threshold.py) computes explicit zeros. The [transition figures](../src/transition/plot.py) pair the 16 tree brackets with [optimal forest radii](../src/transition/forest.py) at the same bit budgets. The intervals use directed rounding. Their widths are at most twice $10^{-18}$. Both series show midpoint excess over $R_3$ and the comparison uses the exponents proved in the paper. Other [plots](../src/figs.py) use the reference tables and seeded constructions.
 - `make sync-figures` explicitly replaces the eight PDF inputs in the source directories. To typeset the new artwork, run `make papers gallery` afterward.
 
 The counting sensitivity plot uses the analytical tail bound $m(sq)^9/(9(1-sq))$ with multiplier $1\le s\le16$. The pairs $(m,q)$ are $(163850,0.048)$ and $(49161,0.060)$. The bias plot truncates after 80 nonconstant Taylor coefficients. The recovery plots time basis recognition. Error bars for the quantum estimates represent one estimated standard error.
