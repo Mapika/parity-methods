@@ -1,0 +1,41 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,microtype,xcolor,graphicx,caption}
+\captionsetup[figure]{name=Fig.,labelfont={bf,sf},labelsep=space,font=small,justification=raggedright,singlelinecheck=false,skip=7pt}
+\definecolor{linkblue}{RGB}{28,70,105}
+\usepackage[colorlinks=true,linkcolor=linkblue,citecolor=linkblue,urlcolor=linkblue]{hyperref}
+\hypersetup{pdftitle={Extremal ranks of line spreads and quadratic local correction},pdfauthor={Mark Marosi}}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\input{macros}
+\title{Extremal ranks of line spreads and quadratic local correction}
+\author{Mark Marosi}
+\date{December 17, 2026\quad\textperiodcentered\quad Working draft}
+\begin{document}
+\maketitle
+\begin{abstract}
+A line over $\mathbb F_q$ is a two-dimensional vector subspace. How many pairwise disjoint projective lines can have their Pl\"ucker vectors in a space of dimension $k$? The answer is at most
+\[
+  \frac{q^{2\sqrt{k}}-1}{q^2-1}.
+\]
+This holds even for fractional packings. We attain the bound at every square rank $d^2$, classify equality, and find the exact maxima at $d^2-1$ and $d^2+1$. The first maximum is the one suggested by Hermitian forms, except that in six binary dimensions a nonlinear change of coordinates gives $15$ lines in place of $13$. Sufficiently dense packings of rank $d^2$ have a unique completion of the same rank.
+
+The same exterior products count quadratic parity checks and binary affine hyperplane indicators. They give a sharp bound of $1+d(d+1)$ bits for a quadratic binary code of length $4^d$ with the affine functions and a full set of disjoint three-bit repairs at one coordinate. For $d\ge4$, just over five eighths of the repairs already force this bound. A dual application gives the minimum binary incidence rank $(d+1)^2$ for affine hyperplane designs constructed from binary projective line spreads. Lean verifies the fractional rank bound and its full-coverage coding consequence.
+\end{abstract}
+\input{sections/01-results}
+\input{sections/02-cuts}
+\input{sections/03-bound}
+\input{sections/04-squares}
+\input{sections/05-support}
+\input{sections/06-threshold}
+\input{sections/07-exception}
+\input{sections/08-completion}
+\input{sections/09-shear}
+\input{sections/10-applications}
+\input{sections/11-checks}
+\input{references}
+\end{document}

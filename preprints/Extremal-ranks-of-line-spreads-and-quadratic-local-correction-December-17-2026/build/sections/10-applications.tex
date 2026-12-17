@@ -1,0 +1,59 @@
+\section{Quadratic functions and affine designs}\label{sec:applications}
+
+\subsection{Quadratic local correction}
+Write $V=\F_2^m$. Translate the target to zero. A binary linear code $\cod$ between $\RM(1,m)$ and $\RM(2,m)$ consists of evaluations of quadratic functions and contains all affine functions. A repair set of at most three other positions which determines the target on all words gives a linear identity, by factoring the target functional through the projection onto that set. Testing the affine functions forces the identity to use exactly three positions $u,v,u+v$, all with coefficient one.
+
+For $f$ of degree at most two, $B_f(x,y)=f(x+y)+f(x)+f(y)+f(0)$ is alternating bilinear. It records exactly the squarefree quadratic coefficients. The parity on $a+E$ is $B_f(u,v)$ for every translate $a$, by direct expansion. The largest quadratic code admitting a prescribed family $\LL$ of repairs thus has dimension
+\begin{equation}\label{eq:quad}
+       1+m+\binom m2-k(\LL).
+\end{equation}
+In particular the argument for this formula works for any quadratic family with the listed triples $u,v,u+v$, without requiring that the code itself contain all affine functions.
+
+Suppose the triples have nonnegative weights of total $t$ and each helper occurs with weight at most one. After discarding zero weights we obtain exactly a fractional packing. Theorem~\ref{th:volume} and~\eqref{eq:quad} give
+\begin{equation}\label{eq:partial}
+ \dim\cod\le 1+m+\binom m2-\bigl(\log_4(1+3t)\bigr)^2 .
+\end{equation}
+At $m=2d$, full coverage $t=P_d$ gives $1+d(d+1)$. Equality forces unit weights and disjoint triples by Theorem~\ref{th:volume}. For disjoint triples the same bound holds at $t>M(d^2-1)$ by Theorem~\ref{th:adjacent}. The cutoff is sharp. The field section, or the $15$-line section at $d=3$, imposes at most $d^2-1$ conditions on the full quadratic space. For disjoint triples with $t>c_2 P_d$, equality in the bound forces rank $d^2$. Theorem~\ref{th:completion} supplies all missing directions at this rank.
+
+For the field spread, the quadratic solution space is contained in the binary code of functions having even sum on every affine $\F_4$-line. They coincide by the known dimension of the latter~\cite{CKR}. For completeness extend the constraints to $\F_4$ and expand a function in monomials of individual degree at most three. In a monomial write each exponent as the sum of its binary digits of weights $1,2$. On substituting $a+tb$ each choice of a subcollection of digits yields a distinct monomial in $a,b$, even across different original monomials. Each exponent in $a,b$ is still at most three, so these functions are independent. Summing over $t\in\F_4$ retains exactly the choices with positive total weight divisible by three. We can include $b=0$ since that sum is automatically zero. The surviving \emph{code} monomials must therefore avoid any such choice. They use at most two digits, both of the same weight. This gives $1+2d+2\binom d2$ dimensions, unchanged on returning to binary rank.
+
+For the shear the affine line designs are isomorphic. Indeed the shear sends a line with base point $(x,y,z)$ and direction $(a,b,c)$ to the translate by the sheared base point of
+\[
+      (ta,tb,t(c+ay+bx)+t^2 ab),\qquad t\in\F_4 .
+\]
+At each fixed base point the change of direction is bijective. Thus the full parity code of this design again has dimension $1+d(d+1)$, proving equality with its quadratic solution space. The exceptional five-space cannot occur in a four-space. This proves part 1 of Theorem~\ref{th:codes}.
+
+\begin{corollary}\label{cor:lcc}
+Fix $\delta>0$. For any binary linear code between $\RM(1,m)$ and $\RM(2,m)$, suppose some coordinate can be recovered with probability greater than $1/2$ on every word corrupted in up to $\lfloor\delta 2^m\rfloor$ positions, using at most three queries, possibly adaptive. Then
+\[
+         \dim\cod\le m^2/4+O_\delta(m).
+\]
+The leading coefficient is attained for every fixed $\delta<1/6$ along even $m$.
+\end{corollary}
+\begin{proof}
+Put $b=\lfloor\delta 2^m\rfloor$. For $b>0$, any set of at most $b$ positions containing the target can be overwritten by zeros. There must be a linear repair on at most three positions off this set. Otherwise for a uniform codeword, conditional on any transcript of any deterministic query tree of depth at most three, the target remains a fair bit by linearity. Averaging over the coins contradicts the guarantee. Greedily add disjoint repairs while the target and previous helpers number at most $b$. This gives at least $\lceil b/3\rceil$ triples. Apply~\eqref{eq:partial}. For attainment choose uniformly among the $P_{m/2}$ disjoint repairs in the field example. At most $b$ of the triples are corrupted.
+\end{proof}
+
+\paragraph{Why the affine functions matter.}
+A quadratic code without the affine functions can have many more bits even with a perfect partition of helpers for one target. Let $V=A\oplus B$ with $\dim A=4s$, $\dim B=2s$. Take functions
+\[
+        f(x,y)=g(x)+\ell(x,y),
+\]
+where $g$ runs over the quadratic field example on $A$ and $\ell$ over all binary bilinear forms on $A\times B$. Their dimension is
+\[
+  1+2s(2s+1)+8s^2=1+12s^2+2s,
+\]
+larger than $1+3s(3s+1)$ for $s\ge1$. At each $y$ use the triples $(u,y),(v,y),(u+v,y)$ from the field spread on $A$. The remaining $(0,y)$ for $y\ne0$ may be partitioned using a field spread on $B$. Every triple recovers $f(0,0)=g(0)$. The triples at nonzero $y$ have nonzero vector sum, which is exactly what testing the affine functions excluded. This construction is for a specified coordinate.
+
+\subsection{The four fibers of a dual line}
+Use a spread of the dual $V^*$ with $m=2d$. For each of its lines with basis $u,v$, take the four blocks
+\[
+    \{x:u(x)=a,\ v(x)=b\},\qquad a,b\in\F_2 .
+\]
+This is the binary projective case of Rahilly's construction~\cite{Rah,MMT}. Each block has size $4^{d-1}$, and two blocks from different classes intersect in $4^{d-2}$ points by independence. Two distinct points lie together in $P_{d-1}$ blocks, since the lines annihilating their difference form the inner family of a hyperplane. This is an affine $2$-$(4^d,4^{d-1},P_{d-1})$ design.
+
+Each indicator is $(1+u+a)(1+v+b)$. The four indicators span $1,u,v,uv$. The spread covers every nonzero linear functional, giving all affine functions, and modulo those functions the coefficient vector of $uv$ is $u\wedge v$. Thus the binary incidence rank is exactly
+\begin{equation}\label{eq:rahilly}
+               1+2d+k(\LL).
+\end{equation}
+Theorem~\ref{th:volume} proves part 2 of Theorem~\ref{th:codes}. The two applications use the same matrix with opposite signs in the dimension formulas~\eqref{eq:quad} and~\eqref{eq:rahilly}. Their isomorphism conclusions differ. For the hyperplane designs the exceptional spread gives a nonclassical design~\cite{MMT,MT}, even though the affine \emph{line} design used for local correction becomes classical after relabeling points.

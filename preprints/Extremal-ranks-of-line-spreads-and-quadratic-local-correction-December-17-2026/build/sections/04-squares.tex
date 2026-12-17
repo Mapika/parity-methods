@@ -1,0 +1,47 @@
+\section{Square ranks and the field example}\label{sec:squares}
+We give two facts about binary dependencies that will also control the small cases of the adjacent-rank problem.
+
+\begin{lemma}[Short dependencies]\label{lem:relation}
+A dependence with all coefficients nonzero on $j$ lines forces their span to have dimension at most $j$. For disjoint binary lines every four \Pl{} vectors are independent. In particular $M(6)\le8$ over $\F_2$.
+\end{lemma}
+\begin{proof}
+Write the two generators of each line as a consecutive pair of columns of a matrix $A$. The dependence reads $AJA^\top=0$ for the invertible alternating matrix $J$ having the $j$ weighted standard two-dimensional blocks. The row space of $A$ is totally isotropic in dimension $2j$ and has dimension at most $j$.
+
+A dependence on disjoint lines needs at least four terms. If there are four, their span has dimension four. In the binary case the remaining three nonzero vectors of this space sum to zero and form another line. The sum of the five \Pl{} vectors is zero. Indeed each off-diagonal entry of the sum is the sum of the corresponding coordinate products over the whole space, which is even. This rules out a relation on just the first four.
+
+Nine binary vectors of rank at most six have a three-dimensional subspace of relations. Its seven nonzero words have weight at least five and at least three have even weight. Their total weight is at least $38$ but at most $4\cdot9$ by counting each position.
+\end{proof}
+
+\paragraph{The exceptional five.}
+Equality with $r<n-1$ in Section~\ref{sec:bound} has $q=2$, $s=r=2$, $x=2$, $w=3$. The inner lines must be two disjoint lines of weight one, by the rank-two argument. Their vectors generate $W_0$. Every point of $D$ is saturated by crossing lines alone. Two distinct crossing lines through the same such point would give by subtraction a decomposable vector in $W_0$ through that point. This is impossible by the rank-two description. Thus the five lines are disjoint, of weight one and, by Lemma~\ref{lem:relation}, their unique relation uses all five. Their span has dimension at most five and at least four. The four-dimensional case is covered below. We prove uniqueness in dimension five in Section~\ref{sec:shear}.
+
+\paragraph{Full volume.}
+Suppose $n=2d$, $t=P_d$ and $k=d^2$. Point capacity is saturated throughout. Every cut satisfies
+\[
+  w=q^{2d-2},\qquad x=P_{d-1},\qquad r=2d-1.
+\]
+Indeed each crossing line covers $q$ points outside $H$ and $w>\pr{2d-2}$. The inner rank is therefore exactly $(d-1)^2$ by~\eqref{eq:basic} and~\eqref{eq:volume}. By induction all inner families are disjoint with unit weights, starting with the unique line in dimension two. Every line in dimension at least four belongs to some hyperplane, and any two that meet belong to a common hyperplane. This proves integrality and disjointness. It proves as well that each inner family fills a $(2d-2)$-space, with the single possible exception of binary $d=3$.
+
+\begin{lemma}[Field coordinates]\label{lem:field}
+The field spread has rank $d^2$. Conversely a full spread of rank $d^2$ in dimension $2d$ is a field spread if $d=2$ or if the sum of every two spread lines is partitioned by spread lines.
+\end{lemma}
+\begin{proof}
+On a sum of two coordinate axes, a line disjoint from both is the graph of an invertible $2$-by-$2$ matrix $A$. The mixed component of its \Pl{} vector, with first component normalized by the domain basis $e_1,e_2$, is
+\[
+ e_1\otimes Ae_2-e_2\otimes Ae_1 .
+\]
+This is a linear isomorphism from the space of matrices to the mixed component. For the field spread the matrices are scalar multiplications over $\F_{q^2}$ and span two dimensions. Over all $d$ axes the $d$ pure components and the two dimensions per axis pair give rank exactly $d+2\binom d2$. Indeed these parts are generated on the axes and their pairwise sums, and projecting a field line onto any pair gives zero or a field line.
+
+For the converse in dimension four take two spread lines as axes. The $q^2-1$ graph matrices must span at most two dimensions by the rank bound. They are all the nonzero elements of a two-space. Normalize one to the identity by a change of basis. A nonscalar generator has no eigenvalue over $\F_q$, since every nonzero combination with the identity is invertible. This matrix space is a copy of $\F_{q^2}$.
+
+For $d\ge3$ the normal-spread characterization~\cite[Theorem~7]{Lun} applies. Here is a direct argument in the minimum-rank case. Call a subspace closed if it is partitioned by spread lines. Intersections of closed spaces are closed in this sense, allowing the zero space. Adding a spread line to a closed space preserves closure, since each resulting vector is in the sum of two spread lines. Thus we can take $d$ spread lines as complementary axes. Projection of any spread line onto some of the axes is closed, by adding the omitted axes and intersecting with the chosen ones. A nonzero projection consequently has dimension two. Each pair of axes already contributes at least two mixed dimensions, forcing equality on every pair. Normalize the spaces of graph matrices from axis $1$ to the others to contain the identity. For axes $1,i,j$ and any nonzero matrices $A,B$ in these two spaces, the line through $(x,Ax,Bx)$, $x\ne0$, must project to their specified graphs. Hence $BA^{-1}$ belongs to the matrix space from $i$ to $j$. Taking $A=I$ or $B=I$ shows that all these fields coincide. The projection property now puts every line in the same field spread.
+\end{proof}
+
+For a pair of lines, if the inner family fills a subspace in every hyperplane containing them, their sum is closed. Indeed for any point of the sum, its spread line then belongs to every such hyperplane. Their intersection is the sum when $d\ge3$. This reduces Theorem~\ref{th:volume} to a nonnormal spread in six binary dimensions, treated in Section~\ref{sec:shear} without further appeals to the classification.
+
+\begin{proposition}[Linearity]\label{prop:linear}
+Every full spread of rank $d^2$ in dimension $2d$ is linear.
+\end{proposition}
+\begin{proof}
+For $d\ge2$ take a line $E$ with $p(E)\in W$ and choose a hyperplane containing it. We have seen that $W_0$ is generated by the inner lines. If those fill a $(2d-2)$-space $S$, then $p(E)\in\ee S$ implies $E\le S$ by contraction, and induction applies. In the exceptional binary five-space each of the ten remaining nonzero vectors in the four-dimensional inner span is the sum of a pair of its five generators. They are distinct by Lemma~\ref{lem:relation}, and have contraction rank four. The base case $d=1$ is immediate.
+\end{proof}

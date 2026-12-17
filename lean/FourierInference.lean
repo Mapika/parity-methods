@@ -23,6 +23,7 @@ public import FourierInference.JointRadius
 public import FourierInference.JointBoundary
 public import FourierInference.JointCrossings
 public import FourierInference.JointExtension
+public import FourierInference.SpreadCode
 
 /-!
 Sharp radii, fractional cover and packing bounds, exact column remainders,
@@ -33,5 +34,6 @@ bounds for adaptive odd-query linear correction over finite fields.
 The nonlinear development checks recursive errors for cubic predictions
 and adaptive trees on arbitrary finite alphabets. The joint estimates cover
 overlaps in tuples of addresses, finite covering under repair hypotheses,
-and correction at a normalized fixed point.
+and correction at a normalized fixed point. The geometry modules prove the
+fractional Plücker rank inequality and its quadratic binary code bound.
 -/

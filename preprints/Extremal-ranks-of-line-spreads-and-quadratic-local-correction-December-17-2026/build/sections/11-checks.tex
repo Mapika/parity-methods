@@ -1,0 +1,12 @@
+\section{Verification and scope}\label{sec:checks}
+
+\paragraph{Formal statements.}
+For rank-two alternating maps with capacities on the image points, \lean{SpreadTheorem} proves the fractional bound by hyperplane induction, including the numerical estimates. The file \lean{SpreadExterior} gives the exterior square formulation. For spanning generator columns with additive second differences and repairs $a,b,a+b$ at zero, \lean{SpreadPolar} and \lean{SpreadCode} give \texttt{weighted\_dimension} and its full-coverage consequence \texttt{quadratic\_dimension}. The classification, adjacent ranks, completion, decoder reduction and incidence result remain paper proofs.
+
+\paragraph{Finite checks.}
+The \repo{benchmarks/spreads/README.md}{reproduction guide} gives an exact threshold calculator and the $17$- and $18$-line examples. The replay enumerates all $651$ lines in six binary dimensions, verifies the transverse pairing table, recovers both spreads from all deletions of up to three lines and computes the two incidence ranks directly. The proofs are independent of this enumeration.
+
+\paragraph{Remaining questions.}
+What is $M(k)$ between the ranges of Theorem~\ref{th:adjacent}? Do all sufficiently large $d$ admit substantially lower completion thresholds than $c_qP_d$? On the coding side, the open step toward a general four-point design bound is to handle parity constraints without assuming a quadratic representation. Even a translation action need not specify the degree of the functions in such a representation.
+
+\medskip\noindent\textit{Disclosure.} This working draft, its proofs and software were developed with AI assistance. The results have not undergone independent human peer review. No claim of priority is implied.

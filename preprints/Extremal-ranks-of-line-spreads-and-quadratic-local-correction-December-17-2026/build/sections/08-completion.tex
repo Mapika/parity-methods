@@ -1,0 +1,29 @@
+\section{Completion by interpolation}\label{sec:complete}
+We prove Theorem~\ref{th:completion} by induction, with the case $d=1$ immediate. By~\eqref{eq:dense} we are in dimension $2d$ after setting aside the binary five-space circuit, which cannot lie in a four-space. At binary $d=2$, $t>(13/16)P_2$ already forces five lines, so the classification at rank four applies. In all cases under consideration $t>M(d^2-1)$, hence $k=d^2$.
+
+Every cut has $r=2d-1$. Otherwise the pencil argument shows that all lines meet a common $(2d-2)$-space, the intersection of its two defining hyperplanes. Point capacity would imply $t\le\pr{2d-2}$, contrary to $c_qP_d>\pr{2d-2}$. Choose a maximizing cut, so that
+\[
+  x\ge tP_{d-1}/P_d>c_q P_{d-1}.
+\]
+The inner rank is exactly $(d-1)^2$ by the adjacent bound and~\eqref{eq:basic}. The inner lines span a subspace $S$ of dimension $2d-2$ by~\eqref{eq:dense}, with a possible exception if $q=2,d=3$. In this case $t\ge18$ and $x=5$. If there is a cut with five lines spanning dimension four, take that cut. The next section handles the case in which every five-line cut spans a five-space.
+
+By induction the inner lines complete to a spread on $S$ of rank $(d-1)^2$. Write $U=W_0\subseteq\ee S$. No other line meets $S$. Indeed a line meeting $S$ is contained in some hyperplane through $S$. Its contraction kernel on $W$ has the same dimension as $U$ and contains $U$, hence equals it. A decomposable vector in $\ee S$ belongs to a line in $S$.
+
+As in~\eqref{eq:graphs}, take a splitting $V=S\oplus\F_q^2$ and express the outside lines by bases $(p,1,0),(Ap+b,0,1)$ for a common linear map $A$ and vector $b$. Both coordinate contractions have kernel $U$, so the map from the first vector to the second is linear on the span, with a sign absorbed into the map. The number of selected $p$ satisfies
+\[
+ w\ \ge\ t-P_{d-1}\ >\
+ q^{2d-2}-(1-c_q)P_d\
+ >\ \begin{cases}
+ (3/4)q^{2d-2}&q=2,\\
+ (2/q)q^{2d-2}&q\ge3.
+ \end{cases}
+\]
+In particular $w>q^{2d-3}$. Thus the $p$ affinely span $S$. Also $A-\lambda I$ is invertible for every $\lambda\in\F_q$, since the vectors over the quotient vector $(-\lambda,1)$ are all distinct. Consequently the graphs for \emph{every} $p\in S$ are disjoint.
+
+Modulo $U$, the map taking the contraction $(p,1,0)$ to the corresponding wedge in $W/U$ is linear on the span, so affine in $p$. Compare it with the actual wedge of the displayed graph generators for arbitrary $p$. All components of the difference modulo $U$ are polynomials of degree at most two and vanish on the selected set. For $q\ge3$ a nonzero polynomial of total degree at most two vanishes on at most a fraction $2/q$, by the univariate root bound and induction on the number of variables. For $q=2$ reduce squares first and use the minimum relative weight $1/4$ as in Section~\ref{sec:lift}. Thus every graph wedge belongs to $W$. These graphs together with the inner completion give $P_d$ lines of rank $d^2$ as desired.
+
+Uniqueness follows from Proposition~\ref{prop:linear}. Any spread completing the family at this rank has the same \Pl{} span and therefore exactly the same lines. This argument also gives a reconstruction procedure. For each nonzero $v$ solve
+\[
+             v\wedge u=0\pmod{W},\qquad u\in V .
+\]
+The solution space is precisely the two-space of its unique spread line. Section~\ref{sec:checks} gives an implementation over $\F_2$.

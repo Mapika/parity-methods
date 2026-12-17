@@ -1,0 +1,98 @@
+\section{One dimension below a square}\label{sec:threshold}
+For the lower bound $M(d^2-1)\ge Q_d$ project the field spread onto the last two $\F_{q^2}$ coordinates. Keep the lines projecting to zero or to any of the $q+1$ one-spaces with a representative over $\F_q$. There are
+\[
+  P_{d-2}+(q+1)q^{2d-4}=Q_d
+\]
+such lines. Projecting the two coordinates further onto $\F_{q^2}/\F_q$ in each position gives a two-dimensional quotient over $\F_q$. Every retained line has zero exterior image there, while a field line of nonrational slope has nonzero image. Thus the retained rank is at most $d^2-1$.
+
+We prove the upper bound by induction on $d$, together with the following auxiliary assertion for the same $d$.
+\begin{equation}\label{eq:dense}
+ \text{If } k\le d^2,\ t>c_q P_d,\ \text{then } n=2d
+ \quad\text{unless }(q,d)=(2,2).
+\end{equation}
+We always prove the adjacent-rank bound at $d$ before using it for~\eqref{eq:dense} at $d$. For $d=1$ the span assertion follows directly. We know $M(3)=q+1=Q_2$ from the proof of Proposition~\ref{prop:above}.
+
+\subsection{Binary rank eight}\label{sec:eight}
+We first prove the exceptional lower bound. On the sheared family~\eqref{eq:shear} the rank is nine, as verified by the explicit linear equations in Section~\ref{sec:shear}. The map is a permutation and maps each field line to a binary line since squaring is binary linear. In $\F_4^3$, with $\omega^2=\omega+1$, take the binary four-space
+\[
+  D_0=\{(x,y,z):z=x^2+\omega y^2\}.
+\]
+For each of the five projective representatives $(x,y)$ of $\PG(1,4)$, the sheared line $(t x,t y,t z+t^2 xy)$ meets $D_0$ just when $z=t(x^2+xy+\omega y^2)$ for some $t\ne0$. The coefficient is nonzero since $a^2+a\in\F_2$ for all $a\in\F_4$. This gives $15$ lines meeting $D_0$. Their vectors vanish in the exterior square of the quotient by $D_0$. The vertical line has nonzero image, proving the rank is at most eight.
+
+\begin{lemma}\label{lem:eight}
+Over $\F_2$, $M(8)=15$. Any family of at least $14$ lines at rank at most eight spans a six-space. Some four-space there intersects each line in one point. According to the nonzero projection to the two-space quotient, the classes have sizes $5,5,4$ or $5,5,5$. Each class of five is minimally dependent in \Pl{} coordinates and spans a five-space.
+\end{lemma}
+\begin{proof}
+Take $t\ge14$, so $n\ge6$. At a maximizing cut $r=1,2,3$ would give $x\ge13,11,7$, respectively, impossible by $T(7)<13$, $T(6)<10$ and $M(5)\le6$. Also $x\ge(t-1)/4>3$, so $r\le4$ by $M(3)=3$. Hence $r=4$, $x\le5$, and $x\ge t/3$ by the pencil bound. Thus $t\le15$ and $x=5$.
+
+As $w\ge9$, Lemma~\ref{lem:support} and the rank four of the inner five force them to span $H$. Their relation gives $\dim H\le5$, hence $n=6$. All lines meet $D$ since $D$ has codimension one in $H$. If any lay in $D$, the intersections would use at least $t+2>15$ points. The three classes in the quotient by $D$ have sizes at most five by maximality, giving the stated list. Each class of five lies in a hyperplane with at least nine crossings, so has rank at most four. By Lemma~\ref{lem:relation} its unique relation uses all five. Its five intersection directions sum to zero by contraction. They span $D$, since in a three-space the two remaining nonzero vectors would sum to zero. This proves the span assertion.
+\end{proof}
+
+\subsection{The auxiliary span bound}\label{sec:dense}
+Assume the asserted value of $M(d^2-1)$ and the results for smaller $d$. We prove~\eqref{eq:dense}. The capacity of a $(2d-1)$-space, $(q^{2d-1}-1)/(q^2-1)$, is already smaller than $c_qP_d$. Suppose $n>2d$ and take a maximizing cut. Every proper hyperplane retains at most $M(d^2-1)$ lines. If $r=n-1$ then $x\le M((d-1)^2-1)$, contradicting $x\ge(t-1)/q^2$. Here $M(0)=0$, for an ordinary preceding case $q^2Q_{d-1}+1=Q_d<c_qP_d$, and at binary $d=4$ we have $t\ge70>4\cdot15+1$. Thus
+\begin{equation}\label{eq:dense-pencil}
+  x\ge t/(q+1).
+\end{equation}
+
+For $d=2$, $q\ge3$, we have $r\le3$ since $x>0$. At $r=1,2,3$ the bounds on $t$ are $q+2,q+3,q+1$ respectively, using $M(3),M(2)$ and~\eqref{eq:dense-pencil}. They contradict $t>c_q P_2$. We treat binary $d=3$ below. In all remaining cases $c_qP_d/(q+1)>P_{d-1}+1$ by substitution, so Proposition~\ref{prop:above} gives $r\le2d-3$. For $q\ge3$ we have
+\[
+   w>c_qP_d-Q_d>\pr{2d-3},
+\]
+a contradiction. In the binary case $d\ge4$, $w>c_2P_d-Q_d>\pr{2d-4}$. At $r=2d-3$ put $P=P_{d-1}$. Since $d^2-r=(d-1)^2+2$, \eqref{eq:convex} and~\eqref{eq:tangent} give
+\[
+ t\le \frac{3P-1}{2}+T((d-1)^2+2)
+ \le\frac{3P-1}{2}+2^{2/3}P+\frac{2^{2/3}-1}{3}<c_2 P_d,
+\]
+using $3/2+2^{2/3}<13/4$. This proves the assertion in these cases.
+
+\paragraph{The binary case $d=3$.}
+Here $t\ge18$ and $n\ge7$. For $r=1,2,3$ we have $t\le\pr r+\min(15,T(9-r))<18$. For $r\ge4$ we have $x\le6$. Hence~\eqref{eq:dense-pencil} forces $r=4$, $x=6$, $w=12$. For every $g$ annihilating $D$ and independent of $h$, the three hyperplanes of the pencil retain exactly six lines each. Their union accounts for all $18$ lines with no repetition. Thus no inner line lies in $\ker g$ for any such $g$. Every inner line projects onto $H/D$, so $n=7$ and all six project isomorphically.
+
+The $12$ crossing lines project to the four vectors in $(V/D)\setminus(H/D)$. Every pair of these four vectors accounts for six lines, by taking the corresponding hyperplane through $D$. Thus each vector occurs three times. For any pair the six lines have rank at most five, since in their hyperplane the other twelve lines give distinct intersections, hence contraction rank at least four. A dependence uses at least five terms. To see its form, project the wedges of crossing lines to $D\otimes(V/D)$ by taking the mixed component in a splitting. Each is a direction tensored with its class vector. The two class vectors are independent, and no two directions coincide, so each triple of directions must sum to zero.
+
+Consequently the four classes of directions are disjoint lines in $D$. Their tensor images have total rank eight. Indeed the four class vectors have only their all-ones relation and the four direction spaces have zero common intersection. The sum of the three wedges from one class is a nonzero kernel vector by Lemma~\ref{lem:relation}. Thus the crossings already have rank at least nine. Any inner line has nonzero image in $\ee(V/D)$, forcing rank at least ten. This proves~\eqref{eq:dense}.
+
+\subsection{The inductive step for ordinary ranks}\label{sec:ordinary}
+Suppose $d\ge3$ and $(q,d)$ is neither $(2,3)$ nor $(2,4)$. Suppose for a contradiction that a family at rank at most $d^2-1$ contains
+\[
+  t=Q_d+1=P+q^{2d-3}+1=q^2 Q_{d-1}+2,\qquad P=P_{d-1}.
+\]
+It suffices to take exactly this many lines. By point capacity $n\ge2d$. Lemma~\ref{lem:moment} gives a cut such that
+\begin{equation}\label{eq:mixed}
+  x>Q_{d-1},\qquad w>(1-q^{-2})t/2 .
+\end{equation}
+The second estimate with $w\le\pr r$ gives $r\ge2d-2$ for $q\ge3$ and $r\ge2d-3$ for $q=2$. In the latter case $r=2d-3$ would imply $x\ge P+2$ at rank at most $(d-1)^2+1$, impossible by Proposition~\ref{prop:above}. On the other hand $r\le2d-2$ by the first estimate and induction. Hence $r=2d-2$.
+
+For \emph{any} cut with $r=2d-2$ and $x>Q_{d-1}$, the inner rank is exactly $(d-1)^2$ by induction, so the inner lines generate $W_0$ and $x\le P$. As $w\ge q^{2d-3}+1$, Lemma~\ref{lem:support} forces the inner lines to span $H$. This is a space of dimension at least $2d-1$. By~\eqref{eq:dense} at $d-1$,
+\begin{equation}\label{eq:light}
+  x\le c_qP<\frac{t}{q+1}
+  =\left(1-\frac1{q(q+1)}\right)P+\frac1q .
+\end{equation}
+Here the binary five-space exception to~\eqref{eq:dense} cannot occur.
+
+We now choose a second cut. At least $x-(\pr r-w)/(q+1)$ inner lines are not contained in $D$ by point capacity there. A uniform functional annihilating $D$ is nonzero on each such line with probability at least $1-1/q$. Choose $g$ meeting at least that fraction. The count is positive, so $g$ is independent of $h$. By~\eqref{eq:light} the pencil contains a hyperplane other than $H$ with
+\[
+  x'\ge (t-x)/q>t/(q+1).
+\]
+Its crossing count includes every inner line of $H$ on which $g$ is nonzero, and hence
+\begin{equation}\label{eq:wide}
+  w'\ge \frac{q-1}{q}
+   \left(x-\frac{\pr r-w}{q+1}\right)
+   \ge \frac{(q-1)(q^{2d-4}+q+1)}{q(q+1)} .
+\end{equation}
+The last step substitutes $x\ge Q_{d-1}+1$ and $w=t-x$. In particular $x'>Q_{d-1}$, so again $r'\le2d-2$. Equality contradicts~\eqref{eq:light} for this cut. For $q=2$, $r'=2d-3$ is excluded by Proposition~\ref{prop:above} just as before.
+
+Only a short interval of ranks remains. For $q\ge3$, \eqref{eq:wide} gives $w'>\pr{2d-5}$ as $(q-1)^2\ge q+1$. Thus $2d-4\le r'\le2d-3$. For $q=2$, it gives $w'>\pr{2d-7}$, so $2d-6\le r'\le2d-4$. In both cases~\eqref{eq:convex} would require $t\le\pr{r'}+T(d^2-1-r')$. To check the endpoints, apply $z\mapsto(1+(q^2-1)z)/q^{2d-2}$ to $t-\pr{r'}$ and to $T(d^2-1-r')$.
+\begin{center}
+\begin{tabular}{clcc}
+\toprule
+Field & $r'$ & Left, strictly larger than & Right, at most\\
+\midrule
+$q\ge3$ & $2d-3$ & $q-2/q$ & $\sqrt q$\\
+ & $2d-4$ & $q+1-2/q-1/q^2$ & $q$\\
+$q=2$ & $2d-6$ & $1+21/16$ & $2$\\
+ & $2d-4$ & $1+3/4$ & $\sqrt 2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The left column follows by substitution, the right by~\eqref{eq:tangent}, with $d\ge5$ in the binary rows. Each endpoint contradicts the required inequality, and convexity handles the interval. This finishes the ordinary step.

@@ -1,0 +1,114 @@
+\section{The binary shear and the last three erasures}\label{sec:shear}
+We finish both the classification and the completion argument. Work over $\F_2$, sometimes writing two binary coordinates as one $\F_4$ coordinate, with $\omega^2=\omega+1$. We first identify a linear section explicitly. This also verifies the rank used for the construction in Section~\ref{sec:eight}.
+
+\subsection{The three alternating tests}
+Apply the binary linear map $(x,y,z)\mapsto(x,y^2,z^2)$ after the shear~\eqref{eq:shear}. The resulting spread pairs each nonzero $p=(x,y,z)$ with
+\[
+  p'=(\omega x,\omega^2 y,\omega^2 z+x^2 y).
+\]
+This follows by multiplying the original field representative by $\omega$. On arguments $p=(x,y,z)$, $p'=(a,b,c)$ define the following $\F_4$-valued binary alternating maps.
+\begin{align*}
+ M(p,p')&=c y+c^2 x+z b+z^2 a,\\
+ N(p,p')&=x b+a y+c x^2+z a^2,\\
+ L(p,p')&=x^2 b+a^2 y .
+\end{align*}
+Substitution gives $M=N=L=0$ on the displayed pairs. These are six independent binary equations on the exterior square. On the mixed component of the $y,z$ axes only $M$ contributes, surjectively. With that test removed the same holds for $N$ on the $x,z$ axes, then $L$ on the $x,y$ axes. Their common kernel thus has dimension $15-6=9$, which equals the spread rank by~\eqref{eq:volume}. By Proposition~\ref{prop:linear} its only decomposable points are the $21$ spread lines.
+
+The first two axes $E,F$ are lines of this spread and no other spread line lies in their sum, by the formula for $p'$. Thus the spread is nongeometric. Together with linearity this proves the stated existence assertion in the sense of~\cite[Section~6]{HZ}. The assertion concerns the spread itself. The stronger route via a complex with no singular subspaces is already excluded over finite fields by Draisma and Shaw~\cite[Theorem~1.1]{DS}. For $e\ge3$ in vector dimension greater than $e$, every alternating $e$-form there has a singular $(e-1)$-space, that is, independent $v_1,\ldots,v_{e-1}$ with the form zero on $(v_1,\ldots,v_{e-1},x)$ for all $x$.
+
+The proof of Proposition~16 in~\cite{HZ} involves an additional hyperplane avoiding every spread point in its \Pl{} span. No such hyperplane exists here. The $21$ binary \Pl{} vectors sum to zero by the coordinate-product count in Lemma~\ref{lem:relation}, and a binary linear functional taking value one on all of them would take value one on their sum.
+
+\subsection{Normal form for five lines}
+Suppose five disjoint lines span a five-space and have rank four. Choose any two as axes $E,F$ and write $U=E+F$. No further line lies in $U$. Otherwise contraction of the five-term relation by a functional with kernel $U$ would have just one or two terms, nonzero and distinct. The other three lines have intersection directions summing to zero, so these directions form a line of $U$ disjoint from $E,F$. Choose coordinates to make this line
+\[
+  D_s=\{(u,su):u\in\F_4\}
+\]
+for a chosen nonzero $s$. For each direction $d_u=(u,su)$, $u\ne0$, its two partners outside $U$ have the form $z+a_u,z+a_u+d_u$ for a fixed lift $z$. The relation requires $\sum_u d_u\wedge a_u=p(E)+p(F)$. One solution is
+\begin{equation}\label{eq:lifts}
+   a_u=(\omega u,\omega^2 s u),\qquad
+   a_u+d_u=(\omega^2 u,\omega s u).
+\end{equation}
+This follows by substitution for $s=1$ in the basis $1,\omega$, and then by scaling the second axis.
+
+All solutions agree up to changing the lift and swapping partners. Indeed label the directions $d_1,d_2,d_3$ and subtract two solutions to obtain $\sum d_i\wedge b_i=0$. Translate to $b_1=0$. Then $d_2\wedge b_2=d_3\wedge b_3$ is a scalar multiple $\alpha$ of $d_2\wedge d_3$. Thus $b_2=\alpha d_3\bmod d_2$ and $b_3=\alpha d_2\bmod d_3$. A common translation by $\alpha d_1$ removes both differences modulo their directions. Formula~\eqref{eq:lifts} gives six distinct outside points, verifying existence and uniqueness in dimension five. The example is saturated at rank four. Further disjoint lines can be added if the rank may increase.
+
+\subsection{Two five-line hyperplanes}
+We handle two situations at once.
+\begin{itemize}
+\item In the full nonnormal case of Theorem~\ref{th:volume} choose two lines $E,F$ whose sum $U$ is not closed. All three hyperplanes over $U$ contain five lines spanning the hyperplane. Otherwise one set of five would fill $U$.
+\item In the remaining case of Theorem~\ref{th:completion} there are $18\le t\le21$ disjoint lines of rank nine in dimension six, and every five-line hyperplane has its lines spanning it.
+\end{itemize}
+In the second case we claim that we can choose $E,F$ so that two of the hyperplanes over $U=E+F$ contain five lines each and the third contains at least four. Let $m_j$ count hyperplanes containing $j$ lines. We have $t-16\le j\le5$ from the outside capacity and the cut bound. Counting hyperplanes, incident lines and incident pairs gives
+\[
+ \sum m_j=63,\qquad \sum j m_j=15t,\qquad
+ \sum \binom j2 m_j=3\binom t2 .
+\]
+For $t=18$ the nonnegative integer possibilities for $(m_2,m_3,m_4,m_5)$ are $(a,9-3a,27+3a,27-a)$ with $0\le a\le3$. For $19,20,21$ they are $(0,3,24,36)$, $(0,0,15,48)$, $(0,0,0,63)$ respectively. If the claim fails, each pair in two five-line hyperplanes occurs in a two- or three-line hyperplane as well, and none occurs in three five-line hyperplanes. Hence $10m_5\le\binom t2+m_2+3m_3$, impossible in each row.
+
+Use coordinates $V=\F_4^2\oplus\F_4$ with $U$ the first summand. Label the hyperplanes over $U$ by their nonzero cosets $s=1,\omega,\omega^2$, taking the first two to be five-line hyperplanes. Each of the two supplies three intersection directions in $U$ forming a line. Together with $E,F$ these are four lines of a binary four-space, hence complete to a spread by Lemma~\ref{lem:relation}'s point-sum argument. By Lemma~\ref{lem:field}, the two triples can be made the nonzero points of $D_1,D_\omega$ in the notation above. The remaining directions are on $D_{\omega^2}$. Normalize the two independent lifts over $1,\omega$ to~\eqref{eq:lifts}. This fixes eight initial lines, the two axes and the two triples. In each of the two cosets $s=1,\omega$ the ten still available first-coordinate pairs are
+\[
+             R_s=E\cup F\cup D_s
+\]
+including zero, as one sees from~\eqref{eq:lifts}. There are $j=2$ or $3$ more lines meeting $U$, over $\omega^2$. At least $10-j$ lines remain transverse to $U$. Each has a pair of points
+\[
+             p=(x,y,1),\qquad p'=(a,b,\omega)
+       \qquad ((x,y)\in R_1,\ (a,b)\in R_\omega).
+\]
+
+\subsection{Forcing the remaining lines}
+The eight initial lines satisfy $M=N=L=0$ by~\eqref{eq:lifts}. Their wedges span dimension six, by the two five-term relations and the four independent mixed directions $D_1\otimes 1$ and $D_\omega\otimes\omega$ in addition to the two axes. Let $\rho:\F_4\to\F_2$ be linear with $\rho(1)=0,\rho(\omega)=1$. Add the test
+\[
+     K(p,p')=\rho(c)(\omega y+\omega^2 x)+\rho(z)(\omega b+\omega^2 a)
+\]
+using the general coordinates above. It vanishes on the initial eight. On the $j$ lines over $\omega^2$ it takes the values $\omega u$ for their distinct nonzero parameters $u$ on $D_{\omega^2}$. On those same lines $M=0$ since $\omega^2(\omega^2 u)+\omega u=0$.
+
+Modulo the initial six-dimensional span, $W$ has dimension three. The two binary components of $K$ and the wedge of the last coordinates give three independent coordinates on this quotient. Indeed the $j$ lines give two independent $K$ values with last wedge zero, and each transverse line has last wedge one. On transverse lines it follows that
+\[
+   k_0:=K=\omega y+\omega^2 x,\qquad
+   M=k_0+b+a=\delta\ \text{is constant},\qquad
+   (N,L)\ \text{is affine in }k_0 .
+\]
+For each $k_0$ all possible pairs of first two coordinates come from the lists
+\[
+ \begin{aligned}
+ (x,y)&\in k_0\{(\omega,0),(0,\omega^2),(1,1)\},\\
+ (a,b)&\in(k_0+\delta)\{(1,0),(0,1),(\omega,\omega^2)\}.
+ \end{aligned}
+\]
+A zero multiplier gives a singleton. For clarity the small substitution in $N,L$ gives the following counts. Common nonzero scaling of the two lists scales $N,L$ quadratically and cubically respectively, so the rows suffice.
+\begin{center}
+\begin{tabular}{ccrrr}
+\toprule
+$\delta$&$k_0$&Pairs&Distinct $(N,L)$&Largest multiplicity\\
+\midrule
+$1$&$0,1$&3&3&1\\
+$1$&$\omega,\omega^2$&9&9&1\\
+$0$&$0$&1&1&1\\
+$0$&$1$&9&7&3\\
+\bottomrule
+\end{tabular}
+\end{center}
+In the last row the three equal outputs are zero and come from same-index pairings. In row order of the first list the matrix of $N$ is
+\[
+   \begin{pmatrix}
+    0&\omega^2&\omega^2\\
+    \omega&0&\omega\\
+    1&1&0
+   \end{pmatrix}.
+\]
+Thus $\delta\ne0$ allows at most four transverse lines, impossible. With $\delta=0$, a nonzero prescribed $(N,L)$ gives at most one pair at that $k_0$, and the center $k_0=0$ can occur only with value zero.
+
+For $j=2$ there are at least eight transverse lines. Hence $(N,L)$ vanishes at three distinct $k_0$ and is identically zero, since two zero values can give at most $3+3+1$ pairs without the center, or $1+3+1+1$ with it. For $j=3$ there are at least seven. If only two distinct $k_0$ give zero, both must be nonzero and the center absent. But the third triple has the form~\eqref{eq:lifts} with a common translation $(h_1,h_2)$, by the five-line argument. On its wedges the values of $N$ are $(\omega^2 h_1+h_2)u$. As $K=\omega u$ on these lines and the last wedge is zero, the linear part of $N$ as a function of $k_0$ is either injective or zero. Two equal values force it to be zero. All transverse pairings then have $N=0$, hence are same-index pairings with $L=0$ also. Seven lines now require at least three distinct zero values of the parameterized map, a contradiction.
+
+We conclude that $M,N,L$ vanish throughout $W$. Their common kernel is exactly the sheared span already identified. This proves both the remaining orbit assertion and the unique completion.
+
+\subsection{Seventeen lines can be saturated}
+Let $S=\F_4^2$, $V=S\oplus\F_2^2$ and
+\[
+ A(x,y)=(\omega x+\rho(y),\omega y).
+\]
+Use the five field lines in $S$ and the twelve graph lines~\eqref{eq:graphs} with $c=0$ and $p=(x,y)$, $y\ne0$. They are disjoint since $A$ and $A+I$ are invertible. Modulo the rank-four field span in $\ee S$, identify the remaining first component by the $\F_4$ determinant, as in Section~\ref{sec:lift}. The graph wedges have coordinates
+\[
+      (y\rho(y),p,Ap,1)=(y^2+1,p,Ap,1)
+\]
+since $\rho(y)=y+y^2$ and $y^3=1$. The twelve $p$ affinely span $S$, so these images span the five-space $(y^2+s,p,Ap,s)$, $s\in\F_2$. The total rank is nine. A decomposable with $s=1$ is a graph, requiring $y\rho(y)=y^2+1$, which excludes $y=0$. At $s=0$ the two mixed columns must be dependent, so $p=0$. This leaves just the field lines in $S$. No further line can be added at rank nine.

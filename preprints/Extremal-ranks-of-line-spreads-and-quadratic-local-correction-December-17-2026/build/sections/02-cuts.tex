@@ -1,0 +1,50 @@
+\section{Cutting a packing}\label{sec:cut}
+Work in the span $V$ of the lines and write $n=\dim V$. We may do this because a basis of a subspace extends to a basis of the ambient space, so its exterior square embeds as well. Write $W=W(\LL)$ and $k=\dim W$. The empty family will need no cuts. For a nonzero functional $h$ let $H=\ker h$. Use the following quantities for this cut.
+\[
+ \begin{aligned}
+ x &= \text{weight of the lines contained in }H,\qquad w=t-x,\\
+ D &= \ang{E\cap H:E\in\LL,\ E\not\le H},\qquad r=\dim D,\\
+ W_0&=W\cap\ee H.
+ \end{aligned}
+\]
+Here $D$ is the sum of the indicated one-spaces. We call them the crossing directions. A maximizing cut maximizes $x$.
+
+\begin{lemma}[Cut inequalities]\label{lem:cut}
+In every cut $r\ge1$ and
+\begin{equation}\label{eq:basic}
+ \dim W_0=k-r,\qquad
+ k(\{E:E\le H\})\le k-r,\qquad
+ w\le\pr r .
+\end{equation}
+For a maximizing cut,
+\begin{equation}\label{eq:average}
+  x\ge t\,\frac{q^{n-2}-1}{q^n-1},\qquad
+  q^2 w\le 1+(q^2-1)t\le q^n .
+\end{equation}
+If also $r<n-1$ then $t\le(q+1)x$.
+\end{lemma}
+\begin{proof}
+The contraction $\iota_h(u\wedge v)=h(u)v-h(v)u$ maps $W$ onto $D$. Its kernel on the full exterior square is $\ee H$, by taking a basis adapted to $H$. There is a crossing because $V$ is the span. Each crossing line pays its weight at a point of $D$, and every point has capacity one. This proves~\eqref{eq:basic}.
+
+A line is contained in the kernel of $q^{n-2}-1$ nonzero functionals. Averaging proves the first inequality in~\eqref{eq:average}. The point capacity bound gives $(q^2-1)t\le q^n-1$. Consequently
+\[
+ q^2 w\le (q^2-1)t\frac{q^n}{q^n-1}\le (q^2-1)t+1.
+\]
+If $r<n-1$, choose $g$ annihilating $D$ and independent of $h$. On each line the restrictions of $h,g$ are dependent. Every line therefore lies in a member of the pencil of $q+1$ hyperplanes defined by $h$ and $g-ch$, $c\in\F_q$. The sum of their retained weights is at least $t$.
+\end{proof}
+
+We will also need cuts that retain more than the mean while still cutting many lines.
+
+\begin{lemma}[Two simultaneous bounds]\label{lem:moment}
+For an ordinary partial spread of size $t=q^2 b+2$, $b\ge0$, some cut has
+\[
+ x>b,\qquad w>\tfrac12(1-q^{-2})t .
+\]
+\end{lemma}
+\begin{proof}
+Take a uniform functional including zero, and let $X$ count its contained lines. A specified line is contained with probability $q^{-2}$. The indicators for any two lines are independent because they span four dimensions. Thus $\E X=t/q^2$ and $\Var X=t(q^2-1)/q^4$. Substitution gives
+\[
+ \E\big[(X-b)(X-(1+q^{-2})t/2)\big]=0.
+\]
+At the zero functional the product is positive. Somewhere it is negative.
+\end{proof}

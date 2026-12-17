@@ -50,6 +50,10 @@ This record accompanies the two full papers, the short extract and the two compa
 
 ## 006. Codes and local correction
 
+**[Extremal ranks of line spreads and quadratic local correction](preprints/Extremal-ranks-of-line-spreads-and-quadratic-local-correction-December-17-2026/main.pdf)** · [Source](preprints/Extremal-ranks-of-line-spreads-and-quadratic-local-correction-December-17-2026/build/main.tex) · [Examples](docs/spreads.md) · [Lean](lean/README.md#extremal-ranks-of-line-spreads-and-quadratic-local-correction)
+
+For a fractional packing of weight $t$ of projective lines over $\mathbb F_q$, the Plücker rank is at least $\log_{q^2}^2(1+(q^2-1)t)$. The paper classifies equality, determines the exact maximum number of disjoint lines at ranks $d^2-1,d^2,d^2+1$ and proves unique completion at fixed rank above an explicit density. For binary quadratic codes containing all affine functions, a sharp number of disjoint repairs at one coordinate forces dimension at most $1+d(d+1)$ at length $4^d$. For affine hyperplane designs from binary line spreads the minimum incidence rank is $(d+1)^2$.
+
 **[Local correction at every query count](preprints/Local-correction-at-every-query-count-December-17-2026/main.pdf)** · [Source](preprints/Local-correction-at-every-query-count-December-17-2026/build/main.tex) · [Calculator](docs/uniform.md) · [Lean](lean/README.md#local-correction-at-every-query-count)
 
 With $r\ge3$ adaptive queries and sufficiently small constant clean error, a smooth corrector over a fixed finite alphabet gives at most $n^{\alpha_r}\exp(O(\sqrt{\log n}))$ bits. The exponent is $1-2/(r-1)$ for odd $r$ and $1-2(r+1)/((r+2)(r-1))$ for even $r$. The four-query exponent is $4/9$. The argument controls the overlaps between tuples of addresses after joining two repairs. It yields dual covering bounds for linear codes at every success above guessing over fixed finite fields. Separate bounds apply to ordinary correction under adversarial substitutions. In particular three adaptive binary queries at two-thirds success force superpolynomial length when the corruption fraction is at least $0.073$.

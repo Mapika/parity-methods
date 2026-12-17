@@ -1,0 +1,63 @@
+\section{The squared logarithm}\label{sec:bound}
+Write $T(u)=(q^{2\sqrt u}-1)/(q^2-1)$, the inverse of $F$. We first dispose of five small ranks. These details matter because weights are real.
+
+\begin{lemma}\label{lem:small}
+For $q=2$ and $0\le k\le5$, the total weight is bounded respectively by
+\[
+   0,\quad 1,\quad 2,\quad 3,\quad 5,\quad 6 .
+\]
+\end{lemma}
+\begin{proof}
+The first two cases are immediate. For $k=2$, if the two generating lines meet, all their \Pl{} combinations have that common factor, hence all lines contain the intersection point. For disjoint generators any linear combination using both has contraction image of dimension four. Only the two generators can occur.
+
+For $k=3$ and $n\le3$ use point capacity. Otherwise in a maximizing cut $x>0$, so $r\le2$. Thus $r<n-1$ and $r=1,2$ give $t\le2+1$ and $t\le3\cdot1$, respectively, by Lemma~\ref{lem:cut}. For $k=4$, only $n\ge5$ needs attention. Again $r\le3<n-1$ and $r=1,2,3$ give bounds $4,5,3$.
+
+For $k=5$ we can again assume $n\ge5$. If $r=n-1$ then $n=5$, $x\le1$ and $t\le31/7$ by averaging. Otherwise $r=1,2,3,4$ give $6,6,6,3$ using the bounds on $x$, $w$ and $t/x$.
+\end{proof}
+
+\begin{proof}[Proof of the inequality in Theorem~\ref{th:volume}]
+Induct on $k$, the result being immediate for $k=0$ or $t\le1$. Use a maximizing cut and put $s=k-r$, $U=1+(q^2-1)t$ and $X=1+(q^2-1)x$. By induction $F(x)\le s$. If $r=n-1$, then $q^2\le U\le q^n$ and $X\ge U/q^2$ by~\eqref{eq:average}. Therefore
+\[
+ F(t)-F(x)\le
+ \tfrac14\big((\log_q U)^2-(\log_q U-2)^2\big)
+ =\log_q U-1\le r .
+\]
+Equality requires $U=q^n$, so $4k=n^2$ and $n=2d$ is even.
+
+For $r<n-1$, the two bounds from the cut give
+\begin{equation}\label{eq:min}
+ t\le \min\{(q+1)x,\ x+\pr r\}.
+\end{equation}
+We record the numerical comparison. Put $B=\log_q(q+1)$ and $X_*=(q+1)q^{r-1}$. On $X\le X_*$ use $U\le(q+1)X$. Then
+\begin{equation}\label{eq:growth}
+ F(t)-F(x)\le \frac{2B\log_q X_*+B^2}{4}
+   =\frac{Br}{2}+\frac{3B^2}{4}-\frac B2 .
+\end{equation}
+On $X\ge X_*$ use $U\le X+(q+1)(q^r-1)<X+qX_*$. For $c\ge0$ the difference $\log^2(z+c)-\log^2 z$ is nonincreasing for $z\ge e$ by differentiation, with natural logs. Hence the same upper bound follows at $X=X_*\ge3$. The right side of~\eqref{eq:growth} is strictly below $r$ in the following ranges.
+\[
+\begin{array}{c|c|c}
+ q &\text{upper bound on }B&\text{range of }r\\\hline
+ 2&8/5&r\ge6\\
+ 3,4&9/7&r\ge2\\
+ q\ge5&9/8&r\ge1
+\end{array}
+\]
+The rational bounds follow by taking powers at $q=2,3,5$ and using that $B=1+\log_q(1+1/q)$ decreases.
+
+For $r=1$ the additive bound is $t\le x+1$. Here $s\ge1$ since $x>0$. If $x\le1$ use $F(2)<2$, and otherwise use decreasing increments from $x=1$ to get $F(t)-F(x)<1$. Indeed $2q^2-1<q^{\sqrt8}$ follows at $q=2$ from $7^{11}<2^{31}$, and for $q\ge3$ from $2\le q^{2/3}$.
+
+For the remaining binary cases use the integrality of $s$. If $s\ge s_0$, take the indicated $a$. We give rational enclosures $l\le\log_2(1+3a)$ and $m\ge\log_2(1+3(a+\pr r))$, each checked by powering.
+\begin{center}
+\begin{tabular}{rrrrrr}
+\toprule
+ $r$& $s_0$& $a$& $l$& $m$& upper bounds on $t$ for $s=1,\ldots,s_0-1$\\
+\midrule
+ 2&3&3&$13/4$&$17/4$&$3,\ 5$\\
+ 3&4&5&$4$&$21/4$&$3,\ 6,\ 9$\\
+ 4&6&9&$19/4$&$31/5$&$3,\ 6,\ 9,\ 15,\ 18$\\
+ 5&8&16&$28/5$&$93/13$&$3,\ 6,\ 9,\ 15,\ 18,\ 29,\ 39$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each row satisfies $m^2<4(s_0+r)$ and $m^2-l^2<4r$. If $x\le a$ use the former. If $x\ge a$ use decreasing increments and the latter. For $s<s_0$ the last column follows from~\eqref{eq:min} and Lemma~\ref{lem:small}, using $1+3x<30,40$ respectively at $s=6,7$ by $F(x)\le s$. Applying $F$ to these entries gives strictly less than $s+r$ except at $s=r=2$ and $t=5$. These finite logarithm comparisons are also proved by integer powers in \lean{SpreadNumbers}.
+\end{proof}

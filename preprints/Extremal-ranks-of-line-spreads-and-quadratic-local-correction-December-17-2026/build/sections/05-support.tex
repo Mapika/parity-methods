@@ -1,0 +1,53 @@
+\section{Support and one extra dimension}\label{sec:support}
+From here through the completion theorem all lines have weight one. The distinction between $q^{r-1}$ and $\pr r$ is useful. If there are more than $q^{r-1}$ crossings, the kernel of contraction cannot be supported on a proper subspace of the hyperplane.
+
+\begin{lemma}[Support]\label{lem:support}
+If $w>q^{r-1}$, then $W_0$ is contained in no $\ee S$ with $S<H$. In particular, if the inner lines generate $W_0$, they span $H$.
+\end{lemma}
+\begin{proof}
+Suppose such $S$ exists. Choose $g$ vanishing on $S$ independently of $h$. Then $\iota_g$ on $W$ vanishes on the kernel of $\iota_h$, giving a linear map
+\[
+ A:D\longrightarrow V,\qquad A(\iota_h p)=\iota_g p\quad(p\in W).
+\]
+For each crossing direction choose a nonzero vector $v=\iota_h p(E)$ on it. We have $Av\in E$ and $h(Av)=-g(v)$. Put $B=D\cap\ker g$. Each such $v$ in $B$ is an eigenvector in the sense that $Av=cv$ for some $c\in\F_q$. Let $B_c=\{v\in B:Av=cv\}$, $b_c=\dim B_c$ and $b=\max_c b_c$. Then $\sum b_c\le\dim B$, for one may extend $A$ to an endomorphism of $V$.
+
+First let $B=D$. If $b=r$, the functional $g-ch$ annihilates all crossing lines for a common $c$, since $\iota_{g-ch}p(E)=0$. It annihilates the inner lines as well. This contradicts the choice of $g$. Otherwise the total number of crossing directions is at most $\sum_c\pr{b_c}\le\pr{r-1}+1\le q^{r-1}$ by convexity, for $r\ge2$. The assertion is immediate for $r=1$.
+
+If $B<D$, normalize the remaining $v$ by $g(v)=1$. For $c$ attaining $b$, the vectors $(A-cI)v$ are nonzero and belong to distinct disjoint lines. Their number is at most $q^{r-1-b}$ because the map on this affine hyperplane is constant along $B_c$. Thus
+\begin{equation}\label{eq:eigen}
+ w\le\sum_c\pr{b_c}+q^{r-1-b}\le q^{r-1}.
+\end{equation}
+For $b=0$ the sum is zero. Otherwise it is at most $\pr b+\pr{r-1-b}$, and the bound follows from $\pr j\le q^j-1$ and $q^b\ge2$. Both cases contradict the assumed crossing count.
+\end{proof}
+
+We settle the upper neighbor of a square first. In the rest of the proof we use
+\begin{equation}\label{eq:convex}
+ t\le \pr r+T(k-r).
+\end{equation}
+The right side is convex as a function of $r$ on any interval with $k-r\ge1$. Indeed the second derivative of $q^{2\sqrt u}$ has the sign of $2\sqrt u\log q-1$ there. We use the endpoint bound on such intervals. Another useful estimate, from concavity of the square root, is
+\begin{equation}\label{eq:tangent}
+  1+(q^2-1)T(a^2+j)\le q^{2a}q^{j/a}\qquad(a\ge1,\ j\ge0).
+\end{equation}
+
+\begin{proposition}\label{prop:above}
+For all $d\ge1$, $M(d^2+1)=P_d+1$.
+\end{proposition}
+\begin{proof}
+Add one line on a complementary two-space to a field spread. For the upper bound induct from $M(2)=2$, since a combination of two disjoint lines using both is never decomposable. The binary $d=2$ case is Lemma~\ref{lem:small}.
+
+Take exactly $t=P_d+2=q^2P+3$ lines of rank at most $d^2+1$, deleting excess lines if necessary. Here $P=P_{d-1}$ and $n\ge2d+1$. Choose a maximizing cut. By~\eqref{eq:average}, $x\ge(t-1)/q^2>P$. Thus $r\le2d-1$, so $r<n-1$. Now $x\ge t/(q+1)>P+1$ for $d\ge3$ or $q\ge3$. The induction hypothesis forces $r\le2d-2$.
+
+At $r=1$ the bound~\eqref{eq:convex} with the rank budget $d^2+1$ is $1+P_d$. For $q\ge3,d\ge3$, at $r=2d-2$ it is at most
+\[
+ (q+1)P+T((d-1)^2+2)<(2q+1)P+1<t
+\]
+by~\eqref{eq:tangent}. Convexity suffices. For $q\ge3,d=2$, at $r=2$ use $x\le M(3)=q+1$ from the following elementary argument. Any $q+2$ disjoint lines of rank three would have every four dependent, hence lie in the same four-space by Lemma~\ref{lem:relation}. The graph matrices on two selected axes span at most one dimension, giving at most $q-1$ other lines. Scalar graphs attain this. The same proof gives $M(3)=q+1$ for all $q$.
+
+Suppose $q=2,d\ge3$. At $r=2d-3$ the bound in~\eqref{eq:convex} is less than $4P+3$. Indeed $\pr{2d-3}=(3P-1)/2$ and $2^{2(\sqrt{a^2+3}-a)}\le2^{2\sqrt7-4}<5/2$ for $a=d-1\ge2$. Thus only $r=2d-2$ remains. In this case
+\[
+  x\le M((d-1)^2+2),\qquad 2x<3P+2.
+\]
+For $d=3$ use $M(6)\le8$, for $d=4$ use $T(11)<33$ and integrality, and for $d\ge5$ use~\eqref{eq:tangent} with $2^{2/(d-1)}\le\sqrt2$.
+
+It follows that $w>(5P+4)/2$. Of the $\pr r=3P$ points of $D$, fewer than $x$ are left by the crossings. Some inner line $E$ is disjoint from $D$. Take $g$ vanishing on $D$ and nonzero on $E$. Each crossing line lies in exactly one of $\ker g,\ker(g+h)$. One of these two classes of directions spans $D$, because the union of two proper subspaces has at most $3\cdot2^{r-2}-1$ nonzero vectors. For the cut given by the \emph{other} hyperplane, the first class gives all its directions in $D$ and $E$ gives an additional one. Thus $r'\ge r+1$. Yet this cut contains at least $t-2x>P+1$ lines, since every member of the pencil contains at most $x$ and together they cover all $t$. This contradicts induction at rank $(d-1)^2+1$.
+\end{proof}

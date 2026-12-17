@@ -8,6 +8,16 @@ How much can a single variable affect a counting problem? When can we sample a d
 
 ## Working drafts · 17 December 2026
 
+**[Extremal ranks of line spreads and quadratic local correction](preprints/Extremal-ranks-of-line-spreads-and-quadratic-local-correction-December-17-2026/main.pdf)**
+
+With 64 binary positions, 16 disjoint repair triples for **one** target already force a limit of 13 bits for a linear code of quadratic functions containing all affine functions. At equality, 18 triples determine the missing three in the same span. A 17-triple example admits no such completion.
+
+[![Rank nine and the exceptional 15-line section](docs/spreads.png)](preprints/Extremal-ranks-of-line-spreads-and-quadratic-local-correction-December-17-2026/main.pdf#page=2)
+
+The same matrix bounds quadratic code dimension from above and the binary incidence rank of a family of affine designs from below. The underlying inequality works for fractional packings of projective lines over every finite field.
+
+[Reconstruct the triples](docs/spreads.md) · [Proof guide](preprints/Extremal-ranks-of-line-spreads-and-quadratic-local-correction-December-17-2026/README.md) · [Lean](lean/README.md#extremal-ranks-of-line-spreads-and-quadratic-local-correction) · [Finite checks](benchmarks/spreads/README.md)
+
 **[Local correction at every query count](preprints/Local-correction-at-every-query-count-December-17-2026/main.pdf)**
 
 With three adaptive binary queries, **two-thirds success against 7.3% adversarial changes forces superpolynomial length**. For four queries over any fixed alphabet, sufficiently accurate smooth local correction gives at most $n^{4/9+o(1)}$ bits in $n$ symbols. Both results allow nonlinear codes.

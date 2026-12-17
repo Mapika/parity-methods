@@ -26,6 +26,24 @@ For a single module, run `cd lean && lake build FourierInference.Packing`. To in
 
 The site type is finite. A column is a finite set of sites and the active indices form a finite set `B`. Distinct indices may have the same support. In the average, Boolean false denotes +1 and true denotes −1. The empty label of `moment` is the partition function. Moments are unnormalised until division is justified.
 
+### Extremal ranks of line spreads and quadratic local correction
+
+[Paper](../preprints/Extremal-ranks-of-line-spreads-and-quadratic-local-correction-December-17-2026/main.pdf) · [Reader's guide](../preprints/Extremal-ranks-of-line-spreads-and-quadratic-local-correction-December-17-2026/README.md) · [Binary examples](../docs/spreads.md)
+
+The `FourierInference.Spread` namespace proves the squared logarithm bound for fractional packings over finite fields and applies it to quadratic binary codes.
+
+| Part | Files and main declarations |
+|---|---|
+| Real inequalities and the finite numerical cases | [SpreadLog](FourierInference/SpreadLog.lean), [SpreadScale](FourierInference/SpreadScale.lean), [SpreadNumbers](FourierInference/SpreadNumbers.lean) |
+| Rank-two alternating maps, point loads and hyperplane counts | [SpreadLine](FourierInference/SpreadLine.lean), [SpreadWeight](FourierInference/SpreadWeight.lean), [SpreadAverage](FourierInference/SpreadAverage.lean) |
+| Induction on the support dimension | [SpreadTheorem](FourierInference/SpreadTheorem.lean) · `fractional_rank`, `square_rank` |
+| Formulation from pairs of generators in the exterior square | [SpreadPair](FourierInference/SpreadPair.lean), [SpreadExterior](FourierInference/SpreadExterior.lean) · `exterior_rank` |
+| Additive second differences and generator columns | [SpreadPolar](FourierInference/SpreadPolar.lean), [SpreadCode](FourierInference/SpreadCode.lean) · `weighted_dimension`, `quadratic_dimension` |
+
+`exterior_rank` takes two independent vectors for each line and assumes nonnegative weights with load at most one at each nonzero vector. The binary code statements start from spanning generator columns indexed by vectors over `ZMod 2`. Their second differences are additive, and each listed triple $a,b,a+b$ recovers the column at zero. The proofs give both a penalty of $\log_4^2(1+3t)$ for total weight $t$ and the bound $1+d(d+1)$ at full coverage in dimension $2d$.
+
+The equality classification, the exact adjacent ranks, completion, the passage from an arbitrary decoder to repair triples and the affine design result remain paper proofs.
+
 ### Local correction at every query count
 
 [Paper](../preprints/Local-correction-at-every-query-count-December-17-2026/main.pdf) · [Reader's guide](../preprints/Local-correction-at-every-query-count-December-17-2026/README.md)

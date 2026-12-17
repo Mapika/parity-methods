@@ -1,0 +1,92 @@
+\section{How many lines fit in a linear section?}\label{sec:results}
+Consider $21$ disjoint projective lines partitioning the $63$ points of $\PG(5,2)$. Replace each line by its vector of $2$-by-$2$ minors. Suppose these $21$ vectors span only nine dimensions. How many can lie in a hyperplane of that span? For the usual construction by field reduction, the maximum is $13$. Another spread gives $15$. In this paper we prove that $15$ is best possible even if the lines can be chosen in any binary space, with no assumption that they extend to a spread. We also show why this discrepancy disappears in larger dimensions.
+
+Let $V$ be a finite-dimensional vector space over $\F_q$, with $q$ a prime power. Points are one-spaces and lines are two-spaces. We use \emph{vector} dimensions throughout. The \Pl{} vector of a line $E$ with basis $u,v$ is $p(E)=u\wedge v$, defined up to nonzero scalar. Write
+\[
+  W(\LL)=\ang{p(E): E\in\LL}\le\ee V,
+  \qquad k(\LL)=\dim W(\LL).
+\]
+Two lines are disjoint if they share no point. A partial spread is a family of pairwise disjoint lines, and a spread covers every point. A fractional packing assigns positive weights to distinct lines, with total weight at most one at each point. We count its total weight $t$ and take $k$ on its support. In the unweighted case every line has weight one. Put
+\[
+  \pr n=\frac{q^n-1}{q-1},\quad
+  P_d=\frac{q^{2d}-1}{q^2-1},\quad
+  Q_d=P_{d-1}+q^{2d-3}\quad (d\ge2).
+\]
+Thus a spread of a $2d$-space has $P_d$ lines. The \emph{field spread}, also called Desarguesian, consists of the one-spaces of $\F_{q^2}^d$ viewed as two-spaces over $\F_q$.
+
+\begin{theorem}[Volume and equality]\label{th:volume}
+For every fractional packing,
+\begin{equation}\label{eq:volume}
+  k\ \ge\ F(t):=\bigl(\log_{q^2}(1+(q^2-1)t)\bigr)^2 .
+\end{equation}
+Positive equality forces $k=d^2$ and $t=P_d$. All weights are one. Up to linear equivalence on the span, the field spread gives equality for every $d$. There are precisely two further cases.
+\begin{itemize}
+\item At $q=d=2$ five disjoint lines can span a five-space, with their five \Pl{} vectors summing to zero.
+\item At $q=2,d=3$ take the images of the field lines through zero under
+\begin{equation}\label{eq:shear}
+    (x,y,z)\longmapsto(x,y,z+xy),\qquad (x,y,z)\in\F_4^3 .
+\end{equation}
+\end{itemize}
+\end{theorem}
+
+A \emph{linear} line spread has exactly its own lines in the $\F_q$-rational Grassmannian section defined by $W$. A \emph{geometric} or \emph{normal} spread partitions the sum of every two of its lines. The spread \eqref{eq:shear} is linear and nongeometric. This gives a finite-field example for the existence question in Havlicek and Zanella~\cite[Remark~1]{HZ}. Section~\ref{sec:shear} distinguishes it from the additional condition arising from singularity-free complexes.
+
+\begin{theorem}[Adjacent ranks]\label{th:adjacent}
+Let $M(k)$ be the largest size of a partial spread of rank at most $k$, over $\F_q$ in any finite dimension. For $d\ge2$,
+\begin{align*}
+ M(d^2-1)&=\begin{cases}
+ 15 &(q,d)=(2,3),\\
+ Q_d &\text{otherwise},
+ \end{cases}\\
+ M(d^2)&=P_d,\qquad M(d^2+1)=P_d+1.
+\end{align*}
+\end{theorem}
+The middle formula follows from Theorem~\ref{th:volume}. The first one is a statement about arbitrary partial spreads, including those spread across a larger ambient space. A bound on hyperplane sections of the field example alone would miss the binary exception.
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=\linewidth]{figures/spread-rank.pdf}
+\caption{\textbf{Rank nine.} \textbf{a}, The least number of disjoint lines forcing rank at least nine and a sufficient count for unique completion at rank nine, as percentages of $q^4+q^2+1$. Points mark the indicated field orders. \textbf{b}, Counts over all 511 hyperplanes of each binary nine-dimensional span. Exactly 16 hyperplanes in the sheared example contain 15 of its 21 lines.}
+\label{fig:sections}
+\end{figure}
+
+\begin{theorem}[Unique completion at fixed rank]\label{th:completion}
+Put
+\[
+ c_q=\begin{cases}
+ 13/16 &q=2,\\
+ 1-(q-2)(q^2-1)/q^3 &q\ge3 .
+ \end{cases}
+\]
+A partial spread of rank at most $d^2$ with $t>c_q P_d$ spans a $2d$-space and lies in exactly one spread of rank $d^2$ there, apart from the five-space case of Theorem~\ref{th:volume}. The completion consists of all lines whose \Pl{} vectors lie in $W(\LL)$. For $q=2,d=3$ the threshold of $18$ lines is sharp.
+\end{theorem}
+
+The rank constraint on the completion matters. For example, in dimension four one may remove a regulus from a field spread and replace it by the opposite regulus. For $q\ge4$ even the surviving $q^2-q$ lines meet the density condition. The two completions have different ranks, as follows also from the uniqueness assertion.
+
+\subsection*{Two applications of the same matrix}
+Index binary coordinates by the vectors of $V=\F_2^{2d}$. A quadratic code is a subspace of the evaluations of multilinear polynomials of degree at most two. We require it to contain all affine functions. The XOR of the values at three other positions recovers the bit at zero exactly when the four positions form a parity check. Testing affine functions forces the three positions to be $u,v,u+v$. For a quadratic polynomial $f$ the test is
+\[
+ f(0)+f(u)+f(v)+f(u+v)=B_f(u,v),
+\]
+where $B_f$ is its alternating polarization. Each check therefore gives one row $p(E)$ on quadratic coefficients. In a dual construction a line $E$ of \emph{functionals} $u,v$ prescribes four affine blocks by $u(x)=a$, $v(x)=b$. The same row $p(E)$ now records the quadratic part of a block indicator. This gives the following two bounds in opposite directions.
+
+\begin{theorem}[Binary dimensions]\label{th:codes}
+Let $d\ge2$.
+\begin{enumerate}
+\item Suppose one coordinate of a quadratic code as above admits $t$ disjoint three-bit XOR repairs. If $t>M(d^2-1)$ then
+\[
+  \dim\cod\le 1+d(d+1).
+\]
+The cutoff is exact. For a full packing, even fractional, equality gives precisely the binary code of functions of even sum on every affine $\F_4$-line, up to coordinate permutation. The same classification holds at equality with $t>(13/16)P_d$ disjoint repairs.
+\item For the affine hyperplane design formed from a line spread of $V^*$ by the four fibers per line, the binary incidence rank is at least $(d+1)^2$. Equality requires the field spread or, for $d=3$, the sheared spread of \eqref{eq:shear}, and both attain it.
+\end{enumerate}
+\end{theorem}
+
+For $d\ge4$ the first cutoff is $t>(5P_d-1)/8$. These statements have no transitivity hypothesis. In the first one, membership in a quadratic code and the affine functions do substantial work. Section~\ref{sec:applications} gives a counterexample upon dropping the affine functions.
+
+\subsection*{Context}
+De Bruyn~\cite{Bruyn} determines the span and linear section for regular spreads. Field reduction and the geometry of subsets meeting subspaces are developed further by Giuzzi and Pepe~\cite{GP}. In Hermitian coordinates the value $P_d-Q_d$ is the minimum distance of the projective Hermitian evaluation code~\cite[Theorem~4.3.2]{Boer}. The question here is whether the same counts bound \emph{every} packing. We use the terminology of linear partial spreads from Pavan and Zanella~\cite{PZ}.
+
+The two low-dimensional additional cases have precedents. Shaw, Gordon and Maks~\cite{SGM} study the five-dimensional binary examples. For six dimensions the two minimum-rank spread orbits follow from the affine designs of Mavron, McDonough and Tonchev~\cite{MMT} and the exhaustive classification of Mateva and Topalova~\cite[Tables~2--4]{MT}. The shear is also a book spread in the sense of McDonough, Shaw and Topalova~\cite{MST}. Its vertical line is the spine. The five four-spaces over the field directions in the $(x,y)$ quotient are the pages, since the shear preserves the projection. The nonclassical rank-$16$ design identifies the orbit with group order $5760$ in~\cite{MT}, corresponding to $Q_{11232}$ in~\cite{MST}. We give a structural proof which also works after erasures. The small example in~\cite{MMT} is one of the known failures of a uniqueness claim in Hamada's rank conjecture~\cite{Ham}. Theorem~\ref{th:codes} addresses the minimum in the family arising from spreads of binary projective spaces. It leaves unrestricted affine designs open.
+
+For comparison, Calkin, Key and de Resmini~\cite{CKR} compute dimensions for geometric codes. Earlier work on local correction includes the general dimension bounds of~\cite{KM,JM} and the sharp constant under pair transitivity in~\cite{Sym}. Here even one coordinate with a suitable packing suffices, and the density required to force the bound is sharp. The main new ingredient is a rank estimate for disjoint projective lines. Sections~\ref{sec:cut}--\ref{sec:squares} prove the weighted inequality and reduce equality to one exceptional orbit. Sections~\ref{sec:support}--\ref{sec:lift} prove the adjacent-rank bounds. Sections~\ref{sec:complete} and~\ref{sec:shear} prove completion and finish the orbit argument.
