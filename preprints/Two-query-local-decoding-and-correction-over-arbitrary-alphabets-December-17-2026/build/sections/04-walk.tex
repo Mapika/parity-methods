@@ -1,0 +1,71 @@
+\section{Encoding walks by endpoints}\label{sec:walk}
+Here is the second estimate. It is useful when the next revealed symbol has many possible values. The realized path sees a matching. To bound how many different paths could be possible, we use the entire labeled graph.
+
+\subsection{The experiment}
+The input is a hidden random variable $X$ on a finite set. Every address $v\in[N]$ has an answer $A_v(X)$ fixed throughout the experiment. A finite tree reveals functions of $X$. We designate some steps as observations. The choice to observe is made from the history immediately before the new label $Z$ is revealed. Additional information may have been exposed earlier, including a flag saying whether the step will be observed. There are at most $m$ observations along any branch, indexed in chronological order. Suppose that at every observation,
+\begin{enumerate}
+\item the current palettes, each of size at most $P_0$, and the graph for \emph{all} labels are determined before revealing $Z$,
+\item at most $F$ different labels occur between any two fixed labeled vertices, and
+\item conditional on the history so far, each possible value of $Z$ has probability at most $2^{-S}$, where $S>0$.
+\end{enumerate}
+At the observation we have a matching on the actual answers joined by label $Z$. It may be any deterministic function of $X$, including information still hidden. The number of observations can also depend on $X$.
+
+For a fixed $X$, start at a uniform address $V_0$ and use a fair coin at each observation at which the current address is matched. Cross the matching edge on heads. Otherwise stay. A bit records each move or stay, with zero at unmatched addresses. Write $T$ for the string. The transition at any step is the average of the identity and a permutation, so conditional on $X$ the current address remains uniform. Consequently, with $M_r$ the realized matching at observation $r$,
+\begin{equation}\label{eq:walkentropy}
+ W=\frac{1}{N}\E_X\sum_r |M_r|,\qquad
+ \E[\text{number of moves}]=W,\qquad
+ \Ent(T\mid X,V_0)=2W.
+\end{equation}
+For the entropy identity, given $X,V_0$ and the earlier bits the current vertex is known. A matched address gives one bit of conditional entropy. Average over the initial vertex, earlier coins and $X$. One can pad the string by zeros to length $m$.
+
+Fix $R\ge1$. At an observation, for the current labeled vertex $(v,u)$ put $d=d_v(u,Z)$, its full degree for the revealed label, counting multiplicities. On a stay charge $\log(1+d/R)$, and on a move charge $\log(R+d)$. Let $U$ be the expected total charge in the realized walk. For an address whose answer lies outside the current palette the degree is zero.
+
+\begin{lemma}[Walk description]\label{lem:walk}
+For any positive integer $r_0$, put
+\[
+ \beta=mNP_0\big(mF2^{-S/2}\big)^{r_0},\qquad
+ J=2\lceil\log(m+1)\rceil+\lceil\log N\rceil+r_0.
+\]
+Assuming $m\ge1$,
+\begin{equation}\label{eq:walk}
+        2W\le J(1+4U/S)+m\min(1,\beta).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+\emph{Hypothetical walks.}
+Fix an observation at which to start, an address and a symbol in its palette. Follow arbitrary edges of the revealed labels, or stay. When outside a later palette, the labeled vertex remains unchanged and only a stay is possible. Charge the walk at its \emph{own} current symbol, whether or not this is the true answer there. Thus the charge is defined without knowing the hidden answers. The walk that assigns weight $R$ to staying and one to each incident edge gives any particular path of charge $c$ probability $2^{-c}$. For a fixed sequence of revealed graphs and labels, this is a probability distribution on paths up to any specified time.
+
+Consider the set of possible endpoints immediately before a given observation, reached from this start by prefixes of charge less than $S/4$. The set has at most $2^{S/4}$ elements. We can also use the larger set of endpoints with total probability at least $2^{-S/4}$, which satisfies the same bound. This count is for a single time. Its computation uses only earlier labels and graphs. At the starting observation use the singleton consisting of the starting labeled vertex.
+
+\emph{Marked times.}
+Mark the observation for this start if two of the possible endpoints are joined by an edge of the newly revealed label. Immediately before revelation there are at most $2^{S/2}$ ordered endpoint pairs and each permits at most $F$ labels. The conditional probability of a mark is at most $F2^{-S/2}$. The graph used for this test includes all its potential replies. No realized matching is used.
+
+For precision about random times, index a start by its observation number, address and the rank of the symbol in the palette using a fixed order. The symbol is specified as soon as the start's graph is known. Take nonexistent or invalid indices to contribute no marks. For any $r_0$ distinct specified observation numbers, the probability all are marked for this start is at most $(F2^{-S/2})^{r_0}$. Indeed, condition just before the last specified revelation on each history that reaches it. Earlier marks are known there. Summing over these histories and dropping the requirement of reaching this last observation leaves the probability bound for the earlier marks times $F2^{-S/2}$. Induct. This argument never conditions on future observations existing. A union bound over the choices of times and starts shows that, except on inputs of probability at most $\beta$, every start has fewer than $r_0$ marks.
+
+\emph{Describing the realized walk.}
+Give the reader $X$ and the initial address. The reader knows the complete revelation process, the matching sequence and the number of observations. On a nonexceptional input, divide the walk into consecutive segments. Close a segment on the step that first brings its charge to at least $S/4$, or at the end. Every strict prefix in a segment has charge less than $S/4$.
+
+For each segment record its ending observation number, its first move number (or zero if none), its final address and $r_0$ bits. If there is a move, use the labeled vertex at this first move as the start for the mark test. Its symbol is in that observation's palette. The bits give the choices at marked observations from this start within the rest of the segment, including the first move if marked. Pad unused positions.
+
+To check uniqueness, suppose two candidate segments have identical records and the same initial address. They agree up to the first move. Find their last differing bit. Undo the common suffix from their common endpoint, possible because a move is a matching involution and a stay is the identity. Just before the differing step the two positions are the endpoints of the very edge crossed by one candidate. Their prefixes from the first move have charge less than $S/4$. The differing step is therefore marked, contradicting the recorded choices.
+
+Each record uses $J$ bits, and the final record is recognizable from the known observation count. An empty walk needs none. This is a prefix-free description conditional on $X,V_0$. An exceptional input can use the raw string since exceptionality is determined by $X$. The number of segments is at most one plus $4/S$ times the charge. The mean length bounds conditional entropy from above, giving~\eqref{eq:walk}.
+\end{proof}
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=\linewidth]{figures/two-query-walk.pdf}
+\caption{\textbf{Why the endpoint needs help.} \textbf{a}, Two walks on four addresses have the same first move and endpoint. Step three is marked and distinguishes them. \textbf{b}, Largest number of bit strings with identical records among all walks from address zero. The directions repeat $1,2,2,1$, where direction $j$ toggles the bit of value $j$ in the address. Each prefix length uses one segment. The vertical scale is logarithmic.}\label{fig:walk}
+\end{figure}
+
+\paragraph{Example.}
+Label four addresses $0,1,2,3$ by two-bit strings, with one symbol per address. In Figure~\ref{fig:walk}a the first matching flips the low bit. Each of the next two flips the high bit. With $R=1$ the cost per step is one bit. Take the short-prefix threshold larger than three. From address zero just before the first move, the reachable set grows from $\{0\}$ to $\{0,1\}$ to all four vertices. Only at step three does the current matching join two of the possible endpoints. The strings $101$ and $110$ both reach address three and the last bit tells them apart. This fixed sequence illustrates the deterministic reconstruction. It makes no assumption that the realized matchings themselves have high entropy.
+
+\subsection{Expected charge}
+If the observed steps are the active revelations in a collection of nodes chosen from the past, take $d=0$ at the inactive ones. At a node before the flag is exposed, use $Z=*$ for inactivity. Uniformity conditional on the whole input, followed by~\eqref{eq:length} at the node, gives
+\begin{equation}\label{eq:walkcost}
+ U\le \frac1N\E\sum_{\text{selected nodes}}\sum_v
+       \big(I_v+\log(1+c_v/R)\big)+W\log R .
+\end{equation}
+Indeed, every observation charges the stay cost at the current vertex, with a surcharge $\log R$ on moves. The conditional probabilities in the mark test are taken \emph{after} the flag. The mutual information in~\eqref{eq:walkcost} includes the flag.

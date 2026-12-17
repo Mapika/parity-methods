@@ -26,6 +26,29 @@ For a single module, run `cd lean && lake build FourierInference.Packing`. To in
 
 The site type is finite. A column is a finite set of sites and the active indices form a finite set `B`. Distinct indices may have the same support. In the average, Boolean false denotes +1 and true denotes −1. The empty label of `moment` is the partition function. Moments are unnormalised until division is justified.
 
+### Two-query local decoding and correction over arbitrary alphabets
+
+[Paper](../preprints/Two-query-local-decoding-and-correction-over-arbitrary-alphabets-December-17-2026/main.pdf) · [Reader's guide](../preprints/Two-query-local-decoding-and-correction-over-arbitrary-alphabets-December-17-2026/README.md) · [Recover a marked walk](../docs/twoquery.md)
+
+The `FourierInference.TwoQuery` namespace proves the walk description and several supporting inequalities. The principal statement is `Walks.Starts.entropy`. It bounds the mean entropy of conditional walk laws using a finite law for the hidden input and initial address, a list of candidate starts and explicit hypotheses on the revelation histories. A representative history supplies the current graph and the pools reachable from each start. The matching can depend on the whole outcome.
+
+| Part | Modules and main declarations |
+|---|---|
+| Adaptive default patterns and degree counts | [Tree](FourierInference/TwoQueryTree.lean) · `Tree.simulation`, `Tree.avoids`, `Tree.degree_bound` |
+| Expected degree and conditional information | [Weights](FourierInference/TwoQueryWeights.lean), [Info](FourierInference/TwoQueryInfo.lean) · `Law.conditional_test`, `Law.stay`, `Law.trim` |
+| Quadratic form of the conditional variance | [Variance](FourierInference/TwoQueryVariance.lean) · `variance_bound`, `indicator_bound` |
+| Possible endpoints, mark tests and their tail probability | [Pool](FourierInference/TwoQueryPool.lean), [Walk](FourierInference/TwoQueryWalk.lean), [Marks](FourierInference/TwoQueryMarks.lean) · `candidate_count`, `Schedule.short_recover`, `Trial.exceptional` |
+| Logarithmic cost and the uniform walk | [Cost](FourierInference/TwoQueryCost.lean), [Fair](FourierInference/TwoQueryFair.lean) · `Kernel.reference`, `Kernel.cheap`, `Routing.expected_visits`, `Routing.expected_crosses`, `Law.fair_bits` |
+| First move, endpoint and marked bits | [Record](FourierInference/TwoQueryRecord.lean), [Description](FourierInference/TwoQueryDescription.lean) · `Walks.reconstruct` |
+| Greedy segments and the Kraft bound | [Cut](FourierInference/TwoQueryCut.lean), [Entropy](FourierInference/TwoQueryEntropy.lean) · `Segments.readable`, `Segments.build`, `Law.record_bound` |
+| Entropy including exceptional inputs | [Average](FourierInference/TwoQueryAverage.lean), [Forecast](FourierInference/TwoQueryForecast.lean) · `Walks.Starts.entropy` |
+| Exact conditional distances and the budget update | [Directed](FourierInference/TwoQueryDirected.lean), [Budget](FourierInference/TwoQueryBudget.lean) · `Geometry.directed_unique`, `Geometry.propagate`, `Geometry.fair_charge` |
+| Collision of suffixes for a fixed partner tape | [Private](FourierInference/TwoQueryPrivate.lean) · `Geometry.collision`, `collision_mean` |
+
+The formal pool uses total probability at a labeled endpoint, which includes every individual path of sufficiently large probability. The Python example keeps the maximum probability of one path at each endpoint. Both give the required count.
+
+These are partial formalizations. The matrix exponential step, the reductions from decoders to the abstract finite hypotheses, the selection and rounding argument for dependent coordinates, and the continuous density process have written proofs. Lean checks the exact-pair arguments under explicit directed distance identities. The final coding and private retrieval theorems are in the paper.
+
 ### Extremal ranks of line spreads and quadratic local correction
 
 [Paper](../preprints/Extremal-ranks-of-line-spreads-and-quadratic-local-correction-December-17-2026/main.pdf) · [Reader's guide](../preprints/Extremal-ranks-of-line-spreads-and-quadratic-local-correction-December-17-2026/README.md) · [Binary examples](../docs/spreads.md)

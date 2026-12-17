@@ -1,0 +1,37 @@
+\section{Private retrieval with two short answers}\label{sec:pir}
+A client wants $X_i$ from a database $X\in[q]^k$ replicated at two servers. The queries are simultaneous and countable. The client uses private randomness independent of the database, has no database-dependent side information and may process the two replies arbitrarily. Each server applies a fixed function of its query and the database, with reply alphabet of size at most $Q$. The queries may be correlated. Perfect privacy means that the marginal law of each query is independent of $i$.
+
+Let $\pi_{bi}$ be the query law at server $b\in\{1,2\}$ on target $i$. Given two reference laws $\pi_1,\pi_2$, put
+\[
+  \tau_b=\frac1k\sum_i d_{\rm TV}(\pi_{bi},\pi_b),\qquad
+  \gamma=\Pr[\text{correct}]-1/q-(1-1/q)(\tau_1+\tau_2)
+\]
+for a uniform database and target. One can take $\pi_b$ to be the actual query law at uniform target. Write $B=\max(1,Q/q)$.
+
+\begin{theorem}[Size of an upload]\label{th:pir}
+If $\gamma>0$, any finite set $H$ with $\pi_b(H)\ge1-\gamma/2$ on either side satisfies
+\[
+  \log(2|H|)\ge c\,\frac{\gamma^4}{B^2\log(2B/\gamma)}\,k
+\]
+for an absolute $c>0$. In particular $\Ent(\pi_b)\ge\Omega_{B,\gamma}(k)-O_{B,\gamma}(1)$ bits. The same lower bound holds for the mean length of a query encoded by distinct binary strings under this law.
+\end{theorem}
+\begin{proof}
+Assume $H$ is on side one and put $m=|H|$. We give the sampling argument to allow an unbounded query space on side two. For the earlier use of truncation and copies of answer functions see \cite[Lemma 7.1]{GKST}. The trimming and sampling here follow the balancing method in \cite[Lemma 2.1]{Wang}. For related bounds on high-mass sets of queries and on individual query entropies under linear reconstruction, see \cite[Corollary 11.7 and Theorem 11.9(3)]{Ragavan}.
+
+For each target regard a query pair and the client's resulting deterministic decoding table as one outcome. Score it by the probability of a correct answer on a uniform database minus $1/q$. Discard outcomes of negative score. Trim the remaining measure so its first marginal is dominated by $\pi_1$, removing just the excess at each first query. Do the same at the second marginal. The first trim removes at most $d_{\rm TV}(\pi_{1i},\pi_1)$ in mass and the second at most $d_{\rm TV}(\pi_{2i},\pi_2)$, since each preceding operation only removed mass. Restrict to first queries in $H$. Each unit of removed mass costs at most $1-1/q$ in score. Thus the mean score is at least $\gamma$ after the two trims, and at least $\gamma/2$ after restricting to $H$.
+
+For each $v\in H$ of positive $\pi_1$-mass, make $\lceil m\pi_1(v)\rceil$ copies of its answer function. Divide the subprobability at $v$ equally among its copies. This uses at most $2m$ addresses and makes the mass at any copy at most $1/m$ per target. Independently sample $m$ second queries from $\pi_2$ and give each slot a separate address. For each target and slot with sampled query $w$, draw an outcome from the subprobability there divided by $\pi_2(w)$, using a blank for any missing mass. Use independent draws across slots. The same list of second queries is used for all targets.
+
+At a first copy with several incident slots of a given target, keep one of the slots uniformly. An outcome using a copy of marginal mass $p>0$ survives with probability
+\[
+   \E\frac{1}{1+\operatorname{Bin}(m-1,p)}
+       =\frac{1-(1-p)^m}{mp}\ge1-e^{-1},
+\]
+since $mp\le1$. This holds conditional on the outcome at that slot. Scores were made nonnegative, so there is a fixed choice retaining total score at least $\gamma mk/4$. Each target now has a matching on a common list of $n'\le3m$ answer functions.
+
+Use these functions as an encoding. To decode, pick a uniform second slot, use its retained pair and table if present, and guess uniformly otherwise. Its mean clean advantage is at least $\gamma/4$. On any word, corrupting $a'$ addresses affects at most $a'$ slots for that target. Thus even the minimum in~\eqref{eq:adv} costs at most $a'/m$, with the corruptions chosen separately at each message and target. Apply Theorem~\ref{th:ldc} with $\delta'=\gamma/24$ and $\varepsilon'=\gamma/8$.
+
+For finite entropy take $H$ where $\log(1/\pi_b(v))\le2\Ent(\pi_b)/\gamma$. Markov's inequality gives the required mass. The cardinality is at most $2^{2\Ent(\pi_b)/\gamma}$. For a finite mean length $u$, use instead the strings of length at most $2u/\gamma$. There are at most $2^{1+2u/\gamma}$ such strings.
+\end{proof}
+
+The comparison is in symbols. If a target is a single bit and replies grow with $k$, the factor $B$ can be large. The result is most informative when each reply has at most a constant times as many possible values as the requested record.

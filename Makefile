@@ -29,6 +29,7 @@ figures:
 	cd build/figures && $(PYTHON) ../../src/odd/plot.py
 	cd build/figures && $(PYTHON) ../../src/uniform/plot.py
 	cd build/figures && $(PYTHON) ../../src/spreads/plot.py
+	cd build/figures && $(PYTHON) ../../src/twoquery/plot.py
 
 # Keep regenerated artwork separate until it is explicitly selected for the papers.
 sync-figures: figures
@@ -72,7 +73,7 @@ build/deletion/%: src/deletion/%.cpp
 	$(CXX) $(DELETION_FLAGS) -o "$@" "$<" -lgmpxx -lgmp
 
 .PHONY: theory-test deletion-test deletion-replay deletion-measure companion-test theory-replay
-theory-test: deletion-test certificate-test sampling-test transition-test repair-test entropy-test testing-test odd-test uniform-test spreads-test
+theory-test: deletion-test certificate-test sampling-test transition-test repair-test entropy-test testing-test odd-test uniform-test spreads-test twoquery-test
 	$(PYTHON) src/finite_checks.py
 	$(PYTHON) src/constant_checks.py
 
@@ -95,9 +96,16 @@ companion-test:
 	done
 	$(PYTHON) src/compare_companions.py
 
-theory-replay: deletion-replay companion-test certificate-replay sampling-replay transition-replay repair-replay entropy-replay testing-replay odd-replay uniform-replay spreads-replay
+theory-replay: deletion-replay companion-test certificate-replay sampling-replay transition-replay repair-replay entropy-replay testing-replay odd-replay uniform-replay spreads-replay twoquery-replay
 
 # Checks for local correction.
+.PHONY: twoquery-test twoquery-replay
+twoquery-test:
+	$(PYTHON) -m unittest -v benchmarks.twoquery.test_twoquery
+
+twoquery-replay:
+	$(PYTHON) -m benchmarks.twoquery.replay
+
 .PHONY: spreads-test spreads-replay
 spreads-test:
 	$(PYTHON) -m unittest -v benchmarks.spreads.test_spreads

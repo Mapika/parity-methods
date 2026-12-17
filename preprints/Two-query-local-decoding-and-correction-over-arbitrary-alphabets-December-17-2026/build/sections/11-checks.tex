@@ -1,0 +1,15 @@
+\section{Verification and scope}\label{sec:checks}
+
+\paragraph{Formal statements.}
+The \repo{lean/README.md}{Lean files} give finite versions of several steps. In \lean{TwoQueryForecast}, \texttt{Walks.Starts.entropy} bounds the mean entropy of conditional walk laws under explicit assumptions on earlier information, label probabilities, possible starts and charges. The proof includes the stopping-time estimate, reconstruction from marked choices, greedy segments and Kraft's inequality. It uses pools defined by total endpoint probability. \lean{TwoQueryFair} checks the uniformity and expectation identities under the fair transition law. \lean{TwoQueryTree}, \lean{TwoQueryInfo} and \lean{TwoQueryVariance} check the four substitutions, the two change-of-measure inequalities and the variance estimate on block indicators.
+
+For exact pairs, \lean{TwoQueryDirected}, \lean{TwoQueryBudget} and \lean{TwoQueryPrivate} prove directed uniqueness, the local budget inequalities and the suffix collision bound given the stated distance hypotheses. These formalizations do not include the full matrix concentration argument, the selection and terminal reduction, the continuous budget process or the final theorems.
+
+\paragraph{Finite checks.}
+The \repo{benchmarks/twoquery/README.md}{replay} enumerates all $27{,}648$ cases of a deterministic binary two-read tree on three addresses, a word and an overwrite set. It recovers the bits of every walk in Figure~\ref{fig:walk} and tests graphs with parallel edges and impossible replies. It also checks the local density update on $16{,}527$ finite configurations and the suffix bound on a parity protocol with nonuniform query aliases. None of the proofs depends on these enumerations.
+
+\paragraph{Remaining questions.}
+What is the best universal additive constant in the exact matching bound? Can the logarithmic losses in the corruption fraction for local correction be removed? The noisy bounds use matchings that can depend on the whole word. Finding a worst corruption or a witnessing family of trees efficiently is a separate problem.
+
+\medskip\noindent\textit{Disclosure.}
+This manuscript, its proofs and software were developed with AI assistance. The results have not undergone independent human peer review. No claim of priority is implied.

@@ -1,0 +1,37 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,microtype,xcolor,graphicx,caption}
+\captionsetup[figure]{name=Fig.,labelfont={bf,sf},labelsep=space,font=small,justification=raggedright,singlelinecheck=false,skip=7pt}
+\definecolor{linkblue}{RGB}{28,70,105}
+\usepackage[colorlinks=true,linkcolor=linkblue,citecolor=linkblue,urlcolor=linkblue]{hyperref}
+\hypersetup{pdftitle={Two-query local decoding and correction over arbitrary alphabets},pdfauthor={Mark Marosi}}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\input{macros}
+\title{Two-query local decoding and correction over arbitrary alphabets}
+\author{Mark Marosi}
+\date{December 17, 2026\quad\textperiodcentered\quad Working draft}
+\begin{document}
+\maketitle
+\begin{abstract}
+A message of $k$ symbols is encoded into $n$ symbols of the same alphabet. Suppose two adaptive reads suffice to recover any requested symbol with a fixed advantage over guessing after a constant fraction of adversarial errors. We prove $k=O(\log n)$, uniformly in the size of the alphabet. For local correction we prove $|\mathcal C|\le q^{O(\log n)}$ for arbitrary codes $\mathcal C\subseteq[q]^n$ under a constant plurality gap. The corrector can err on uncorrupted words. These results answer a question of Arunachalam and Doriguello and prove a conjecture of Bhattacharyya, Gopi and Tal.
+
+The proof records a decoder as a graph on address--answer pairs. A matching of successful edges may depend on the whole word. For small alphabets a matrix estimate controls these matchings. For large alphabets a walk in the matching can be described by a few endpoints and the times at which two short paths could meet. To handle dependent targets we expose one symbol at a time, sometimes revealing only that its value is common. We also obtain lower bounds for two-server private retrieval and a sharp leading constant for exact repair matchings.
+\end{abstract}
+\input{sections/01-results}
+\input{sections/02-trees}
+\input{sections/03-matrix}
+\input{sections/04-walk}
+\input{sections/05-decoding}
+\input{sections/06-selection}
+\input{sections/07-correction}
+\input{sections/08-terminal}
+\input{sections/09-retrieval}
+\input{sections/10-perfect}
+\input{sections/11-checks}
+\input{references}
+\end{document}

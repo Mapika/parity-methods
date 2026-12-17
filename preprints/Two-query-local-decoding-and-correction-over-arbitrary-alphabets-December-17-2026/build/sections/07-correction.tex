@@ -1,0 +1,65 @@
+\section{How much the revelations can tell us}\label{sec:bands}
+Choose a sufficiently large absolute $K$ and put
+\[
+                   J_0=\lceil K\ell^2\log(2n)\rceil .
+\]
+Use the matrix estimate for $j<J_0$ and the walk estimate in dyadic bands $J\le j<2J$ for $J=J_0,2J_0,\ldots$.
+
+\subsection{Small scales}
+Write $R_0$ for the expected number of active steps at small scales. Use the $Nq$-dimensional vector $u$ indicating the true answer $A_v$ in each block. This vector is the same at every node. The palettes of Lemma~\ref{lem:palette} can change, so simply fill missing rows and columns with zeros at each step. Use zero increments at larger scales.
+
+At small scales delete edges at each label incident to vertices of degree greater than $D=\lceil C_1\ell/\eta\rceil$ for a sufficiently large absolute $C_1$. By~\eqref{eq:trim} and~\eqref{eq:lccnode}, the conditional expected number of lost matching edges is at most
+\[
+                \eta bP/16+2\sum_v I_v.
+\]
+Use the surviving edges in the label matrices of Section~\ref{sec:matrix}. On every input, the quadratic form for the centering term is at most $8b2^{-j}\le\eta bP/16$. Indeed the selected positions specify at most one palette entry per address. Each successful surviving matching edge contributes twice to the observed form, and any extra contributions are nonnegative. It follows that
+\begin{equation}\label{eq:mainlow}
+  \E u^\top\Big(\sum_tY_t\Big)u\ge c\eta b R_0-4n L ,
+       \qquad
+  \E u^\top\Big(\sum_tV_t\Big)u\le C_2\frac{\ell^2}{\eta}b R_0
+\end{equation}
+for absolute constants $c,C_2>0$. The variance inequality uses~\eqref{eq:price}, which averages the degrees at fixed symbols, followed by~\eqref{eq:lccnode}. In the first inequality we used~\eqref{eq:chain}.
+
+Taking $\lambda=c_0\eta^2/\ell^2$ in Lemma~\ref{lem:matrix} for sufficiently small absolute $c_0$ gives
+\[
+ R_0\le O\left(\frac1\theta
+       \left[\frac{\ell^2}{\eta^3}\log(2Nq)+\frac L\eta\right]\right).
+\]
+By Lemma~\ref{lem:palette} the entropy spent here is at most $O(R_0\min(J_0,\ell L))$. This is
+\begin{equation}\label{eq:lowend}
+        O\left(\frac{\ell^4}{\theta\eta^3}L\log(2n)\right).
+\end{equation}
+For the product with $\log(2Nq)$, if $L\ge\log(2n)$ use $\log(2Nq)=O(L)$ and the bound $J_0$. Otherwise use $\log(2Nq)=O(\log(2n))$ and the bound $\ell L$.
+
+\subsection{Large scales}
+Fix a band $J\le j<2J$. Denote its two quantities from Section~\ref{sec:selection} by $R_J,I_J$. Work with the original graphs and matchings, before trimming. Observe precisely the active steps of this band. We generate the node first, then its flag, then its active value if any. This makes the observation decision before the symbol revelation. The other steps of the tree can be interleaved freely.
+
+In the notation of Section~\ref{sec:walk} we can take
+\[
+  m=n,\quad P_0=C\ell 2^{2J},\quad F=N,\quad
+  S=J/\ell,\quad r_0=12\ell,\quad R=1/\eta .
+\]
+The conditional probability bound is the first inequality of~\eqref{eq:tails}. At each active start, palette ranks are fixed by the history just before that symbol. In particular there is no union bound over the full response alphabet. The parameter $\beta$ of Lemma~\ref{lem:walk} is at most
+\[
+  nNC\ell 2^{2J}\big(nN2^{-J/(2\ell)}\big)^{12\ell}\le n^{-2}
+\]
+by the choice of $J_0$. The record size is $O(\log(2n))$. From~\eqref{eq:walkentropy}, \eqref{eq:walkcost} and~\eqref{eq:lccnode}, averaging also over the random word,
+\[
+ W\ge \tfrac45\eta\theta R_J,\qquad
+ U\le I_J+C\theta\eta\ell R_J+W\log(1/\eta)
+    \le I_J+C'\ell W .
+\]
+These bounds are on averages. On a particular word, even the matching sizes can all vanish. Now
+\[
+  2W\le C''\log(2n)\big(1+4\ell(I_J+C'\ell W)/J\big)+1/n .
+\]
+Our constant $K$ can be chosen to move the $W$ term to the left with coefficient at least one remaining. This gives
+\[
+            R_J\le O\left(\frac{\log(2n)}{\eta\theta}
+                   \left[1+\frac{\ell I_J}{J}\right]\right).
+\]
+The expected entropy spent in the band is $O(JR_J)$ by Lemma~\ref{lem:palette}. The band starts form a geometric sequence ending at most at $\ell L$. Since $\sum_J I_J\le L$, total entropy here is at most
+\[
+                  O\left(\frac{\ell}{\eta\theta}L\log(2n)\right).
+\]
+Together with~\eqref{eq:lowend} this bounds the entropy of the complete revelation transcript by the chain rule.

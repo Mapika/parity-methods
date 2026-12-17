@@ -8,6 +8,16 @@ How much can a single variable affect a counting problem? When can we sample a d
 
 ## Working drafts · 17 December 2026
 
+**[Two-query local decoding and correction over arbitrary alphabets](preprints/Two-query-local-decoding-and-correction-over-arbitrary-alphabets-December-17-2026/main.pdf)**
+
+If two adaptive reads recover a requested symbol after a fixed fraction of errors, with a fixed advantage over guessing, **the number of message symbols is at most logarithmic in the block length**. The bound is uniform in the common alphabet size. For correction of the stored symbols themselves, a constant plurality gap suffices even if recovery can fail on a clean word.
+
+[![Walks 101 and 110 end at the same address. Recording a marked step distinguishes them.](docs/twoquery.png)](preprints/Two-query-local-decoding-and-correction-over-arbitrary-alphabets-December-17-2026/main.pdf#page=10)
+
+The proof treats nonlinear codes. A walk in the graph of correct answers can be described by a few endpoints and the decisions where two short paths could meet. In exact two-server private retrieval with one symbol per reply, each server needs at least $k-2$ bits of fixed query width for $k$ independent uniform records.
+
+[Recover a walk](docs/twoquery.md) · [Proof guide](preprints/Two-query-local-decoding-and-correction-over-arbitrary-alphabets-December-17-2026/README.md) · [Lean](lean/README.md#two-query-local-decoding-and-correction-over-arbitrary-alphabets) · [Finite checks](benchmarks/twoquery/README.md)
+
 **[Extremal ranks of line spreads and quadratic local correction](preprints/Extremal-ranks-of-line-spreads-and-quadratic-local-correction-December-17-2026/main.pdf)**
 
 With 64 binary positions, 16 disjoint repair triples for **one** target already force a limit of 13 bits for a linear code of quadratic functions containing all affine functions. At equality, 18 triples determine the missing three in the same span. A 17-triple example admits no such completion.
@@ -144,6 +154,6 @@ With elan installed, run `make lean-cache` and then `make lean-replay` for the f
 
 [Version 1.0](https://github.com/Mapika/parity-methods/tree/867ece0c8a81a1950482ee498e32567153e4ccfb) dates from 14 December 2026. AI tools assisted with mathematical development, proof checks, literature searches, code and writing. These manuscripts have not been independently peer reviewed.
 
-[Lean](lean/README.md) checks the sharp radii, packing and remainder estimates, the first two moments of the ideal counting procedure, tree amplification, the scalar circuit reductions, exact availability for the full lift over eight elements and the finite covering and size bounds for odd-query linear correction. It also checks the adaptive-tree error recursion. The complete complexity proofs and the nearest-zero argument are in the manuscript. The bit costs, full sampling procedures and implementations have separate arguments and tests. The [technical supplement](preprints/Verification-and-priority-for-the-theory-papers-December-14-2026/main.pdf) covers the original edition. Formal proofs do not establish priority.
+[Lean](lean/README.md) checks the sharp radii, packing and remainder estimates, the first two moments of the ideal counting procedure, tree amplification, the scalar circuit reductions, exact availability for the full lift over eight elements and the finite covering and size bounds for odd-query linear correction. It also checks the adaptive-tree error recursion, the two-query walk description and the separation argument for exact pairs. The complete complexity proofs and the nearest-zero argument are in the manuscript. The bit costs, full sampling procedures and implementations have separate arguments and tests. The [technical supplement](preprints/Verification-and-priority-for-the-theory-papers-December-14-2026/main.pdf) covers the original edition. Formal proofs do not establish priority.
 
 Cite the relevant paper using [citations.bib](citations.bib). The short note and counting paper present overlapping results. See [reuse terms](LICENSE.md) for the collection.

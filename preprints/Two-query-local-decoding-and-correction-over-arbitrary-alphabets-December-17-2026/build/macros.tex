@@ -1,0 +1,29 @@
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\E}{\mathbb E}
+\newcommand{\cod}{\mathcal C}
+\newcommand{\Eff}{\mathsf e}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Ent}{\mathsf H}
+\newcommand{\Inf}{\mathsf I}
+\newcommand{\KL}{\mathsf D}
+\newcommand{\ans}{\mathsf A}
+\newcommand{\Gap}{\mathsf{gap}}
+\newcommand{\law}{\mathcal L}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\ax}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\repo}[2]{\href{https://github.com/Mapika/parity-methods/blob/main/#1}{#2}}
+\newcommand{\lean}[1]{\repo{lean/FourierInference/#1.lean}{\texttt{#1}}}
+\setlength{\emergencystretch}{1.5em}
+\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000
+\raggedbottom
+\AtBeginDocument{\setlength{\abovedisplayskip}{8pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{5pt}}

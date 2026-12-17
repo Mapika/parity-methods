@@ -1,0 +1,82 @@
+\section{A matrix estimate for the same graph}\label{sec:matrix}
+In every matrix comparison $\preceq$ denotes the positive semidefinite order. We give the concentration step to specify exactly how a degree bound averaged over the current label is used. It is an instance of the matrix exponential method~\cite{Tropp}.
+
+\begin{lemma}[Quadratic form with a variance penalty]\label{lem:matrix}
+Let $Y_t$ be a finite sequence of real symmetric $d$-by-$d$ matrix martingale differences with $\|Y_t\|\le 2D$ in operator norm. Put $V_t=\E_{t-1} Y_t^2$ where $\E_{t-1}$ means expectation given the past. For any random vector $u$ of squared norm $N$ and $0<2D\lambda\le1/8$,
+\begin{equation}\label{eq:penalty}
+ \E\,u^\top\Big(\sum_tY_t\Big)u
+ \ \le\ \frac{N\ln d}{\lambda}
+       +4\lambda\,\E\,u^\top\Big(\sum_tV_t\Big)u .
+\end{equation}
+The vector may depend on the whole outcome.
+\end{lemma}
+\begin{proof}
+Write $T_t=\lambda Y_t-4\lambda^2 V_t$. Then $\|T_t\|\le1$ and
+\[
+  \E_{t-1}T_t^2=\lambda^2 V_t+16\lambda^4 V_t^2\preceq 2\lambda^2 V_t.
+\]
+Both cross terms vanish by centering. Diagonalization gives $e^{T_t}\preceq I+T_t+T_t^2$, hence $\E_{t-1}e^{T_t}\preceq I$. For $S$ the sum of earlier $T$'s, the Golden--Thompson inequality~\cite[(3.3.3)]{Tropp} gives
+\[
+ \E_{t-1}\tr e^{S+T_t}\le\tr(e^S\E_{t-1}e^{T_t})\le\tr e^S .
+\]
+Iteration yields $\E\tr\exp(\sum_t T_t)\le d$. The expected largest eigenvalue of the sum is at most $\ln d$ by Jensen. Apply the largest-eigenvalue bound to the realized vector and rearrange.
+\end{proof}
+
+At a step let $G_z$ be the symmetric adjacency matrix of label $z$, with zero matrix for $*$. If necessary delete edges first to ensure degree at most $D$. We may inject the palettes into $[m]$ at each address, padding with zero rows and columns. The maps can depend on the step and the history before the label is revealed. The centered increment is $Y=G_Z-\E_{t-1}G_Z$ in dimension $Nm$. The per-label norm is at most $D$. For any nonnegative symmetric adjacency matrix $G$ of maximum degree $D$, Cauchy--Schwarz in each row gives
+\[
+               G^2\preceq D\,\diag(G\1).
+\]
+Here $\1$ is the all-ones vector. Thus $V=\E_{t-1}Y^2\preceq\E_{t-1}G_Z^2\preceq D\diag_v(c_v I_m)$, where the diagonal blocks are indexed by addresses. At every vector $u$ with a single one and all remaining entries zero in each address block, this gives
+\begin{equation}\label{eq:price}
+                  u^\top V u\le D\sum_v c_v .
+\end{equation}
+This holds even if some of the positions selected by $u$ have no current palette entry. In applications the same realized vector $u$ is used at every step.
+
+\subsection{Small target alphabets}
+Here and in Section~\ref{sec:ldcproof}, $X$ is uniform on $[q]^k$ and $A$ denotes the response word.
+
+\begin{lemma}[Accumulated load]\label{lem:small}
+Under~\eqref{eq:adv}, for every $q,Q$,
+\[
+                 k\le O\left(\frac{QB}{\theta\varepsilon^2}\log(2NQ)\right).
+\]
+\end{lemma}
+\begin{proof}
+For each target $i$ let $s_i$ be the mean over $X$ of its worst-case success probability. Use full palettes $[Q]$. Select $b$ trees for this target one at a time. Before each selection default every real address whose accumulated load, in the sense of Section~\ref{sec:trees}, is at least one. At most $2(b-1)\le a$ addresses are defaulted. For this fixed set, averaging over coins fixes a decision tree of mean success at least $s_i$. Incorporate the defaults in this tree using two fresh dummy addresses. It adds no load at a defaulted address. No load can exceed two in the final graph.
+
+At step $i$ reveal $Z=X_i$. Each label matrix has maximum degree $D=2Q$. At an address of load $l_v$ the expected degree at a fixed reply equals $Ql_v/q$, since the target is fresh and uniform. Thus $\sum_v c_v\le 2Bb$. Use as $u$ the indicators of the actual replies. Each tree contributes exactly twice its success indicator to $u^\top G_{X_i}u$ and exactly $2/q$ to the centering term. In particular
+\[
+    2\varepsilon kb\le\E\,u^\top\Big(\sum_iY_i\Big)u
+       \le \frac{N\ln(NQ)}{\lambda}+8\lambda DBkb .
+\]
+Choose $\lambda=\varepsilon/(32DB)$ to conclude.
+\end{proof}
+
+\subsection{A bound logarithmic in the alphabet}
+For comparison with the walk estimate, we next pay a logarithm of $Q$ instead of the factor $Q$ in Lemma~\ref{lem:small}.
+
+\begin{lemma}[Trimming]\label{lem:preliminary}
+Under~\eqref{eq:adv},
+\[
+         k\le O\left(\frac{B^2}{\theta\varepsilon^3}\log(2NQ)\right).
+\]
+\end{lemma}
+\begin{proof}
+When $q<16/\varepsilon$, use $Q\le Bq$ in Lemma~\ref{lem:small}. Otherwise, for each $i$ independently of the realized input, fix the graph of Lemma~\ref{lem:patterns} with full palettes and $Z=X_i$. All steps are active. Then
+\begin{equation}\label{eq:ldcmass}
+ \sum_i\E|M_i|\ge\varepsilon kb,\qquad
+ \sum_v c_{iv}\le8Bb ,
+\end{equation}
+where $c_{iv}$ is the value of $c_v$ at step $i$. Use the natural order of targets for the matrix increments. The $c_{iv}$ are unchanged by conditioning on past targets. For the loss estimate one may simply use~\eqref{eq:trim} unconditionally, with $\sum_{i,v}\Inf(A_v;X_i)\le n\log Q$ by independence.
+
+In each label graph delete every edge incident to a vertex whose degree for that label exceeds $D=\lceil256B/\varepsilon\rceil$. For the realized matching the expected total loss is at most
+\[
+                   32Bkb/D+2n\log Q .
+\]
+If $k<16\log Q/(\theta\varepsilon)$ the result already holds. Otherwise at least $3\varepsilon kb/4$ matched edges remain in expectation. At the indicators of the actual responses the centering term is at most $8b/q$ per target. This follows by the induced edge count for the $4b$ trees, even though the response vector depends on $X_i$. Thus
+\[
+   \varepsilon kb\le \E\,u^\top\Big(\sum_iY_i\Big)u
+       \le\frac{N\ln(NQ)}{\lambda}+32\lambda DBkb .
+\]
+Take $\lambda=\varepsilon/(128DB)$.
+\end{proof}

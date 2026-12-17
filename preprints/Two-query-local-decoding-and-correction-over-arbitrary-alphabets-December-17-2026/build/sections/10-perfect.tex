@@ -1,0 +1,129 @@
+\section{When the pairs work exactly}\label{sec:exact}
+We now use the assumptions of Theorem~\ref{th:sharp}. For binary linear labels, Goldreich, Karloff, Schulman and Trevisan~\cite[Corollary 3.5]{GKST} prove $2\sum_i |M_i|\le N\log N$ when every edge of color $i$ has label difference $e_i$. They credit an information-theoretic proof to Samorodnitsky. Jain~\cite[Claims 3.3--3.5 and Lemma 3.6]{Jain} uses an information charge and the separation and merger of conditional-entropy balls for binary smooth codes with small error. Here the recovery rules are exact on each edge. We use a directed cost and count increasing walks with a random initial budget. This keeps the leading coefficient of $\log N$ equal to one, with only an additive constant in the bound. Entropies involving the answers and targets in this section use the units of the theorem. Entropies of walks and queries use bits throughout.
+
+\subsection{The cost of a traversal}
+Write $C_i=(X_1,\ldots,X_i)$ with $C_0$ empty, and put
+\[
+  D_i(v)=1-\Ent(A_v\mid C_i),\qquad
+  \Delta_i(v)=D_i(v)-D_{i-1}(v),\qquad
+  h_j(u,v)=\Ent(A_v\mid A_u,C_j).
+\]
+The deficits $D_i$ are nondecreasing from nonnegative initial values and are at most one. Each $h_j$ obeys the directed triangle inequality by the chain rule, and decreases weakly in $j$. For an edge $vw$ of color $i$ define
+\[
+   s=D_{i-1}(v)+D_{i-1}(w),\quad
+   E_v=D_i(v)-s,\quad E_w=D_i(w)-s,\quad
+   L_e=\Delta_i(v)+\Delta_i(w)=s+E_v+E_w .
+\]
+The variables $s,E_v,E_w$ are local to the edge. Exact recovery gives
+\begin{equation}\label{eq:localexact}
+  h_{i-1}(v,w)-h_i(v,w)
+    =\Ent(X_i\mid A_v,C_{i-1})=1-\Delta_i(v).
+\end{equation}
+The left side starts at most at $1-D_{i-1}(w)$, so
+\begin{equation}\label{eq:edgecost}
+  h_{i-1}(v,w)\ge1-\Delta_i(v),\qquad
+  0\le h_i(v,w)\le E_v .
+\end{equation}
+The reverse inequalities with $v,w$ interchanged also hold. Since each color is a matching, $\sum_e L_e\le N$.
+
+\begin{lemma}[Directed walks]\label{lem:direct}
+An increasing walk takes one move-or-stay decision at each color $1,\ldots,k$ in order. Only moves along matching edges are allowed. Give each such walk an initial budget at most one. A move $v\to w$ at color $i$ is allowed only if its current budget is strictly larger than $D_i(w)$. It deducts $E_v$. Staying costs nothing. Its bit string is determined by its starting vertex and endpoint, even if the initial budget is unknown.
+\end{lemma}
+\begin{proof}
+Suppose two different walks from $z$ end together. Remove their common suffix of moves. The largest remaining color $i$ occurs only once, since two incoming moves of the same color at a vertex must coincide. Say that move is $u\to v$. Let $P$ be the earlier path from $z$ to $u$ and $Q$ the other path from $z$ to $v$.
+
+Along $Q$ the sum of the $E$'s at the \emph{destinations} is at most $D_{i-1}(v)$. Indeed $D_j(b)\ge D_{j-1}(a)+E_b$ at every move $a\to b$ of color $j$. Use~\eqref{eq:edgecost} backward along $Q$ and forward along $P$ to get
+\[
+ 1-\Delta_i(v)\le h_{i-1}(v,u)
+  \le h_{i-1}(v,z)+h_{i-1}(z,u)
+  \le D_{i-1}(v)+\sum_{P} E_{\rm origin}.
+\]
+Thus before the last move the remaining budget is at most $D_i(v)$, a contradiction.
+\end{proof}
+
+\subsection{An increasing walk with many choices}
+Start at a uniform vertex $v$ with an independent budget $x$ uniform on $[0,1]$. Freeze if $x\le D_0(v)$. A frozen path stays forever. At each color $i$, if active at $v$ and matched to $w$, toss a fair coin. On tails stay. On heads use the following rule, in the order shown.
+\begin{enumerate}
+\item If $x>1-E_w$, stay.
+\item Otherwise, if $x>D_i(w)$, move to $w$ and subtract $E_v$ from the budget.
+\item Otherwise freeze at $v$.
+\end{enumerate}
+After this step freeze any path whose current budget is at most $D_i$ at its current vertex, including an unmatched vertex. A move that leaves a negative budget counts as a move. Its path freezes immediately.
+
+Multiply the density of active mass at each vertex by $N$. After step $i$ this density is bounded by the indicator of $(D_i(v),1]$, with integrated deficit $\rho_i(v)\le D_i(v)/2$ from this indicator. For the proof start with equality of densities at time zero. An unmatched vertex simply shortens its interval. On a matched edge with full input densities, the output at $v$ for $x>D_i(v)$ is
+\[
+ \tfrac12+\tfrac12\1_{\{x>1-E_w\}}
+       +\tfrac12\1_{\{x\le1-E_v-E_w\}} .
+\]
+The last term comes from $w$ with budget $x+E_w$, which must exceed $D_i(v)+E_w=L_e$ to remain active. The two extra intervals are disjoint, with a gap of length at most $E_v$ after restriction to $(D_i(v),1]$. The update is positive and cannot create mass. Missing input densities can therefore add at most their combined deficit, giving
+\[
+       \rho_i(v)\le E_v/2+\rho_{i-1}(v)+\rho_{i-1}(w)
+                   \le (E_v+s)/2=D_i(v)/2 .
+\]
+
+Conditional on the initial vertex, initial budget and past coins, the move bit is fair at an active $v$ precisely on $D_i(w)<x\le1-E_w$. This interval is inside the previous reference interval. The corresponding interval for $w$ has the roles reversed. Thus their combined contribution to conditional entropy, multiplied by $N$, is at least
+\[
+ 2-D_i(w)-D_i(v)-E_v-E_w-\rho_{i-1}(v)-\rho_{i-1}(w)
+           \ge 2-2L_e-s/2\ge 2-\tfrac52 L_e .
+\]
+The bound also holds when one of the intervals is empty. Dropping the extra conditioning on budget and past coins only increases the entropy given the start and earlier moves. By the chain rule the move sequence therefore has entropy given the start at least $2\sum_i|M_i|/N-5/2$. Lemma~\ref{lem:direct} bounds it by $\log N$.
+
+For the sharp coefficient take $N=2^k$ and $A_v=\langle v,X\rangle$ for $v\in\mathbb F_2^k$ and uniform binary $X$. Each $i$ has a perfect matching using $v,v+e_i$. An additive term is necessary in general. With $N=2$, $A_1=X_1$ and $A_2=X_2$, both colors can use the same pair, giving $2\sum_i|M_i|/N=2$.
+
+\subsection{A perfectly complete decoder}
+For the LDC conclusion of Theorem~\ref{th:sharp} assume $n\ge2$ and measure the answer entropies in $q$-ary units. Perfect recovery on clean inputs implies injectivity, so $k\le n$, also settling $n=1$. Pad the nonadaptive queries to two distinct addresses, ignoring unused answers. For every supported pair, the answers determine the target. Indeed the tape can be fixed to work on all the finitely many messages simultaneously, conditional on that pair.
+
+For each $i$ take a maximal matching of these pairs and put $t_i=(a-2|M_i|)_+$. The following is the matching and heavy-coordinate argument of \cite[Lemma 2.2]{BGT} with an information charge. When $t_i>0$, overwrite all the matching endpoints by a fixed symbol. Every run sees at most one original address. Also overwrite the $t_i$ most probable remaining addresses. These changes affect at most $a$ symbols. The read probabilities outside the endpoints sum to at most one, so each surviving address has probability at most $1/(t_i+1)$.
+
+For uniform messages the transcript including the tape must carry at least $\varepsilon^2/2$ units about $X_i$ by~\eqref{eq:fano}. Conditional on the independent tape it contains at most one surviving answer. Thus
+\[
+          (t_i+1)\varepsilon^2/2\le\sum_v\Inf(X_i;A_v)
+             \quad(t_i>0),\qquad
+          \sum_i t_i\le 2n/\varepsilon^2 ,
+\]
+where the second inequality uses independence. Now $ak\le2\sum_i|M_i|+\sum_i t_i$. Use the matching bound and $k\le n$ for the floor in $a$ to finish Theorem~\ref{th:sharp}.\hfill$\square$
+
+\subsection{Exact private retrieval}
+Use the one-round model of Section~\ref{sec:pir} with $Q\le q$, perfect privacy and exact recovery. More generally the targets can be independent discrete records of entropy one in common units, and each server answer can have entropy at most one for every supported query. Each target gives a coupling of $\pi_1,\pi_2$ on the two sides. At every supported pair, the answers determine the target, since the client's tape is independent of the database and exact recovery holds almost surely. We may thus use~\eqref{eq:localexact} on these pairs.
+
+\begin{proposition}\label{prop:exactpir}
+If $k\ge2$ then for each server $b$,
+\[
+                         \Ent(\pi_b)\ge k-3+2^{2-k}\qquad\text{bits}.
+\]
+In particular each fixed query width is at least $k-2$ bits. Any encoding of the queries by distinct binary strings has mean length at least $k-O(1)$.
+\end{proposition}
+\begin{proof}
+Let $\overline D_i$ be the mean deficit under the equally weighted mixture of the two marginals. Since $D_i(v),D_i(w)\ge D_{i-1}(v)+D_{i-1}(w)$ on every supported pair of color $i$,
+\[
+                        2\overline D_{i-1}\le\overline D_i\le2^{i-k}.
+\]
+The right inequality follows by iteration from $\overline D_k\le1$.
+
+The symmetric distance $d_j(u,v)=h_j(u,v)+h_j(v,u)$ is a nonincreasing sequence of pseudometrics. On a pair $e$ of color $i$ we have $d_{i-1}(v,w)\ge2-L_e$ and $d_i(v,w)\le L_e$ by~\eqref{eq:edgecost}. Any closed walk with a unique largest color therefore has total length at least two, by using $d_{i-1}$ just before that color.
+
+For each color and possible current query independently sample a partner according to the coupling conditional on that query. Keep this table as a tape. Start with a fair choice of side and a query from its marginal. For colors $k,k-1,\ldots,1$ use independent fair bits to cross to the prescribed partner or stay. Charge $L_e$ only on a crossing. With the tape fixed, any two different bit strings from a common start to the same endpoint give a closed walk with a unique largest color after deleting their common prefix. Thus at most one of them has length strictly below one.
+
+Condition on ending on side $b$. The bits are still uniform since the initial side was fair. For each fixed string of bits the initial side is determined. Averaging over the tape and the initial query, the query at every step has the appropriate marginal, by induction using the coupling. In particular the endpoint has law $\pi_b$. The expected length on the suffix $i,i-1,\ldots,1$, conditional on the final side, is
+\begin{equation}\label{eq:suffix}
+     \frac12\sum_{j=1}^i 2(\overline D_j-\overline D_{j-1})
+                  =\overline D_i-\overline D_0\le 2^{i-k}.
+\end{equation}
+The factor $1/2$ is the probability of crossing. Conditional on crossing in either direction the mean length of the pair, averaged over the tape, is the same.
+
+Given the start, tape and final side, the bit string is uniform among the $2^{k-1}$ strings of prescribed parity. Fix in addition the prefix above color $i$ and partition the remaining equiprobable suffixes by endpoint. In each class of size $m\ge2$ every two different suffixes have lengths summing to at least two by the closed-walk argument, applied from the end of the fixed prefix. Summing over pairs, $(m-1)$ times the sum of lengths is at least $m(m-1)$. Thus the class-average length is at least one, an upper bound on the next bit's entropy. A singleton class has zero bit entropy.
+
+Averaging over the classes, prefixes, tapes and starts, the entropy of bit $i$ given the endpoint, start, tape and earlier bits is therefore at most~\eqref{eq:suffix} on this side. Bit one is determined by parity. By the chain rule, the entropy of the endpoint given the start and tape on side $b$ is at least
+\[
+             k-1-\sum_{i=2}^{k} 2^{i-k}=k-3+2^{2-k}.
+\]
+Removing the conditioning on start and tape proves the entropy bound. A fixed width is an integer at least this entropy, which strictly exceeds $k-3$.
+
+For the length claim, use only colors $m=k-r,\ldots,1$ for $0\le r<k$. The expected length conditional on side $b$ is at most $2^{-r}$. At fixed start and tape each endpoint accounts for at most one string of length below one, out of $2^{m-1}$ strings. Consequently every finite set $H$ satisfies
+\[
+                      \pi_b(H)\le2^{-r}+2|H|2^{-(k-r)}.
+\]
+Use strings of bit length at most $k-t$ and $r=\lfloor t/2\rfloor$ for $1\le t\le k$. The resulting upper bounds on these probabilities are summable in $t$, giving the claim.
+\end{proof}
+
+For binary databases and one-bit answers, Beigel, Fortnow and Gasarch~\cite[Theorem 2.8]{BFG} proved a $k-2$ lower bound on common fixed query width. Sun and Jafar~\cite[Corollary 2.3]{SJ} give sharp log-support bounds on each query at capacity under maximum download. For two servers and finite $k$, that capacity exceeds the rate $1/2$ of two full-symbol replies. In the elementary binary protocol, choose a uniform even subset of $[k]$ and query it at the first server, toggling $i$ for the second. The replies give the parities of the two subsets. Each query has entropy $k-1$, within a constant of Proposition~\ref{prop:exactpir}.

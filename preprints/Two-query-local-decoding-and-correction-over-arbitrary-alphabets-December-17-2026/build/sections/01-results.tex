@@ -1,0 +1,61 @@
+\section{Two questions about two reads}\label{sec:results}
+A two-query decoder reads two symbols, each of which can be as long as a whole message symbol. On a growing alphabet, each read could convey thousands of bits. Does the number of \emph{symbols} we can store at a given block length increase with the alphabet? Our first result gives an upper bound independent of this choice, even when the first reply selects the second address.
+
+There is a second question when we want to repair a damaged coordinate of the stored word itself. The desired symbols can then be highly dependent. With perfect recovery on clean inputs one can propagate known symbols through systems of exact relations. We obtain the same exponential order of block length when the relations can be wrong, even on a clean word.
+
+\subsection{Results}
+Write $[q]=\{1,\ldots,q\}$, let $\log=\log_2$, and write $\ln$ for the natural logarithm. All implied constants are absolute unless subscripted. Let $n,k\ge1$ and $q,Q\ge2$ be integers. Fix $0<\delta\le1$ and set $a=\lfloor\delta n\rfloor$. A two-query algorithm for a target is fixed independently of the input. It has private randomness and makes at most two reads. The second address may depend on the first answer. Hamming distance $d_H$ counts symbols.
+
+\begin{theorem}[Local decoding]\label{th:ldc}
+Let $A:[q]^k\to[Q]^n$ be any map. For each $i\in[k]$ let $D_i$ be a two-query algorithm with output in $[q]$. Suppose that for uniform independent $X\in[q]^k$ and $i\in[k]$,
+\begin{equation}\label{eq:adv}
+  \E_{X,i}\min_{y:\,d_H(y,A(X))\le a}\Pr[D_i(y)=X_i]\ge 1/q+\varepsilon,\qquad \varepsilon>0 .
+\end{equation}
+Set $B=\max(1,Q/q)$. Then
+\begin{equation}\label{eq:decode}
+ k \le O\left(\frac{B^2\log(2B/\varepsilon)}{\delta\varepsilon^3}\log(2n)\right).
+\end{equation}
+In particular, at fixed $\delta,\varepsilon$ and $Q=q$, the bound is $k=O_{\delta,\varepsilon}(\log(2n))$ uniformly in $q$.
+\end{theorem}
+
+The usual worst-case locally decodable code (LDC) guarantee implies~\eqref{eq:adv}. The minimum is taken separately for each message and requested position. A response alphabet larger by a constant factor, for example one extra bit in each response, still gives exponential length at fixed parameters. The dependence on $B$ matters. A binary target and much longer replies are allowed in the constructions of Dvir and Gopi~\cite{DG} and Ragavan~\cite{Ragavan}.
+
+\begin{theorem}[Local correction]\label{th:lcc}
+Let $\cod\subseteq[q]^n$ be nonempty. For every $i\in[n]$ let $D_i$ be a two-query algorithm with output in $[q]$. Suppose that for every $x\in\cod$, every $i$, every $y$ with $d_H(x,y)\le a$, and every $z\in[q]\setminus\{x_i\}$,
+\begin{equation}\label{eq:gap}
+  \Pr[D_i(y)=x_i]\ \ge\ \Pr[D_i(y)=z]+\eta,\qquad 0<\eta\le1.
+\end{equation}
+With $\ell=\lceil\log(200/(\delta\eta))\rceil$,
+\begin{equation}\label{eq:correct}
+     \log_q|\cod|\le O\left(\frac{\ell^4}{\delta\eta^4}\log(2n)\right).
+\end{equation}
+\end{theorem}
+
+Here $\cod$ can be any nonlinear locally correctable code (LCC). Success at least $1/2+\eta/2$ suffices for~\eqref{eq:gap}. In particular the usual $2/3$ guarantee is covered. Requiring merely an advantage over $1/q$ in this theorem would fail. On the ternary alphabet the entire binary cube admits probability $1/2$ without any reads. The full product message distribution in Theorem~\ref{th:ldc} is what makes that weaker success condition useful there.
+
+\begin{theorem}[Exact pairs]\label{th:sharp}
+Let $X_1,\ldots,X_k$ be independent variables of entropy one and $A_1,\ldots,A_N$ variables of entropy at most one, in common units. All are discrete. For each $i$ suppose there is a matching $M_i$ on $[N]$ such that $\Ent(X_i\mid A_v,A_w)=0$ for every $vw\in M_i$. Then
+\[
+  \frac{2}{N}\sum_i|M_i|\le \log N+\tfrac52.
+\]
+The coefficient of $\log N$ is sharp. For a common-alphabet nonadaptive LDC that is correct with probability one on every clean input and has success at least $1/q+\varepsilon$ for every message and target after at most $a$ adversarial errors,
+\[
+                     \delta k\le\log n+\tfrac72+2/\varepsilon^2 .
+\]
+\end{theorem}
+
+There are also consequences for one-round two-server private information retrieval (PIR). With perfect privacy, $k$ independent uniform $q$-ary records, at most one $q$-ary symbol per server and fixed positive advantage over $1/q$ on a uniform target, each query needs entropy $\Omega_\varepsilon(k)-O_\varepsilon(1)$ bits. In the exact case each needs $k-O(1)$ bits. Section~\ref{sec:pir} gives the model and the noisy bound. Section~\ref{sec:exact} proves Theorem~\ref{th:sharp} and the exact PIR statement.
+
+\subsection{Context and sharpness}
+For binary messages and responses, Kerenidis and de Wolf~\cite{KdW} established exponential length for two-query LDCs. Dvir and Shpilka~\cite{DS} proved the linear result over any field. For a common alphabet of size $q$, Arunachalam and Doriguello~\cite[Theorem 31]{AD} proved an exponential lower bound with exponent of order $\delta^2\varepsilon^2 k/q^2$ for nonadaptive decoders. They ask in \cite[Section 1.5, item 1]{AD} whether the $q$ dependence can be removed entirely. Theorem~\ref{th:ldc} answers this question affirmatively.
+
+Bhattacharyya, Gopi and Tal~\cite[Theorem 1.1]{BGT} obtained the exponential order for local correction assuming nonadaptivity and success one on clean words. They conjecture in \cite[Section 1.1]{BGT} that the latter restriction can be removed. Theorem~\ref{th:lcc} proves this, including the plurality condition discussed after their Definition~2.1. Exact matching rules also admit a sharp order in $\delta$ via spanoids~\cite[Theorem 1.9]{DGGW}. Exact rules need not be available in the noisy setting.
+
+The dependence on the alphabet in~\eqref{eq:correct} is necessary. For $q=2^b$, store $b$ binary Hadamard words side by side, packing their entries into one symbol. This gives $q^k$ words of length $2^k$. Each repair uses the same two addresses in all $b$ planes. This construction is due to Yekhanin, as described in \cite[Section 1.1]{BGT}. For arbitrary $q$, put $b=\lfloor\log q\rfloor$ and take $d=\lceil k\log q/b\rceil\le2k$. A subset of $q^k$ of the resulting $2^{bd}$ words of length $2^d$ suffices. Identify the $2^b$ symbols with a subset of $[q]$, defaulting other received symbols to zero. A uniform pair $u,u+v$ in $\mathbb F_2^d$ corrects position $v$ with probability at least $1-2\delta$. Thus the stronger $2^{\Omega(k\log q)}$ length proposed for nonlinear correction in \cite[Section 1.5]{AD} cannot hold uniformly with $k$ measured in $q$-ary symbols. For binary local decoding, taking independent copies of the Hadamard code also shows why the factor $1/\delta$ in~\eqref{eq:decode} arises. With $t$ equal blocks, success is at least $1-2t\delta$ and $k=t\log(n/t)$.
+
+\subsection{Why two estimates are needed}
+A first response $a'$ can send a decoder to a different second address for every $a'$. We keep a vertex for each possible address--answer pair and join two vertices when a decision tree can read them in sequence. The edge records the predicted symbol. On the actual word, exactly one vertex per address is present. We extract a matching of successful edges \emph{after} the word is specified. The graph of all possible edges is specified earlier.
+
+For small alphabets a sum of centered adjacency matrices controls how many edges can be successful. It costs a logarithm of the matrix dimension, which includes the alphabet size. For large alphabets, two walks ending at the same vertex can force a guess of a fresh target. Such a guess is very unlikely when the target has many possible values. Keeping track of just the times when this could happen lets us describe a long walk by a few endpoints. Related distinct-leaf arguments appear in the capacity analysis of Sun and Jafar~\cite{SJ}. We use a count of possibilities at each step that is available before the answer is known.
+
+In local correction, the next target may already be nearly determined. We select a coordinate and reveal only values of sufficiently small conditional probability. The resulting sequence of revelations, including its length, can depend on the word. Both estimates will work for this same sequence.

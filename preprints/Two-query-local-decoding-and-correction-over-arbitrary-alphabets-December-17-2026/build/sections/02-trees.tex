@@ -1,0 +1,66 @@
+\section{Decision trees on labeled vertices}\label{sec:trees}
+Throughout the two noisy proofs put
+\[
+ b=\lfloor a/2\rfloor+1,\qquad N=n+8b,\qquad \theta=b/N.
+\]
+Thus $1\le b\le n$, $2(b-1)\le a$, $b\ge\delta n/2$, and $N\le9n$. Add $8b$ dummy addresses with fixed answers. Use $A_v$ for a response, including a dummy response. For local correction the real responses are the word itself.
+
+\subsection{The graph of a tree}
+Fix all the coins of a decoder and pad shorter paths by ignored reads. A deterministic tree consists of a root address $v$, the address $w(u)$ read next if the first response is $u$, and a table $F(u,u')$ of outputs. To supply a fixed default in place of a read, send that read to a private dummy and use the default whatever the dummy says. If the second genuine read repeats the first genuine address, send it to a dummy and use the first answer again. Each tree gets two private dummies. Thus we always have $w(u)\ne v$. The transformation simulates the original tree on the indicated answers, including for its choice of second address.
+
+Give each address $v$ a set $D_v$ of allowed answers. We call this set its palette. Use a labeled vertex $(v,u)$ for $u\in D_v$. For every $u\in D_v$ at the root and every $u'\in D_{w(u)}$, put the undirected edge
+\begin{equation}\label{eq:graph}
+  (v,u)\ \longleftrightarrow\ (w(u),u')\qquad\text{with label }F(u,u').
+\end{equation}
+Superpose the graphs for any collection of trees, keeping multiplicities. Write $d_v(u,z)$ for the degree at $(v,u)$ using edges of label $z$, with zero for missing vertices. Reserve a symbol $*$ that labels no edges. The following counts are useful.
+\begin{enumerate}
+\item Selecting at most one labeled vertex per address induces at most one edge per tree, across all labels. With every address represented and full palettes it induces exactly one per tree. A fixed pair of labeled vertices has at most one edge per tree.
+\item With $t$ trees and palettes of size at most $m$,
+\begin{equation}\label{eq:degree}
+              \sum_v\max_u\sum_z d_v(u,z)\le 2tm .
+\end{equation}
+A tree contributes at most $m$ at its root. Across second addresses, its contributions sum to at most the number of root replies.
+\item With full palettes $[Q]$, assign each tree load one at its root and load $|\{u:w(u)=w\}|/Q$ at each second address $w$. These loads sum to two. At every $(v,u)$ the total degree equals $Q$ times the load on $v$, even for dummy addresses.
+\end{enumerate}
+
+\subsection{Matchings that can depend on the input}
+Work conditionally on any history. The target coordinate for this step is known. Write $Z$ for the target value if this step is \emph{active}, and $Z=*$ otherwise. Activation can depend on the input. All graphs and palettes must be fixed from the history \emph{before} this revelation. Set $P=\Pr[Z\ne *]$. Let $s(x)$ be the decoder's smallest success probability on a fixed input $x$ over changes of at most $a$ real symbols. At input $x$ keep the actual vertices $(v,A_v(x))$ and the edges with label $Z(x)$. We regard a matching here as a matching on addresses.
+
+\begin{lemma}[Four patterns]\label{lem:patterns}
+There is a graph from $4b$ trees for which a maximum matching $M$ in this realized graph, capped at $b$, satisfies
+\[
+ \E|M|\ \ge\ b\,\E[\1_{\{Z\ne *\}}s(x)]-\sum_v\Pr[A_v\notin D_v].
+\]
+The graph is fixed before $Z$. The matching may depend on the entire input.
+\end{lemma}
+\begin{proof}
+Take $b$ independent samples of all decoder coins. For each sample use its four versions indexed by the two bits specifying which replies are overwritten by the default. Dummies are private to each version of each sample. First ignore palette restrictions.
+
+Fix an active input. Process the samples in order. At most $2(b-1)$ real addresses have been used by previously selected edges. Default those addresses in the received word. Conditional on the past, the original decoder with the fresh sample succeeds on this word with probability at least $s(x)$. On a success, note which reads of the \emph{original} tree along that execution encountered defaulted addresses. Use the version with that pattern and add its edge. In particular two reads of the same defaulted address have pattern $11$. The edge is correct, uses no previously selected real address, and has fresh dummy addresses wherever needed. We use at most one edge per sample.
+
+The expected size before imposing the palettes is therefore at least $bs(x)$. Removing vertices outside palettes costs at most one edge per excluded actual symbol. The capped maximum matching with any fixed tie rule dominates this online selection after the removals. Average over the conditional input distribution and fix the samples by averaging.
+\end{proof}
+
+\subsection{Two information estimates}
+At one history use $\Ent$ for Shannon entropy in bits and $\Inf$ for mutual information. Put
+\[
+ c_v=\max_u\sum_z\Pr[Z=z]d_v(u,z),\qquad I_v=\Inf(A_v;Z).
+\]
+In $c_v$ the answer $u$ is fixed, so the $Z$ law is the marginal at this history. If all active labels have probability at most $p$, then $\sum_v c_v\le 2tmp$ by~\eqref{eq:degree}.
+
+\begin{lemma}[Degrees at actual answers]\label{lem:kl}
+For $D>0$ and $R\ge1$,
+\begin{align}
+ \Pr[d_v(A_v,Z)>D]&\le 4c_v/D+2I_v,\label{eq:trim}\\
+ \E\log(1+d_v(A_v,Z)/R)&\le I_v+\log(1+c_v/R).\label{eq:length}
+\end{align}
+\end{lemma}
+\begin{proof}
+Let $\mu$ be the joint law of $(A_v,Z)$ and $\nu$ the product law. The $\nu$-mean of the degree is at most $c_v$. For any event of probabilities $p,s$ under $\mu,\nu$ with $p>4s$, the binary relative entropy in bits is at least $p\log(p/s)-p\log e\ge p/2$. Apply data processing and Markov's inequality. For the other estimate, Jensen's inequality gives $\E_\mu\log f\le\Inf(A_v;Z)+\log\E_\nu f$ for positive $f$, by inserting the likelihood ratio. Use $f=1+d_v/R$.
+\end{proof}
+
+If we repeat such revelations on a finite tree, then $I_v$ is a number at each node, computed in its conditional distribution. The chain rule gives
+\begin{equation}\label{eq:chain}
+ \E\sum_{\text{visited nodes}}\sum_v I_v\le\sum_v\Ent(A_v)\le n\log Q
+\end{equation}
+when the real response alphabet has size $Q$. Pad branches by constant revelations to apply the chain rule at a fixed depth. Dummies carry no information. We will also use this inequality for a subset of nodes, since each summand is nonnegative.

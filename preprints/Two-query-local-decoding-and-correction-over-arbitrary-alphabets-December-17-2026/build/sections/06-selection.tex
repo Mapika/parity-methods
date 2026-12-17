@@ -1,0 +1,55 @@
+\section{Choosing a coordinate of a dependent word}\label{sec:selection}
+For local correction let $X$ be uniform on $\cod$, assumed nonempty. The response at a real address $v$ is $X_v$ itself. Put $L=\log q$ and use $\ell$ from Theorem~\ref{th:lcc}. We may assume $\delta\eta\ge1/n$, since otherwise~\eqref{eq:correct} follows from $\log_q|\cod|\le n$. Thus $\ell=O(\log(2n))$, $b$ is comparable to $\delta n$ and $\theta$ is comparable to $\delta$. Set $\zeta=1/\ell$.
+
+We produce a finite tree of revelations. At a node write $p_v(u)$ for the current conditional probability of $X_v=u$. For integers $j\ge1$ let
+\[
+  T_v(j)=\Pr[0<p_v(X_v)\le 2^{-j}\mid\text{history}].
+\]
+Maximize $2^{(1-\zeta)j}T_i(j)$ over real addresses $i$ and $j\ge1$, breaking ties deterministically. Each distribution has finite support. Stop if the maximum is at most $128/\eta$. Otherwise take a maximizing pair $(i,j)$, put $P=T_i(j)$ and reveal
+\begin{equation}\label{eq:reveal}
+ Z=\begin{cases}
+    X_i,&0<p_i(X_i)\le2^{-j},\\
+    *,&\text{otherwise}.
+   \end{cases}
+\end{equation}
+The first case is active. The maximization gives
+\begin{equation}\label{eq:tails}
+ \frac{2^{-j}}P<\frac{\eta}{128}\,2^{-j/\ell},\qquad
+ j\le\ell L,\qquad
+ T_v(t)\le P\,2^{(1-\zeta)(j-t)}\quad(t\ge1).
+\end{equation}
+Indeed $P\le q2^{-j}$. There are at least two active values, so each child has strictly fewer possible words. An active step fixes the coordinate forever. Consequently there are at most $n$ active steps on any branch, even if there are many more inactive ones.
+
+\begin{lemma}[Cost and palettes]\label{lem:palette}
+The conditional entropy spent at a nonterminal node is $O(jP)$. Give each address the palette
+\[
+               D_v=\{u:p_v(u)>2^{-j-2\ell}\}.
+\]
+It has size at most $C\ell P2^j$ for an absolute $C$, and the probability of exclusion is at most $\delta\eta P/100$. Dummy addresses use their one fixed symbol.
+\end{lemma}
+\begin{proof}
+Each symbol of mass in $(2^{-t-1},2^{-t}]$ contributes at most $t+1$ times its probability to the entropy. The inactive flag contributes at most $P\log e$. Thus~\eqref{eq:tails} bounds the cost by
+\[
+       P\log e+\sum_{t\ge j}(t+1)T_i(t)\le O(jP),
+\]
+since $1-\zeta\ge1/2$. For the palettes there is at most one mass above $1/2$. Sum $2^{t+1}T_v(t)$ over $1\le t<j+2\ell$. The sum is at most
+\[
+    2P2^j\sum_{t<j+2\ell,\ t\ge1}2^{(t-j)/\ell}
+         \le C\ell P2^j .
+\]
+Finally $T_v(j+2\ell)\le P2^{-2(\ell-1)}\le\delta\eta P/100$.
+\end{proof}
+
+Since~\eqref{eq:gap} gives success at least $\eta$, Lemma~\ref{lem:patterns} gives a graph with
+\begin{equation}\label{eq:lccnode}
+  \E[|M|\mid\text{history}]\ge \tfrac45\eta bP,\qquad
+  \sum_v c_v\le C b\ell P .
+\end{equation}
+The first inequality uses $n\delta\le2b$. The second uses~\eqref{eq:degree} and the marginal label probabilities at most $2^{-j}$ for active symbols. Fix these graphs and matchings at all nodes. The palettes, graphs and selected targets depend only on the previously revealed values. The realized matchings can still depend on $X$.
+
+For any collection of nodes $\mathcal B$ define
+\[
+   R_{\mathcal B}=\E\sum_{\mathcal B}P,\qquad
+   I_{\mathcal B}=\frac1N\E\sum_{\mathcal B}\sum_v I_v ,
+\]
+where the sums are over nodes visited in $\mathcal B$. The first is the expected number of active steps in the collection. By~\eqref{eq:chain} the second sums to at most $L$ over disjoint collections. In~\eqref{eq:lccnode} and below, the history for these two quantities is taken before revealing either the flag or the active value.

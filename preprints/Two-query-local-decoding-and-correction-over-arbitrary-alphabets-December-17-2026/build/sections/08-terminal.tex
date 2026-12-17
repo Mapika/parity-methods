@@ -1,0 +1,36 @@
+\section{What can remain at a terminal node}\label{sec:terminal}
+The stopping condition gives a small typical set of values at each address. These typical sets can miss a different set of addresses on every word. We handle the missing entries explicitly before using the reduction to binary targets from \cite[Appendix A]{BGT}.
+
+\begin{lemma}[Binary patterns]\label{lem:patterns2}
+Let $M\ge2$ distinct words have a palette of size at most $m\ge2$ at each address. Suppose every word is outside the palettes in at most $\delta n/50$ places and every pair differs in at least $9\delta n/10$ places where both symbols are in the palettes. There are $d$ distinct addresses and two designated palette symbols at each of them such that all $2^d$ choices occur among the words and
+\[
+                        \log M\le O(d\log(2m/\delta)).
+\]
+\end{lemma}
+\begin{proof}
+Sample $t=\lceil 10\ln M/\delta\rceil$ addresses independently and uniformly with replacement. Keep words that are in the palettes at all sampled addresses. The expected number kept is at least $M(1-\delta/50)^t$. The expected number of pairs with no sampled address distinguishing them inside the palettes is at most $M^2e^{-9\delta t/10}/2$. On deleting at most one word per such pair, some sample therefore has at least $\sqrt M$ distinct projections. Indeed the first expectation is at least $(49/50)M^{1-10/49}$ and the second at most $M^{-7}/2$.
+
+Rename each palette into $[m]$. A family in $[m]^t$ with largest binary pattern of dimension $d$ has size at most
+\[
+                       \sum_{j=0}^d\binom tj\binom m2^j .
+\]
+This is the multiclass Sauer bound for the dimension of Natarajan~\cite{Natarajan}. To see it, split according to the last coordinate. The union of the projected classes has dimension at most $d$. Each pairwise intersection has dimension at most $d-1$, since the last coordinate would add one to a pattern there. The size of the family is at most the size of the union plus the sum of these intersection sizes. Induct on $t$, with an empty intersection for $d=0$. Repeated samples of the same address cannot both belong to a pattern.
+
+Here $d\ge1$. The sum is at most $(etm^2/d)^d$ by the usual binomial bound. For $x=(\log M)/d$ this gives $x/2\le\log(Cm^2 x/\delta)$ for an absolute $C$, hence the claim.
+\end{proof}
+
+At a terminal node let $\mathcal S$ be the remaining words. Their conditional law is uniform. Take the palette at each address to consist of the symbols of conditional probability greater than $2^{-4\ell}$. The stopping rule gives $T_v(t)\le(128/\eta)2^{-(1-1/\ell)t}$. Hence each palette has size at most
+\[
+  1+\frac{256}\eta\sum_{t=1}^{4\ell-1}2^{t/\ell}\le C\ell/\eta
+\]
+and its omitted probability is at most $(128/\eta)2^{-4\ell+4}<\delta/100$. Keep at least $|\mathcal S|/2$ words each with at most $\delta n/50$ out-of-palette entries, by Markov's inequality.
+
+Distinct codewords have distance greater than $2a$. Otherwise one received word would have two different unique plurality answers at a coordinate where the words differ. Since $\delta n\ge1$, the distance exceeds $\delta n$. Thus, if the number $M$ of retained words is at least two, Lemma~\ref{lem:patterns2} applies with $m=\lceil C\ell/\eta\rceil$. It gives $d$ addresses with $\log M\le O(\ell d)$.
+
+For each binary pattern choose a witnessing word. Round its out-of-palette entries to fixed in-palette values. The rounded words, with each palette injected into $[m]$, encode the $d$ bits. To read a bit, simulate the corrector at the corresponding address, translating each queried symbol back to its original palette and defaulting unused labels to a fixed member. After $\lfloor\delta n/2\rfloor$ further changes this simulates a received word within distance $a$ of the original witness, since $\delta n/50+\delta n/2\le\delta n$. Return the corresponding bit on either designated output, and a fair bit on any other output. The probability of success is at least $(1+\eta)/2$ by~\eqref{eq:gap}.
+
+Apply Lemma~\ref{lem:small} with binary targets, $Q=m$, advantage $\eta/2$ and corruption fraction $\delta/2$. This gives
+\[
+               d\le O\left(\frac{\ell^2}{\delta\eta^4}\log(2n)\right),
+\]
+since $\ell=O(\log(2n))$ and $1/\eta\le n$. Every terminal set therefore has log size at most $O(\ell^3\log(2n)/(\delta\eta^4))$, including when $M=1$. The entropy of $X$ is the transcript entropy plus the expected terminal entropy. Add the bound in Section~\ref{sec:bands} and divide by $L=\log q\ge1$ to obtain~\eqref{eq:correct}.\hfill$\square$

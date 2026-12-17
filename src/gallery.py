@@ -2,7 +2,7 @@
 from pathlib import Path
 import re
 
-ORDER = ('spread-rank', 'query-counts', 'odd-queries', 'cubic-correction', 'entropy-gain', 'repair-spectrum', 'repair-packets', 'transition', 'parity-routes', 'paired-wires', 'codefig', 'mixfig', 'threshold', 'pauli', 'recovery')
+ORDER = ('two-query-walk', 'spread-rank', 'query-counts', 'odd-queries', 'cubic-correction', 'entropy-gain', 'repair-spectrum', 'repair-packets', 'transition', 'parity-routes', 'paired-wires', 'codefig', 'mixfig', 'threshold', 'pauli', 'recovery')
 PREAMBLE = r"""\documentclass[11pt]{article}
 \usepackage[T1]{fontenc}
 \usepackage[letterpaper,margin=1in]{geometry}

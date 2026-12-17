@@ -1,0 +1,38 @@
+\section{Proof for local decoding}\label{sec:ldcproof}
+We first record an information bound for very short words. If a uniform $q$-ary symbol is guessed from data $Y$ with success $1/q+\varepsilon$, then
+\begin{equation}\label{eq:fano}
+ \Inf(X_i;Y)\ \ge\ D_{\rm bin}(1/q+\varepsilon\Vert 1/q)
+ \ \ge\ \max\left\{\tfrac12\varepsilon^2\log q,\
+               \tfrac{\varepsilon}{2}\log(1+\varepsilon q/2)\right\}.
+\end{equation}
+Here $D_{\rm bin}$ denotes binary relative entropy in bits. Apply data processing to the event that the guess is correct under the joint and product laws, adding independent coins if needed. The derivative of the relative entropy as a function of the advantage $t$ is
+$\log((1+qt)/(1-t/(1-1/q)))$. It is at least $\log(1+qt)$, which is at least $t\log q$ by concavity. Integrate over $[0,\varepsilon]$, or bound just the second half by its value at $\varepsilon/2$.
+
+For Theorem~\ref{th:ldc} let $L=\log q$ and $h=\log(2B/\varepsilon)$. Use~\eqref{eq:fano} with the random target index supplied to the guesser, on the clean word. The information is then the average of $\Inf(X_i;A(X))$, bounded above by $n\log Q/k$. We may take $q\ge16/\varepsilon$, since the other case follows from Lemma~\ref{lem:preliminary} and $\log(2NQ)=O(h\log(2n))$ there. Thus
+\begin{equation}\label{eq:short}
+       k\le\frac{2n\log Q}{\varepsilon\log(1+\varepsilon q/2)}
+            \le O(nh/\varepsilon).
+\end{equation}
+The last step uses $\log Q\le\log(\varepsilon q/2)+h$. If $B\ge\sqrt n$ or $\varepsilon\le1/\sqrt n$, this proves~\eqref{eq:decode}. Otherwise $\log(2Nk)=O(\log(2n))$ by~\eqref{eq:short}.
+
+Apply Lemma~\ref{lem:patterns} exactly as for~\eqref{eq:ldcmass}. Now keep the untrimmed graphs. All $k$ targets are observed in their natural order. Use $m=k$, $P_0=Q$, $F=N$, $S=L$, $r_0=4$ and $R=B/\varepsilon$ in Section~\ref{sec:walk}. The walk satisfies
+\[
+  W\ge\varepsilon\theta k,\qquad
+  U\le\log Q+8(\log e)\varepsilon\theta k+W\log R
+      \le\log Q+13hW .
+\]
+This follows from~\eqref{eq:walkcost}, \eqref{eq:chain} and $\sum_v c_{iv}\le8Bb$. In particular the information term uses the response alphabet.
+
+Write $L_0=\log(2Nk)$. When $L\le512hL_0$, the preliminary bound and $\log Q\le L+\log B$ prove~\eqref{eq:decode}. When $L>512hL_0$, we have $\log Q\le2L$, $J\le4L_0$ and
+\[
+     \beta\le (Nk)^5 B/q\le\varepsilon\theta/2 .
+\]
+For the last estimate use $\theta\ge 1/N$, $2B/\varepsilon=2^h$ and $q>2^{512hL_0}$. Consequently~\eqref{eq:walk} gives
+\[
+   2W\le 36L_0+\frac{208hL_0}{L}W+\frac W2 ,
+\]
+so $W\le36L_0$. This proves Theorem~\ref{th:ldc}.\hfill$\square$
+
+\begin{remark}
+The proof uses the same successful edges in two different ways. In the matrix argument a large degree is expensive and such vertices are removed. In the walk argument every edge remains available and a large degree costs only its logarithm. This distinction is essential because the matching chosen on a word need not be the same on any other word.
+\end{remark}

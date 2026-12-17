@@ -24,6 +24,11 @@ public import FourierInference.JointBoundary
 public import FourierInference.JointCrossings
 public import FourierInference.JointExtension
 public import FourierInference.SpreadCode
+public import FourierInference.TwoQueryTree
+public import FourierInference.TwoQueryVariance
+public import FourierInference.TwoQueryFair
+public import FourierInference.TwoQueryForecast
+public import FourierInference.TwoQueryBudget
 
 /-!
 Sharp radii, fractional cover and packing bounds, exact column remainders,
@@ -36,4 +41,6 @@ and adaptive trees on arbitrary finite alphabets. The joint estimates cover
 overlaps in tuples of addresses, finite covering under repair hypotheses,
 and correction at a normalized fixed point. The geometry modules prove the
 fractional Plücker rank inequality and its quadratic binary code bound.
+Two-query modules treat tagged decision trees, degree costs, walk entropy,
+compression at marked times and exact-pair separation.
 -/

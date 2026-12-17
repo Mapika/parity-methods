@@ -13,6 +13,18 @@ make test
 
 The checks use stored data and locally generated instances. They need no network access after installation. The numerical checks write under `build/`. Lean keeps dependencies and compiled modules in `lean/.lake/`.
 
+## Two-query local decoding and correction over arbitrary alphabets
+
+The [walk decoder and retrieval example](twoquery.md) use the Python standard library. The [finite checks](../benchmarks/twoquery/README.md) include all three-address binary tree simulations, every walk in the figure, adaptive walks with unused reply values, density updates and collisions of suffixes in private retrieval.
+
+```sh
+python3 -m src.twoquery.walk examples/marked-walk.json
+python3 -m src.twoquery.private 8
+make twoquery-test twoquery-replay
+```
+
+The [plot script](../src/twoquery/plot.py) enumerates the bit strings and verifies reconstruction. See the [Lean proof map](../lean/README.md#two-query-local-decoding-and-correction-over-arbitrary-alphabets) for exactly which arguments are formalized.
+
 ## Extremal ranks of line spreads and quadratic local correction
 
 The [calculator and reconstruction examples](spreads.md) and [finite checks](../benchmarks/spreads/README.md) require only the Python standard library. The replay verifies the exceptional binary configurations in six dimensions and five examples over odd prime fields.
@@ -114,6 +126,7 @@ make lean-replay
 |---|---|
 | `make deletion-test` | 90 irregular signed binary systems and seven small asymmetric instances against enumeration, 96 additional integer or cyclic checks and 60 tests of geometric weights. |
 | `make certificate-test` | Small signed inputs and boundary cases, seven reversible row changes, the order-12 classification of family C and eight comparisons at fixed order. |
+| `make twoquery-test` | [Decision trees, marked walks and private retrieval](twoquery.md). |
 | `make spreads-test` | [Exterior ranks, binary triples and reconstruction](spreads.md). |
 | `make uniform-test` | [Success thresholds](uniform.md), slot counts and adaptive corruption patterns. |
 | `make odd-test` | [Integer certificates](odd.md), shift estimates, ternary trees and the two-word converse. |
@@ -127,7 +140,9 @@ make lean-replay
 
 ## Full-size and numerical replays
 
-`make theory-replay` runs the following nine targets. Run them separately to measure elapsed time without competition from another target.
+`make theory-replay` runs the following eleven replays and their supporting checks. Run them separately to measure elapsed time without competition from another target.
+
+**`make twoquery-replay`** checks recovery on recorded walks and all bit strings in the figure, along with budget updates and suffix collisions.
 
 **`make spreads-replay`** verifies both binary equality examples after up to three deletions, the saturated 17-line example and five field constructions.
 
@@ -168,9 +183,9 @@ make papers gallery
 make figures
 ```
 
-- `make papers` compiles all fifteen manuscripts and [overview](../overview.tex) twice. Rebuilt PDFs go to `build/papers/`. Each paper also builds independently with two pdfLaTeX passes from its own `build/` directory.
-- `make gallery` extracts the fifteen figure inputs and their captions from the checked-in papers. Output goes to `build/figures/gallery.pdf`.
+- `make papers` compiles all sixteen manuscripts and [overview](../overview.tex) twice. Rebuilt PDFs go to `build/papers/`. Each paper also builds independently with two pdfLaTeX passes from its own `build/` directory.
+- `make gallery` extracts the sixteen figure inputs and their captions from the checked-in papers. Output goes to `build/figures/gallery.pdf`.
 - `make figures` regenerates the [sharpness data](../data/reference/sharp.csv) and produces a vector PDF, editable SVG and 400 dpi PNG for each figure. The [threshold script](../src/threshold.py) computes explicit zeros. The [transition figures](../src/transition/plot.py) pair the 16 tree brackets with [optimal forest radii](../src/transition/forest.py) at the same bit budgets. The intervals use directed rounding. Their widths are at most twice $10^{-18}$. Both series show midpoint excess over $R_3$ and the comparison uses the exponents proved in the paper. The [code figures](../src/repair/plot.py) show the limiting spectrum and the finite eight-ray construction. The [entropy curves](../src/entropy/plot.py) use the exact rank transitions. The [odd-query plots](../src/odd/plot.py) use rational estimates of the success threshold, the urn comparison and integer linear bounds. Other [plots](../src/figs.py) use the reference tables and seeded constructions.
-- `make sync-figures` explicitly replaces the fifteen PDF inputs in the source directories. To typeset the new artwork, run `make papers gallery` afterward.
+- `make sync-figures` explicitly replaces the sixteen PDF inputs in the source directories. To typeset the new artwork, run `make papers gallery` afterward.
 
 The counting sensitivity plot uses the analytical tail bound $m(sq)^9/(9(1-sq))$ with multiplier $1\le s\le16$. The pairs $(m,q)$ are $(163850,0.048)$ and $(49161,0.060)$. The bias plot truncates after 80 nonconstant Taylor coefficients. The recovery plots time basis recognition. Error bars for the quantum estimates represent one estimated standard error.

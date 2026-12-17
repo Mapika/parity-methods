@@ -50,6 +50,10 @@ This record accompanies the two full papers, the short extract and the two compa
 
 ## 006. Codes and local correction
 
+**[Two-query local decoding and correction over arbitrary alphabets](preprints/Two-query-local-decoding-and-correction-over-arbitrary-alphabets-December-17-2026/main.pdf)** · [Source](preprints/Two-query-local-decoding-and-correction-over-arbitrary-alphabets-December-17-2026/build/main.tex) · [Examples](docs/twoquery.md) · [Lean](lean/README.md#two-query-local-decoding-and-correction-over-arbitrary-alphabets)
+
+The two-query decoding bound is $k=O_{\delta,\varepsilon}(\log(2n))$ for $k$ symbols encoded into $n$ symbols of the same alphabet, with success at least $1/q+\varepsilon$ after up to $\lfloor\delta n\rfloor$ errors. For correction with plurality gap $\eta$, the bound is $\log_q|\mathcal C|=O_{\delta,\eta}(\log(2n))$. Both allow adaptive algorithms and arbitrary codes. The paper also treats private retrieval with noise and exact recovery of independent variables by matchings.
+
 **[Extremal ranks of line spreads and quadratic local correction](preprints/Extremal-ranks-of-line-spreads-and-quadratic-local-correction-December-17-2026/main.pdf)** · [Source](preprints/Extremal-ranks-of-line-spreads-and-quadratic-local-correction-December-17-2026/build/main.tex) · [Examples](docs/spreads.md) · [Lean](lean/README.md#extremal-ranks-of-line-spreads-and-quadratic-local-correction)
 
 For a fractional packing of weight $t$ of projective lines over $\mathbb F_q$, the Plücker rank is at least $\log_{q^2}^2(1+(q^2-1)t)$. The paper classifies equality, determines the exact maximum number of disjoint lines at ranks $d^2-1,d^2,d^2+1$ and proves unique completion at fixed rank above an explicit density. For binary quadratic codes containing all affine functions, a sharp number of disjoint repairs at one coordinate forces dimension at most $1+d(d+1)$ at length $4^d$. For affine hyperplane designs from binary line spreads the minimum incidence rank is $(d+1)^2$.
