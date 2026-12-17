@@ -1,0 +1,15 @@
+\section{Verification and open cases}\label{sec:checks}
+
+\paragraph{Formal proof.}
+The \repo{lean/README.md}{Lean files} include a proof of the explicit finite-field implication from adaptive decoder success to the radius and volume bounds \eqref{eq:round}--\eqref{eq:vol}. In namespace \texttt{FourierInference.Tuple}, \lean{TuplePool}, \lean{TupleKernel} and \lean{TupleVariance} give the scalar insertion and covariance estimates for uniform finite seeds. The applications in this proof use uniform rows. \lean{TupleInsertion}, \lean{TupleShift} and \lean{TupleContraction} give the density comparison and second moment estimate. \lean{TupleTime}, \lean{TupleScale}, \lean{TupleField} and \lean{TupleTheorem} combine them with the transcript and sparse-expression results in the \texttt{Column} namespace. The theorem \texttt{odd\_query} takes any positive integral lower bound $b$ on $m^{1/h}$ in \eqref{eq:round}.
+
+For arbitrary alphabets \lean{TupleSimplex}, \lean{TupleTree}, \lean{TupleEndpoint} and \lean{TupleResidual} check \eqref{eq:treebound}--\eqref{eq:tel} and the stability estimate given the clean error bound after pruning. The sharper finite calculation, the varying coefficient results, the matrix argument and the full nonlinear theorems have written proofs here.
+
+\paragraph{Finite checks.}
+The \repo{docs/odd.md}{reproduction guide} includes the \repo{benchmarks/odd/witnesses.json}{witnesses} behind the examples. The replay enumerates $157{,}353$ products in the mixed moment identity and $49{,}572$ paths in the ternary tree calculation. It checks $1{,}956$ shift inequalities for repetition codes, $203$ two-urn decisions, and $8{,}120$ repair identities on the one- and two-dimensional grids in Section~\ref{sec:real}. A small two-pool example tests the need for the seed correction in Lemma~\ref{lem:calibrate}. Take $D=3,\ell=4$, with tuple probabilities $1/2,1/3,1/6$ on $(0,0),(0,1),(2,2)$ respectively. The three conditional probabilities $p_e$ are $725/729,728/729,1$. Multiplication by $c/p_e$ gives exactly the desired proportions after conditioning on success. This is a direct enumeration of the calibration rule at a small pool size.
+
+\paragraph{What remains open.}
+The finite-field hypothesis in Theorem~\ref{th:finite} is much weaker on success than that in Theorem~\ref{th:nonlinear}. For nonlinear codes we leave open two-thirds success with three or five queries. In the small-error bound the distinction between an adaptive three-query tree and a three-address menu remains. For even query budgets padding by a query yields a weaker exponent. Theorem~\ref{th:palette} leaves open the case of unrestricted coefficients over the reals. Its unspecified constants make the numerical bounds in Section~\ref{sec:calculator} preferable where applicable. These are restrictions on code size and sparse representations and do not give efficient general reconstruction algorithms.
+
+\medskip
+\noindent\textit{Disclosure.} This working draft, its proofs and software were developed with AI assistance. The results have not undergone independent human peer review. No claim of priority is implied.

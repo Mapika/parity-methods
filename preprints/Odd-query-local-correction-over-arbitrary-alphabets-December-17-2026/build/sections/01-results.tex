@@ -1,0 +1,120 @@
+\section{How much information can local correction protect?}\label{sec:results}
+
+A local corrector sees a few symbols of a word and must predict one specified symbol. The source of difficulty is also a source of structure. Any queried position can itself become a target. We exploit this repeatedly, carrying a single target from one step to the next.
+
+Throughout, logarithms are to base two unless written $\ln$. Fix
+\[
+ r=2h+1,\quad h\ge1,\qquad
+ \nunit=n^{1-1/h},\quad
+ \nscale=\nunit\,\delta^{-1/h},\qquad v=\log(2+\delta n).
+\]
+Here $n\ge1$ is the block length and $0<\delta\le1$. Constants subscripted by $r$ may depend on $r$. We give the results first, then explain why the same power of $n$ appears in all three settings.
+
+\subsection{Finite alphabets without linearity}
+
+Let $\cod\subseteq\Sigma^n$ be nonempty, $q=|\Sigma|\ge2$, and write $k=\log|\cod|$ in bits. For each target $x\in[n]$ the decoder is a distribution on decision trees of depth at most $r$. Subsequent addresses may depend on previous answers. We use either of the following hypotheses.
+
+\begin{itemize}
+\item In the \emph{ordinary} model, for each $z\in\cod$ and each received word differing from $z$ in at most $\lfloor\delta n\rfloor$ positions, the decoder outputs $z_x$ with probability at least $1-\eps$.
+\item In the \emph{smooth} model, on every $z\in\cod$ it outputs $z_x$ with probability at least $1-\eps$, and the probability that a given address is read at all on that run is at most $1/(\delta n)$. The condition is only on clean words.
+\end{itemize}
+
+In both cases the error probability can vary with the target and the word. Put
+\begin{equation}\label{eq:beta}
+ \beta_r=\max_{0<a<1}\frac{a-a^r}{1+a}.
+\end{equation}
+
+\begin{theorem}[Finite alphabets]\label{th:nonlinear}
+For either model, if $0\le\eps\le\beta_r$, then
+\begin{equation}\label{eq:general}
+ k\le \nscale\,\log(2/\delta)\,(qv)^{O_r(1)}
+       2^{O_r(\sqrt{v\log(2q)})}.
+\end{equation}
+For $q=2$ let $a$ be the smallest nonnegative solution of
+$a-a^r=\eps(1+a)$, and $b=(1+a+\cdots+a^{r-1})/(1-\eps)$. Then
+\begin{equation}\label{eq:binary}
+ k\le \nscale\,\log(2/\delta)\,v^{O_r(1)}
+          2^{\sqrt{2v\log b}/h}.
+\end{equation}
+In particular $\log b=O_r(\eps)$.
+\end{theorem}
+
+The derivative in \eqref{eq:beta} changes sign at the unique root $a_*\in(0,1)$ of $r a_*^{r-1}+(r-1)a_*^r=1$. At this point $r a_*^{r-1}=1-\beta_r$. We have $\beta_3=1/4$, $\beta_5=0.326446\ldots<1/3$ and $\beta_7\ge266/729>1/3$ by taking $a=2/3$. For the strict inequality at five queries use $\max(2a-3a^5)=(8/5)(2/15)^{1/4}<1$. The thresholds increase to $1/2$, by first fixing $a$ close to one and then increasing $r$.
+
+Thus for three queries, fixed $\delta,q$ and success at least $3/4$, the length is at least $k^{\Omega_{\delta,q}(\log k)}$. For fixed $\delta$ and $q=n^{o(1)}$, the bound is $k\le n^{1-1/h+o(1)}$, still superpolynomial length at three queries. At five queries the exponent is $1/2$, at seven it is $2/3$. For large alphabets \eqref{eq:general} may be weaker than $n\log q$.
+
+\begin{theorem}[Small clean error]\label{th:small}
+Suppose the smooth decoder is binary with $\eps\le A/v$, where $A\ge0$ is fixed, and $\eps\le \beta_r$. Then
+\[
+ k\le O_{r,A}\bigl(\nscale \log(2/\delta)\bigr)
+ \begin{cases}
+  v^2 & h\ge2,\ \text{or }h=1\text{ with a three-address menu},\\
+  v^3/\log^2(2+v) & h=1\text{ in general}.
+ \end{cases}
+\]
+A three-address menu means that the entire tree at each fixed seed uses at most three distinct addresses. All nonadaptive three-query decoders qualify.
+\end{theorem}
+
+For fixed $\delta$ the first order at three queries is attained in the menu class for suitable constant smoothness, by binary quadratic examples \cite{CKR,testing}. Theorem~\ref{th:small} is of interest for the smooth model. Proposition~\ref{prop:urn} gives a positive lower bound on ordinary error at fixed $\delta$ for large $n$.
+
+\subsection{Linear codes and the cost of coefficients}
+
+We write $d$ for dimension over the field. For a finite field $\F_q$, let $v_i\in\F_q^d$ be the spanning columns of a generator matrix. A codeword consists of the evaluations of a linear form on these columns. The \emph{dual covering radius} is the maximum, over $g\in\F_q^d$, of the fewest columns whose linear span contains $g$. Indeed the cosets modulo the dual are indexed by the corresponding syndromes.
+
+\begin{theorem}[Finite fields]\label{th:finite}
+In the ordinary model over $\F_q$, suppose worst-case success is strictly greater than $1/q$. The decoder can be randomized, adaptive and nonlinear. Then
+\[
+    \text{dual covering radius}\le O_r((q-1)\nscale v),\qquad
+    d\le O_r\left(\frac{q-1}{\log q}\nscale v^2\right).
+\]
+The constants are uniform in $q,\delta$ and in the gap above $1/q$.
+\end{theorem}
+
+Now let the field $F$ be arbitrary. Suppose $v_1,\ldots,v_n\in F^d$ span $F^d$ and for every $x$ there is a distribution on \emph{identities}
+\begin{equation}\label{eq:linear}
+ v_x=\sum_{i=1}^{r} c_i v_{a_i},\qquad
+ \Pr[a_i=y]\le B/n\quad\text{for all }i,y .
+\end{equation}
+We call these smooth linear repairs. Each nonzero $c_i$ belongs to a common set of size $m$. Repetitions and arbitrary dependence are allowed. The set may change with the code. A change of column scales before imposing \eqref{eq:linear} is allowed, as it preserves rank. Missing terms can use coefficient zero and an independent uniform address.
+
+\begin{theorem}[A bounded number of coefficients]\label{th:palette}
+Under \eqref{eq:linear}, with $m,B\ge1$,
+\begin{align}
+  d &\le (2mB)^{O_r(1)}\,\nunit \log^2(2n)
+          &&\text{over every field},\label{eq:pal}\\
+  d &\le (2mB)^{O_r(1)}\,\nunit \log(2n)\llg(4n)
+          &&\text{in characteristic zero}.\label{eq:char}
+\end{align}
+There is no bound on the magnitude of an individual coefficient.
+\end{theorem}
+
+Thus even when the coefficients vary across the repairs, a three-query construction in characteristic zero with fixed $B,m$ has length at least $2^{\Omega_{B,m}(d/\log(2d))}$. The recent real constructions of Dvir \cite{Dvir} and Stade \cite{Stade} use fixed interpolation coefficients. At three queries their dimensions are of order $\log n/\llg n$. We verify the hypotheses for both in Section~\ref{sec:real}. A gap of order $(\llg n)^2$ remains in this comparison. General real decoders can have unboundedly many distinct coefficients.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/odd-queries.pdf}
+\caption{\textbf{What the guarantees say at finite query counts.}
+\textbf{a}, The blue values are sufficient for the nonlinear bound. The red values give the best worst-case success of any code with at least two words under $450{,}000$ substitutions at length $10^6$, attained by repetition. The horizontal line marks two-thirds success.
+\textbf{b}, Certified upper bounds on binary linear rate at ordinary radius $n/10$ with success above one half. Points use integer certificates. Lines join the sampled values.}
+\label{fig:odd}
+\end{figure}
+
+\subsection{Context}
+
+A locally decodable code (LDC) need only recover a requested message symbol. The binary LDC bounds of Alrabiah, Guruswami, Kothari and Manohar \cite{AGKM}, Janzer and Manohar \cite{JMldc} and Basu, Hsieh, Kothari and Lin \cite{BHKL} give the benchmark exponent $1-2/r$ for odd $r$, up to logarithmic factors. Correction asks for \emph{every codeword coordinate}. This lets a proof continue at the last address of a repair. In the success range above we obtain exponent $1-2/(r-1)$ for nonlinear correction. Our proof does not give that exponent for general LDCs.
+
+For arbitrary alphabets and exact repairs on a matching at each target, Dvir, Gopi, Gu and Wigderson \cite[Theorems 1.4 and 1.10]{DGGW} discuss the exponent $1-1/(r-1)$ up to logarithmic factors for dimension in alphabet symbols. They show this exponent is tight for the rank of the abstract system of implications between positions. A uniform choice from a linear-size matching gives a smooth decoder. Our improvement in the fixed-alphabet case uses the functions on the symbols, information that the abstract implications omit.
+
+Iceland and Samorodnitsky \cite{IS} used coset leader graphs to study dual covering radii. Alrabiah and Guruswami \cite[Section 1]{AG} specifically asked for a finite-field extension of their binary three-query radius theorem. For binary linear correction, Alrabiah and Guruswami \cite[Theorem 1.3]{AG} already obtain exponent $1-2/(r-1)$ for odd $r\ge5$, with bound $O_r(\delta^{-2}\nunit\log^3 n)$. Lin \cite[Theorem 1.2]{Lin} covers even budgets as well. At three queries see Kothari and Manohar \cite{KMlin}, Yankovitz \cite{Y}, Alrabiah and Guruswami \cite{AG}, and Janzer and Manohar \cite{JM} for the sharp binary dimension order at fixed radius. For nonlinear three-query correction, Kothari and Manohar \cite{KM} treat near-perfect decoders by following chains of queries, with an earlier version in \cite{KMv1}. Their estimates also give polynomial bounds for sufficiently small constant error.
+
+Two companion drafts contain the finite-field three-query bound \cite{columns} and the binary nonlinear three-query threshold and small-error estimates at fixed $\delta$ \cite{testing}. We use their ideas of testing a shift and subtracting a cubic error. The new steps include the tuple estimate at general $h$, the alphabet-independent error threshold, treatment of small $\delta$, and varying scales for infinite fields. The results over the reals can also be compared with the general superquadratic length bound of Dvir, Saraf and Wigderson \cite{DSW} and the bounded-magnitude restriction of Ai, Dvir, Saraf and Wigderson \cite{ADSW}. Large coefficients occur in both recent real constructions.
+
+\subsection{The common argument}
+
+An odd repair leaves two groups of $h$ positions and one new target. For a fixed repair distribution, we need to insert one whole group into uniform samples without paying separately for each possible value of the group. If there are $D$ labels, each individual position has atoms at most $B/D$, and each of $h$ pools contains $\ell$ labels, the squared fluctuation is at most
+\[
+       O_h\bigl(B/\ell+B D^{h-1}/\ell^h\bigr).
+\]
+This is small once $\ell$ is a large multiple of $(BD^{h-1})^{1/h}$, for $1\le B\le D$. In particular the power of $n$ comes from a possible collision of all $h$ positions, even if a single position determines all the others.
+
+For linear repairs we change a sum of random columns without changing its value. This hides information about one more column. For nonlinear correction we instead measure how well a matrix test separates two ensembles of words. In both arguments, replacing one group by the other leaves only the last position to handle recursively. The linear proofs occupy Sections~\ref{sec:sums}--\ref{sec:real}. The nonlinear proof starts in Section~\ref{sec:tests} and uses only the sampling result from Section~\ref{sec:pools}.

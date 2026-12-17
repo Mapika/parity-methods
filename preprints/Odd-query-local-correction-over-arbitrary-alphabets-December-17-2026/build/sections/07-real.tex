@@ -1,0 +1,79 @@
+\section{Geometric growth in characteristic zero}\label{sec:real}
+
+The preceding proof used a single digit with many possible values at a column. If the scales grow sufficiently fast, we can instead use one independent bit \emph{per scale}. The difficulty is to find this growth when the coefficients vary across the repairs.
+
+It suffices to work over $\mathbb C$. The finitely many entries and coefficients generate a finitely generated field over $\mathbb Q$. Embed a transcendence basis as algebraically independent complex numbers and extend through the finite algebraic extension. The identities and the ranks of all column sets are preserved.
+
+\subsection{Controlling directions}
+
+Assume $d>0$. We use a direction normalization related to the Barthe argument in \cite[Sections 5--6]{DSW}. Keep the original $d,N$ fixed. As long as a subspace contains more than $2N/d$ times its dimension in nonzero columns, quotient by it. Each step loses dimension less than $d/(2N)$ times the number of columns turned to zero. Consequently the remaining dimension is at least $d/2$ and every subspace $U$ contains at most $(2N/d)\dim U$ nonzero columns. Write $v_i$ also for these projected columns.
+
+\begin{lemma}[Position of the directions]\label{lem:position}
+There exists an invertible linear change $T$ on the quotient such that the unit vectors $u_i=Tv_i/\norm{Tv_i}$ for $v_i\ne0$ satisfy
+\[
+                \sum_{v_i\ne0} u_i u_i^*\preceq (3N/d) I.
+\]
+\end{lemma}
+
+\begin{proof}
+Minimize over positive definite Hermitian $M$ the function
+\[
+       \sum_{v_i\ne0}\ln(v_i^* M v_i)
+           -(3N/d)\ln\det M+\tr M .
+\]
+We check existence. Along a sequence escaping compact subsets take a subsequence with convergent orthonormal eigenbases, ordering the eigenvalues $s_1\le\cdots\le s_{d'}$ increasingly. Assign each nonzero column to the largest index $j$ at which its projection on the limiting eigenbasis is nonzero. Its quadratic form is bounded below by a positive constant times $s_j$ along the tail. The number assigned to the first $j$ indices is at most $2Nj/d$ by the subspace property. Summation by parts applied to $\min(0,\ln s_j)$ gives
+\[
+       \sum_{v_i\ne0}\ln(v_i^* M v_i)
+                 \ge -C+(2N/d)\sum_j\min(0,\ln s_j).
+\]
+Thus the objective tends to infinity at a singular limit or as the largest eigenvalue diverges. This proves compactness of sublevel sets. Differentiating at a minimum and conjugating the resulting matrix equation by $T=M^{1/2}$ gives
+$\sum_i u_i u_i^*=(3N/d)I-M$.
+\end{proof}
+
+For a fixed nonzero target $x$, at most $48r^2N/d$ addresses of nonzero columns have $|\langle u_x,u_i\rangle|\ge1/(4r)$. If $d\le96br^3$ the desired bound is immediate. Otherwise, by a union bound, with probability at least $1/2$ none of the $r$ addresses is of this kind. Condition on this event. Taking the inner product of \eqref{eq:linear} after the change $T$ with $u_x$ shows that some slot $y$ with coefficient $c$ satisfies
+\begin{equation}\label{eq:growth}
+                |c|\norm{Tv_y}\ge4\norm{Tv_x}.
+\end{equation}
+Select such a slot as the last, with fixed tie breaking, and reorder the other slots deterministically. Each new slot has atoms at most $2rb/N$, by the union bound. Use dummy repairs for projected zeros. Apply Lemma~\ref{lem:scales} with this enlarged constant, then the first run of Section~\ref{sec:fields}.
+
+\subsection{A path and its alternatives}
+
+Start at time $2R$ with a nonzero good target, which exists because the good columns span the quotient. For a current target $x$ at time $j$ write $A_j=\norm{\lambda_j(x)Tv_x}$. Take as next target a $y$ maximizing $\norm{\lambda_{j-1}(y)Tv_y}$ in the support of the scaled repair, and call this maximum $A_{j-1}$. By \eqref{eq:growth} and the exact scaling of the last slot, \emph{every} alternative $y$ satisfies
+\[
+          4A_j\le\norm{\lambda_{j-1}(y)Tv_y}\le A_{j-1}.
+\]
+There are at least $N/b_0$ distinct alternatives. Take $R-1$ steps, ending at time $R+1$. The successive intervals are separated by a factor at least four. Thus we have at least $(R-1)N/b_0$ address occurrences in separated intervals, all at times covered by \eqref{eq:high}.
+
+At least $N/(2b_0)$ addresses occur in at least $(R-1)/(2b_0)$ intervals. All are nonzero and their projected rank is at least $d/(4b_0)$ by the subspace property. Select independent columns among them. For each selected column, use one scaled copy per occupied interval, with an independent fair bit deciding whether to include that copy. Subset sums at the same column are distinct, since the largest differing term has norm greater than the sum of all smaller ones. Independence separates sums from different columns.
+
+Now add the common noise of \eqref{eq:high}. Every bit satisfies Lemma~\ref{lem:digits} even given all the others. Therefore
+\[
+      \Omega_*(d R)\le\Ent(P^{\rm all})
+                 \le O_*(1)\,\nunit R\log(2R)\log(2n).
+\]
+Cancel $R$ to obtain \eqref{eq:char}. All choices of constants are bounded by powers of $2mB$ depending only on $r$.
+
+\subsection{Examples and scope}
+
+For a single fixed coefficient tuple there is a shorter argument. By a change of basis arrange $n^{-1}\sum_i v_i v_i^*=I$. For any unit vector $u$, smoothness and Cauchy--Schwarz give
+\[
+   |\langle u,v_x\rangle|^2
+       \le r\,\max_j |c_j|^2\sum_j \E|\langle u,v_{a_j}\rangle|^2
+       \le r^2 B\max_j |c_j|^2.
+\]
+Thus $d\le r^2 B\max_j|c_j|^2$ by choosing the direction of each column and averaging. Unless $d\le4r^2B$, a coefficient $c$ of modulus at least two can be the last one everywhere, using scale $c^{-j}$ at time $j$. For any zero targets added in the proof, choose dummy repairs with last coefficient $c$ as well. The same bit argument works, since finitely many smaller terms of ratio at most $1/2$ sum to strictly less than the largest.
+
+\paragraph{Interpolation on a quadratic curve.}
+Dvir \cite[Lemma 2.2 and Section 3]{Dvir} samples $r$ grid points of the form $\gamma(1/m_j)$, where the $m_j$ are fixed for the code and the target is $\gamma(0)$. The individual probabilities are at most $2/n$. The restriction of each message polynomial to the curve has degree at most $r-1$. Lagrange interpolation gives fixed coefficients $\prod_{i\ne j}m_j/(m_j-m_i)$. Thus $B=2$ and at most $r$ nonzero coefficients suffice, also on restricting the message space.
+
+\paragraph{A degree-one grid.}
+For Stade's three-query code \cite{Stade}, take grid dimension $d$, side $K=5d$, and coordinates in $\{0,\ldots,K-1\}$. For a target $x$ choose $z$ independently in each coordinate, uniformly excluding $x_i+1\bmod K$. Set $y_i=x_i-z_i\bmod K$ with the standard representative and $w_i=z_i-\1_{z_i>x_i}$. Then
+\[
+                 x=y-(K-1)z+K w.
+\]
+The three maps from the allowed $z$ to the respective query points are injective. For $w_i$ the only possible collision was between $x_i$ and $x_i+1$ when $x_i<K-1$. Hence every atom is at most $(K-1)^{-d}\le(5/4)K^{-d}$ by Bernoulli's inequality. This slight change to the sampler establishes the pointwise marginal hypothesis.
+
+\paragraph{Why identities matter.}
+Suppose a nonadaptive distribution of linear answers, with coefficients fixed before reading the answers, has worst-case success above $1/q$ over $\F_q$ or at least $p>0$ uniformly over an infinite field. It supplies identities outside any allowed forbidden set. Set forbidden answers to zero. Over a finite field, each surviving linear rule that fails as an identity succeeds on exactly a $1/q$ fraction of messages. Over an infinite field average over messages in $S^d$ for any finite $S\subset F$ with $|S|>1/p$. A wrong identity holds on at most a $1/|S|$ fraction of this grid by solving for one coordinate. In either case at least one identity must hold as a linear rule. Greedy disjoint extraction then supplies \eqref{eq:linear} with $B\le rn/(a+1)$ for $a$ allowed corruptions.
+
+A coefficient chosen after seeing the answers need not have this property. Over $\F_3$ take fifty copies each of $u=e_1,w=e_2$ and one target $2u+2w$. Read one uniform copy of each with answers $s,t$. If $s\ne0$, use $(2s+2t)/s\in\{0,1,2\}$ copies of $s$ in the output, repeating the first query if necessary. Otherwise use two copies of $t$. All nonzero slot coefficients are one. With at most five changes, the first two queries both avoid changes with probability at least $9/10$, and the repeated columns are easy targets themselves. Yet an identity for the exceptional column avoiding itself needs at least four terms if every coefficient is one.

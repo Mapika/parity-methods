@@ -4,9 +4,19 @@
 
 **[Overview](overview.pdf)** · [Manuscripts](CONTENTS.md) · [Figures](docs/figures.pdf) · [Reproduction](docs/reproduction.md) · [BibTeX](citations.bib)
 
-How much can a single variable affect a counting problem? When can we sample a distribution efficiently even though a circuit needs exponentially many gates to approximate it? The papers below study these questions and the limits of local correction over finite fields.
+How much can a single variable affect a counting problem? When can we sample a distribution efficiently even though a circuit needs exponentially many gates to approximate it? The papers below study these questions and the limits of local correction over finite alphabets and arbitrary fields.
 
 ## Working drafts · 17 December 2026
+
+**[Odd-query local correction over arbitrary alphabets](preprints/Odd-query-local-correction-over-arbitrary-alphabets-December-17-2026/main.pdf)**
+
+With three adaptive queries, **75% success forces superpolynomial length over every fixed finite alphabet**. The result allows nonlinear codes and a fixed positive fraction of adversarial substitutions. With seven or more odd queries the bound also applies at two-thirds success.
+
+[![Odd-query success thresholds and upper bounds on binary linear rate.](docs/odd.png)](preprints/Odd-query-local-correction-over-arbitrary-alphabets-December-17-2026/main.pdf#page=3)
+
+For linear codes over finite fields the proof works at any success above guessing. [Lean](lean/FourierInference/TupleTheorem.lean) checks the finite covering and dimension bounds. Another argument covers **every field** when smooth linear repairs use a bounded number of distinct coefficients. Their magnitudes can grow without limit. At three queries in characteristic zero the dimension is at most $O(\log n\,\log\log n)$.
+
+[Finite calculator](docs/odd.md) · [Proof guide](preprints/Odd-query-local-correction-over-arbitrary-alphabets-December-17-2026/README.md) · [Reproducible examples](benchmarks/odd/README.md)
 
 **[Superpolynomial lower bounds for nonlinear three-query local correction](preprints/Superpolynomial-lower-bounds-for-nonlinear-three-query-local-correction-December-17-2026/main.pdf)**
 
@@ -114,6 +124,6 @@ With elan installed, run `make lean-cache` and then `make lean-replay` for the f
 
 [Version 1.0](https://github.com/Mapika/parity-methods/tree/867ece0c8a81a1950482ee498e32567153e4ccfb) dates from 14 December 2026. AI tools assisted with mathematical development, proof checks, literature searches, code and writing. These manuscripts have not been independently peer reviewed.
 
-[Lean](lean/README.md) checks the sharp radii, packing and remainder estimates, the first two moments of the ideal counting procedure, tree amplification, the scalar circuit reductions, exact availability for the full lift over eight elements and the finite covering and size bounds for three-query correction. The complete complexity proofs and the nearest-zero argument are in the manuscript. The bit costs, full sampling procedures and implementations have separate arguments and tests. The [technical supplement](preprints/Verification-and-priority-for-the-theory-papers-December-14-2026/main.pdf) covers the original edition. Formal proofs do not establish priority.
+[Lean](lean/README.md) checks the sharp radii, packing and remainder estimates, the first two moments of the ideal counting procedure, tree amplification, the scalar circuit reductions, exact availability for the full lift over eight elements and the finite covering and size bounds for odd-query linear correction. It also checks the adaptive-tree error recursion. The complete complexity proofs and the nearest-zero argument are in the manuscript. The bit costs, full sampling procedures and implementations have separate arguments and tests. The [technical supplement](preprints/Verification-and-priority-for-the-theory-papers-December-14-2026/main.pdf) covers the original edition. Formal proofs do not establish priority.
 
 Cite the relevant paper using [citations.bib](citations.bib). The short note and counting paper present overlapping results. See [reuse terms](LICENSE.md) for the collection.

@@ -1,0 +1,50 @@
+\section{Inserting a tuple}\label{sec:pools}
+
+A label is an index in a list of length $D$. Different indices may carry identical values. A random seed $e$ specifies a tuple $A(e)=(A_1,\ldots,A_h)$ of labels. Assume
+\[
+        \Pr[A_i=a]\le B/D\qquad (i\in[h],\ a\in[D]).
+\]
+All seed laws in the proof have finite support. Let $W$ consist of $h$ independent pools of $\ell\ge1$ independent uniform labels. Set
+\[
+ r_i(a)=\frac D\ell\#\{j:W_{ij}=a\},\qquad
+ R_W^A(f)=\E_e f(e)\prod_{i=1}^h r_i(A_i(e)).
+\]
+We allow $f$ to take values in a real or complex Hilbert space. Its argument can contain information beyond $A$.
+
+\begin{lemma}[Insertion]\label{lem:pool}
+The mean of $R_W^A(f)$ is $\E f$. With
+\begin{equation}\label{eq:var}
+ V=V(D,B,h,\ell)=\frac{h(B+1)}{\ell}(1+D/\ell)^{h-1}
+\end{equation}
+we have
+\[
+       \E_W\norm{R_W^A(f)-\E f}^2\le V\,\E_e\norm{f(e)}^2.
+\]
+To sample the law with density $R_W^A(1)$ relative to the raw pools, draw $e$, choose independently a uniform position in each pool, and put $A_i(e)$ there. All remaining positions stay independent and uniform. In this experiment the conditional mean of $R_W^A(1)$ given any \emph{fixed} inserted tuple is at most $1+V$.
+\end{lemma}
+
+\begin{proof}
+For a specified label $a$, forcing one random position in pool $i$ has density $r_i(a)$. Averaging the product of these densities proves the insertion rule, and multiplying by $f$ gives the same identity for weighted expectations.
+
+For one pool, two chosen positions are equal with probability $1/\ell$, so
+\[
+      \E r_i(a)r_i(b)=1+\frac{D\1_{a=b}-1}{\ell}=K(a,b).
+\]
+The covariance kernel of the product densities at two tuples $a,b$ is
+$\prod_i K(a_i,b_i)-1$. For a fixed $a$, each $K$ lies in $[0,1+D/\ell]$ and
+$\E_e|K(a_i,A_i(e))-1|\le(B+1)/\ell$. Telescoping the product gives
+\[
+ \E_e\left|\prod_i K(a_i,A_i(e))-1\right|\le V .
+\]
+This gives the last assertion of the lemma by multiplying the two insertion densities. To bound the variance, expand it over independent $e,e'$. Bound the real inner product of $f(e),f(e')$ in absolute value by half the sum of their squared norms. The kernel is symmetric and the preceding row estimate applies in either variable.
+\end{proof}
+
+We will use
+\begin{equation}\label{eq:omega}
+ \omega(t)=\sqrt{V(D,B,h,\lfloor t/h\rfloor)}
+       \le C_h\sqrt{B/t+B D^{h-1}/t^h},\qquad t\ge h .
+\end{equation}
+The unused positions in a list of length $t$ can remain uniform. For $1\le B\le D$ and any fixed $\eta>0$, choosing $\ell=\lceil C_{h,\eta}(B D^{h-1})^{1/h}\rceil$ gives $V\le\eta$ and $\ell\ge B$. The same estimates hold on averaging over an extra independent variable in $f$. In particular, if $0\le f\le1$ then $w=R_W^A(f)$ is nonnegative, $\E w\le1$ and $\E w^2\le1+V$.
+
+\paragraph{Example of full dependence.}
+Take $A_1=\cdots=A_h$ uniform on $D$ labels. The mixed moment for two identical tuples is $(1+(D-1)/\ell)^h$. Such a match occurs with probability $1/D$. Thus the second moment can grow as $D^{h-1}/\ell^h$ even when $B=1$. The last term of \eqref{eq:omega} accounts for this possibility.

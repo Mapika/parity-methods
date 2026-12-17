@@ -1,0 +1,50 @@
+\section{Many scales or few scales}\label{sec:fields}
+
+We prove \eqref{eq:pal}. First we construct a single noise law that conceals the shifts at all times in the second half of a run. Its entropy costs an extra $\log R$ factor. We can pay that factor for columns seen at many scales. The remaining columns need another argument.
+
+\subsection{One noise law for the whole second half}
+
+Use the common reference for times $0,\ldots,2R$. At each time $1,\ldots,2R$ include $L=\lceil C_2\log(2R)\rceil$ blocks of the list containing all scales of that time. Denote the law of the whole sum by $P^{\rm all}$. It satisfies
+\begin{equation}\label{eq:high}
+ \begin{split}
+ \Ent(P^{\rm all})&\le O_*(1)\,\nunit R\log(2R)\log(2n),\\
+ \TV(P^{\rm all},\shift{P^{\rm all}}{\lambda_j(x)v_x})&\le1/8
+       \quad(R+1\le j\le2R,\ x\in G_j).
+ \end{split}
+\end{equation}
+For entropy, count the $t_0$ base draws with at most $(2R+1)KN$ choices each and at most $2RLh\ell$ other draws with at most $2Km'N$ choices each. For the second assertion, consider just times before $j$. For each of these times use up to the $L$ blocks allocated to it. Any unused blocks of that time remain as independent noise, also in the reference. By Lemma~\ref{lem:prop} the missing mass at a child is at most $2R(1-c)^L\le1/100$ for a large enough absolute $C_2$. The norm bound applies after $j-1\ge R$ stages. Use one fresh block at time $j$ in Lemma~\ref{lem:finalize}, and convolve with every remaining block. This proves \eqref{eq:high} for the same law at all the asserted shifts.
+
+Call an address frequent if it sees at least $\sqrt R$ \emph{distinct} scales among the times $R+1,\ldots,2R$ at which it belongs to $G_j$. Choose a basis of the span of frequent columns from those columns. For each basis column, independently choose a uniform digit from its distinct scales and zero. Form the sum of the columns multiplied by their digits. These sums are distinct by independence of the basis. Every digit contributes at least a constant times $\log(2R)$ in \eqref{eq:hide}, by \eqref{eq:high} and Lemma~\ref{lem:digits}. Thus the dimension of this span is at most
+\[
+             O_*(1)\,\nunit R\log(2n).
+\]
+
+\subsection{Sharing blocks for repeated scales}
+
+Pass to the quotient by that span. Frequent addresses are now stopping states of value zero. We start a fresh run on times $R,\ldots,2R$, including the scales of time $R$ in the new base law.
+
+At times $R+1,\ldots,2R$ remove from $G_j$ any class of \emph{nonfrequent} addresses with one scale and size below $\eta N/K$, where $\eta=1/(8rb_0)$. Keep frequent addresses in $G_j$. Call the remaining sets $G'_j$, and put $G'_R=G_R$. At most $\eta N$ new addresses are lost per layer. At retained nonfrequent targets condition the repair also on $y\in G'_{j-1}$. This costs a factor at most two on marginals because the previous conditional law already has $y\in G_{j-1}$ and $b_0\eta\le1/2$.
+
+At the intermediate times $R+1,\ldots,2R-1$, let $f_\alpha$ be the number of layers with a retained nonfrequent class of scale $\alpha$. Then
+\begin{equation}\label{eq:counts}
+       \sum_\alpha f_\alpha\le KR,\qquad
+       \#\{\alpha:f_\alpha>0\}\le\min(KR,K\sqrt R/\eta).
+\end{equation}
+For the latter bound, every scale counted occurs on at least $\eta N/K$ distinct nonfrequent addresses, and each such address supplies fewer than $\sqrt R$ distinct scales.
+
+For each $\alpha$ with $f_\alpha>0$ supply a common collection of
+\[
+         t_\alpha=\left\lceil32\bigl(f_\alpha+\ln(1000KR)\bigr)\right\rceil
+\]
+blocks of the list for that scale alone. The total number of blocks is $O_*(1)R$ by \eqref{eq:counts}, since $\sqrt R\log(2R)=O(R)$. When a node of scale $\alpha$ needs a repair, try successive blocks of this type until the first success. If none are available or all fail, discard. After success on trial $i$, reduce the remaining count for $\alpha$ by $i$ and use the new collection for the child.
+
+For clarity, Lemma~\ref{lem:prop} applies separately for every vector of remaining counts. At a fixed node and a fixed first-success index the new vector is fixed before sampling the child, so the common reference estimate applies to the whole child mixture. Taking the maximum norm over count vectors gives \eqref{eq:normprop} at each layer, including the case of zero available blocks.
+
+For retention probabilities alone we can preassign independent Bernoulli trials of parameter $1/8$ to all the blocks of each type. This gives the same law along the path by Lemma~\ref{lem:prop}. No path needs more than $f_\alpha$ successes of that type. The binomial lower tail satisfies
+\[
+ \Pr[\operatorname{Bin}(t_\alpha,1/8)< f_\alpha]
+       \le \exp\bigl(-9(f_\alpha+\ln(1000KR))/8\bigr),
+\]
+by the multiplicative Chernoff inequality at one quarter of the mean. The union bound over at most $KR$ types gives failure probability less than $1/100$. Retention is therefore sufficient, and the child norm bound holds after $R-1$ stages.
+
+Use one additional block for all scales of layer $2R$ and apply Lemma~\ref{lem:finalize}. All retained final shifts are concealed by the same law of entropy $O_*(1)\nunit R\log(2n)$. They span the quotient, since $G'_{2R}$ misses at most $(1/(4rb)+\eta)N$ indices and the original $r$ queries have positive probability of avoiding all of them. Frequent columns are zero there. Use binary digits on a scaled basis in \eqref{eq:hide} to bound the remaining rank by $O_*(1)\nunit R\log(2n)$. This proves \eqref{eq:pal}.

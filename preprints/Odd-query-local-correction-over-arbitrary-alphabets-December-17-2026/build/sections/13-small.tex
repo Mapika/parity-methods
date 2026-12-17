@@ -1,0 +1,36 @@
+\section{Small error without amplification}\label{sec:small}
+
+For Theorem~\ref{th:small} we can dispense with the additional feature lists. Use $D=2n$ signs, half original and half dummies, and $B=\min(D,C_r/\delta)$ with $C_r\ge1$ sufficiently large. We may assume $v$ larger than a constant depending on $r,A$, by the trivial bound for smaller $v$. Prune with $\kappa=8$. In \eqref{eq:sign} write $G=C_x(z,\ldots,z)$. Draw a signed $r$-tuple with probability the absolute coefficient of each monomial in $G$, symmetrizing the order. Complete the distribution with independent uniform original labels and $\sigma=0$. Thus $\E\sigma^2\le1-w_x$ and each slot has atoms at most $B/D$.
+
+Use the test quantity $m_{t,z}$ from \eqref{eq:mt} for the original signs. At a fixed test with $H=\tr M A_{t,z_x}$, the triangle inequality and Lemma~\ref{lem:clip} give
+\begin{equation}\label{eq:smallone}
+ (1-w_x/8)\sqrt H
+    \le\sqrt{\tr M A_{t,G}}+2\eps+C_r(\sqrt\beta+\omega(t)).
+\end{equation}
+Indeed, use the lower polynomial $L_x$ directly, and for $H_x z_x$ use clipping of $H_x$ to $[0,w_x/8]$. Both polynomials have bounded absolute mass and the required incident bounds after normalization.
+
+Take $s=\lceil C_h (BD^{h-1})^{1/h}\rceil$ and times $t_j=t_0+jhJs$ with $t_0\ge s$. Set $m_j=m_{t_j,z}$. At a positive objective use Lemma~\ref{lem:move} with $L=\lambda/8$ and divide \eqref{eq:smallone} by $1-w_x/8$. The $\sqrt{L\beta}$ term then costs less than half the penalty, and the term $C_r\sqrt\beta$ can be absorbed as in Section~\ref{sec:iteration}. This gives, with a constant $P=P_r$,
+\begin{equation}\label{eq:smallrecur}
+  m_{j+1}(\lambda)\le\sup_{b,w} b\sqrt{\E w\,m_j(J\lambda/(8w))^2}
+                   +P(\eps+\omega(t_0)+\lambda^{-1/10}),
+\end{equation}
+where $1\le b\le8/7$, $\E w^2\le2$ and $b\sqrt{\E w}\le1$. The last condition holds because $b=(1-w_x/8)^{-1}$ and $\E w\le1-w_x$. It prevents the additive error from growing exponentially.
+
+Repeating the induction for \eqref{eq:growthbound}, now using $b\sqrt{\E w}\le1$ on the constant term, gives for sufficiently large $J$
+\begin{equation}\label{eq:smalliter}
+   m_j(\lambda)\le
+   \sqrt{(32/J)^j(1+D/s)/\lambda}
+        +Pj(\eps+\omega(t_0))+2P\lambda^{-1/10}.
+\end{equation}
+Let $R=\lceil C v/\log J\rceil$ with $C$ large and $J\ge 32^2$. The first term tends to zero since $D/s=O_r(2^{v/h})$. Take a fixed $\lambda_0$ large enough for the final term to be at most $1/8$.
+
+For $h\ge2$ choose $J$ a sufficiently large constant power of two depending on $r,A$ so $PR\eps\le1/8$ for large $v$. Choose $t_0=\lceil C' s v\rceil$. By \eqref{eq:omega},
+\[
+     \omega(t_0)^2\le
+       O_r\left(\frac{(B/D)^{(h-1)/h}}{C' v}+
+                      \frac1{(C'v)^h}\right)
+              \le \frac{O_r(1)}{C'v^2}.
+\]
+Here $B/D\le C_r'/(\delta n)$. Thus $PR\omega(t_0)\le1/8$ with a large enough $C'$. We get $m_R(\lambda_0)\le1/2$ at $t_R=O_{r,A}(\nscale v)$.
+
+When $h=1$, take a power of two $J$ between $\sqrt v$ and $2\sqrt v$ and $t_0=\lceil C'sv^2/\log^2(2+v)\rceil$. Then $R=O(v/\log(2+v))$, $PR\eps=o(1)$ and again $PR\omega(t_0)\le1/8$ for large $C'$. Now $t_R=O_A(\nscale v^2/\log^2(2+v))$. Apply Lemma~\ref{lem:bits} in both cases with a constant cost. We have $\log(2+D/(t_R+1))=O_r(v)$ and $\log(2/\xi)=O_r(\log(2/\delta))$. This proves all but the menu assertion of Theorem~\ref{th:small}.

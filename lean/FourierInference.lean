@@ -18,12 +18,14 @@ public import FourierInference.ForestRadius
 public import FourierInference.RepairFractional
 public import FourierInference.ColumnTheorem
 public import FourierInference.ResidualBounds
+public import FourierInference.TupleResidual
 
 /-!
 Sharp radii, fractional cover and packing bounds, exact column remainders,
 randomized deletion, sampling identities, obstructions to changing checks,
 tree amplification, tuning, signed circuit reductions, fractional matchings,
 exact disjoint repair sets for the affine plane code, and covering and size
-bounds for adaptive three-query linear correction over finite fields.
-The nonlinear development checks the cubic recurrence and scalar estimates.
+bounds for adaptive odd-query linear correction over finite fields.
+The nonlinear development checks recursive errors for cubic predictions
+and adaptive trees on arbitrary finite alphabets.
 -/

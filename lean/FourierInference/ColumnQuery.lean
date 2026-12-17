@@ -20,17 +20,18 @@ open scoped BigOperators
 noncomputable section
 namespace FourierInference.Column
 
-structure Strategy (I K : Type*) where
+structure Strategy (I K : Type*) (r : ℕ := 3) where
   reads : (I → K) → Finset I
   answer : (I → K) → K
-  bound : ∀ y, (reads y).card ≤ 3
+  bound : ∀ y, (reads y).card ≤ r
   stable : ∀ y z, (∀ i ∈ reads y, z i = y i) → reads z = reads y ∧ answer z = answer y
 
 variable {G K I : Type*} [Field K] [AddCommGroup G] [Module K G] {v : I → G} {x : I}
 
-/-- At most three positions avoiding the overwritten set determine the target. -/
-def Determines (K : Type*) [Field K] [Module K G] (v : I → G) (x : I) (U : Finset I) : Prop :=
-  ∃ S : Finset I, S.card ≤ 3 ∧ Disjoint S U ∧ v x ∈ Submodule.span K (v '' (S : Set I))
+/-- At most r positions avoiding the overwritten set determine the target. -/
+def Determines (K : Type*) [Field K] [Module K G] (v : I → G) (x : I) (U : Finset I)
+    (r : ℕ := 3) : Prop :=
+  ∃ S : Finset I, S.card ≤ r ∧ Disjoint S U ∧ v x ∈ Submodule.span K (v '' (S : Set I))
 
 theorem separate (K : Type*) [Field K] [Module K G] (v : I → G) (x : I) (S : Finset I)
     (h : v x ∉ Submodule.span K (v '' (S : Set I))) :
@@ -47,15 +48,15 @@ variable [DecidableEq I]
 def overwritten (v : I → G) (U : Finset I) (f : G →ₗ[K] K) (i : I) : K :=
   if i ∈ U then 0 else f (v i)
 
-theorem ambiguity (v : I → G) (x : I) (U : Finset I)
-    (hn : ¬ Determines K v x U) (D : Strategy I K) (z : K) :
+theorem ambiguity {r : ℕ} (v : I → G) (x : I) (U : Finset I)
+    (hn : ¬ Determines K v x U r) (D : Strategy I K r) (z : K) :
     ∃ e : (G →ₗ[K] K) ≃ (G →ₗ[K] K), ∀ f,
       D.answer (overwritten v U (e f)) = D.answer (overwritten v U f) ∧
         e f (v x) = f (v x) + z := by
   classical
-  have H (Q : Finset I) : ∃ f : G →ₗ[K] K, Q.card ≤ 3 →
+  have H (Q : Finset I) : ∃ f : G →ₗ[K] K, Q.card ≤ r →
       f (v x) = 1 ∧ ∀ i ∈ Q \ U, f (v i) = 0 := by
-    by_cases h : Q.card ≤ 3
+    by_cases h : Q.card ≤ r
     · obtain ⟨f, hf⟩ := separate K v x (Q \ U) (fun hg =>
         hn ⟨Q \ U, (card_le_card sdiff_subset).trans h, sdiff_disjoint, hg⟩)
       exact ⟨f, fun _ => hf⟩

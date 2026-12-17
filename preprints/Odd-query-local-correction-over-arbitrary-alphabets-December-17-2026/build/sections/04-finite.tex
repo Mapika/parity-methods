@@ -1,0 +1,99 @@
+\section{Finite fields and finite bounds}\label{sec:finite}
+
+Let $a=\lfloor\delta n\rfloor$. If $a=0$, both the dimension and the dual covering radius are at most $n$, which suffices. For a nonzero code $a<n$, since otherwise a fixed received word would have to serve all $q$ values at a nonzero target.
+
+\subsection{From adaptive queries to columns}
+
+Fix a set $U$ of at most $a$ forbidden positions. For every $x$ some set of at most $r$ columns outside $U$ spans $v_x$. Indeed, overwrite $U$ by zeros and draw a uniform message. For any deterministic tree and any transcript of positive probability, the answers outside $U$ fix linear constraints on the message. Every message obeying those constraints follows the same path. If its queried columns outside $U$ do not span $v_x$, the target is uniform on $\F_q$ conditional on this transcript. This follows by translating by a functional zero on the queried columns and nonzero on $v_x$. If no spanning set existed the average success would be $1/q$, even after averaging the seed.
+
+For a nonzero $v_x$, greedily forbid all previously used positions. This gives
+$\lfloor a/r\rfloor+1$ disjoint representations with at most $r$ terms each. Delete all zero coefficients. For now take just $m=\lceil a/r\rceil$ of these.
+
+Use $D=2n(q-1)$ labels, all nonzero scalar multiples of the $n$ columns and the same number of zero labels. The list has an involution negating values, chosen as the identity in characteristic two. For each nonzero target label scale the $m$ representations accordingly. Pad to length $r$ with zeros, using a distinct dummy label per representation, possibly repeated in it. At a zero target take $m$ all-dummy rows with the same convention. For each slot separately the map from rows to labels is injective. Choose a uniform row, move $h$ slots to the left by negating them, keep $h$ on the right, and call the last label $y$. This is \eqref{eq:relation} with all marginal atoms at most $1/m$.
+
+Write $P_t$ for the law of a sum of $t$ uniform independent list entries. Let
+\[
+ u_t=\max_x \norm{\frac{\dd\shift{P_t}{w_x}}{\dd P_{t+1}}-1}_2^2,\qquad B=D/m.
+\]
+By Lemma~\ref{lem:posterior}, $u_t\le (D-1)/(t+1)$. Applying it also to the last label, followed by Lemma~\ref{lem:change}, gives
+\[
+          u_{t+h\ell}\le3\left(B/(t+1)+2V(1+u_t)\right).
+\]
+Choose any integers $\ell\ge1,j\ge0$ such that
+\begin{equation}\label{eq:ready}
+ B/\ell\le1/128,\qquad V\le1/512,\qquad D/\ell\le2^j/8.
+\end{equation}
+Starting at $t=\ell$, induction gives $u_{\ell+i h\ell}\le D/(\ell 2^i)+1/8$ for $0\le i\le j$. Thus at $t=\ell(1+jh)$ we have $u_t\le1/4$. For an explicit choice set
+\begin{equation}\label{eq:round}
+  b=\lfloor m^{1/h}\rfloor,\quad
+  \ell=1+\lfloor 2048hD/b\rfloor,\quad j=\lceil\log(8b)\rceil .
+\end{equation}
+Indeed $1+D/\ell\le(1+1/(2h))b$ and $(1+1/(2h))^{h-1}\le2$. This gives \eqref{eq:ready} since $B+1\le2D/m$ and $b^h\le m$.
+
+\subsection{A short expression for every syndrome}
+
+Write $w(g)$ for the minimum number of list values summing to $g$, and $\rho=\max_g w(g)$. Then $w$ is subadditive and unchanged by multiplying by a nonzero scalar. The following form of the binary testing argument \cite{Yu,columns} tracks the expected cost of the noise.
+
+\begin{lemma}\label{lem:radius}
+Suppose $\TV(P,\shift{P}{w_i})\le\eta<1$ for every label and $W\sim P$. Then
+\[
+       \rho\le \frac{8\,\E w(W)}{1-\eta}.
+\]
+In characteristic two the numerator can be replaced by $4\,\E w(W)$.
+\end{lemma}
+
+\begin{proof}
+Take $g=u_1+\cdots+u_\rho$ with $w(g)=\rho$ and each $u_i$ a label value. For a subset $A$ put $z_A=\sum_{i\in A}u_i$. Subtracting $z_A-z_C$ from $g$ deletes all terms of $A\setminus C$ and doubles those in $C\setminus A$. A doubled term costs at most one. Exchanging the two subsets too gives
+\[
+ w(z_A-z_C)\ge\max(|A\setminus C|,|C\setminus A|)
+            \ge |A\triangle C|/2.
+\]
+In characteristic two both differences disappear, giving the full symmetric difference.
+
+Choose $A$ by independent fair bits and observe $Y=z_A+W$. Select $\widehat A$ minimizing $w(Y-z_{\widehat A})$, using fixed tie breaking. Then $w(z_A-z_{\widehat A})\le2w(W)$. Each bit has error at least $(1-\eta)/2$ even given the others, by summing the smaller of the two conditional likelihoods with equal priors. Sum the errors and use the distance bound.
+\end{proof}
+
+By Cauchy--Schwarz each translated $P_t$ lies within $\sqrt{u_t}/2$ of $P_{t+1}$ in total variation. This includes the zero shift. Thus $\eta\le1/2$ and $\rho\le16t$. Every syndrome is a sum of exactly $16t$ labels after zero padding. Counting multisets yields
+\begin{equation}\label{eq:vol}
+      q^d\le\binom{D+16t-1}{16t}.
+\end{equation}
+Here $t=O_r((q-1)\nscale v)$ and $\log(2+D/t)=O_r(v)$ by \eqref{eq:round}. The binomial estimate $\binom{N}{j}\le(eN/j)^j$ finishes Theorem~\ref{th:finite}.
+
+\subsection{Sharper constants for an individual length}\label{sec:calculator}
+
+We give the estimates behind Fig.~\ref{fig:odd}b. Start afresh with $m=\lfloor a/r\rfloor+1$, $L=rm$, $D=n(q-1)+L$ and $B=D/L$. Use $L$ dummy labels, filling each vacant position independently and uniformly from them. Randomly permute the $r$ slots. For a zero target use all dummies. For $1\le j\le r$ specified slots, the probability of prescribed ordered labels is at most $1/(m(r)_j)$, where $(r)_j=r(r-1)\cdots(r-j+1)$. Indeed if $b>0$ slots prescribe genuine labels they identify at most one row, and their locations have probability at most $1/(r)_b$ there. Multiply by $L^{-(j-b)}$. The all-dummy case follows from $L^{-j}\le1/(m(r)_j)$ for $j\ge1$.
+
+Use a single pool of $\ell\ge h$ uniform draws. Insert into an ordered sample of $h$ distinct positions. Define
+\begin{equation}\label{eq:sharpvar}
+ V_*=\sum_{j=1}^h
+       \frac{\binom hj\binom{\ell-h}{h-j}}{\binom\ell h}
+       \frac{D^j}{m(r)_j}.
+\end{equation}
+For $u\ge u_t$,
+\begin{equation}\label{eq:sharpcontract}
+ u_{t+\ell}\le\frac{B-1}{t+1}+
+    V_*\begin{cases}
+        \min(2(1+u),4u)&\text{in characteristic two},\\
+        2(1+u)&\text{otherwise}.
+        \end{cases}
+\end{equation}
+
+To see this, use the same insertion identity and decomposition as in Lemma~\ref{lem:change}. Before projecting, the two centered insertion errors have conditional mean zero given $Z$, so they are orthogonal to the first term. For any two insertion laws, the mixed second moment kernel of their densities is a sum over intersections of the two position samples. The intersection size $j$ has the hypergeometric probability in \eqref{eq:sharpvar}. Given the two position samples the kernel is $D^j$ times the indicator that all their common positions agree. For $j=0$ it is one. On centering, the constant contribution in the variance of the \emph{difference} is therefore
+\[
+    -\Pr[j>0]\,\norm{g_u-\E_e g_y}_2^2\le0,
+\]
+where $g_u$ here denotes the target density of Lemma~\ref{lem:change}. For positive overlaps all kernels are nonnegative and have row and column means at most $V_*$ after summing, by the ordered marginal bound. The cross term is subtracted and the densities are nonnegative. The two diagonal terms cost at most $2V_*(1+u)$ by the symmetric row argument. In characteristic two the two tuple laws coincide, so the constant one in each density cancels between the insertions. Apply the same row estimate separately to the two centered densities and bound the squared difference by twice the sum of squares. This gives the other estimate $4V_*u$. Lemma~\ref{lem:posterior} on $y$ supplies the first term of \eqref{eq:sharpcontract}.
+
+Here are two further improvements used by the calculator.
+\begin{itemize}
+\item The zero shift has squared discrepancy at most $(B-1)/(t+1)$ by averaging over dummies. In Lemma~\ref{lem:radius} take $\eta=(\sqrt{u}+\sqrt{\min(u,(B-1)/(t+1))})/2$ when it is below one, and use $\E w(W)\le t n(q-1)/D$.
+\item With $H_t=\Ent(P_t)$,
+\begin{equation}\label{eq:calcH}
+ H_{t+\ell}\le H_t+\ell\log(1+u_t),\qquad
+ d\bigl(\log q-\log(1+u_t)\bigr)\le H_t .
+\end{equation}
+Indeed the relative entropy of a shift with respect to $P_{t+1}$ is at most $\log(1+u_t)$ by Jensen applied to the log density under the shifted law. This bounds the information from one more summand by averaging. Convolution decreases $u_t$ by conditional expectation. For the second inequality use \eqref{eq:hide} on a basis of columns, with uniform field digits. Given the others, all output laws are translates of the shifts just bounded, including zero. The average relative entropy to any common reference bounds the information from that digit above, by subtracting the relative entropy of the mixture.
+\end{itemize}
+For $1\le t\le D$ an initial bound is $H_t\le n(q-1)(t/D)\log(eD/t)$. Indeed a coefficient vector for the sum has expected support at most $n(q-1)t/D$. Bound its entropy by cross entropy to the distribution proportional to $(t/D)^{|\supp|}$, with normalizer $(1+(q-1)t/D)^n$.
+
+The elementary caps are $\rho\le d\le n-a$ by spanning outside any $a$ positions, and $d\le\max(0,n-2a)$ for binary codes by disjoint decoding balls and puncturing. The \repo{src/odd/bounds.py}{finite calculator} takes the minimum with those caps. All rounding is outward. It uses $e<2719/1000$, $128$th powers to bracket binary logarithms to $1/128$, and integer square roots. The search grid need not be optimal. At $n=10^6$, $q=2$, $r=5$ and $a=10^5$, starting at $t=3122$ and taking eight steps of size $9366$ gives $d\le209314$. Starting at $4162$ with three steps of size $12488$ gives $\rho\le204344$.

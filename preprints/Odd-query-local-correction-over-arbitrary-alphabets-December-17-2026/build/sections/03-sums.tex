@@ -1,0 +1,62 @@
+\section{What can be inferred from a sum?}\label{sec:sums}
+
+All distributions here have finite support in an abelian group. Write $\shift{P}{a}$ for the translate by $a$ of a law $P$ and $P*Q$ for convolution. For a measure absolutely continuous with respect to another we take density zero off the reference support. Total variation is half the $\ell^1$ distance. The following two observations also apply in infinite fields.
+
+\begin{lemma}[A distinguished summand]\label{lem:posterior}
+Draw $t+1$ independent labels with law $\mu$, each carrying a group element. Let $P$ be the law of the sum of $t$ elements plus any independent noise. Let $Q=P*\mu$, identifying labels with their values in convolutions. If $\nu\le L\mu$ is a probability law on labels, then
+\begin{equation}\label{eq:post}
+       \norm{\frac{\dd(P*\nu)}{\dd Q}-1}_{L^2(Q)}^2
+       \le \frac{L-1}{t+1}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Changing the law of the first label has density $f=\dd\nu/\dd\mu$. The output density is its conditional expectation given the total. By exchangeability the same holds for the empirical average of $f$ on the $t+1$ labels. Its mean is one and its variance is at most $(L-1)/(t+1)$ since $\E_\mu f^2\le L$. Conditioning contracts the squared norm.
+\end{proof}
+
+Suppose a repair has the form
+\begin{equation}\label{eq:relation}
+        u+\sum_i w_{A_i(e)}=u_{y(e)}+\sum_i w_{E_i(e)}.
+\end{equation}
+The $w_i$ are the list values used for insertion. Each tuple has the marginal bound of Lemma~\ref{lem:pool}. Use independent $Z\sim Q$ and raw pools $W$, writing $S(W)$ for their sum. Assume densities $g_u=\dd\shift{P}{u}/\dd Q$ and $g_y=\dd\shift{P}{u_y}/\dd Q$ exist. Write $P',Q'$ for the convolutions of $P,Q$ with the law of $S(W)$.
+
+\begin{lemma}[A change preserving the sum]\label{lem:change}
+Conditionally on $Z+S(W)$,
+\begin{equation}\label{eq:change}
+  \E\bigl[R_W^A(1)g_u(Z)\mid Z+S(W)\bigr]
+  =\E\bigl[R_W^E(g_y(Z))\mid Z+S(W)\bigr].
+\end{equation}
+If $\norm{g_u-1}_2^2,\norm{g_y-1}_2^2\le U$ for all relevant shifts, then
+\begin{equation}\label{eq:contraction}
+ \norm{\frac{\dd\shift{P'}{u}}{\dd Q'}-1}_2^2
+ \le 3\left(\norm{\E_e g_{y(e)}-1}_2^2 + 2V(1+U)\right).
+\end{equation}
+All norms are with respect to the corresponding reference laws.
+\end{lemma}
+
+\begin{proof}
+The left side of \eqref{eq:change} is the density relative to $Q'$ of a sum with noise $P$, shift $u$, and one insertion of $A$ in the pools. The other side uses shift $u_y$ and insertion of $E$. Fix the seed and use the same positions and remaining entries on both sides. Equation~\eqref{eq:relation} gives the same total. This proves the identity.
+
+The density on the left of \eqref{eq:contraction} before subtracting one is the conditional expectation of $g_u(Z)$. Add and subtract the two tilted terms using \eqref{eq:change}. This writes the discrepancy as the conditional expectation of
+\[
+ \E_e g_y(Z)-1+
+       \bigl(R_W^E(g_y(Z))-\E_e g_y(Z)\bigr)
+       -\bigl(R_W^A(1)-1\bigr)g_u(Z).
+\]
+Use the squared norm bound for a sum of three terms, and Lemma~\ref{lem:pool} with values in $L^2(Q)$. Each density has squared norm at most $1+U$.
+\end{proof}
+
+We will also use a simple information estimate. Let $X$ be a vector of independent digits and $f(X)$ an injective function into the group. With $W$ independent and $Y=f(X)+W$, Shannon entropy satisfies
+\begin{equation}\label{eq:hide}
+      \Ent(W)\ge\Ent(X\mid Y)\ge
+                \sum_i\Ent(X_i\mid Y,X_{\ne i}).
+\end{equation}
+In fact $W$ and $X$ determine one another given $Y$, and conditioning reduces entropy.
+
+\begin{lemma}[Hidden digits]\label{lem:digits}
+For each digit suppose the output laws given all other digits and each value of this digit lie within total variation $1/8$ of a common law, allowed to depend on the other digits. If the digit is uniform on $M\ge2$ values its summand in \eqref{eq:hide} is at least $c\log M$ for an absolute $c>0$.
+\end{lemma}
+
+\begin{proof}
+Fix the other digits. The joint law of this digit and $Y$ is within $1/8$ of uniform times the common law. By marginalization and the triangle inequality it is within $1/4$ of uniform times the actual output law. Conditional on $Y$, couple the digit to a uniform digit independent of $Y$, with disagreement probability at most $1/4$ on average. Such a coupling matches the smaller point mass at each value first. The entropy of the new digit given the old and $Y$ is at most $H_2(1/4)+(1/4)\log(M-1)$ by recording agreement and, on disagreement, one of the other values. Here $H_2$ denotes binary entropy. Subtract this from $\log M$. For $M=2$ the difference is positive, and for $M\ge3$ it is at least an absolute positive multiple of $\log M$.
+\end{proof}

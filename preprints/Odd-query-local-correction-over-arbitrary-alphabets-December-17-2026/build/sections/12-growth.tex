@@ -1,0 +1,63 @@
+\section{Iteration at fixed error}\label{sec:iteration}
+
+We finish Theorem~\ref{th:nonlinear}. Assume $\delta n\ge1$ and $v$ larger than an appropriate constant depending on $r$. Otherwise the assertion follows from $k\le n\log q$. Write $f_j$ for either list from Section~\ref{sec:trees}. We take $R\le C_r v$ in both applications.
+
+\subsection{The cost recurrence}
+
+The construction gives $D/n\le(qv)^{O_r(1)}$. We can use a common marginal parameter
+\begin{equation}\label{eq:sizeB}
+      B=\min(D,C/\delta),\qquad 1\le C\le(qv)^{O_r(1)} .
+\end{equation}
+Indeed, every nonzero slot is carried by an address and every dummy is uniformly chosen from at least $n$ positions. The bounds on incident mass, the factor $N_r$ in $\delta'$ and the powers of $\kappa$ are polynomial in $q,v$ at fixed $r$. If the proposed parameter exceeds $D$, the trivial atom bound one suffices. For convenience require also $C\ge1$, so $B\ge1/\delta$.
+
+Choose
+\[
+ s=\left\lceil C_h (BD^{h-1})^{1/h}\right\rceil,\qquad
+ t_0=hJs,\qquad t_j=t_0+jhJs
+\]
+with $C_h$ large enough for Lemma~\ref{lem:move} and $J$ a power of two. Use $m_j(\lambda)=m_{t_j,f_j}(\lambda)$. Then
+\begin{equation}\label{eq:recur}
+ m_{j+1}(\lambda)\le
+ b\sup_w\sqrt{\E w\,m_j\bigl(J\lambda/(4b^2w)\bigr)^2}
+       +P\bigl(\omega(t_0)+\lambda^{-1/10}\bigr),
+\end{equation}
+where $\E w\le1,\ \E w^2\le2,\ w\ge0$, and $P\le(qv)^{O_r(1)}$ can be chosen independently of $\delta$ apart from $v$.
+
+To check \eqref{eq:recur}, fix a maximizing test with positive objective, so $\beta<1/\lambda$. The lower term has absolute coefficient sum and range bounded by $(qv)^{O_r(1)}$. Lemma~\ref{lem:clip} charges it at most $P_1(\sqrt\beta+\omega(t_0))$ with $P_1\le(qv)^{O_r(1)}$. Apply Lemma~\ref{lem:move} to the other terms with $L=\lambda/(4b^2)$. Their $\sqrt{L\beta}$ terms cost at most $\sqrt{\lambda\beta}/2$. If $\lambda\ge4P_1^2$ the other half covers $P_1\sqrt\beta$. For smaller $\lambda$ enlarge $P$ so the last term alone bounds one.
+
+By Lemma~\ref{lem:mixture}, $m_0(\lambda)\le\sqrt{(1+D/s)/\lambda}$. When $J\ge C_* b^{12}$ for a sufficiently large absolute $C_*$, induction gives
+\begin{equation}\label{eq:growthbound}
+ m_j(\lambda)\le
+ \sqrt{(8b^4/J)^j(1+D/s)/\lambda}
+       +Pj b^j\omega(t_0)+2P\lambda^{-1/10}.
+\end{equation}
+In the weighted mean-square norm, apply the triangle inequality to the three terms. The first uses $\E w^2\le2$. The middle one uses $\E w\le1$. The last is multiplied by at most
+$b(4b^2/J)^{1/10}(\E w^{6/5})^{1/2}\le1/2$ by the choice of $C_*$. This proves \eqref{eq:growthbound} for all $\lambda>0$.
+
+\subsection{Selecting the parameters}
+
+In the general alphabet case take $\theta=c_r/q$ with $c_r>0$ small enough that
+$a_*+b_0+2q\theta<1$ by a constant depending only on $r$. In the binary case take a sufficiently small fixed $\theta$ depending only on $r$. We seek $m_R(\lambda_0)\le\theta$. Take $\lambda_0=(6P/\theta)^{10}$, increasing $P$ to at least one. Then the last term in \eqref{eq:growthbound} is at most $\theta/3$. The terminal prediction estimates in Section~\ref{sec:trees} show that the coordinate signs have test bound bounded away from one at $\lambda=(2q)^2\lambda_0$, by the triangle inequality. This argument uses all required sign maps without storing them.
+
+We record the sizes used to control the other terms:
+\begin{align}
+  s&\le \nscale(qv)^{O_r(1)},&
+   D/s&\le(D/B)^{1/h}\le(qv)^{O_r(1)} 2^{v/h},\label{eq:sizes}\\
+  \omega(t_0)&\le C_h'
+       \left((B/D)^{(h-1)/(2h)}J^{-1/2}+J^{-h/2}\right).\label{eq:fluct}
+\end{align}
+These follow by substitution into \eqref{eq:omega} and \eqref{eq:sizeB}. In particular $B/D\le(qv)^{O_r(1)}2^{-v}$. Take $J$ the next power of two at or above
+\begin{equation}\label{eq:J}
+     (qv)^{C_r}
+       \max\left\{2^{v/(hR)},\ b^{2R/h},\
+                       b^{2R}2^{-v(h-1)/h}\right\}.
+\end{equation}
+For $C_r$ large, $J\ge C_*b^{12}$ and the first entry ensures the square-root term of \eqref{eq:growthbound} is at most $\theta/3$, using \eqref{eq:sizes}. The other two entries and \eqref{eq:fluct} make $PR b^R\omega(t_0)\le\theta/3$.
+
+For arbitrary $q$ choose $R=\lceil\sqrt{v/\log(2q)}\rceil$. Since $\log b=O_r(\log(2q))$, we get
+\[
+       J\le(qv)^{O_r(1)}2^{O_r(\sqrt{v\log(2q)})}.
+\]
+For binary signs, take $R=\lceil\sqrt{v/(2\log b)}\rceil$ using the adjusted $b$. It lies between one and $C_r v$. The log of the first two entries in \eqref{eq:J} is at most $\sqrt{2v\log b}/h+O_r(1)$. The last entry coincides with the second for $h=1$ and is bounded above by a constant for $h>1$. Returning to the original $b$ changes the square-root exponent by $O_r(1)$.
+
+Finally, $t_R\le \nscale J(qv)^{O_r(1)}$, $\log(2+D/(t_R+1))\le O_r(v+\log q)$, and $\log(2/\xi)\le O_r(\log(2/\delta)+\log q)$ by \eqref{eq:distance}. The inverse test cost in Lemma~\ref{lem:bits} is polynomial in $q,v$. Inserting these quantities gives \eqref{eq:general} and \eqref{eq:binary}.

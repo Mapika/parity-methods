@@ -7,4 +7,4 @@ authors:
 version: "1.0"
 date-released: 2026-12-14
 repository-code: "https://github.com/Mapika/parity-methods"
-abstract: "Preprints and reproducible calculations on zero-free regions, weighted counting, exact sampling and representation by structured circuits."
+abstract: "Preprints and reproducible calculations on zero-free regions, weighted counting, exact sampling, representation by structured circuits and locally correctable codes."

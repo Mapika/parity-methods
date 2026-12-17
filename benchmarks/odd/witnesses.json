@@ -1,0 +1,170 @@
+[
+  {
+    "parameters": {
+      "n": 1000000,
+      "q": 2,
+      "r": 3,
+      "a": 100000
+    },
+    "upper": {
+      "radius": 4673,
+      "dimension": 6180
+    },
+    "witness": {
+      "radius": {
+        "start": 1,
+        "pool": 88,
+        "rounds": 11
+      },
+      "dimension": {
+        "start": 22,
+        "pool": 66,
+        "rounds": 45
+      }
+    }
+  },
+  {
+    "parameters": {
+      "n": 1000000,
+      "q": 2,
+      "r": 5,
+      "a": 100000
+    },
+    "upper": {
+      "radius": 204344,
+      "dimension": 209314
+    },
+    "witness": {
+      "radius": {
+        "start": 4162,
+        "pool": 12488,
+        "rounds": 3
+      },
+      "dimension": {
+        "start": 3122,
+        "pool": 9366,
+        "rounds": 8
+      }
+    }
+  },
+  {
+    "parameters": {
+      "n": 1000000,
+      "q": 2,
+      "r": 7,
+      "a": 100000
+    },
+    "upper": {
+      "radius": 581257,
+      "dimension": 581257
+    },
+    "witness": {
+      "radius": {
+        "start": 13096,
+        "pool": 39288,
+        "rounds": 7
+      },
+      "dimension": {
+        "start": 13096,
+        "pool": 39288,
+        "rounds": 7
+      }
+    }
+  },
+  {
+    "parameters": {
+      "n": 1000000000,
+      "q": 3,
+      "r": 5,
+      "a": 100000000
+    },
+    "upper": {
+      "radius": 18474868,
+      "dimension": 18474868
+    },
+    "witness": {
+      "radius": {
+        "start": 250448,
+        "pool": 751344,
+        "rounds": 6
+      },
+      "dimension": {
+        "start": 250448,
+        "pool": 751344,
+        "rounds": 6
+      }
+    }
+  },
+  {
+    "parameters": {
+      "n": 10000000000,
+      "q": 2,
+      "r": 3,
+      "a": 1000000000
+    },
+    "upper": {
+      "radius": 7269,
+      "dimension": 19015
+    },
+    "witness": {
+      "radius": {
+        "start": 1,
+        "pool": 88,
+        "rounds": 18
+      },
+      "dimension": {
+        "start": 11,
+        "pool": 66,
+        "rounds": 87
+      }
+    }
+  },
+  {
+    "parameters": {
+      "n": 10000000000,
+      "q": 2,
+      "r": 5,
+      "a": 1000000000
+    },
+    "upper": {
+      "radius": 30012664,
+      "dimension": 51344690
+    },
+    "witness": {
+      "radius": {
+        "start": 311130,
+        "pool": 933390,
+        "rounds": 7
+      },
+      "dimension": {
+        "start": 311130,
+        "pool": 933390,
+        "rounds": 10
+      }
+    }
+  },
+  {
+    "parameters": {
+      "n": 10000000000,
+      "q": 2,
+      "r": 7,
+      "a": 1000000000
+    },
+    "upper": {
+      "radius": 354567934,
+      "dimension": 505941141
+    },
+    "witness": {
+      "radius": {
+        "start": 8027733,
+        "pool": 24083200,
+        "rounds": 3
+      },
+      "dimension": {
+        "start": 6020800,
+        "pool": 18062400,
+        "rounds": 7
+      }
+    }
+  }
+]

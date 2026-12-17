@@ -185,3 +185,20 @@ The [dimension and repair paper](../preprints/Doubly-transitive-binary-codes-of-
 | Necessary conditions on every XOR repair and the bound on triples | [RepairMoments](FourierInference/RepairMoments.lean), [RepairRays](FourierInference/RepairRays.lean) |
 
 The independent [templates in Python](../src/repair/packing.py) use the same arithmetic and seed lists. Lean checks the small tables by kernel reduction and proves the recursion, the upper bound against arbitrary disjoint recoveries and the special rounding loss. This proof covers the full code over eight elements. The classification of group actions, sharp dimension theorem, constructions over other fields and implementation correctness remain outside Lean.
+
+## Odd-query correction
+
+For [Odd-query local correction over arbitrary alphabets](../preprints/Odd-query-local-correction-over-arbitrary-alphabets-December-17-2026/main.pdf), the namespace `FourierInference.Tuple` contains the following proofs.
+
+| Scope | Lean modules |
+|---|---|
+| One uniform position per pool, exact moments and the scalar variance inequality | [TuplePool](FourierInference/TuplePool.lean), [TupleKernel](FourierInference/TupleKernel.lean), [TupleVariance](FourierInference/TupleVariance.lean) |
+| The equal-sum insertion identity, including zero atoms, and contraction | [TupleInsertion](FourierInference/TupleInsertion.lean), [TupleShift](FourierInference/TupleShift.lean), [TupleContraction](FourierInference/TupleContraction.lean) |
+| A sufficient pool size and number of rounds | [TupleTime](FourierInference/TupleTime.lean), [TupleScale](FourierInference/TupleScale.lean) |
+| Padding disjoint spans, constructing representations and counting syndromes | [TupleField](FourierInference/TupleField.lean), [TupleTheorem](FourierInference/TupleTheorem.lean) |
+| The exact simplex error and full-depth terms of adaptive trees | [TupleSimplex](FourierInference/TupleSimplex.lean), [TupleTree](FourierInference/TupleTree.lean) |
+| Finite-depth stability at a tangent fixed point and the error recursion | [TupleEndpoint](FourierInference/TupleEndpoint.lean), [TupleResidual](FourierInference/TupleResidual.lean) |
+
+`Tuple.odd_query` starts from `Column.Corrects` at $r=h+h+1$ queries, $h\ge1$. Given $0<a<n$ adversarial substitutions, set $m=\lceil a/r\rceil$ and take $b\ge1$ with $b^h\le m$. The explicit radius bound uses $D=2n(q-1)$, $\ell=1+\lfloor2048 hD/b\rfloor$ and $j=\lceil\log_2(8b)\rceil$. At most $16\ell(1+jh)$ nonzero coefficients suffice for every syndrome. `Tuple.dimension` bounds $q^k$ by the corresponding multiset count. The supporting decision-tree and extraction lemmas now accept a query count, defaulting to three.
+
+For arbitrary alphabets `Tuple.endpoint` and `Tuple.signs` take an ensemble of decision trees for each target at a clean word. They require a pointwise wrong-answer bound, including any extra mass from pruning. `Tuple.three_stable` and `Tuple.many_stable` give explicit parameters at error $1/4$ for three queries and $266/729$ for at least seven. The sharper [calculator](../docs/odd.md), pruning, varying coefficient argument, matrix estimates and final asymptotic statements have written proofs in the paper.

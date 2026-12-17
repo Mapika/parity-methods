@@ -1,0 +1,87 @@
+\section{Matrix tests and the number of bits}\label{sec:tests}
+
+We turn to arbitrary codes. We use matrix tests in the spirit of random access encodings \cite{KW,Nayak} and the binary argument in \cite{testing}. A price parameter will allow us to split one test into many without assuming that each selected matrix has trace at most one.
+
+\subsection{The encoding}
+
+Choose a list of $D$ functions $\chi_i:\cod\to\mathbb C$ of absolute value one, closed under a specified involution $i\mapsto\bar i$ giving complex conjugation. Include $n$ copies of the constant one. A real feature $f$ with $|f|\le1$ is stored using the pair
+\[
+             f+i\sqrt{1-f^2},\qquad f-i\sqrt{1-f^2}.
+\]
+The mean of the pair is $f$. A sign can use just one entry. The list is fixed independently of the distribution on words.
+
+Let $\psi(z)$ have entries $\overline{\chi_i(z)}/\sqrt D$. For a prior $\pi$ on words let $\Psi_t$ have columns $\sqrt{\pi_z}\psi(z)^{\otimes t}$. On the space indexed by words put $D_f=\diag(f(z))$, $U_i=D_{\chi_i}$. For a tuple $W$ write $U_W=\prod_{j}U_{W_j}$ and $g_W=U_W(\sqrt{\pi_z})_z$. Define
+\begin{equation}\label{eq:basic}
+ \begin{split}
+ \rho_t&=\Psi_t^*\Psi_t=\E_{|W|=t} g_W g_W^*,\qquad
+ A_{t,f}=D_f\rho_t D_f^*,\\
+ B_t&=\rho_{t+1}=D^{-1}\sum_i A_{t,\chi_i},\qquad
+ \rho_t\preceq(D/n) B_t .
+ \end{split}
+\end{equation}
+All undecorated tuple averages are over independent uniform list indices. A stored feature's matrix is dominated by the mean of the phase matrices used to store it, by convexity of the squared norm. For a test $0\preceq M\preceq I$ call $\tr M B_t$ the cost. For a list $f=(f_x)$ of functions bounded by one, set
+\begin{equation}\label{eq:mt}
+ m_{t,f}(\lambda)=\max_{x,M}
+     \left(\sqrt{\tr M A_{t,f_x}}-\sqrt{\lambda\tr M B_t}\right),
+          \qquad \lambda>0.
+\end{equation}
+This lies in $[0,1]$. At a fixed test the first square root is a seminorm in the function, since it is the mean-square norm of $M^{1/2}D_f g_W$. The prior remains fixed throughout a test argument.
+
+\begin{lemma}[Testing a mixture]\label{lem:mixture}
+For a subprobability $\nu$ on the list with atoms at most $B/D$ and $\beta=\tr M B_t$,
+\begin{equation}\label{eq:tilt}
+ \sum_i\nu_i\tr M A_{t,\chi_i}\le\sqrt{(1+B/(t+1))\beta}.
+\end{equation}
+The same holds for a mixture of stored features whose weights, spread evenly over their representing phases, satisfy that atom bound. In particular for any list of stored features,
+\[
+       m_{t,f}(\lambda)\le\frac14
+                       \sqrt{(1+D/(t+1))/\lambda}.
+\]
+\end{lemma}
+
+\begin{proof}
+The left side of \eqref{eq:tilt} is the average of $g_W^*M g_W$ for $t+1$ slots, weighted by $D\nu_{W_1}$. By symmetry replace the weight by its empirical average, which has second moment at most $1+B/(t+1)$. Now $0\le g_W^*M g_W\le1$ and its mean is $\beta$, so Cauchy--Schwarz gives the bound. Use the matrix domination for phase pairs. For a single feature use $B=D$ and maximize $(1+D/(t+1))^{1/4}\beta^{1/4}-\sqrt{\lambda\beta}$.
+\end{proof}
+
+\subsection{From signs to entropy}
+
+For each coordinate $x$ and sign map $s:\Sigma\to\{-1,1\}$ write $z_{x,s}(z)=s(z_x)$. The following estimate uses the distance only inside a logarithm. It also avoids a factor of $q$ by choosing the sign map at each split.
+
+\begin{lemma}[Encoding bound]\label{lem:bits}
+Suppose $\cod$ has relative minimum distance at least $\xi>0$. For every prior, every nonconstant coordinate sign $f=z_{x,s}$ and every test of cost at most $\beta$, $0<\beta\le1/4$, assume
+$\tr M A_{t,f}\le1-\beta$. Then
+\begin{equation}\label{eq:entropy}
+      \log|\cod|\le C\beta^{-2}\log(2/\xi)
+                       (t+1)\log(2+D/(t+1)).
+\end{equation}
+In particular it suffices to have $m_{t,f}(\lambda)\le a_0<1$ for all such targets and priors at $\lambda\ge1$, with $\beta=(1-a_0)^2/(4\lambda)$.
+\end{lemma}
+
+\begin{proof}
+For $P=A_{t,f}$ and $Q=B_t$ both traces are one. By splitting according to cost, $\tr M(P-Q)\le1-\beta$ for every test. Thus
+\begin{equation}\label{eq:fidel}
+    \norm{\Psi_t D_f\Psi_{t+1}^*}_1=\norm{\sqrt P\sqrt Q}_1\ge\beta
+\end{equation}
+by polar decomposition and the fidelity inequality \cite{FG}. Here $\norm{\cdot}_1$ is the trace norm. For a direct proof, first take invertible $P$. In an eigenbasis of $P^{-1/2}(P^{1/2}Q P^{1/2})^{1/2}P^{-1/2}$ with eigenvalues $a_i$, the diagonals obey $q_i=a_i^2 p_i$. Therefore the middle norm is $\sum_i\sqrt{p_i q_i}\ge\sum_i\min(p_i,q_i)$. The latter is at least $\beta$ by the diagonal test selecting $p_i>q_i$. More generally this argument bounds the norm below by one minus the maximum test difference, and continuity handles singular $P$.
+
+Encode the word by the unit vector
+\[
+      \phi(z)=\bigl(\psi(z)^{\otimes t}\oplus
+                         \psi(z)^{\otimes(t+1)}\bigr)/\sqrt2 .
+\]
+Split any nonsingleton subset using a nonconstant coordinate sign. Let $R_+,R_-$ be the uniform means of $\phi\phi^*$ in the two children. Use the prior assigning each child half the mass, uniform within each child. The upper right block of $R_+-R_-$ is precisely the first matrix of \eqref{eq:fidel}. Testing with its polar isometry in the opposite block and the adjoint in the other gives $\norm{R_+-R_-}_1\ge2\beta$.
+
+For states $R_0,R_1$ and $0\le p\le1$, the entropy $S(R)=-\tr R\log R$ satisfies
+\[
+ S((1-p)R_0+pR_1)-(1-p)S(R_0)-p S(R_1)
+       \ge\frac{p(1-p)}{2\ln 2}\norm{R_1-R_0}_1^2 .
+\]
+Indeed at an interior point $R$ of the segment, on its support, put $X=R_1-R_0$ and use an eigenbasis with eigenvalues $s_i$ for $R$. Differentiation of the resolvent integral for $\ln R$ gives the negative second derivative of $(\ln 2)S$ as
+\[
+ \int_0^\infty\!\tr X(R+u I)^{-1}X(R+u I)^{-1}\,\dd u
+     \ge \sum_{i,j}\frac{2|X_{ij}|^2}{s_i+s_j}\ge\norm X_1^2.
+\]
+Use $(s_i+u)(s_j+u)\le((s_i+s_j)/2+u)^2$, then Cauchy--Schwarz against the sign matrix of $X$, whose row and column squared norms are at most one. Integrating the curvature bound gives the assertion.
+
+Two independent uniform words in a nonsingleton subset differ with probability at least $1/2$. Averaging over coordinates and independent random signs for the alphabet symbols gives a split with $2p(1-p)\ge\xi/4$, where $p$ is the proportion in one child. For this split $H_2(p)\le C p(1-p)\log(2/\xi)$. Split recursively to singletons. The weighted sum of these binary entropies is exactly $\log|\cod|$. By the entropy inequality it is at most $C\beta^{-2}\log(2/\xi)$ times the root state entropy. The latter is at most the logarithm of the sum of the two symmetric tensor dimensions, at most $\log(2\binom{D+t}{t+1})$. This proves \eqref{eq:entropy}. The last claim follows from $\sqrt{\tr M A_{t,f}}\le a_0+\sqrt{\lambda\beta}$.
+\end{proof}

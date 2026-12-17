@@ -1,0 +1,49 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,microtype,xcolor,graphicx,caption}
+\captionsetup[figure]{name=Fig.,labelfont={bf,sf},labelsep=space,font=small,justification=raggedright,singlelinecheck=false,skip=7pt}
+\definecolor{linkblue}{RGB}{28,70,105}
+\usepackage[colorlinks=true,linkcolor=linkblue,citecolor=linkblue,urlcolor=linkblue]{hyperref}
+\hypersetup{pdftitle={Odd-query local correction over arbitrary alphabets},pdfauthor={Mark Marosi}}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\input{macros}
+\title{Odd-query local correction over arbitrary alphabets}
+\author{Mark Marosi}
+\date{December 17, 2026\quad\textperiodcentered\quad Working draft}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $r=2h+1\ge3$ be the number of queries and $s=n^{1-1/h}$ for block length $n$. We give a common sampling argument for three upper bounds on the amount of information a locally correctable code can carry.
+
+For a fixed finite alphabet and a fixed positive fraction of adversarial substitutions, an arbitrary code has at most $s\,2^{O(\sqrt{\log n})}$ bits if the worst-case error is at most
+\[
+             \max_{0<a<1}\frac{a-a^r}{1+a}.
+\]
+This includes $75\%$ success with three adaptive queries and two-thirds success with seven or more odd queries. For linear codes over a fixed finite field, any success above guessing suffices for dual covering radius $O(s\log n)$ and dimension $O(s\log^2 n)$.
+
+Finally, suppose that every coordinate admits smooth linear repairs using one common set of a bounded number of coefficients. Their magnitudes can grow arbitrarily with $n$. The same dimension bound holds over \emph{every field}, and in characteristic zero it improves to $O(s\log n\log\log n)$. The latter applies to the recent constructions of Dvir and Stade.
+
+The common step inserts a prescribed tuple into independent samples. Control of each marginal suffices, even if the entries determine one another. We apply this step to sums of columns and to tests on matrices indexed by codewords.
+\end{abstract}
+\input{sections/01-results}
+\input{sections/02-pools}
+\input{sections/03-sums}
+\input{sections/04-finite}
+\input{sections/05-scales}
+\input{sections/06-fields}
+\input{sections/07-real}
+\input{sections/08-tests}
+\input{sections/09-split}
+\input{sections/10-move}
+\input{sections/11-trees}
+\input{sections/12-growth}
+\input{sections/13-small}
+\input{sections/14-menu}
+\input{sections/15-checks}
+\input{references}
+\end{document}

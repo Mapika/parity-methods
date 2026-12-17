@@ -1,0 +1,95 @@
+\section{Three addresses and small clean error}\label{sec:menu}
+
+The sharper three-query result needs two facts. A tree restricted to three addresses loses cubic mass whenever it has a lower part. Also, a block of $O(B)$ uniform slots usually contains a draw from the desired marginal. Using these blocks keeps the number of penalty increases independent of $\delta$.
+
+Use the same $D,B$ as in Section~\ref{sec:small} with $r=3$ and $\kappa=8$. Include dummy targets with exact triples of independent dummy labels, and take $n\ge3$. At a fixed original target let $\Delta=1-\sum_{abc}|C_{xabc}|$, after combining like monomials and symmetrizing. Thus $\Delta\ge w_x$. Take signed triples as before with $\Pr[\sigma=0]=\Delta$, using independent uniform labels from all $D$ positions for this null case. All three marginals are equal to a law $\mu$ with $D\mu_i\le B$.
+
+For each pruned deterministic tree on at most three addresses, take its output in $\{-1,0,1\}$, using zero on abort. Unless its function is a signed three-bit parity, the modulus of its only possible cubic coefficient is at most $7/8$, by averaging against parity on eight inputs. Thus the proportion of trees other than signed three-bit parities is at most $8\Delta$, even if there is cancellation across trees. Only these trees contribute to $L_x,H_x$. Their absolute coefficient sums are consequently $O(\Delta)$. For dummy targets use $\Delta=0$, $L_x=H_x=0$.
+
+This estimate really uses the menu. A tree can read a sign $x$, then $y$, and then either $z$ or $u$ according to $x$. Its output $(1+x)yz/2+(1-x)yu/2$ has cubic mass one and lower part $y(z+u)/2$. The general adaptive proof in Section~\ref{sec:small} avoids this estimate.
+
+\subsection{One selected position}
+
+Fix a test $T$ at time $u\ge1$. Write $H'=\tr T A_{u,z_x}$ and $\beta'=\tr T B_u$. Take a uniform tuple $V_0$ of length $u-1$ and define
+\[
+  u_1=U_a U_x g_{V_0},\quad u_2=\sigma U_b U_c g_{V_0},\quad
+  P=\E u_1^*T u_1,\qquad Q=\E u_2^*T u_2 .
+\]
+Then $|P-H'|\le\sqrt{B/u}$ by averaging $D\mu_i$ over $u$ slots. We claim
+\begin{equation}\label{eq:deficit}
+ P-Q\le-\Delta H'/2+
+       C\left(\eps+\sqrt{\beta'}+\sqrt{B(\Delta+\eps)/u}\right).
+\end{equation}
+Expanding the square of the difference and keeping its contribution on the null event gives
+\[
+ P-Q\le2\Rea\E u_1^*T(u_1-u_2)-\Delta H'.
+\]
+For a uniform label $i$ let
+\[
+ r_i(z)=D\mu_i\,\E[z_x-\sigma z_a z_b z_c\mid a=i],\qquad
+ \bar r(z)=\E_i r_i(z)=L_x(z)+(H_x(z)+2b_x(z))z_x,
+\]
+taking zero at a null atom. Here $z_i$ denotes a sign, including a dummy when appropriate. For a uniform tuple $W$ of length $u$, insertion at one uniform slot gives
+\[
+       \E u_1^*T(u_1-u_2)=
+       \E_W (U_x g_W)^*T D_{u^{-1}\sum_j r_{W_j}}g_W .
+\]
+Replacing the empirical mean by $\bar r$ costs $O(\sqrt{B(\Delta+\eps)/u})$ by Cauchy--Schwarz, since pointwise
+\[
+        \E_i r_i^2\le2B(1-z_x C_x(z,z,z))
+                   \le2B(H_x+2\eps+|L_x|).
+\]
+The term $2b_x z_x$ costs at most $2\eps$. For $L_x,H_x$, use Lemma~\ref{lem:clip} with a constant normalization, unused mass filled with zero terms, and $m_2=O(\Delta)$. The incident bounds allow the same $B$ up to an absolute constant, absorbed into its choice. The error in each replacement is $O(\sqrt{B\Delta/u})$. The $L_x$ term costs in addition $O(\sqrt{\beta'})$. For $H_x z_x$ clip to $[0,\Delta/8]$. The real part of this pairing is
+$\Rea\tr(\Psi_u D_{H_x}U_x T U_x\Psi_u^*)$.
+Replacing $\Psi_u D_{H_x}$ by $K_I\Psi_u$ gives a trace at most $\Delta H'/8$ by the operator bound. The other factor has Frobenius norm at most one. These estimates give \eqref{eq:deficit}.
+
+\subsection{Finding enough independent positions}
+
+Define for $\lambda\ge1$
+\[
+ h_t(\lambda)=\max_{x,M}\tr M(A_{t,z_x}-\lambda B_t),\qquad
+        g_t(\lambda)=(h_t(\lambda)-1/4)_+ .
+\]
+Let $J\ge2$ be a power of two, $s=\lceil B\rceil$ and $t'=t-8Js\ge B$. Undo a tuple $W$ of length $8Js$ divided into $8J$ blocks of $s$ slots. Mark each occurrence of a label $i$ independently with probability $D\mu_i/B$. Each block has a mark with probability at least $1-e^{-1}>5/8$. The event $\mathcal E$ of at least $J$ such blocks has probability $\alpha\ge7/8$, since the mean number is at least $5J$ and the variance at most $2J$. On this event take the first marked position in each of the first $J$ successful blocks.
+
+Condition on all mark indicators and all nonselected labels. The $J$ selected labels are independent with law $\mu$. For label $i$ use the matrix
+\[
+        Q_i=\E[\sigma^2 A_{t',z_c}\mid b=i].
+\]
+Its mean meets Lemma~\ref{lem:split} with reference $B_{t'}$ by Lemma~\ref{lem:mixture}. Start with the test $M_W$ from \eqref{eq:undo}. Write $H=\tr M A_{t,z_x}$ and $\beta=\tr M B_t$. For any selected position $j$, undo just the other slots of $W$, obtaining $T_j$ at $u=t'+1$. Conditional on the other labels and all marks, the original expected acceptance at $j$ is precisely $P_j$ from the one-position calculation with $T_j$. Replacing the target by $Q_{W_j}$ gives $Q_j^{\rm acc}$, the corresponding $Q$ from that calculation. The law of $a$ used for $P_j$ equals the law of $b$ used for $Q_j^{\rm acc}$ by symmetry.
+
+Write $\langle\cdot\rangle$ for expectation times $\1_{\mathcal E}$ of the average over the $J$ selected positions, including all randomness. Apply Lemma~\ref{lem:split} conditionally to the selected labels. The expected sum of the child costs is the original conditional cost, so in the average we can charge penalty $J\lambda$ to each child. Each child matrix is a subconvex combination of target matrices. On the complement of $\mathcal E$ keep the original test with price $\lambda$. With Jensen's inequality for the splitting loss, this proves
+\begin{equation}\label{eq:prices}
+ H-\lambda\beta\le (1-\alpha)h_{t'}(\lambda)
+   +\alpha h_{t'}(J\lambda)+C\beta^{1/5}
+   +\langle P_j-Q_j^{\rm acc}\rangle.
+\end{equation}
+
+It remains to control the average in \eqref{eq:prices}. The cost $\beta'_j=\tr T_j B_{t'+1}$ depends only on the other labels. Drop every selection requirement except that the position itself is marked and sum over all $8Js$ positions. Each has mark probability $1/B$ independently of its other labels, and its unrestricted mean cost is $\beta$ by \eqref{eq:undo}. Consequently
+\[
+        \langle\beta'_j\rangle\le\frac{8Js}{JB}\beta\le16\beta .
+\]
+If $g_t(\lambda)>0$, take a maximizing test. Then $H>1/4$ and $\beta\le1/\lambda$. Since acceptance is at most one on the failure event, $\langle P_j\rangle\ge H-(1-\alpha)\ge1/8$. The estimate for $|P-H'|$ gives $\langle H'_j\rangle\ge1/16$ when $t'\ge256B$. Thus \eqref{eq:deficit} and completing a square imply
+\[
+      \langle P_j-Q_j^{\rm acc}\rangle
+            \le C\bigl(\eps+\sqrt\beta+B/(t'+1)\bigr).
+\]
+Use monotonicity of $h_{t'}$, $\alpha\ge1/2$ and take positive parts to get
+\begin{equation}\label{eq:menu}
+ g_t(\lambda)\le\tfrac12 g_{t'}(\lambda)+\tfrac12 g_{t'}(J\lambda)
+               +C(\lambda^{-1/5}+\eps+B/(t'+1)).
+\end{equation}
+
+\subsection{Summing the prices}
+
+Lemma~\ref{lem:mixture} and maximization of $\sqrt{(1+D/(t+1))\beta}-\lambda\beta$ give
+\[
+       h_t(\lambda)\le (1+D/(t+1))/(4\lambda).
+\]
+Take $J$ a large constant power of two depending on $A$, $R=\lceil128v/\log J\rceil$, $t_0=\lceil C_* Bv\rceil$ and $T=t_0+8RJs$. For large $v$, $t_0\ge256B$ and $\log(1+D/(t_0+1))\le2v$. In \eqref{eq:menu} the price after $j$ backward steps is $\lambda_0 J^{X_j}$ with $X_j$ binomial of parameters $j,1/2$. Therefore
+\[
+ g_T(\lambda_0)\le\Pr[X_R<2v/\log J]+
+ C\left(\frac{2\lambda_0^{-1/5}}{1-J^{-1/5}}
+                    +R\eps+RB/(t_0+1)\right).
+\]
+Here the probability bounds the initial positive part, and the geometric sum uses $\E J^{-X_j/5}$. The first term tends to zero by Chebyshev's inequality. Choose $J$ large enough for $CR\eps$ to be at most $1/16$ for large $v$, then $C_*,\lambda_0$ sufficiently large. This gives $h_T(\lambda_0)\le1/2$. At cost $1/(16\lambda_0)$ the acceptance is at most $9/16$. For binary coordinate signs a negative sign has the same matrix and constants have acceptance at most twice the cost. Lemma~\ref{lem:bits} at $T=O_A(\delta^{-1}v)$ finishes Theorem~\ref{th:small}.

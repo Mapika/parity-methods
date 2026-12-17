@@ -18,23 +18,23 @@ open scoped BigOperators
 noncomputable section
 namespace FourierInference.Column
 
-structure Decoder (I K : Type*) where
+structure Decoder (I K : Type*) (r : ℕ := 3) where
   seeds : ℕ
   p : Fin seeds → ℝ
   nonneg : ∀ i, 0 ≤ p i
   mass : ∑ i, p i = 1
-  strategy : Fin seeds → Strategy I K
+  strategy : Fin seeds → Strategy I K r
 
 variable {G K I : Type*} [Field K] [AddCommGroup G] [Module K G] [Fintype K] [DecidableEq K]
 
 def hit (x y : K) : ℝ := if x = y then 1 else 0
 
-def success (D : Decoder I K) (y : I → K) (z : K) : ℝ :=
+def success {r : ℕ} (D : Decoder I K r) (y : I → K) (z : K) : ℝ :=
   moment D.p fun r => hit ((D.strategy r).answer y) z
 
 def Corrects (K : Type*) [Field K] [Fintype K] [DecidableEq K] [Module K G]
-    (v : I → G) (a : ℕ) : Prop :=
-  ∀ x, ∃ D : Decoder I K, ∀ (f : G →ₗ[K] K) (U : Finset I), U.card ≤ a →
+    (v : I → G) (a : ℕ) (r : ℕ := 3) : Prop :=
+  ∀ x, ∃ D : Decoder I K r, ∀ (f : G →ₗ[K] K) (U : Finset I), U.card ≤ a →
     ∀ y : I → K, (∀ i, i ∉ U → y i = f (v i)) →
       1 / (Fintype.card K : ℝ) < success D y (f (v x))
 
@@ -54,9 +54,9 @@ theorem balanced {M : Type*} [Fintype M] [Nonempty M] (out wanted : M → K)
     _ = 𝔼 z, 𝔼 f, hit (out f) (wanted f + z) := avg_ext E
     _ = _ := by rw [expect_comm]; simp only [F, Fintype.expect_const]
 
-variable [DecidableEq I] {v : I → G} {x : I} {U : Finset I}
+variable [DecidableEq I] {v : I → G} {x : I} {U : Finset I} {r : ℕ}
 
-theorem random_guess [Fintype (G →ₗ[K] K)] (hn : ¬ Determines K v x U) (D : Decoder I K) :
+theorem random_guess [Fintype (G →ₗ[K] K)] (hn : ¬ Determines K v x U r) (D : Decoder I K r) :
     (𝔼 f : G →ₗ[K] K, success D (overwritten v U f) (f (v x))) = 1 / (Fintype.card K : ℝ) := by
   unfold success
   rw [← moment_avg D.p (fun f r => hit ((D.strategy r).answer (overwritten v U f)) (f (v x)))]
@@ -67,8 +67,8 @@ theorem random_guess [Fintype (G →ₗ[K] K)] (hn : ¬ Determines K v x U) (D :
       (fun f => f (v x)) (ambiguity v x U hn (D.strategy r))
   simp only [H, moment_const D.mass]
 
-theorem local_span [Fintype G] {a : ℕ} (H : Corrects K v a) (x : I)
-    (U : Finset I) (hU : U.card ≤ a) : Determines K v x U := by
+theorem local_span [Fintype G] {a : ℕ} (H : Corrects K v a r) (x : I)
+    (U : Finset I) (hU : U.card ≤ a) : Determines K v x U r := by
   classical
   let _ : Fintype (G →ₗ[K] K) :=
     Fintype.ofInjective (fun f : G →ₗ[K] K => (f : G → K)) DFunLike.coe_injective

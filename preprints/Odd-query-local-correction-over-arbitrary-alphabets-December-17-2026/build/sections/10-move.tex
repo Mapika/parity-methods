@@ -1,0 +1,80 @@
+\section{Replacing a group of phases}\label{sec:move}
+
+Write $\chi_A=\prod_{i=1}^h\chi_{A_i}$ for $h$ indices. In this section take $1\le B\le D$. In addition to $h$-tuples $A,E$ with marginal atoms at most $B/D$, a seed can specify a real scalar $|\sigma|\le1$ and a final target $y$ for a list of stored features $f$. Assume the law of $y$ weighted by $\sigma^2$, distributed on the representing phases of $f_y$, has atoms at most $B/D$. Let
+\[
+                 G=\E_e \sigma\,\chi_A\chi_E f_y,\qquad
+          H=\tr M A_{t,G},\qquad \beta=\tr M B_t.
+\]
+We give the transfer for any fixed outer target. In applications the seed law can depend on that target.
+
+\begin{lemma}[One remaining target]\label{lem:move}
+Choose $s\ge B$ with $V(D,B,h,s)\le1$, a power of two $J$, and $t'=t-hJs\ge B$. Then for every $L>0$,
+\begin{equation}\label{eq:move}
+ \sqrt H \le
+ \sqrt{\E_w w\, m_{t',f}(JL/w)^2}
+       +\sqrt{L\beta}+C\bigl(\omega(t)+\beta^{1/10}\bigr).
+\end{equation}
+The nonnegative random variable $w$ has $\E w=\E\sigma^2$ and $\E w^2\le2$. At zero its term is defined as zero.
+\end{lemma}
+
+\begin{proof}
+First take a uniform tuple $V_0$ of length $t-h$, independent of the seed, and define
+\[
+   u_1=D_G U_{\bar A}g_{V_0},\quad
+   u_2=\sigma U_E D_{f_y} g_{V_0},\quad
+   P=\E u_1^*M u_1,\quad Q=\E u_2^*M u_2,\quad Z=\E u_1^*M u_2 .
+\]
+Then
+\begin{equation}\label{eq:PZ}
+          |P-H|,\ |Z-H|\le\omega(t)\sqrt H .
+\end{equation}
+Indeed, divide $t$ uniform positions into $h$ pools of $\lfloor t/h\rfloor$ each, ignoring any remainder for insertion. Insert $\bar A$. In the resulting tuple $W$, $u_1=D_G g_W$ and $u_2=D_{\sigma\chi_A\chi_E f_y}g_W$. Thus $P$ uses the weight $R_W^{\bar A}(1)$, while in the second factor of $Z$ the feature is $R_W^{\bar A}(\sigma\chi_A\chi_E f_y)$. Replacing these by their respective means $1$ and $G$ gives $H$. For the error use Cauchy--Schwarz with first factor $M^{1/2}D_G g_W$ and Lemma~\ref{lem:pool} for the second factor, pointwise on words and averaged with $\pi$. All phase products have modulus one. In particular $|\chi_i|$ does not depend on the word. Since $|Z|\le\sqrt{PQ}$ we obtain
+\begin{equation}\label{eq:sqrt}
+                 \sqrt H\le\sqrt Q+2\omega(t).
+\end{equation}
+For $H>Q$, use $\sqrt P\le\sqrt H+\omega(t)/2$ in $H-\omega(t)\sqrt H\le\sqrt{PQ}$.
+
+Now let $W$ be the concatenation of $J$ independent blocks $W_i$, each with $h$ pools of $s$ slots. Undo $W$ and put
+\[
+       Q_i=R_{W_i}^E(\sigma^2 A_{t',f_y}),\qquad
+       w_i=R_{W_i}^E(\sigma^2).
+\]
+Inserting $E$ in any of the blocks leaves $t-h$ other uniform slots, including the $t'$ not in the blocks. Therefore
+\[
+        Q=\E\frac1J\sum_i\tr M_W Q_i,\qquad
+        \E\tr M_W B_{t'}=\beta .
+\]
+The mean of each $Q_i$ is $\E_e\sigma^2 A_{t',f_y}$, so Lemma~\ref{lem:mixture} and $t'\ge B$ give the hypotheses of Lemma~\ref{lem:split}. The weights $w_i$ have the two claimed moments by Lemma~\ref{lem:pool}.
+
+Use the split tests $M_i$ and put $\beta_i=\tr M_i B_{t'}$. For $w_i>0$, $Q_i/w_i$ is a convex combination of the $A_{t',f_y}$. At any child the definition of $m$ gives
+\[
+ \sqrt{w_i\tr M_i A_{t',f_y}}
+     \le\sqrt{w_i}\,m_{t',f}(JL/w_i)+\sqrt{JL\beta_i}.
+\]
+Take the mean-square norm over the child mixture, uniform $i$ and all samples. The second term costs $\sqrt{L\beta}$ by \eqref{eq:cost}. The square root of the splitting loss is at most $C\beta^{1/10}$. Combine with \eqref{eq:sqrt} and take $w$ distributed as $w_i$.
+\end{proof}
+
+\subsection{Terms of lower degree}
+
+Constants can be inserted as uniform dummy phases. The following estimate also works for small total mass with a large relative marginal bound, as needed in Section~\ref{sec:menu}.
+
+\begin{lemma}[Clipping a real polynomial]\label{lem:clip}
+Suppose $G=\E_e\sigma\chi_A\chi_E$ is real with values in a closed interval $I$. Assume the two tuples have the preceding marginal bounds and $\E\sigma^2\le m_2$. For $t\ge h$ there is a Hermitian operator $K_I$ with spectrum in $I$ such that
+\begin{equation}\label{eq:clip}
+       \norm{\Psi_t D_G-K_I\Psi_t}_{\rm F}\le\sqrt{m_2}\,\omega(t).
+\end{equation}
+If $I\subseteq[-a,a]$ then for $|f|\le1$,
+\[
+       \sqrt{\tr M A_{t,G f}}\le
+               a\sqrt{\tr M A_{t,f}}+\sqrt{m_2}\,\omega(t).
+\]
+In particular for $f=1$ the first term is at most $a\sqrt{(D/n)\beta}$.
+\end{lemma}
+
+\begin{proof}
+Use the same pools as in \eqref{eq:PZ}. On the space indexed by $t$-tuples define a matrix by averaging the following entries over the seed and one uniformly chosen slot in each pool. In a row $W$ matching $A$ in those slots put $\sigma D^h$ in the column obtained by replacing $A$ by $\bar E$, keeping all other labels unchanged. Other entries are zero for that choice.
+
+On the column $\psi(z)^{\otimes t}$, the ratio of the resulting entry to the original at $W$ is $R_W^A(\sigma\chi_A\chi_E)(z)$. The adjoint matches $\bar E$ and replaces it by $A$, giving the conjugated expression with those matching labels. Both means equal $G(z)$ and Lemma~\ref{lem:pool} bounds both squared errors by $m_2\omega(t)^2$ in Euclidean norm, since the original entries have equal absolute values. Average the two operators and clip its eigenvalues to the closed interval $I$. This cannot increase the error against any scalar $G(z)\in I$, by the spectral theorem. Weight the columns by $\sqrt{\pi_z}$ to obtain \eqref{eq:clip}. Multiply on the right by $D_f^* M^{1/2}$ and use the triangle inequality and \eqref{eq:basic}.
+\end{proof}
+
+When representing a polynomial of absolute coefficient sum at most $M_0$, use the coefficients divided by $M_0$ as signed weights and fill unused probability with $\sigma=0$ on uniform labels. Apply the lemma to $G/M_0$ and multiply back. In this way $m_2$ can be taken to be the absolute coefficient sum divided by $M_0$.

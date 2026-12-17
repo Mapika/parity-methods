@@ -1,0 +1,84 @@
+\section{Linear repairs with varying coefficients}\label{sec:scales}
+
+We prove Theorem~\ref{th:palette}. With a large field it can be expensive to list every multiple of every column. Even with $m$ choices of multiplier, repeated steps may require an increasing number of products. We select a bounded number of scales per step and use a separate sample for each group of insertions.
+
+In this section and the next two, $O_*(1)$ denotes a quantity bounded by $(2mB)^{C_r}$, and positive lower constants may be its reciprocal. Adjoin $n$ zero columns and write $N=2n$. Adjoin $1$ to the coefficient set, now called $\Sset$, of size $m'\le m+1$. Replace any slot of coefficient zero by an independent uniform dummy with coefficient one. Use all dummies for zero targets. Every coefficient is now nonzero and the atom bound in each slot is $b/N$, $b=2B$. We allow an increase of $b$ by a factor depending only on $r$ when specified.
+
+\subsection{Choosing scales}
+
+\begin{lemma}\label{lem:scales}
+At times $j=0,\ldots,2R$ one can select $G_j\subseteq[N]$ missing at most $N/(4rb)$ indices, and scales $\lambda_j:G_j\to F^\times$ taking at most $K=O_*(1)$ values per time, with the following property. For $x\in G_j$, $j\ge1$, there is a conditional repair law with each slot marginal bounded by $b_0/N$, $b_0=O_*(1)$, such that
+\begin{equation}\label{eq:scaled}
+ \lambda_j(x)v_x=\sum_{i=1}^{2h}\lambda_j(x)c_i v_{a_i}
+                      +\lambda_{j-1}(y)v_y,\qquad y=a_r\in G_{j-1}.
+\end{equation}
+It is obtained by restricting the original law, so any additional requirement holding on its support is preserved.
+\end{lemma}
+
+\begin{proof}
+Take $G_0=[N]$ with scale one. Set $K=\lceil 2bm'\ln(4rb)\rceil+1$ and $\tau=1/(4Km')$. Given the preceding layer, partition it into classes $I_i$ with scale $\alpha_i$, and write $p_i=|I_i|/N$. For a target $x$ put
+\[
+           p_{x,i,c}=\Pr[y\in I_i,\ c_r=c].
+\]
+The sum is at least $1-1/(4r)$ and $p_{x,i,c}\le bp_i$. Pairs with $p_{x,i,c}\ge\tau$ carry mass at least $1/2$. Draw $(i,c)$ with probability $p_i/m'$, allowing a null draw for missing mass. For each fixed $x$, a pair of this kind is obtained with probability at least $1/(2bm')$. The expected number of targets missed by $K$ draws is below $N/(4rb)$. Fix a choice with at most this many misses. At each hit select one such pair, set $\lambda_j(x)=\alpha_i/c$, and condition on the defining event. This proves \eqref{eq:scaled} with $b_0=b/\tau$.
+\end{proof}
+
+All subsequent statements also hold after a fixed linear projection of the columns. For a scaled target with scale $\alpha$ we can use the list of all $\pm\alpha c v_i$ for $c\in\Sset$ and $i\in[N]$, keeping the indices separate even when values coincide. We may include the lists of all scales at that time. In either case $D\le2Km'N$. Move the first $h$ slots to the left of \eqref{eq:scaled} by negation. With slot atoms at most $2b_0/N$, we can use $B'=4Km'b_0$ in Lemma~\ref{lem:pool}. A \emph{block} consists of $h$ pools of
+\[
+           \ell=\lceil C\nunit\rceil
+\]
+raw samples from such a list. Choose $C=O_*(1)$ sufficiently large that $V(D,B',h,\ell)^{1/2}\le10^{-4}$. This follows directly from \eqref{eq:var}, also if $B'>D$.
+
+\subsection{A common reference law}
+
+Let $R=\lceil C_0\log(2n)\rceil$, where $C_0$ is a sufficiently large absolute constant. In any run on an interval of times, include the scales of the starting time as well as those of all later times used. Let $\mu$ be the uniform list law on the product of those distinct scales and the $N$ addresses. Its value at $(\alpha,i)$ is $\alpha v_i$. Let $P_0$ be the law of the sum of $t_0=\lceil C_1 R\rceil$ draws from $\mu$, $Q_0=P_0*\mu$, with $C_1=O_*(1)$ sufficiently large. Here the subscript refers to the number of blocks used, even if the run starts at a later time.
+
+For \emph{any} collection of independent blocks, let $P,Q$ be obtained by convolving $P_0,Q_0$ with their sums. Lemma~\ref{lem:posterior} gives the following bounds.
+\begin{enumerate}
+\item Every shift by a listed value has density relative to $Q$ of $L^2$ norm at most $2\sqrt N$. Indeed the number of labels is at most $(2R+1)KN$.
+\item A shift drawn from a law on the listed labels with address atoms at most $2b_0/N$ has mixture density within $1/100$ of one in $L^2(Q)$. One can take $L=2b_0(2R+1)K$ in \eqref{eq:post}. This includes the unshifted $P$, using the dummy addresses.
+\end{enumerate}
+
+It is important that the second estimate also holds for a mixture of shifts at the preceding time, after any fixed set of blocks has been used. We will apply it to the last address in \eqref{eq:scaled}.
+
+\subsection{Keeping the seed law on a successful insertion}
+
+For a new scale, the density of the target shift before its first repair may be as large in norm as $2\sqrt N$. A direct use of \eqref{eq:contraction} would retain that large term. We instead track a \emph{submeasure} of each shift. Its mass is the probability of retaining a path. Success must preserve the seed distribution so that missing mass in a child is charged with exactly its original probability.
+
+\begin{lemma}[Calibrated insertion]\label{lem:calibrate}
+For one repair \eqref{eq:scaled}, use its left tuple $A$ in a raw block $W$. The block law is the sum of a success measure of mass $c=1/8$ and a failure measure of mass $1-c$. Conditional on success, the repair seed has its original law. Given the seed, the successful law is dominated by twice the law of inserting $A$ at independent uniform positions, retaining the positions as part of the experiment.
+\end{lemma}
+
+\begin{proof}
+Put $M(W)=R_W^A(1)$. For a fixed seed $e$ let $p_e$ be the probability of $M(W)\le4$ under insertion of $A(e)$. The last assertion of Lemma~\ref{lem:pool} and Markov's inequality give $p_e\ge1/2$. Sample the seed and insert its tuple. Restrict to $M\le4$ and multiply by $c/p_e$. This gives mass $c$ for each conditional experiment. After forgetting the seed and positions its density against the raw law is at most $2c M\1_{M\le4}\le1$. The difference from the raw law is the failure measure.
+\end{proof}
+
+Here is the estimate used at each stage. The initial collection of blocks is fixed. For the required list type, try its available blocks in a fixed order up to a specified cap. For the first success at trial $i$, remove those $i$ blocks from the collection and continue at the preceding layer with target $y$ and the remaining blocks. At a node with no success discard the path. At a designated stopping state of projected value zero keep the full unshifted law. At the initial time keep the full shifted law. A stopping state uses no further blocks.
+
+\begin{lemma}[Propagation]\label{lem:prop}
+For a node with a fixed collection of blocks, there is a submeasure of $\shift{P}{\lambda_j(x)v_x}$ of mass equal to the probability of reaching a retained end of this experiment. At one stage, if the retained child densities relative to their own references have norms at most $U$, the parent's density relative to $Q$ has norm at most
+\begin{equation}\label{eq:normprop}
+                8+4\sqrt V\,U .
+\end{equation}
+Here $V$ can be any upper bound on the block variances. In computing the retention probability, the trials have independent success probability $c$, and on each success the next target has its original conditional law from the chosen scaled repair.
+\end{lemma}
+
+\begin{proof}
+Decompose the raw block laws by Lemma~\ref{lem:calibrate}. On the first success, replace $A$ by the right tuple $E$ and the target by its child. This preserves the sum, by \eqref{eq:scaled}. Use the child's submeasure on the independent remaining noise and shift, leaving the failed blocks and the unused slots in the successful block as they were. To be precise, the restriction $M\le4$ is tested on the \emph{original} inserted block before this replacement. It depends only on the seed, insertion positions and other slots of that block. Thus it is independent of the child's noise given the seed. The mass for first success at $i$ is exactly $(1-c)^{i-1}c$ times the average child mass. The construction uses only restrictions of the decomposed law, so summing produces a submeasure of the original shifted output.
+
+Fix $i$ and call the remaining reference $Q'$ and its random value $Z$. The remaining collection is determined before drawing $y$. Denote the child densities by $g_y$. Dropping the restriction and using $c/p_e\le2c$, the measure from the successful block and remaining noise, before projection to the total, has density bounded by
+\[
+                 2c R_W^E(g_y(Z))
+\]
+relative to the raw block times $Q'$. The center $\E_e g_y$ is dominated by the full mixture density and has norm at most two by the common reference estimate. Lemma~\ref{lem:pool} bounds the displayed norm by $2c(2+\sqrt V U)$. Each earlier failure factor has density at most one with integral $1-c$, hence norm at most $\sqrt{1-c}$. Independence multiplies these norms and conditioning on the total can only decrease the norm. Sum the geometric series and use $2c/(1-\sqrt{1-c})\le4$.
+\end{proof}
+
+After at least $R-1$ stages the norm is at most $16$, starting from $2\sqrt N$ and allowing stops of norm at most two. Indeed $4\sqrt V\le1/4$. Iteration of \eqref{eq:normprop} gives at most $32/3+2\sqrt N\,4^{-(R-1)}<16$ for $C_0$ large enough.
+
+\begin{lemma}[One last block]\label{lem:finalize}
+At a target with its own fresh block, suppose the child submeasures for the remaining collection have norms at most $16$ and mean mass at least $99/100$. Then the full shifted and unshifted sums, including the fresh block, are within $1/8$ in total variation.
+\end{lemma}
+
+\begin{proof}
+Use a full insertion of $A$ in that block. This changes the initial law in $\ell^1$ by at most $\sqrt V$, using Lemma~\ref{lem:pool} on the block alone. The inserted sum has the same law as the one with $E$ and the child shift. Truncate to the child submeasures at cost at most $1/100$ in $\ell^1$. Replace their inserted density by the mean child density with an unrestricted raw block, at cost at most $16\sqrt V$ by Lemma~\ref{lem:pool}. Restore the missing mass at cost at most $1/100$. The full child mixture and the unshifted noise are each within $1/100$ of their common reference in $\ell^1$. These bounds sum to less than $1/4$. Further common independent convolution preserves the conclusion.
+\end{proof}

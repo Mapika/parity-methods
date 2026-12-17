@@ -50,6 +50,10 @@ This record accompanies the two full papers, the short extract and the two compa
 
 ## 006. Codes and local correction
 
+**[Odd-query local correction over arbitrary alphabets](preprints/Odd-query-local-correction-over-arbitrary-alphabets-December-17-2026/main.pdf)** · [Source](preprints/Odd-query-local-correction-over-arbitrary-alphabets-December-17-2026/build/main.tex) · [Calculator](docs/odd.md) · [Lean](lean/FourierInference/TupleTheorem.lean)
+
+For $r=2h+1$ queries put $s=n^{1-1/h}$. On a fixed finite alphabet, with a fixed positive corruption fraction, the bound is $s\,2^{O(\sqrt{\log n})}$ bits for adaptive nonlinear correction with error at most $\max_{0<a<1}(a-a^r)/(1+a)$. Linear correction over a fixed finite field gives dual radius $O(s\log n)$ and dimension $O(s\log^2 n)$ at any success above guessing. The dimension bound extends to all fields under smooth linear identities with a bounded number of distinct coefficients. In characteristic zero it improves to $O(s\log n\log\log n)$. The proof uses the same sampling estimate for sums of columns and for tests on matrices indexed by words.
+
 **[Superpolynomial lower bounds for nonlinear three-query local correction](preprints/Superpolynomial-lower-bounds-for-nonlinear-three-query-local-correction-December-17-2026/main.pdf)** · [Source](preprints/Superpolynomial-lower-bounds-for-nonlinear-three-query-local-correction-December-17-2026/build/main.tex) · [Guide](docs/testing.md) · [Lean](lean/FourierInference/ResidualIteration.lean)
 
 A binary code storing $k$ bits needs length at least $k^{\Omega_\delta(\log k)}$ if three adaptive queries recover any codeword symbol with probability at least $3/4$ under a fixed fraction $\delta$ of adversarial errors. The same bound applies to smooth correction at clean error $1/4$. The correction subtracts a cubic in the current errors. The proof splits a matrix test among candidate positions, tracking its expected reference cost. At clean error $O(1/\log n)$, smooth nonadaptive decoders with arbitrary Boolean outputs admit the sharp $O(\log^2 n)$ bound on bits. The general $2/3$-success case is open.

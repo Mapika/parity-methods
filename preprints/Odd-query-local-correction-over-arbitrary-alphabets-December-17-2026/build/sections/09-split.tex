@@ -1,0 +1,38 @@
+\section{Splitting a test among independent samples}\label{sec:split}
+
+We need a variant of the independent-position argument of \cite{testing}, related to convex splitting by quantum hypothesis testing \cite{Wilde}. The weaker reference comparison below is enough. By Lemma~\ref{lem:mixture} it holds even when the marginal upper bound grows with $n$.
+
+\begin{lemma}[Independent positions]\label{lem:split}
+Let $J$ be a power of two. Independent samples determine positive semidefinite matrices $Q_1,\ldots,Q_J$, one per sample. For a common state $B_*$ assume
+\[
+  \E\tr Q_i\le1,\qquad
+  \E\tr R Q_i\le\sqrt{2\tr R B_*}
+           \quad\text{for every fixed }0\preceq R\preceq I .
+\]
+A test $M$ can depend on all the samples and an additional independent seed. Put $\gamma=\E\tr M B_*$. There exist tests $M_i$, also allowed to depend on everything, such that
+\begin{align}
+  \sum_i\E\tr M_i B_* &=\gamma,\label{eq:cost}\\
+  \E\frac1J\sum_i\tr M Q_i
+     &\le \E\frac1J\sum_i\tr M_i Q_i+C\gamma^{1/5}.\label{eq:split}
+\end{align}
+No pointwise upper bound on $\tr Q_i$ is assumed.
+\end{lemma}
+
+\begin{proof}
+Split the samples recursively into halves. At a node of depth $j$, let $P$ and $Q$ be the half-averages of its matrices. Condition on all outside samples, the seed and the first half of the node. Thus $P$ is fixed, the second half has its original law, and the current test $T$ may depend on it. Let $\bar T$ be the conditional mean, $R$ its spectral projection above $\theta_j=(\gamma/2^j)^{1/5}$, and $S=I-R$. Retain $RTR$ for the first half and $STS$ for the second half. Their expected costs add to the original cost since $R$ commutes with $\bar T$.
+
+The conditional loss on $P$ is at most $\theta_j\tr P$ since $S\bar T S\preceq\theta_j I$ and the mixed blocks have zero mean. On $Q$ the discarded diagonal part has mean at most
+\[
+        \E\tr RQ\le\sqrt{2\tr R B_*}
+                 \le\sqrt{2\tr\bar T B_*/\theta_j}.
+\]
+By Cauchy--Schwarz on the two factors $T^{1/2}R Q^{1/2}$ and $T^{1/2}S Q^{1/2}$ the mixed parts cost at most twice the square root of the preceding upper bound, since $\E\tr Q\le1$ conditionally. If $\gamma=0$, take the support projection of $\bar T$ and use $\tr R B_*=0$ almost surely.
+
+At depth $j$ the total expected cost of the $2^j$ tests is $\gamma$. Averaging over nodes and over all conditioning, use $\E\tr P\le1$ and Jensen's inequality for the square and fourth roots. The overall loss at this depth is $O((\gamma/2^j)^{1/5})$. Summing proves the lemma.
+\end{proof}
+
+We will often undo a tuple $W$ of $a$ labels by using $M_W=U_W^* M U_W$ at time $t-a$. Concatenation of independent tuples gives the identities
+\begin{equation}\label{eq:undo}
+   \E_W\tr M_W B_{t-a}=\tr M B_t,\qquad
+   \E_W\tr M_W A_{t-a,f}=\tr M A_{t,f}.
+\end{equation}

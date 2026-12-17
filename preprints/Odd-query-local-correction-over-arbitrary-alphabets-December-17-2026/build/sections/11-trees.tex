@@ -1,0 +1,98 @@
+\section{Adaptive correction and a bounded prediction error}\label{sec:trees}
+
+We now translate the decoder hypotheses into the feature lists used in the tests. The threshold will follow from an exact $\ell^1$ calculation on the probability simplex.
+
+\subsection{Ordinary and smooth correction}
+
+In the ordinary model, a deterministic tree has at most $N_r=1+q+\cdots+q^{r-1}$ query nodes. For a fixed target, mark any address appearing anywhere in the seed tree with probability greater than $N_r/(\delta n)$. There are fewer than $\delta n$ such addresses. Simulate all their answers by a fixed symbol. This is a permitted overwrite on every clean word, and the resulting decoder is smooth with parameter $\delta'=\delta/N_r$. In the smooth model take $\delta'=\delta$.
+
+In either case any two distinct codewords differ on at least a fraction
+\begin{equation}\label{eq:distance}
+                         \xi=\delta'(1-2\eps)
+\end{equation}
+of the coordinates. Choose a target where they differ. With common coins the two outputs differ with probability at least $1-2\eps$. A differing address must have been read on the first input, so smoothness and a union bound suffice.
+
+There is also a converse for ordinary error, relevant to small-error statements. Kothari and Manohar \cite[Section 1.2]{KM} note the restriction at fixed positive radius. The following gives the finite value.
+
+\begin{proposition}[Two words]\label{prop:urn}
+Suppose $|\cod|\ge2$, $n\ge r$ and $a=\lfloor\delta n\rfloor\le n/2$. In the ordinary model
+\[
+           \eps\ge \frac{\sum_{i=h+1}^r\binom ai\binom{n-a}{r-i}}{\binom nr}.
+\]
+Repetition attains the bound. If $a>n/2$, the error is at least $1/2$.
+\end{proposition}
+
+\begin{proof}
+Choose two words differing at the target, with equal priors. Change a uniform $a$-subset of either word towards the other. The transcript can be simulated by an urn of $n$ bits with $a$ or $n-a$ ones according to the prior choice. At a fresh differing address consume a draw without replacement, returning the corresponding word's symbol. At common addresses or repeats no draw is needed. The simulated pattern has the required joint law by exchangeability even under adaptive choices. Thus giving the observer all $r$ draws is at least as informative. For a pattern with $i$ ones the likelihood in the $a$-urn is $(a)_i(n-a)_{r-i}/(n)_r$. At $i\le h$ this is at least the likelihood in the other urn by comparing the extra $r-2i$ factors, and the inequality reverses at $i>h$. The Bayes rule is majority, giving the displayed error. Repeating a symbol and using majority on $r$ uniform distinct positions fails only when at least $h+1$ changed positions are seen, with equality for changes to a common different symbol. Intersecting corruption balls give the last assertion.
+\end{proof}
+
+\subsection{Pruning under the uniform input law}
+
+Remove repeated queries along a path by remembering their answers. At each depth in order, mark any address reached with probability greater than $\kappa/(\delta'n)$ under a uniform input and the seed law, after the earlier pruning. Abort just before any such query. Let $w_x$ be the uniform probability of abort and $H_x(z)$ its probability on a clean word. The uniform masses at the marked depth-address pairs are disjoint, since the first such visit aborts the run. Each clean mass is at most $1/(\delta'n)$, by the original smoothness. Thus
+\begin{equation}\label{eq:abort}
+              0\le H_x(z)\le w_x/\kappa.
+\end{equation}
+The probability under uniform input of actually reading a given address after pruning is at most $r\kappa/(\delta'n)$.
+
+For an arbitrary alphabet encode a word by $Z_i=e_{z_i}\in\mathbb R^q$, the unit vector at its symbol. Return a uniform symbol on abort. Denote the output probability vector by $F_x$. Different letters $e_y$ in this section denote basis vectors, not seeds. The leaf expansion is
+\begin{equation}\label{eq:tree}
+                  F_x=L_x+C_x(Z,\ldots,Z).
+\end{equation}
+Each leaf contributes its output law times the product of the one-hot entries along its path. The paths of full length give the $r$-linear term, taking the $j$th input array at the $j$th query. Shorter paths give $L_x$. For each output component the absolute coefficient sum is at most $q^r$, since a length-$i$ leaf has probability $q^{-i}$ on uniform input. The absolute coefficient mass involving a given address is at most $q^r r\kappa/(\delta'n)$. Both estimates hold before combining terms. For arbitrary signed input arrays $u$ we have
+\begin{equation}\label{eq:treebound}
+         \norm{C_x(u,\ldots,u)}_1\le
+                        \bigl(\max_i\norm{u_i}_1\bigr)^r .
+\end{equation}
+Indeed, summing absolute branch weights at one node costs at most $\max_i\norm{u_i}_1$. A full-depth leaf contributes a probability vector of norm one, and shorter paths contribute zero to $C_x$. This proves \eqref{eq:treebound} by induction up each tree and averaging over seeds.
+
+\subsection{The same threshold for every alphabet}
+
+Use $e=\beta_r$, $d_0=1-e$, and $a_*$ from \eqref{eq:beta}. Set
+\begin{equation}\label{eq:rec}
+      V_0=Z,\qquad E_j=Z-V_j,\qquad
+      d_0 V_{j+1,x}=F_x-C_x(E_j,\ldots,E_j).
+\end{equation}
+Here $V_j,E_j$ are arrays of functions on the clean words. If $p=1-F_x(z)_{z_x}$ then $p\le e+1/\kappa$. Crucially,
+\begin{equation}\label{eq:simplex}
+        \norm{d_0 Z_x-F_x}_1=|p-e|+p\le e+2/\kappa .
+\end{equation}
+Only the total mass on the wrong symbols matters. Consequently, with $a_j=\max_{z,x}\norm{E_{j,x}}_1$,
+\begin{equation}\label{eq:error}
+        d_0 a_{j+1}\le e+2/\kappa+a_j^r.
+\end{equation}
+
+Fix the desired depth $R\ge1$. Choose $b_0>0$ depending only on $r$ with $a_*+b_0<1$ and $2r^2 b_0\le d_0$. Put $\Delta=b_0/(R+1)^2$ and $\kappa=4/(d_0\Delta)$. Then
+\[
+                a_j\le a_*+j\Delta\quad(0\le j\le R).
+\]
+In fact $e+a_*^r=d_0 a_*$ and $r a_*^{r-1}=d_0$. On $[0,1]$ the quadratic remainder in the expansion of the $r$th power is at most $r^2(j\Delta)^2\le d_0\Delta/2$. The remaining $d_0\Delta/2$ pays for $2/\kappa$. Induction from $a_0=0$ proves the assertion, including the endpoint where the derivative of the error recursion is one.
+
+The computational use of \eqref{eq:rec} is the exact identity
+\begin{equation}\label{eq:tel}
+   d_0 V_{j+1,x}=L_x+
+      \sum_{i=1}^r C_x(\underbrace{E_j,\ldots,E_j}_{i-1},
+                 V_j,\underbrace{Z,\ldots,Z}_{r-i}).
+\end{equation}
+Each term has just one recursive input. The other arrays may be stored as features without any need to predict them. Use the list $f_j=V_j/2$ componentwise, and include all their components as well as $E_j,Z$ in the phase list. Every component stored has absolute value at most one. The list has $D=O(nq(R+1))$ entries including the dummies. In the equation for $f_{j+1}$, the sum of absolute multipliers on applications of Lemma~\ref{lem:move} is at most $b=2r q^r$. Indeed use a separate normalized average for each of the $r$ positions, scaling by $q^r/d_0$ and filling any unused mass with $\sigma=0$. Each other entry is a uniform phase of its representing pair. At the final time any sign $s(z_x)$ differs from $2\sum_y s(y)f_{R,x,y}$ by at most $a_*+b_0<1$.
+
+\subsection{Better control on a binary alphabet}
+
+For \eqref{eq:binary} identify symbols with signs $z_i$. On abort return a fair sign, of mean zero. Let $b_x(z)$ be the unconditional probability of a wrong answer on surviving paths. In this case
+\begin{equation}\label{eq:sign}
+ F_x=L_x+C_x(z,\ldots,z)=(1-H_x-2b_x)z_x,\qquad b_x\le\eps.
+\end{equation}
+Each path indicator of length $i$ is a product of $(1\pm z_j)/2$. Its absolute coefficient sum is one and its top term has absolute coefficient $2^{-i}$. Thus $L_x,H_x$ have degree at most $2h$, the coefficient masses are $O_r(1)$ and the incident masses at most $O_r(\kappa/(\delta'n))$ as before. The absolute mass of $C_x$ is at most $1-w_x$, by the uniform probabilities of surviving full paths. It can be symmetrized on its slots without affecting these bounds.
+
+For sufficiently large $v$, take $a$ as in Theorem~\ref{th:nonlinear}, raised to $1/v$ if smaller. Write $e=(a-a^r)/(1+a)\ge\eps$, $d_0=1-e$ and $\kappa=a^{-r}$. In \eqref{eq:rec} use $z$ in place of $Z$. If all current errors have magnitude at most $a$, then
+\[
+     d_0|E_{j+1,x}|
+     \le e+w_x/\kappa+(1-w_x)a^r
+     =e+a^r=d_0 a.
+\]
+Here $|2b_x-e|\le e$. The bound holds at every depth. Use $f_j=V_j/(1+a)$, and store $z,E_j/a,f_j$. In \eqref{eq:tel} this gives
+\[
+             b=\frac{1+a+\cdots+a^{r-1}}{d_0}
+\]
+as the sum of the allowed multipliers, by padding the top mass to one. The log of this $b$ differs from the original in \eqref{eq:binary} by $O_r(1/v)$, using bounded derivative on $[0,a_*]$. Also $a=O_r(e)$ since $a_*<1$, so $\log b=O_r(e)$, while $\log b\ge c_r/v$. At the last time the error in using $(1+a)f_{R,x}$ for $z_x$ is at most $a_*$.
+
+For both lists, distinct address, time and component labels can always be allocated even for equal functions. Thus the marginal condition for the child in Lemma~\ref{lem:move} follows from the same incident bounds as for the other slots. For a shorter monomial, pad to $2h$ factors with independent uniform dummies, and represent every real factor by a random one of its phases. This prepares all lower-degree terms for Lemma~\ref{lem:clip}.

@@ -19,9 +19,10 @@ namespace FourierInference.Column
 
 variable {G K I : Type*} [Field K] [AddCommGroup G] [Module K G] {v : I → G} {x : I}
 
-structure Family (K : Type*) [Field K] [Module K G] (v : I → G) (x : I) (m : ℕ) where
+structure Family (K : Type*) [Field K] [Module K G] (v : I → G) (x : I) (m : ℕ)
+    (r : ℕ := 3) where
   S : Fin m → Finset I
-  small : ∀ i, (S i).card ≤ 3
+  small : ∀ i, (S i).card ≤ r
   omits : ∀ i, x ∉ S i
   unique : ∀ i j z, z ∈ S i → z ∈ S j → i = j
   spans : ∀ i, v x ∈ Submodule.span K (v '' (S i : Set I))
@@ -40,16 +41,17 @@ theorem Family.repairs {m : ℕ} (F : Family K v x m) (hx : v x ≠ 0) :
 
 variable [Fintype K] [DecidableEq K] [Fintype G] {a : ℕ}
 
-theorem extract (H : Corrects K v a) (x : I) (m : ℕ) (hm : 3 * m ≤ a + 2) :
-    Nonempty (Family K v x m) := by
+theorem extract_many {r : ℕ} (H : Corrects K v a r) (x : I) (m : ℕ) (hm : r * m < a + r) :
+    Nonempty (Family K v x m r) := by
   classical
   induction m with
   | zero =>
     exact ⟨⟨Fin.elim0, fun i => i.elim0, fun i => i.elim0, fun i => i.elim0, fun i => i.elim0⟩⟩
   | succ m ih =>
+    rw [Nat.mul_succ] at hm
     obtain ⟨F⟩ := ih (by omega)
     let U := insert x (univ.biUnion F.S)
-    have h₀ : (univ.biUnion F.S).card ≤ 3 * m := by
+    have h₀ : (univ.biUnion F.S).card ≤ r * m := by
       apply card_biUnion_le.trans
       exact (sum_le_sum (fun j (_ : j ∈ univ) => F.small j)).trans
         (by simp [Nat.mul_comm])
@@ -85,5 +87,8 @@ theorem extract (H : Corrects K v a) (x : I) (m : ℕ) (hm : 3 * m ≤ a + 2) :
       cases i using Fin.cases with
       | zero => rwa [zv]
       | succ i => rw [sv]; exact F.spans i
+
+theorem extract (H : Corrects K v a) (x : I) (m : ℕ) (hm : 3 * m ≤ a + 2) :
+    Nonempty (Family K v x m) := extract_many H x m (by omega)
 
 end FourierInference.Column
