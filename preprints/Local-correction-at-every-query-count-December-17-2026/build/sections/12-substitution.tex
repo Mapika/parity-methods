@@ -1,0 +1,102 @@
+\section{Substituting for repeated predictions}\label{sec:sub}
+
+The obstacle to Lemma~\ref{lem:pair} is a tail shared by too many targets. Unlike linear identities, a shared path says nothing about either target on a word where it is inactive. We first separate out the targets that rely on such paths.
+
+\subsection{Frequent rows}
+
+Group rows as in Section~\ref{sec:pair} on the initial collection at $I$ using their ordered \emph{addresses}. Write $w_{xt}$ for the weight of type $t$ at $x$ and $W_t=\sum_{x\in I}w_{xt}$. Among the ungrouped rows call a type frequent if $W_t\ge n^{\gamma-1}$, and infrequent otherwise. Include in the first freeze of Lemma~\ref{lem:full} the functions
+\[
+                  F_x(z)=\sum_{t\ \mathrm{frequent}}w_{xt}R_t(z).
+\]
+The grouping and frequency tests use the data from before the freeze. At one representative of the resulting cell call $x$ dense if $F_x\ge1/10$, and sparse otherwise. Throughout the cell, $F_x\ge1/10-\kappa$ at dense positions and $F_x\le1/10+\kappa$ at sparse positions. These sets and all the measures below are fixed across words.
+
+Write $Z_x=e_{z_x}$ for the unit vector at the true symbol. At any dense input $y$ use the substitute
+\begin{equation}\label{eq:G}
+ G_y(z)=\sum_{t\ \mathrm{frequent}} w_{yt}R_t(z)
+                     \sum_{j\in I}\frac{w_{jt}}{W_t}Z_j .
+\end{equation}
+The partner $j$ can be any head of $t$, including a nonfull position. The total mass of $G_y$ is $F_y$. If $j$ and $y$ have different true symbols on activation of the same type, at least one of the two predictions is wrong. The joint weights $w_{yt}w_{jt}/W_t$ are symmetric with the original marginals. Thus
+\begin{equation}\label{eq:Gerror}
+       \sum_{y\ \mathrm{dense}}\sum_{b\ne z_y}G_{y,b}(z)
+                   \le 2\sum_{i\in I} e_i(z)\le2n\epsilon_* .
+\end{equation}
+In particular it would be unsafe to divide by an individual type's activation probability on a word. We retain all the activation factors.
+
+\begin{lemma}\label{lem:greplace}
+In the scalar measure in \eqref{eq:G} before evaluating indicators, the following bounds hold.
+\begin{enumerate}
+\item For fixed $y$ a prescribed prefix address has mass $O(1/n)$, a prescribed $j$ has mass $O(n^{-\gamma})$, and prescribing both gives $O(n^{-1-\gamma})$.
+\item With $y$ itself drawn from a bounded measure of atoms $O(1/n)$, a prescribed $j$ has mass $O(1/n)$, and specifying $j$ and any prefix address gives $O(n^{-2})$. Any $m$ prescribed prefix slots have mass $O(n^{-d_m})$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+The first assertions use \eqref{eq:pre} and $w_{jt}/W_t=O(n^{-\gamma})$. For the second part sum over $y$ first, bounding its weights by $O(1/n)$. This leaves the original measure at $j$, times $O(1/n)$. For the last bound sum over $j$ instead. The marginal of the $m$ slots is dominated by a constant times that for the ungrouped rows in the initial measure.
+\end{proof}
+
+\subsection{A matrix on positions and letters}
+
+We construct a nonnegative matrix $T(z)$ on indices $(x,b)$ with $x\in I$ and $b\in[l]$, plus $n$ dummy positions with the same letter set and true symbol one. A rule for a position is a vector of sums of products of indicators with nonnegative weights. In each product choose a pivot indicator and divide the rest into two sides. To act on a vector $f$, replace the pivot indicator $\1_{z_y=b}$ by $f_{y,b}$, keeping all other factors evaluated on the word. Thus on $Z$ the product has its original value. For example, the original row prediction is
+\begin{equation}\label{eq:plain}
+                    R_e(z)\sum_{b\in[l]}
+                              \1_{z_{a_e}=b}\,e_{\pi_e(b)} .
+\end{equation}
+Each component is a product of $r$ indicators. Substitution at a slot means replacing $\1_{z_y=b}$ by the $b$th component of the substitute, wherever the slot occurs. At a dummy return its true unit vector through the indicator for letter one at an independent uniform dummy pivot.
+
+We detail the rules and verify \eqref{eq:cost}. Choose all pivots and slot assignments using addresses and fixed roles, independently of the indicator component in the output expansion. In particular use the same pivot of an expanded row for every requested component. Splitting according to roles and possible symbol decorations introduces bounded factors. For grouped addresses, store the product of their indicators as one real feature, decorated by their specified symbols. Otherwise each indicator uses an ordinary label.
+
+\paragraph{Rule 1. Only sparse inputs.}
+At dense targets omit these rows. At sparse targets omit the ungrouped frequent rows in this class. For grouped rows retain \eqref{eq:plain} with the sides and pivot of Section~\ref{sec:pair}. For ungrouped infrequent rows with only sparse inputs at sparse targets use Lemma~\ref{lem:pair} on this subcollection, with $a$ always the last query. Indeed an ordered tail has only boundedly many types and hence mass $O(n^{\gamma-2})$. On each retained pair use
+\begin{equation}\label{eq:partner}
+            R_e(z)R_{e'}(z)
+                         e_{\pi_e\pi_{e'}^{-1}(z_{x'})}.
+\end{equation}
+Both occurrences of the last query disappear. Expand $z_{x'}$ in indicators as in \eqref{eq:plain}. The pivot $y$ is an original prefix input. The two sides \eqref{eq:two} obey the rule, and they use only $q$ slots each. A pair with both paths active gives the correct output whenever both original predictions were correct.
+
+\paragraph{Rule 2. Both dense and sparse inputs.}
+At every target retain all such rows. Substitute $G_{y_2}$ at a dense input $y_2$, use a sparse position as pivot and divide the $2m-2$ remaining original slots equally. In addition put $j$ from \eqref{eq:G} and $m-1$ of its prefix slots on side $A$, and its other $m$ prefix slots on side $E$. Each side has $q$ slots.
+
+Original slots alone have cost at most $(m-1)p<1$ and any prescription has mass $O(1/n)$. If no original slot is fixed, use Lemma~\ref{lem:greplace}(2), because $y_2$ is sampled with atoms $O(1/n)$. For $m$ prefix slots use $d_m\ge mp$. If an original slot and a substitute prefix slot are fixed, the bound is $O(n^{-2})$ by conditional incidence and suffices since $qp<2$. If an original slot and only $j$ from the substitute are fixed, the bound is $O(n^{-1-\gamma})$, exactly enough for up to $m$ slots.
+
+\paragraph{Rule 3. Only dense inputs.}
+At every target choose two inputs $y_1,y_2$ and include the \emph{sum} of the following two rules.
+\begin{enumerate}
+\item[(a)] Use $y_1$ as pivot, substitute $G_{y_2}$ and use the sides of Rule 2. This time the pivot is dense.
+\item[(b)] Again substitute $G_{y_2}$. Replace the indicator at $y_1$ by the corresponding component of the original prediction at $y_1$ restricted to \emph{ungrouped frequent rows with only sparse inputs}. Write $S_{y_1}$ for their total activation. Choose a pivot among the $r$ inputs of this expansion, and add $m-1$ other slots of the expansion to side $A$ and $m$ to side $E$ of Rule 2. The two substitutions are independent conditional on the original row.
+\end{enumerate}
+The lengths in (b) are $3m-2$ and $3m-1$. We spell out the check, since a bound on single-address incidence alone would be insufficient.
+
+\begin{lemma}\label{lem:subsets}
+Rule 3(b) satisfies \eqref{eq:cost} on either side separately.
+\end{lemma}
+\begin{proof}
+Call the original slots $O$, the $y_1$ expansion slots $L$, and the $y_2$ substitute slots $G$. On side $A$ their counts are $(m-1,m-1,m)$, with $j$ among the $G$ slots. On side $E$ the counts are $(m-1,m,m)$ with only prefix slots in $G$. We use
+\begin{equation}\label{eq:costs}
+       qp<2,\qquad (3m-1)p\le3,\qquad 1+d_m\ge2mp ,
+\end{equation}
+by substitution from \eqref{eq:p}.
+
+With no $L$ slot prescribed the Rule 2 argument applies. With only $L$ prescribed, conditional incidence gives $O(1/n)$ up through $m-1$ slots. For all $m$ on side $E$, sum over $y_1$ using the original incidence $O(1/n)$. The resulting measure is dominated by a constant times the initial ungrouped measure, giving $O(n^{-d_m})$ as needed.
+
+With $O,L$ both touched we have $O(n^{-2})$. This suffices if no $G$ is prescribed, or if only $j$ is prescribed there, because the latter can occur only on side $A$ and the total is then at most $q$. If a $G$ prefix is specified too, conditional independence gives $O(n^{-3})$.
+
+Finally suppose only $L,G$ are touched. Conditional on the original, a nonempty $L$ prescription costs mass $O(1/n)$. The $G$ prescription alone, after averaging the original, costs $O(1/n)$ even for $j$. Together these suffice for up to $q$ slots. For $2m$ slots all $m$ of $G$ must be specified. This costs $O(n^{-d_m})$ or better by Lemma~\ref{lem:greplace}(2), and we still have the conditional $O(1/n)$ for $L$. Use \eqref{eq:costs}.
+\end{proof}
+
+\paragraph{A four-query substitution.}
+Take original slots $(y_1,y_2,o_1,o_2)$, expanded slots $(p,l_1,l_2,l_3)$ at $y_1$, and the three prefix slots $(g_1,g_2,g_3)$ together with the sampled head $j$ at $y_2$. Rule 3(b) uses
+\[
+  \begin{array}{c@{\quad}c@{\quad}c}
+   \text{pivot} & A & E\\[2pt]
+   p & (o_1,l_1,g_1,j)&(o_2,l_2,l_3,g_2,g_3).
+  \end{array}
+\]
+Here $p$ in the array denotes an address. Each nonpivot slot costs $5/9$. Fixing $l_2,l_3$ alone requires exponent $10/9$ and receives $13/9$ from the ungrouped expansion. Fixing both pairs $l_2,l_3$ and $g_2,g_3$ requires $20/9$ and receives $1+13/9$. Fixing all of $E$ requires $25/9$ and receives $3$. Fixing $o_1,j$ on $A$ requires $10/9$ and receives exactly $1+\gamma=10/9$.
+
+\paragraph{Why the restriction in (b) matters.}
+For a binary repetition code split $n=2P$ positions into two blocks of prime size $P$. The second block always queries a uniform translate of one ordered $r$-tuple of distinct positions in that block. The first block chooses this same law half the time. Otherwise it queries the progression $(u+i v)_{i=0}^{r-1}$ in its own block, $u$ uniform modulo $P$ and $v$ uniform from $1$ to $\lfloor P^{1-\gamma}/10\rfloor$. Return the last sign. For large $P$ each pair in fixed roles determines a progression. The progression rows are ungrouped and frequent, while the translates are grouped. In fact the total weight of each progression type is asymptotic to $5P^{\gamma-1}$ and $2-\gamma>d_l$ for all $l\le m$. The first block is dense on both words and the second sparse. An unrestricted expansion into the sparse translates in (b) could place $m$ specified raw slots on $E$ with mass of order $1/P$. That exceeds the required order $n^{-mp}$. The ungrouped restriction removes this possibility.
+
+\subsection{Uniform bounds}
+
+All scalar row masses before evaluating indicators, and $n$ times the pivot masses at prescribed positions, are bounded by a fixed constant. For (b) the pivot estimate follows from incidence at every $y_1$. For paired rows it uses the original pivot and total conditional partner probability one. In particular these bounds are independent of the discard tolerance $\xi$ in Lemma~\ref{lem:pair}. The constants in the side estimates may depend on $\xi$.
+
+There are at most $2Qn$ matrix indices. We may choose $\bp$ depending only on $Q,r,B$ to bound the absolute row and column sums of $T$, $n$ times any entry, and the preceding scalar and incidence bounds including \eqref{eq:pre}. With $h=3m-1$, pad both sides to $h$ slots. Consequently $T/\bp$ is a normalized step as in Section~\ref{sec:chains}. The dummy label for padding has constant mass, distinct from the $n$ dummy positions available as pivots.

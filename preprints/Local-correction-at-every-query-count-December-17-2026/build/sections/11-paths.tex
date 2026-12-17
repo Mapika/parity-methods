@@ -1,0 +1,67 @@
+\section{Reducing an adaptive decoder to path rows}\label{sec:path}
+
+We now prove Theorem~\ref{th:sm} for $r=2m\ge4$. Use the \emph{first} choice \eqref{eq:p} throughout the nonlinear proof. There are two issues with trying to join arbitrary adaptive repairs. The last query may convey only part of a symbol, and the two paths leading to a common last address may have very different probabilities of being followed. We treat them in that order.
+
+\subsection{Pruning the trees}
+
+First eliminate repeated reads on a path by remembering their answers. Here and also in Section~\ref{sec:critical} we use the following pruning from \cite{odd}. Independently for each target, go through the depths in order. At a depth, under uniform input in $[Q]^n$ and the seed law, mark every address reached at that depth with probability greater than $K/(\delta n)$ after the previous pruning. Abort just before such a query. Write $w_x$ for the resulting uniform probability of abort, $H_x(z)$ for the abort probability on a clean word. The first marked visits at the depth-address pairs are disjoint, and the clean probability of each is at most $1/(\delta n)$ by smoothness. Thus
+\begin{equation}\label{eq:prune}
+                H_x(z)\le w_x/K .
+\end{equation}
+The probability under uniform input of reading any given address after pruning is at most $rK/(\delta n)$. Each surviving query node is reached conditionally on its seed with probability at least $Q^{1-r}$, since the path queries distinct addresses. Thus the probability over the seed that a raw address occurs \emph{anywhere} in the pruned tree is at most $B/n$ for $B=Q^{r-1}rK/\delta$.
+
+Choose $\ell_0>0$ sufficiently small in terms of $Q,r$ only, and $K\ge1/\ell_0$. An abort is an erasure, counted separately from a wrong answer. Initially erasure probability is at most $\ell_0$ and the unconditional wrong-answer probability is at most $\eps$. We will simulate a fixed answer at some positions, common to all remaining words, bypassing those queries. All original targets remain eligible for correction. The anywhere bound $B/n$ is preserved.
+
+\subsection{One alphabet reduction}
+
+On a current subset, let $l$ be the maximum number of distinct occurring symbols among positions still read truthfully. If $l\le1$, or none remain, the decoder has the same output law on all remaining words. If every target has success above $1/2$ this forces a singleton. Fix $l\ge2$ and let $I$ be the positions with $l$ symbols, each identified separately with $[l]$. Use erasure bound $2\ell_0$ and current wrong-answer bound $\epsilon_*$. The following is the aim of a step.
+
+\begin{proposition}\label{prop:reduce}
+For any fixed $\theta>0$ there is an $e(\theta)>0$ depending also on $r,Q,B$, such that if $\epsilon_*\le e(\theta)$, one can restrict at bit cost \eqref{eq:freeze} and simulate all positions with $l$ symbols left at the end of the restriction. Their true vectors on the retained words have Hamming diameter at most $\theta n$. The simulation increases each of the two error bounds by at most $B\theta$.
+\end{proposition}
+
+To simulate, take these symbols from any one remaining word. For each other word the probability of reading a changed position is at most $B\theta$ by the anywhere bound and a union bound. The maximum alphabet size now decreases. To iterate, prescribe accuracies in the order $l=2,3,\ldots,Q$. Choose each $B\theta_l$ smaller than $\ell_0/(2Q)$ and smaller than each previously determined $e(\theta_i)/(2Q)$. Then choose the initial $\eps_0>0$ smaller than half the minimum of the $e(\theta_l)$, decreasing constants as needed to keep success above $1/2$. Apply the steps in the reverse order. Thus Proposition~\ref{prop:reduce} implies the even part of Theorem~\ref{th:sm}.
+
+We can make intermediate restrictions at the same $l$. Fix a small constant $\theta'>0$ to be specified later. Whenever more than $\theta'n$ positions in $I$ lose a symbol at the first freeze below, restart with the new $I$ and the same simulation. This happens at most $1/\theta'$ times at that $l$. If $|I|\le\theta n$, we can already simulate it. Otherwise call the positions of $I$ still having $l$ symbols after this first freeze \emph{full}. All lists in one step are built using the alphabets \emph{before} this freeze.
+
+\subsection{Rows and activation}
+
+For each $x\in I$ consider the individual seed trees. Use only originally possible letters at each address. For every path to the $r$th read, retain a row if all $r$ addresses are in $I$ and the output as a function of the last symbol is a bijection $\pi_e:[l]\to[l]$ onto the initial target alphabet. An erasure or an output outside that alphabet prevents bijectivity. The row has the seed weight $w_e$, the last address $a_e$, and the product $R_e(z)$ of the $q=r-1$ indicators specifying its earlier answers. Its output on activation is $\pi_e(z_{a_e})$. Merge identical rows at a target, adding weights. A \emph{type} $t$ records the entire ordered tail of addresses, the prefix letters and the bijection, omitting the target.
+
+At every $x\in I$ there are bounds
+\begin{align}
+  &\sum_{e\text{ at }x} w_e\le C,\qquad
+       \sum_{e\text{ at }x:\ i\text{ used}} w_e\le B'/n,\label{eq:pre}\\
+  &P_x(z)=\sum_{e\text{ at }x}w_e R_e(z)\le1,\qquad
+  e_x(z)=\sum_{e\text{ at }x}w_e R_e(z)
+                        \1_{\pi_e(z_{a_e})\ne z_x}\le\epsilon_* .\label{eq:active}
+\end{align}
+Here $C,B'$ are fixed in terms of $Q,r,B$ since a tree has at most $Q^{r-1}$ such paths. The second line holds because they are mutually exclusive within a tree.
+
+\begin{lemma}\label{lem:full}
+After freezing a list of polynomials of degree at most $q$ to sufficiently small fixed accuracy $\kappa$, at each full target and on every remaining word
+\begin{equation}\label{eq:full}
+                          P_x(z)\ge 9/10 .
+\end{equation}
+The list has $O(n)$ entries, bounded absolute mass and incidence $O(1/n)$. Additional tests of this kind can be frozen at the same time.
+\end{lemma}
+\begin{proof}
+Group early leaves and nodes at the last read with a nonbijective response according to a missing target letter, choosing one if needed. Such a missing letter exists since the final input has at most $l$ possible symbols. Freeze the probability of reaching each group, using the path before the last read in the second case. For a full target there is a word with the missing letter. The group's mass there is at most $\epsilon_*+2\ell_0$. This bounds the total loss of this kind by $O_Q(\epsilon_*+\ell_0+\kappa)$.
+
+For any $j<r$, group the nodes at the $j$th query whose addresses have exactly $b<l$ possible symbols, indexed locally by $[b]$. Let $p$ be the group's reach probability. For $i\in[b]$ freeze the probability $p_i$ of reaching this group and answering $i$ there. Freeze also $p_{i,v}$, the probability of reaching it and eventually outputting $v$ when answer $i$ is forced at that node. Each uses at most $r-1$ actual reads. On a word with $z_x=v$,
+\[
+                    p_i\le p_{i,v}+\epsilon_*+2\ell_0 .
+\]
+Indeed on paths actually answering $i$ the forced and true runs agree. Use one witness per target symbol and transfer the frozen values to any one word. Since $\sum_v p_{i,v}\le p$, we obtain
+\[
+           l p_i\le p+l(\epsilon_*+2\ell_0+2\kappa).
+\]
+Summing over $i$ and using $b<l$ bounds $p$ by $O_Q(\epsilon_*+\ell_0+\kappa)$. Sum over the bounded number of groups. Choose $\ell_0$ small in terms of $Q,r$ and subsequently $\epsilon_*,\kappa$ small enough to give \eqref{eq:full}. All the tests are averages of path indicators on a bounded number of paths per tree. A forced answer only bypasses a query, so the anywhere bound gives the claimed incidence.
+\end{proof}
+
+By Lemma~\ref{lem:lower} this costs $O(n^{1-2/q}\log^3(2n))$ bits, which fits \eqref{eq:freeze} since $qp<2$. For the proof of Proposition~\ref{prop:reduce} it now suffices to find a further cell of small diameter on $I$ when at most $\theta'n$ positions fail to be full. We will in fact use only the weaker error assumption
+\begin{equation}\label{eq:aggregate}
+                 \sum_{x\in I} e_x(z)\le n\epsilon_*
+                       \qquad\text{for every remaining word }z
+\end{equation}
+from this point on. This distinction will matter for Theorem~\ref{th:adv}.

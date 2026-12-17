@@ -1,0 +1,39 @@
+\section{Chains and their cost in bits}\label{sec:chains}
+
+Fix $0\le\alpha<1$ and return to $R=\lceil\sqrt{\log(2n)}\rceil$. Consider lists of bounded real features on words. A normalized step forms a new list by the rule
+\begin{equation}\label{eq:chain}
+          G_x(z)=\E_{e\mid x}\sigma_e
+             \left(\prod_{i=1}^{h} A_i(e,z)\right)
+             \left(\prod_{i=1}^{h} E_i(e,z)\right) f_{y(e)}(z).
+\end{equation}
+The real factors are stored features of absolute value at most one. A step without a child omits $f_y$. Seed laws and $|\sigma_e|\le1$ are independent of the word. The features themselves can depend arbitrarily on the word. Here are the precise size conditions.
+\begin{enumerate}
+\item All side labels satisfy the cost rule of Section~\ref{sec:insert} with bounded $h$, maximum list size polynomial in $n$ and at most $\exp(O(R))$ kinds. Thus \eqref{eq:sub} holds with $L=n^\alpha\exp(O(R))$ after allocating masses.
+\item Each child list has $O(n)$ entries. The distribution of its index with weights $\sigma_e^2$ has atoms $O(1/n)$. Include all the child lists, including intermediate suffixes, in the stored features, each with a uniform share within that list and mass at least $\exp(-O(R))$ per list. There are at most $\exp(O(R))$ such lists. Thus $B=\exp(O(R))$ suffices for the child condition in Lemma~\ref{lem:move}. Every stored phase has probability at least $n^{-C}$ for a fixed $C$, by the same allocations.
+\end{enumerate}
+For example, one can reserve half the probability for a constant one and distribute the rest equally over all nonempty lists, doubling each entry into its two phases. Sample independently from the phase pair for each side occurrence in \eqref{eq:chain}. All subset bounds are preserved. A common upper bound on the total absolute mass in a row allows normalization by that bound, with zero weights on padding labels to fill the law.
+
+\begin{proposition}[Freezing chains]\label{prop:chain}
+Consider polynomially many uniformly bounded real functions. Suppose each is a linear combination of components of the following lists with sum of absolute multipliers at most $\exp(O(R))$.
+\begin{itemize}
+\item Apply $R$ normalized steps to an arbitrary stored list.
+\item Apply $l<R$ normalized steps to a step without a child.
+\end{itemize}
+Under the preceding conditions, for any fixed $\kappa>0$ the functions can be frozen to accuracy $\kappa$ at cost
+\begin{equation}\label{eq:freeze}
+                        n^\alpha\exp(O(\sqrt{\log(2n)})).
+\end{equation}
+The coefficients outside the lists must be constants. Coefficients depending on the word can occur inside the stored features.
+\end{proposition}
+
+\begin{proof}
+Choose $\ell=\lceil n^\alpha\exp(C_1 R)\rceil$ so $V(\ell)\le1$ and $\ell\ge B$. Take a power of two $J$ between $\exp(KR)$ and $2\exp(KR)$ and $b=\exp(-KR)$, with $K$ to be chosen. Put $t_j=(1+j)hJ\ell$ for $0\le j\le R$. Start at $t_R$ with test cost at most $b$.
+
+Working backwards, each application of \eqref{eq:move} reduces the allowed cost by $\sqrt J$ and the time by $hJ\ell$. The sum of the additive errors is at most $O(R)(J^{-1/8}+b^{1/10})$. For a terminal step without a child use \eqref{eq:nochild} at the remaining time, paying at most $c_0^{-1/2}\sqrt b+O(J^{-1/4})$. For a stored terminal after $R$ steps use Lemma~\ref{lem:mix} with the density bound for an individual phase. This costs at most
+\[
+                        ((1+n^C)b J^{-R/2})^{1/4}.
+\]
+Since $\ln n\le(\ln2)R^2$, choosing $K$ sufficiently large makes the sum of these bounds at most $\exp(-AR)$ for any prescribed fixed $A>0$ at large $n$. All preceding growth constants are independent of $K$. Take $A$ larger than the scalar growth rate. The seminorm triangle inequality gives \eqref{eq:testsmall}. Lemmas~\ref{lem:read} and~\ref{lem:gap} now give \eqref{eq:freeze}, absorbing powers of $\log(2n)$ in the exponential.
+\end{proof}
+
+A polynomial of bounded absolute mass and incidence $O(1/n)$ with terms of degree at most $2h$ in signs or indicators is a special case, with $\alpha=1-1/h$. Split each term into sides of size at most $h$ and pad. A nonempty prescription of genuine labels has cost at most one. The final step without a child alone suffices. We use this observation at odd query counts.

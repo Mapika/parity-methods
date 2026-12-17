@@ -1,0 +1,63 @@
+\section{Joining even repairs}\label{sec:pair}
+
+Until stated otherwise put $r=2m\ge4$, $q=2m-1$ and
+\begin{equation}\label{eq:p}
+ p=\frac{2m+1}{2m^2+m-1},\qquad \alpha=1-p=\ar,\qquad
+ \gamma=mp-1,\qquad g=\gamma .
+\end{equation}
+We also allow $p=2m/(2m^2-1)$, $\alpha=1-p$, $\gamma=mp-1$, $g=0$ in this section and the linear argument. In either case
+\begin{equation}\label{eq:algebra}
+ (m-1)p<1<mp,\qquad qp<2,\qquad
+ qpm-(m-1)(2-p)+g-2=0 .
+\end{equation}
+In particular $\gamma>0$. For $2\le l\le m$ set
+\begin{equation}\label{eq:dl}
+ d_l=2-(m-l+1)p,\qquad
+ d_l-\alpha=lp-\gamma=1-(m-l)p .
+\end{equation}
+
+A row at a target $x$ has an ordered tail of $r$ labels and a nonnegative weight. One label in this section has $O(n)$ possibilities and costs $p$. There are $O(n)$ targets. The total weight at each target is $O(1)$ and the weight specifying a given label in one slot at one target is $O(1/n)$. Write $\nu$ for the measure on rows including the target, with weights divided by $n$. All these hypotheses persist on restriction.
+
+\paragraph{Grouping.}
+Use $\nu$ on the initial collection. If a set of $l$ tail positions, $2\le l\le m$, specifies a tuple with marginal mass exceeding $n^{-d_l}$, designate one such set in the row. Call that row grouped. There are $O(n^{d_l})$ possible designated tuples of size $l$, counting roles, since $\nu$ has bounded mass. Give each tuple a single label. Its value may later be a sum of columns or a product of indicators. A bounded number of extra decorations per label is harmless.
+
+Reserve one position outside the group as a pivot. Put the group plus $m-l$ of the other slots on one side and $m-1$ slots on the other. The total costs are $1$ and $(m-1)p$ by \eqref{eq:dl}. Any nonempty prescription fixes at least one original label, so incidence at the given target proves \eqref{eq:cost}. Among ungrouped rows every $l$-tuple that occurs has marginal mass at most $n^{-d_l}$ in the initial measure.
+
+\begin{lemma}[Pairing]\label{lem:pair}
+Restrict to any subcollection of ungrouped rows in which every entire ordered tail has mass $O(n^{g-2})$ after division by $n$. Designate one fixed position, with label $a$. Given any fixed $\xi>0$, we may discard weight at most $\xi n$ in the original units and divide the rest into boundedly many classes with these properties.
+\begin{enumerate}
+\item In a class the rows with a given $a$ form a bucket. Every nonempty bucket has mass at least $c/n$ in $\nu$, for some fixed $c>0$.
+\item At a fixed original target choose an original row with its weight, then an independent partner conditional on its class and $a$, with probabilities proportional to weights in the whole bucket. Write their tails in the following roles:
+\[
+         (a,U,V,y),\qquad (a,U',V'),\qquad
+         |U|=|V|=|U'|=m-1,\quad |V'|=m .
+\]
+The two sides
+\begin{equation}\label{eq:two}
+                    (U,x',U'),\qquad(V,V')
+\end{equation}
+satisfy \eqref{eq:cost} for the resulting measure, where $x'$ is the partner target. The original pivot $y$ has atoms $O(1/n)$.
+\end{enumerate}
+The partner marginal at any original target is bounded by $O_\xi(1)$ times $\nu$ on the retained rows.
+\end{lemma}
+
+\begin{proof}
+Use $\nu$ restricted to the subcollection. Fix $m$ roles including the designated one. For each tuple $v$ on them let $b(v)$ be its $\nu$-mass, at most $n^{-d_m}$. In each remaining role there are at most $b(v)n^{qp}/K$ extensions with mass greater than $K n^{-qp}$, where $K$ will be large. Thus the number of ordered tails with \emph{all} these $m$ individual extensions too large is at most
+\[
+  (n^{qp}/K)^m\sum_v b(v)^m
+       \le O(K^{-m}) n^{qpm-(m-1)(2-p)} .
+\]
+Multiplication by the entire-tail bound and \eqref{eq:algebra} gives $O(K^{-m})$ mass. Discard these rows. On every other row select one extension with the desired upper bound. Its $m+1$ roles, including $a$, define the class and its other $m$ roles define $V'$ when the row is used as a partner. There are $O(n)$ buckets over all classes. Discarding buckets of mass below $c/n$ now costs $O(c)$ in $\nu$. Take $K$ large and $c$ small.
+
+At a fixed target the original mass specifying the bucket label is $O(1/n)$. Dividing by the bucket mass proves the marginal domination. In particular, even if a subsequent argument changes the allowed \emph{original} targets, the entire retained bucket is used for the partner.
+
+It remains to check \eqref{eq:two}. Each side has $q$ slots. A prescription on original slots alone has mass $O(1/n)$ and cost at most $(m-1)p$. With $x'$ specified alone the bound is again $O(1/n)$. If $x'$ and a partner tail slot are fixed, domination gives $O(1/n^2)$ by incidence at $x'$. If $x'$ and an original slot are fixed, the original prescription costs mass $O(1/n)$ and, for each such row, the conditional mass at $x'$ is $O(1/n)$ by incidence there at $a$ and the bucket lower bound. These estimates suffice by $qp<2$.
+
+Now omit $x'$ and prescribe $l\ge1$ partner slots. Without originals, domination gives $O(1/n)$ for $l=1$ and $O(n^{-d_l})$ otherwise, sufficient since $d_l\ge lp$. With an original slot fixed, sum over the allowed original rows, whose total weight is $O(1/n)$. The conditional mass for each is bounded by $n/c$ times the partner marginal mass for the specified tuple extended by its own $a$. For $l<m$ use
+\[
+                       d_{l+1}\ge(m-1+l)p
+\]
+by $qp<2$. For $l=m$ we are on the second side and use exactly the class bound $K n^{-qp}$. The pivot assertion is incidence at the original target.
+\end{proof}
+
+For $r=4$ the three quantities $p,\gamma,d_2$ in \eqref{eq:p}--\eqref{eq:dl} are $5/9,1/9,13/9$. A pair occurring with mass above $n^{-13/9}$ can be stored at cost one. In the remaining collection, choosing a triple through $a$ with mass $O(n^{-5/3})$ is what permits three individual slots on the second side. This calculation uses the full-tail bound. We next show where that hypothesis comes from.

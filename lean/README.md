@@ -26,6 +26,24 @@ For a single module, run `cd lean && lake build FourierInference.Packing`. To in
 
 The site type is finite. A column is a finite set of sites and the active indices form a finite set `B`. Distinct indices may have the same support. In the average, Boolean false denotes +1 and true denotes −1. The empty label of `moment` is the partition function. Moments are unnormalised until division is justified.
 
+### Local correction at every query count
+
+[Paper](../preprints/Local-correction-at-every-query-count-December-17-2026/main.pdf) · [Reader's guide](../preprints/Local-correction-at-every-query-count-December-17-2026/README.md)
+
+The `FourierInference.Joint` namespace treats the following parts of the argument.
+
+| Part | Declarations |
+|---|---|
+| Insertion estimates with simultaneous bounds for every subset of slots | [JointMoment](FourierInference/JointMoment.lean) · `Moments.control` and [JointVariance](FourierInference/JointVariance.lean) · `subset_variance`, `inserted_mean` |
+| Extension counting and the two choices of exponent | [JointExtension](FourierInference/JointExtension.lean) · `Extension.total_discard` and [JointPowers](FourierInference/JointPowers.lean) · `Exponents.ordinary`, `bounded_multiplicity`, `partner`, `three_groups` |
+| Contraction at a target, iteration on the selected targets and the final finite covering estimate | [JointBatch](FourierInference/JointBatch.lean) · `contract`, [JointCore](FourierInference/JointCore.lean) · `core_tiny` and [JointRadius](FourierInference/JointRadius.lean) · `covering` |
+| Correction at the boundary of the cube for a signed tensor | [JointFailure](FourierInference/JointFailure.lean) · `one_failure`, [JointDirection](FourierInference/JointDirection.lean) · `Tensor.power_bound` and [JointBoundary](FourierInference/JointBoundary.lean) · `Tensor.corrected` |
+| Twelve rational endpoint tests at two-thirds success | [JointCrossings](FourierInference/JointCrossings.lean) · `Cutoff.adaptive_3` through `Cutoff.even_6` |
+
+`covering` works in a finite abelian group with uniformly sampled labels and seeds. A label may have the same value as another. The selected generators include zero and are closed under negation and doubling. Each has a batch of identities with the required overlap and pivot bounds, and the next target stays in the selected set. If every sampled label costs at most $M$ selected generators, the bound is $16M(s+1)(1+jh)$ under the explicit hypotheses `Size`. Here $h$ is the tuple size, $s+1$ the pool size and $j$ the number of rounds.
+
+`Tensor.corrected` assumes the normalized fixed point and a coordinatewise approximation to the indicated matrix power within $1/16$. It proves that the normalization is inactive. The general weighted sampling law, construction of the repair batches, reductions from adaptive decoding, existence and approximation arguments, and the asymptotic conclusions are in the written proof. See the [guide and calculator](../docs/uniform.md).
+
 ### [A sharp complexity transition for binary weight enumerators](../preprints/A-sharp-complexity-transition-for-binary-weight-enumerators-December-16-2026/main.pdf)
 
 The following declarations are in `FourierInference.Transition`. The matrix-level nonvanishing results used on the algorithmic side are listed under the earlier papers below.

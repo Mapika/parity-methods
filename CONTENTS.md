@@ -50,6 +50,10 @@ This record accompanies the two full papers, the short extract and the two compa
 
 ## 006. Codes and local correction
 
+**[Local correction at every query count](preprints/Local-correction-at-every-query-count-December-17-2026/main.pdf)** · [Source](preprints/Local-correction-at-every-query-count-December-17-2026/build/main.tex) · [Calculator](docs/uniform.md) · [Lean](lean/README.md#local-correction-at-every-query-count)
+
+With $r\ge3$ adaptive queries and sufficiently small constant clean error, a smooth corrector over a fixed finite alphabet gives at most $n^{\alpha_r}\exp(O(\sqrt{\log n}))$ bits. The exponent is $1-2/(r-1)$ for odd $r$ and $1-2(r+1)/((r+2)(r-1))$ for even $r$. The four-query exponent is $4/9$. The argument controls the overlaps between tuples of addresses after joining two repairs. It yields dual covering bounds for linear codes at every success above guessing over fixed finite fields. Separate bounds apply to ordinary correction under adversarial substitutions. In particular three adaptive binary queries at two-thirds success force superpolynomial length when the corruption fraction is at least $0.073$.
+
 **[Odd-query local correction over arbitrary alphabets](preprints/Odd-query-local-correction-over-arbitrary-alphabets-December-17-2026/main.pdf)** · [Source](preprints/Odd-query-local-correction-over-arbitrary-alphabets-December-17-2026/build/main.tex) · [Calculator](docs/odd.md) · [Lean](lean/FourierInference/TupleTheorem.lean)
 
 For $r=2h+1$ queries put $s=n^{1-1/h}$. On a fixed finite alphabet, with a fixed positive corruption fraction, the bound is $s\,2^{O(\sqrt{\log n})}$ bits for adaptive nonlinear correction with error at most $\max_{0<a<1}(a-a^r)/(1+a)$. Linear correction over a fixed finite field gives dual radius $O(s\log n)$ and dimension $O(s\log^2 n)$ at any success above guessing. The dimension bound extends to all fields under smooth linear identities with a bounded number of distinct coefficients. In characteristic zero it improves to $O(s\log n\log\log n)$. The proof uses the same sampling estimate for sums of columns and for tests on matrices indexed by words.

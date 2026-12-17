@@ -1,0 +1,94 @@
+\section{Splitting a test among independent samples}\label{sec:split}
+
+We include the independent-position lemma of \cite[Section 9]{odd}, related to convex splitting by quantum hypothesis testing \cite{Wilde}. It is useful that only the average trace needs to be bounded.
+
+\begin{lemma}[Independent positions]\label{lem:split}
+Let $J$ be a power of two. Independent samples determine positive semidefinite matrices $Q_1,\ldots,Q_J$, one per sample. For a common state $B_*$ assume
+\[
+  \E\tr Q_i\le1,\qquad
+  \E\tr R Q_i\le\sqrt{2\tr R B_*}
+           \quad\text{for every fixed }0\preceq R\preceq I .
+\]
+A test $M$ can depend on all the samples and an additional independent seed. Put $\gamma=\E\tr M B_*$. There exist tests $M_i$, also allowed to depend on everything, such that
+\begin{align}
+  \sum_i\E\tr M_i B_* &=\gamma,\label{eq:splitcost}\\
+  \E\frac1J\sum_i\tr M Q_i
+     &\le \E\frac1J\sum_i\tr M_i Q_i+C\gamma^{1/5}.\label{eq:split}
+\end{align}
+No pointwise upper bound on $\tr Q_i$ is assumed.
+\end{lemma}
+
+\begin{proof}
+Split the samples recursively into halves. At a node of depth $j$, let $P$ and $Q$ be the half-averages of its matrices. Condition on all outside samples, the seed and the first half of the node. Thus $P$ is fixed, the second half has its original law, and the current test $T$ may depend on it. Let $\bar T$ be the conditional mean, $R$ its spectral projection above $\theta_j=(\gamma/2^j)^{1/5}$, and $S=I-R$. Retain $RTR$ for the first half and $STS$ for the second half. Their expected costs add to the original cost since $R$ commutes with $\bar T$.
+
+The conditional loss on $P$ is at most $\theta_j\tr P$ since $S\bar T S\preceq\theta_j I$ and the mixed blocks have zero mean. On $Q$ the discarded diagonal part has mean at most
+\[
+        \E\tr RQ\le\sqrt{2\tr R B_*}
+                 \le\sqrt{2\tr\bar T B_*/\theta_j}.
+\]
+By Cauchy--Schwarz on the two factors $T^{1/2}R Q^{1/2}$ and $T^{1/2}S Q^{1/2}$ the mixed parts cost at most twice the square root of the preceding upper bound, since $\E\tr Q\le1$ conditionally. If $\gamma=0$, take the support projection of $\bar T$ and use $\tr R B_*=0$ almost surely.
+
+At depth $j$ the total expected cost of the $2^j$ tests is $\gamma$. Averaging over nodes and over all conditioning, use $\E\tr P\le1$ and Jensen's inequality for the square and fourth roots. The overall loss at this depth is $O((\gamma/2^j)^{1/5})$. Summing proves the lemma.
+\end{proof}
+
+We will often undo a tuple $W$ of $a$ labels by using $M_W=U_W^* M U_W$ at time $t-a$. Concatenation of independent tuples gives the identities
+\begin{equation}\label{eq:undo}
+   \E_W\tr M_W B_{t-a}=\tr M B_t,\qquad
+   \E_W\tr M_W A_{t-a,f}=\tr M A_{t,f}.
+\end{equation}
+
+\subsection{One step along a chain}
+
+A seed specifies two $h$-tuples $A,E$ of labels, a real scalar $|\sigma|\le1$ and a child $y$ in a list of stored features $f_y$ of absolute value at most one. Assume \eqref{eq:sub} for both tuples. The distribution of $y$ weighted by $\sigma^2$, spread over its representing phases, has density at most $B$ relative to $\mu$. For this fixed list and prior set
+\[
+  U_{t,f}(b)=\max_{y,M:\,\tr M B_t\le b}N_{t,M}(f_y),\qquad
+  G=\E_e \sigma\chi_A\chi_E f_y,\qquad
+  \chi_A=\prod_{i=1}^h\chi_{A_i}.
+\]
+All seed choices may be correlated. The following estimate trades samples for a smaller test cost at the child.
+
+\begin{lemma}\label{lem:move}
+Choose $\ell$ with $V(\ell)\le1$ and a power of two $J$. Suppose $t'=t-hJ\ell\ge B$. For every test of cost at most $b$ at time $t$,
+\begin{equation}\label{eq:move}
+        N_{t,M}(G)\le U_{t',f}(b/\sqrt J)
+                    +O\left(J^{-1/8}+b^{1/10}\right) .
+\end{equation}
+For $G=\E_e\sigma\chi_A\chi_E$ without a child, $t\ge hJ\ell$ suffices for
+\begin{equation}\label{eq:nochild}
+       N_{t,M}(G)\le c_0^{-1/2}\sqrt b+O(J^{-1/4}) .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Put $H=N_{t,M}(G)^2$. Take $V_0$ of length $t-h$ independent of the seed. Define
+\[
+   u_1=D_G U_{\bar A}g_{V_0},\quad
+   u_2=\sigma U_E D_{f_y} g_{V_0},\quad
+   P=\E u_1^*M u_1,\quad Q'=\E u_2^*M u_2,\quad Z=\E u_1^*M u_2 .
+\]
+For a missing child set $f_y=1$. Then
+\begin{equation}\label{eq:replace}
+          |P-H|,\ |Z-H|\le\omega\sqrt H,\qquad
+          \omega=\sqrt{V(\lfloor t/h\rfloor)}\le J^{-1/2}.
+\end{equation}
+Indeed, divide $t$ draws into $h$ pools of $\lfloor t/h\rfloor$ each, ignoring any remainder for insertion. Insert $\bar A$, with the other $t-h$ draws supplied by $V_0$. On the inserted tuple $W$ we have $u_1=D_G g_W$ and $u_2=D_{\sigma\chi_A\chi_E f_y}g_W$. Relative to the unmodified tuple law, $P$ therefore uses weight $R_W^{\bar A}(1)$. For $Z$ the second factor uses $R_W^{\bar A}(\sigma\chi_A\chi_E f_y)$ as a function of the word. Replacing these by their respective means $1$ and $G$ gives $H$. For the error use Cauchy--Schwarz with first factor $M^{1/2}D_G g_W$ and Lemma~\ref{lem:insert} for the second factor pointwise on words, then average with $\pi$. All phases have modulus one. The bound on $\omega$ follows from $V(J\ell)\le V(\ell)/J$.
+
+By $|Z|\le\sqrt{P Q'}$,
+\begin{equation}\label{eq:q}
+                      \sqrt H\le\sqrt{Q'}+2\omega .
+\end{equation}
+For $H>Q'$ use $\sqrt P\le\sqrt H+\omega/2$ in $H-\omega\sqrt H\le\sqrt{P Q'}$. If there is no child, inserting $E$ in the same way gives $Q'\le N_{t,M}(1)^2+\omega$ by Lemma~\ref{lem:insert} with weight $\sigma^2$. This proves \eqref{eq:nochild}.
+
+Now concatenate $J$ independent blocks $W_i$, each with $h$ pools of $\ell$ slots. Undo the concatenation $W$ by \eqref{eq:undo}. Set
+\[
+      Q_i=R_{W_i}^E(\sigma^2 A_{t',f_y}),\qquad
+      w_i=R_{W_i}^E(\sigma^2).
+\]
+Inserting $E$ in block $i$ leaves $t-h$ ordinary draws including the $t'$ outside the blocks. Hence
+\[
+             Q'=\E\frac1J\sum_i\tr M_W Q_i,\qquad
+             \E\tr M_W B_{t'}\le b .
+\]
+The mean of each $Q_i$ is $\E_e\sigma^2 A_{t',f_y}$, so Lemma~\ref{lem:mix} gives the hypotheses of Lemma~\ref{lem:split} at $B_*=B_{t'}$. Also $\E w_i\le1$ and $\E w_i^2\le2$ by Lemma~\ref{lem:insert}.
+
+For a uniform $i$ the split test $M_i$ has mean cost at most $b/J$. It exceeds $b/\sqrt J$ with probability at most $1/\sqrt J$, with the zero case immediate. On the other outcomes, $\tr M_i Q_i\le w_i U_{t',f}(b/\sqrt J)^2$. The exceptional contribution is at most $\sqrt{2}J^{-1/4}$ by Cauchy--Schwarz since $\tr M_i Q_i\le w_i$. Add the $O(b^{1/5})$ loss from splitting, take square roots and use \eqref{eq:q}.
+\end{proof}

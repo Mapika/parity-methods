@@ -1,0 +1,87 @@
+\section{How much signal survives?}\label{sec:survival}
+
+Throughout this section fix a word $z$ in the cell. Entries of the matrix are nonnegative. At height one we need small \emph{total} mass on wrong answers and a uniformly positive amount of mass flowing between suitable true entries. The set of suitable positions can depend on the word.
+
+\subsection{The good positions}
+
+Let $\errset(z)$ contain the following positions of $I$.
+\begin{itemize}
+\item All positions that are not full, and all positions with $e_x(z)>1/10$.
+\item Positions losing more than $1/20$ in original weight through the discards in Lemma~\ref{lem:pair}.
+\item Positions spending more than $1/20$ of \emph{active} original weight in retained buckets where the probability of an active partner is below $v$, for a small constant $0<v<1$.
+\end{itemize}
+For the last item the activation probability in a bucket is the average of $R_{e'}(z)$ there, with the original weights. In a bucket with average below $v$ the sum of active original weights is at most $v$ times its total weight. Thus
+\begin{equation}\label{eq:D}
+       |\errset(z)|/n\le\theta'+10\epsilon_*+20\xi+20Cv .
+\end{equation}
+This estimate needs the activation factor on the original as well as a partner drawn from the entire retained bucket.
+
+Call a dense position significant at $z$ if its original active weight on rows with at least one dense input is at least $1/25$. Let $\Good(z)$ consist of all dummies, all sparse positions outside $\errset(z)$ and all significant dense positions outside $\errset(z)$. A dense position of low activation need not be exceptional. For such a position $y$,
+\begin{equation}\label{eq:S}
+       S_y(z)\ge F_y(z)-1/25\ge1/10-\kappa-1/25\ge1/20
+\end{equation}
+if $\kappa\le1/100$. This uses the very same ungrouped frequent rows in both $S_y$ and $F_y$.
+
+Write $Z_{\Good}$ for $Z$ with entries outside these positions set to zero.
+\begin{lemma}[One step]\label{lem:onestep}
+Choose $\theta',\xi,v,\epsilon_*$ so the right side of \eqref{eq:D} is sufficiently small in terms of $\bp$. There is $\rho>0$ depending only on $v$ and the fixed bounds such that
+\begin{align}
+  \sum_x\sum_{b\ne z_x}(TZ)_{x,b} &\le C_\xi n\epsilon_* ,\label{eq:errmass}\\
+  \sum_{x\in\Good}(\rho-(TZ_{\Good})_{x,z_x})_+
+                             &\le C_\xi n\epsilon_* .\label{eq:defmass}
+\end{align}
+\end{lemma}
+\begin{proof}
+First compare each rule to the calculation in which the substituted symbol at $y_2$ is the true unit vector times $F_{y_2}$ and the expanded symbol at $y_1$ in Rule 3(b) is the true vector times $S_{y_1}$. When we require the pivot to be good in (b), use the activation restricted to these pivots in place of $S_{y_1}$. Explicitly, the restricted vector of predictions at $y_1$ is
+\[
+          S_{y_1}^{\Good}(z) Z_{y_1}+E_{y_1}^{\Good}(z),\qquad
+          \norm{E_{y_1}^{\Good}(z)}_1\le 2 e_{y_1}(z),\qquad
+          S_{y_1}^{\Good}(z)\ge S_{y_1}(z)-B'|\errset(z)|/n .
+\]
+The same scalar $S_{y_1}^{\Good}$ works for all components because the expanded pivot is fixed before choosing a component and is always sparse. We then compare the originally predicted output on each active row to the true unit vector at its head. For a paired row do this when both paths are active.
+
+The total $\ell^1$ error of these comparisons, summed over targets, is $O_\xi(n\epsilon_*)$ in either calculation. Here are the charges.
+\begin{itemize}
+\item For $G$ use twice the wrong mass in \eqref{eq:Gerror}. Each $y_2$ is used with original weight at most $B'/n$ at any fixed target. Any other substitution is independent given the row, of total activation at most one.
+\item The error of the $y_1$ expansion is at most $2e_{y_1}(z)$, even with restriction to good pivots. Indeed the wrong restricted mass cannot exceed the full wrong mass. Summing the original weights over parents gives a bound $2B'\sum_y e_y(z)$. This uses no pointwise error assumption.
+\item Each original path error is charged at most a bounded number of times, including the two versions of Rule 3. For paired paths, when both are active a wrong output requires an original or partner error. Partner errors are bounded using domination by $O_\xi(1)\nu$ at every original target in Lemma~\ref{lem:pair} and then summing over the targets.
+\end{itemize}
+These estimates apply to the indicator products by replacing one factor at a time and using that all other factors are in $[0,1]$. A bounded number of symbol choices costs only a fixed factor. This proves \eqref{eq:errmass}.
+
+For \eqref{eq:defmass}, work in the ideal calculation just described. At a good sparse target the original active mass left after omitting all-sparse frequent rows, losing the discards and removing the low-activation buckets is at least
+\[
+                 9/10-(1/10+\kappa)-2/20 .
+\]
+At a good dense target the weight with a dense input is at least $1/25$ by definition. For either target, remove rows with the original pivot in $\errset$ in Rules 1 and 2, or with $y_1\in\errset$ in Rule 3. This costs $O(\bp|\errset|/n)$ before applying any additional activation factors. At least $1/50$ remains in either case if \eqref{eq:D} is small enough.
+
+Rule 1 has a good sparse pivot and multiplier at least $v$. Rule 2 has a good sparse pivot and multiplier at least $1/10-\kappa$. For Rule 3, if $y_1$ is significant then (a) works with a good dense pivot. Otherwise (b) uses \eqref{eq:S} and loses at most $O(\bp|\errset|/n)$ to sparse pivots in $\errset$, leaving a factor at least $1/40$. In both cases $G_{y_2}$ supplies at least $1/10-\kappa$. Dummies have activation one. Thus one may take, for example,
+\[
+                     \rho=\frac1{50}\min(v,1/500).
+\]
+Subtract the summed comparison errors to conclude.
+\end{proof}
+
+\subsection{From one step to the diameter}
+
+For any fixed $s\ge1$ put $X_j=T^j Z$. Its entries are between zero and $\bp^j$. Write $W_j$ for the sum of its wrong entries and $L_j$ for the sum of $(\rho^j-X_{j,x,z_x})_+$ on $\Good$. Both start at zero. Positivity, the column sum bound, and Lemma~\ref{lem:onestep} give
+\begin{equation}\label{eq:massrec}
+ W_{j+1}\le\bp W_j+\bp^j C_\xi n\epsilon_*,
+ \qquad
+ L_{j+1}\le\bp L_j+\rho^j C_\xi n\epsilon_* .
+\end{equation}
+For the first inequality compare the true entries of $X_j$ to $\bp^j Z$. For the second, lower bound $X_j$ by $\rho^j Z_{\Good}$ minus its deficits. Significant dense positions outside $\errset(z)$ are included in $\Good$ at every step because of Rule 3(a).
+
+Consequently, except on at most $C_{s,\xi,\rho}n\epsilon_*$ positions, every wrong component of $X_s$ is at most $\rho^s/32$, and on $\Good$ the true component is at least $3\rho^s/4$. Choose $s$ sufficiently large and fixed for Corollary~\ref{cor:power}. Freeze $X_s$ to accuracy $\rho^s/32$ at cost \eqref{eq:freeze}.
+
+Compare two words in the same final cell. Omit the exceptional positions from \eqref{eq:D} and \eqref{eq:massrec} for \emph{both} words. If their union has size at most $u n$, the two words agree at every remaining sparse position, and at every remaining dense position significant on either word. Indeed a true entry for one would otherwise be a wrong entry for the other, contrary to the oscillation bound.
+
+At a remaining dense position insignificant on both words, each has original activation at least $9/10-1/25$ on rows with only sparse inputs. The original prediction subdistributions on those rows differ in $\ell^1$ by at most $2B'u$, by \eqref{eq:pre} since sparse disagreements are confined to the omitted positions. On each word the wrong mass is at most $1/10$ by the definition of $\errset$. Distinct true symbols would therefore give a difference of at least $9/10-1/25-2/10$ even on one component. This is impossible for sufficiently small $u$.
+
+For clarity, fix $\ell_0,B,B',\bp$ before choosing any diameter. Given $\theta$, choose $u\le\theta$ small enough for this final comparison and the one-step incidence losses. Choose $\theta',\xi,v$ so that \eqref{eq:D} apart from $10\epsilon_*$ is below $u/8$. This fixes $\rho$ and then $s$. Finally choose $\kappa\le1/100$ small enough for Lemma~\ref{lem:full}, and $\epsilon_*>0$ sufficiently small for that lemma and for the combined exceptional count to be at most $un$. There is no lower requirement on $\epsilon_*$. This proves Proposition~\ref{prop:reduce}.
+
+\begin{corollary}[Average error for signed parities]\label{cor:parity}
+Fix $r$ even, $B$ and $\theta>0$. At each target suppose there is a distribution on signed products of $r$ distinct binary positions, with probability of reading a given address at most $B/n$. Suppose on each word the sum over targets of error probabilities is at most $e n$, for sufficiently small fixed $e>0$. There is a cell of Hamming diameter at most $\theta n$ at bit loss \eqref{eq:freeze}.
+\end{corollary}
+\begin{proof}
+Declare every position binary even if it is constant on the words. Use all positions in $I$. At every prefix the last read gives a bijection. Thus $P_x=1$ and \eqref{eq:aggregate} holds. Freeze only the frequent activations. Declare all positions full in Sections~\ref{sec:sub}--\ref{sec:survival}, since \eqref{eq:full} already holds and no other use of fullness remains. No alphabet reduction is required.
+\end{proof}

@@ -27,6 +27,7 @@ figures:
 	cd build/figures && $(PYTHON) ../../src/entropy/plot.py
 	cd build/figures && $(PYTHON) ../../src/testing/plot.py
 	cd build/figures && $(PYTHON) ../../src/odd/plot.py
+	cd build/figures && $(PYTHON) ../../src/uniform/plot.py
 
 # Keep regenerated artwork separate until it is explicitly selected for the papers.
 sync-figures: figures
@@ -70,7 +71,7 @@ build/deletion/%: src/deletion/%.cpp
 	$(CXX) $(DELETION_FLAGS) -o "$@" "$<" -lgmpxx -lgmp
 
 .PHONY: theory-test deletion-test deletion-replay deletion-measure companion-test theory-replay
-theory-test: deletion-test certificate-test sampling-test transition-test repair-test entropy-test testing-test odd-test
+theory-test: deletion-test certificate-test sampling-test transition-test repair-test entropy-test testing-test odd-test uniform-test
 	$(PYTHON) src/finite_checks.py
 	$(PYTHON) src/constant_checks.py
 
@@ -93,9 +94,16 @@ companion-test:
 	done
 	$(PYTHON) src/compare_companions.py
 
-theory-replay: deletion-replay companion-test certificate-replay sampling-replay transition-replay repair-replay entropy-replay testing-replay odd-replay
+theory-replay: deletion-replay companion-test certificate-replay sampling-replay transition-replay repair-replay entropy-replay testing-replay odd-replay uniform-replay
 
-# Classification tables and disjoint recovery at one coordinate.
+# Checks for local correction.
+.PHONY: uniform-test uniform-replay
+uniform-test:
+	$(PYTHON) -m unittest -v benchmarks.uniform.test_uniform
+
+uniform-replay:
+	$(PYTHON) -m benchmarks.uniform.replay
+
 .PHONY: odd-test odd-replay
 odd-test:
 	$(PYTHON) -m unittest -v benchmarks.odd.test_odd

@@ -1,0 +1,54 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,microtype,xcolor,graphicx,caption}
+\captionsetup[figure]{name=Fig.,labelfont={bf,sf},labelsep=space,font=small,justification=raggedright,singlelinecheck=false,skip=7pt}
+\definecolor{linkblue}{RGB}{28,70,105}
+\usepackage[colorlinks=true,linkcolor=linkblue,citecolor=linkblue,urlcolor=linkblue]{hyperref}
+\hypersetup{pdftitle={Local correction at every query count},pdfauthor={Mark Marosi}}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\input{macros}
+\title{Local correction at every query count}
+\author{Mark Marosi}
+\date{December 17, 2026\quad\textperiodcentered\quad Working draft}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $r\ge3$ be fixed. Suppose every coordinate of a word in a code of length $n$ can be recovered with $r$ adaptive queries. On each clean word let each address be queried with probability $O(1/n)$ and the error be at most a sufficiently small positive constant. Over any fixed finite alphabet, the number of bits in the code is at most
+\[
+ n^{\alpha_r}\exp(O(\sqrt{\log n})),\qquad
+ \alpha_r=
+ \begin{cases}
+  1-2/(r-1)&r\ \text{odd},\\
+  1-2(r+1)/((r+2)(r-1))&r\ \text{even}.
+ \end{cases}
+\]
+The even case gives $4/9$ at four queries and $13/20$ at six. It improves on the exponent $1-2/r$ for every even $r$. We join two repairs at a common address, bound the probabilities of prescribing parts of the resulting tuples, and use interpolation of matrix powers to control errors.
+
+For linear codes over a fixed finite field, any success above guessing against a fixed positive fraction of adversarial substitutions gives dual covering radius $O(n^{\alpha_r}\log n)$ and dimension $O(n^{\alpha_r}\log^2 n)$. The dimension bound extends to smooth linear identities over any field with a bounded number of distinct coefficients.
+
+For nonlinear codes we give separate guarantees under adversarial substitutions. With three adaptive binary queries and success at least two thirds, the required length grows superpolynomially in the number of bits whenever the corrector tolerates at least $\lfloor0.073 n\rfloor$ substitutions.
+\end{abstract}
+\input{sections/01-results}
+\input{sections/02-insertion}
+\input{sections/03-pairing}
+\input{sections/04-linear}
+\input{sections/05-scales}
+\input{sections/06-freezing}
+\input{sections/07-tests}
+\input{sections/08-split}
+\input{sections/09-chains}
+\input{sections/10-spectrum}
+\input{sections/11-paths}
+\input{sections/12-substitution}
+\input{sections/13-survival}
+\input{sections/14-ordinary}
+\input{sections/15-critical}
+\input{sections/16-flips}
+\input{sections/17-checks}
+\input{references}
+\end{document}

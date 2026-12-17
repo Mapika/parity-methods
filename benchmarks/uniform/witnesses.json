@@ -1,0 +1,76 @@
+{
+  "two_thirds_times_10_to_10": [
+    [
+      3,
+      "adaptive",
+      729169561,
+      729169562
+    ],
+    [
+      3,
+      "signed",
+      632097676,
+      632097677
+    ],
+    [
+      4,
+      "even",
+      1191661227,
+      1191661228
+    ],
+    [
+      5,
+      "adaptive",
+      52112868,
+      52112869
+    ],
+    [
+      5,
+      "signed",
+      40325015,
+      40325016
+    ],
+    [
+      6,
+      "even",
+      836538455,
+      836538456
+    ]
+  ],
+  "primes_steps_ninth_power_of_ratio": [
+    [
+      8191,
+      300,
+      8387584
+    ],
+    [
+      131071,
+      3539,
+      134216704
+    ],
+    [
+      524287,
+      12135,
+      536869888
+    ],
+    [
+      2147483647,
+      19726442,
+      2199023254528
+    ]
+  ],
+  "role_counts_through_64_queries": {
+    "joined": 69564,
+    "substitution": 859692
+  },
+  "weighted_pools_pairs_variance": [
+    729,
+    25,
+    "869/432"
+  ],
+  "extension_tables_and_cutoffs": 1024,
+  "adaptive_flip_experiments": 56320,
+  "ternary_replacements": 11664,
+  "opposite_target_laws": 8,
+  "hermite_identities": 54
+}

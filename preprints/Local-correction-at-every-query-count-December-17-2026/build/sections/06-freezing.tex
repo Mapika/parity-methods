@@ -1,0 +1,46 @@
+\section{Restricting a family of functions}\label{sec:freeze}
+
+For nonlinear codes the values associated with labels will be functions of the word. We say a list of real functions has been frozen to accuracy $\kappa$ on a cell if every function has oscillation at most $\kappa$ there. A partition into at most $2^L$ such cells costs $L$ bits. Keeping a largest cell decreases the logarithm of the number of words by at most $L$.
+
+We use the fat-shattering dimension at a fixed gap. The following elementary packing argument follows the scale-sensitive Sauer method of Alon, Ben-David, Cesa-Bianchi and Haussler \cite[Lemma 3.3]{Scale}. For related entropy estimates with scale dependence see Mendelson and Vershynin \cite[Theorem 1]{MV}. The distinction between a maximum and a mean will save two logarithms in the ordinary even-query result.
+
+\begin{lemma}[From gaps to cells]\label{lem:gap}
+Let $f_1,\ldots,f_D$ be bounded in absolute value by a fixed constant on a finite set. For fixed $\kappa>0$ let $d$ be the largest size of a set of indices admitting thresholds $b_i$ such that every choice of signs $a_i$ has a witness $z$ with
+\[
+                       a_i(f_i(z)-b_i)\ge\kappa/8
+\]
+simultaneously. Then the list can be frozen to accuracy $\kappa$ at cost
+$O_\kappa((d+1)\log^2(2D))$, with a constant also depending on the bound. If only \emph{mean} accuracy is required, the cost is $O_\kappa(d+1)$. Here mean accuracy means that each cell has a representative $z_0$ with
+\[
+            \frac1D\sum_{i=1}^{D}|f_i(z)-f_i(z_0)|\le\kappa
+\]
+for every $z$ in the cell.
+\end{lemma}
+\begin{proof}
+Take a maximal set of value vectors separated by more than $\kappa/2$ in sup norm. It suffices to bound its size, since balls of radius $\kappa/2$ cover. Use thresholds in a grid of mesh $\kappa/16$ in the bounded interval. On any subset of $M\ge2$ of the separated vectors, some coordinate-threshold pair splits off two classes of size at least $M/(CD)$ each with the required margins. Indeed each distinct pair of vectors admits such a split, and there are $O_\kappa(D)$ possible splits. Count separated pairs and take $C$ sufficiently large.
+
+Count the sets of grid pairs realizing all patterns with those margins, including the empty set. The union of the two children's families belongs to the parent family. Every set in the intersection extends by the splitting pair, giving a new set. Such a set before extension cannot use the splitting coordinate at any threshold, as the two classes lie on separated sides. No realized set uses a coordinate twice. The parent count is thus at least the sum of the two counts. By induction it is at least $M^{1/\log(CD)}$, while the total number of possibilities is at most $(C'D)^{d+1}$. This gives the first assertion.
+
+For the mean version choose a maximal set of $M$ vectors of pairwise average absolute difference greater than $\kappa$. Suppose $M\ge2$ and let $H$ bound all absolute values. Each pair differs by more than $\kappa/2$ on a fraction at least $\kappa/(4H)$ of the coordinates. Sample $m=\lceil C_\kappa\log M\rceil$ independent uniform coordinates with replacement. By the binomial lower tail and a union bound we can fix a sample on which every pair has this separation on at least a fraction $\kappa/(8H)$ of the sampled positions.
+
+Use the same threshold grid on the sample. In \emph{every} subset of at least two vectors each pair is now separated with margin $\kappa/8$ by a constant fraction of the $O_\kappa(m)$ grid pairs, counting repeated sampled positions separately. Counting pairs as before gives two classes each of size at least a constant fraction of the current subset. The induction therefore gives at least $M^{c_\kappa}$ shattered sets for some constant $c_\kappa>0$. Repetitions cannot both occur in a shattered set even at different thresholds. Hence
+\[
+                 M^{c_\kappa}\le\sum_{j=0}^d\binom{C'_\kappa m}{j}
+\]
+with integral $C'_\kappa$. This forces $d=\Omega_\kappa(m)$ by the binomial estimate $(eC'_\kappa m/d)^d$ when $1\le d\le C'_\kappa m/2$. This proves the mean version.
+\end{proof}
+
+We use one external lower bound in the even-query argument. The next statement records exactly the needed consequence.
+
+\begin{lemma}[Lower degree for even repairs]\label{lem:lower}
+Fix odd $q\ge3$. Suppose polynomially many functions are sums of real multiples of products of at most $q$ single-address indicators or binary signs. For each function suppose the total absolute coefficient mass is bounded, and the mass incident to any address is $O(1/n)$. For every fixed $\kappa>0$ these functions can be frozen to accuracy $\kappa$ at cost
+\[
+                           O_\kappa(n^{1-2/q}\log^3(2n)).
+\]
+With mean accuracy the cost is $O_\kappa(n^{1-2/q}\log(2n))$.
+\end{lemma}
+\begin{proof}
+Take gap witnesses as in Lemma~\ref{lem:gap}, one word for each sign pattern. Encode the word by $Qn$ one-hot bits, or $n$ bits for signs. To decode one of the $d$ pattern bits, subtract its threshold and sample a term proportionally to absolute coefficient, using a common constant upper bound for normalization and making a fair guess for any leftover mass. Return a sign whose mean is the signed monomial value. This takes at most $q$ bit queries, with constant bias toward the desired sign. An arbitrary sufficiently small constant fraction of corrupted bits reduces the bias by at most half by a union bound, using the incident masses. Thus these words form a binary LDC for the $d$ bits. Theorem 1 of Janzer and Manohar \cite{JMldc} gives $d=O_\kappa(n^{1-2/q}\log(2n))$. Apply Lemma~\ref{lem:gap}.
+\end{proof}
+
+In particular we can freeze many events in a decision tree without reading its last address. This is how we make a small error assumption useful even when different clean words lead to different leaves.

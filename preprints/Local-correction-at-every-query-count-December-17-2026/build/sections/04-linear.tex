@@ -1,0 +1,77 @@
+\section{Linear repairs and sums of columns}\label{sec:linear}
+
+We prove the even assertions of Theorem~\ref{th:lin}. We will obtain a common family of identities over any field. We first use it over a finite field, where listing the nonzero scalar multiples of a column is inexpensive.
+
+\subsection{Spanning and a robust set of targets}
+
+For a linear code let $v_i$ be the columns of a generator matrix. If $U$ is any set of at most $\lfloor\delta n\rfloor$ forbidden positions, some at most $r$ columns outside $U$ span $v_x$. Indeed, overwrite $U$ by zeros and use a uniform message. Given a deterministic tree and a possible transcript, the compatible messages are exactly the solutions of the answer equations outside $U$. If the queried columns outside $U$ do not span $v_x$, translation in their annihilator makes the target uniform on the field. Failure of spanning for every choice would force average success $1/Q$ even after averaging the seed.
+
+For $v_x\ne0$, forbid the union of previously chosen sets successively. This yields at least $\lfloor\lfloor\delta n\rfloor/r\rfloor+1$ disjoint representations. Selecting one uniformly gives \eqref{eq:smoothid} with bounded $B$ after filling vacant slots by zero coefficients at independent uniform addresses. Use only zero coefficients at a zero target.
+
+Now work directly under \eqref{eq:smoothid}. Write $\mathcal P$ for the common finite set of nonzero coefficients, augmented by $1$. Adjoin $n$ zero columns and replace each zero term, including terms on zero columns, by a uniform dummy with coefficient one. Every raw address in a fixed slot has probability $O(1/n)$. We distinguish a raw address $i$, a label $(i,c)$, and its value $c v_i$. In particular two labels with equal values can still be counted separately.
+
+\begin{lemma}[Core of the column system]\label{lem:core}
+There is a set $U$ of targets, including the $n$ dummies, and a constant $\tau_0>0$ such that any subset of $U$ missing at most $\tau_0 n$ elements of $U$ spans all columns. Every other original column is a sum of at most $r$ scaled columns of $U$. At each $x\in U$ there is a distribution on identities
+\begin{equation}\label{eq:identity}
+               v_x+\sum_{i=1}^{q} A_i
+                    =\sum_{i=1}^{q} E_i+c v_y,\qquad
+                  c\in\mathcal P,\quad y\in U .
+\end{equation}
+The two sides $A,E$ use a common list of labels satisfying \eqref{eq:cost}, and $\Pr[y=i]=O(1/n)$ for each raw address. Each list value is a sum of at most $r$ scaled original columns. The list has polynomial size.
+\end{lemma}
+
+\begin{proof}
+Call a nonzero column heavy if its exact value occurs at least $n^\gamma$ times among the original columns. Call all zeros heavy, and other columns light. Divide the raw addresses for each heavy value into bundles of size $\lceil n^\gamma\rceil$ with at most one smaller remainder per value. There are $O(n^{1-\gamma})$ bundles in all. A label consisting of a bundle and a coefficient has cost $p-\gamma$. Its value is well defined.
+
+On a row with at least one heavy input, if possible take a light input as pivot and put one heavy input in a bundle on a side of $m$ slots, the others on that side being ordinary labels. Put $m-1$ ordinary slots on the other side. If all inputs are heavy, use an independent uniform dummy pivot and two sides of $m$ slots each, with one bundled position on each. Either way a side costs at most $mp-\gamma=1$. Fixing an ordinary label has mass $O(1/n)$. Fixing a bundle alone has mass $O(n^{\gamma-1})$, sufficient for its cost. These bounds hold on the unnormalized row measures.
+
+Apply Section~\ref{sec:pair} to the remaining rows \emph{at light targets}, using the scaled labels $(i,c)$ in the tails. Grouped rows can be used directly, with the grouped label valued at the sum. A whole ordered tail determines the \emph{value} of its target. There are at most $n^\gamma$ possible light targets with that value and each supplies $O(1/n)$ weight. This gives mass $O(n^{\gamma-2})$ after division by $n$. With bounded exact multiplicities use $O(n^{-2})$ here and the second choice of $p,g$ in Section~\ref{sec:pair}. The definition $\gamma=mp-1$ for bundling stays unchanged.
+
+Apply Lemma~\ref{lem:pair}, designating the last scaled label $a$. The equality of those labels cancels their contributions. With sums understood over the indicated slots, the result is
+\[
+             v_x=U_1+V+c v_y+v_{x'}-U'_1-V',
+\]
+where $U_1,U'_1$ denote the two tuples called $U,U'$ there. Use the sides \eqref{eq:two}, moving summands with their signs to give \eqref{eq:identity}. For the other row types use the same convention. Include both signs of every label, and pad short sides with the same deterministic zero.
+
+Call a light target exceptional if it loses more than $1/4$ of its weight to the discards. There are at most $4\xi n$ such positions. Choose $\xi$ small enough that the probability of hitting any exceptional input is at most $1/8$ at each original target, by \eqref{eq:smoothid}. Forbid these input rows among the original choices, keeping all partners in the retained buckets. Every nonexceptional light target has a law after normalizing the remaining mass, at least $5/8$. The pivot is a nonexceptional light input or a dummy.
+
+Include these targets and all zeros in $U$. At zeros take two sides of padding and a uniform dummy pivot. At any remaining target include it in $U$ if the weight of rows avoiding exceptional inputs and using a heavy input is at least $1/4$. Use these rows, normalized. Every excluded target has weight at least $5/8$ on rows inside the nonexceptional light targets, hence has a representation by them.
+
+Finally choose $\tau_0$ so small that missing $\tau_0 n$ more positions costs at most $1/4$ by original incidence. Every excluded target can still be expressed by retained positions. At every missing original target some original representation avoids all missing members of $U$, and any excluded targets in it are now known. This proves the spanning assertion.
+\end{proof}
+
+\subsection{Finite fields}
+
+Include all nonzero scalar copies of the lists in Lemma~\ref{lem:core}. Choose $\mu$ as in Section~\ref{sec:insert}, with constant mass on padding and a constant fraction uniform on the $O(n)$ raw scaled labels. Multiplying an entire identity by a nonzero scalar preserves the estimates. Let $P_t$ be the distribution of the sum of $t$ independent $\mu$-draws. Denote translation of a probability by $P^{[u]}$. For all scaled core columns $u$, zero included, write
+\[
+         g_u=\frac{\dd P_t^{[u]}}{\dd P_{t+1}},\qquad
+         b_t=\max_u\norm{g_u-1}_{L^2(P_{t+1})}^2 .
+\]
+For a mixture of shifts with label law of density bounded by $M$ relative to $\mu$, the analogous squared distance is at most $(M-1)/(t+1)$. Indeed the mixture density is the conditional expectation, given the sum, of the empirical average of the label density on $t+1$ draws. Thus $b_t=O(n/(t+1))$, and the mixture at the pivot of each scaled identity has squared distance $O(1/(t+1))$.
+
+\begin{lemma}\label{lem:contract}
+With $V$ from Lemma~\ref{lem:insert} for both sides,
+\[
+                 b_{t+q\ell}
+               \le 3\left(O(1/(t+1))+2V(\ell)(1+b_t)\right).
+\]
+\end{lemma}
+\begin{proof}
+Independently draw $Z\sim P_{t+1}$ and $q$ pools of $\ell$ labels. Denote their grand sum, including $Z$, by $Y$. Let $u'$ be the scaled pivot at seed $e$ for the scaled target $u$. By \eqref{eq:identity},
+\[
+        \E[R_W^A(g_u(Z))\mid Y]
+        =\E[R_W^E(g_{u'}(Z))\mid Y].
+\]
+Both sides describe the density of an inserted sum, obtained by changing the shift and the prescribed labels together. Without insertion the left conditional mean is the density for $u$ at time $t+q\ell$. Subtract the seed means inside the two insertions. Each centered term has squared norm at most $V(\ell)(1+b_t)$ by Lemma~\ref{lem:insert} and contraction under conditioning. The remaining centered pivot mixture has squared norm $O(1/(t+1))$. Apply the squared triangle inequality for three terms.
+\end{proof}
+
+Take $\ell=\lceil C n^\alpha\rceil$ with $C$ sufficiently large. Starting at $t=\ell$, after $O(\log(2n))$ iterations we have $b_t\le 1/(16r^2)$. Indeed the coefficient of $b_t$ and the constant term can both be made less than $1/(64r^2)$ uniformly. By Cauchy--Schwarz and the zero shift, $P_t$ and $P_t^{[u]}$ are within $1/(4r)$ in total variation. By Lemma~\ref{lem:core} and translation invariance the bound is $1/4$ for every scaled \emph{original column}.
+
+Let $w(g)$ be the minimum number of scaled original columns summing to $g$, and $\rho$ its maximum. This is the dual covering radius, since the syndrome map has kernel $\cod^\perp$. Write a syndrome of weight $\rho$ as $u_1+\cdots+u_\rho$ with each summand a scaled column, and put $z_A=\sum_{i\in A}u_i$. Then
+\[
+     w(z_A-z_B)\ge\max(|A\setminus B|,|B\setminus A|)
+                  \ge|A\triangle B|/2 .
+\]
+Indeed subtracting the difference removes the first set and doubles the second, and each doubled column costs at most one. Interchange $A,B$ as well.
+
+Choose $A$ by independent fair bits and observe $z_A+W$, $W\sim P_t$ independent. Choose $\widehat A$ minimizing $w(z_A+W-z_{\widehat A})$. Then $|A\triangle\widehat A|\le4w(W)\le4rt$. Even given all other bits, each bit has error at least $(1-1/4)/2$, by the total variation bound on its two observation laws. Thus $\rho=O_r(t)$. This is the subset testing argument of \cite{Yu,columns}. Counting the at most $(1+n(Q-1))^\rho$ syndromes proves \eqref{eq:linear}.

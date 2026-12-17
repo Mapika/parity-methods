@@ -1,0 +1,115 @@
+\section{Results}
+
+A local corrector can be asked for \emph{any} symbol of a codeword. Thus an address read by one repair can serve as the target of another. We exploit this observation in two ways. A repair can pass its last address on to the next repair. It can also be joined to another repair at a common address, eliminating that address from both. Joining is particularly useful when the number of queries is even.
+
+All logs are to base two unless written $\ln$. Fix the query bound $r\ge3$ and an alphabet of size $Q\ge2$. A code is a nonempty set $\cod\subseteq[Q]^n$. We measure information by $k=\log|\cod|$. For each target $x\in[n]$ the decoder samples a decision tree of depth at most $r$. Later queries can depend on earlier answers. Fix $0<\delta\le1$ and use the following conventions.
+\begin{itemize}
+\item A \emph{smooth} decoder on each clean word $z$ returns $z_x$ with probability at least $1-\eps$. The probability of reading any given address at least once on that word is at most $1/(\delta n)$.
+\item An \emph{ordinary} decoder must return $z_x$ with probability at least $1-\eps$ on \emph{every} word within $\lfloor\delta n\rfloor$ substitutions of $z$. Its queries need satisfy no smoothness hypothesis.
+\end{itemize}
+Bounds are uniform over targets and words. Unless a dependence is specified, constants may depend on the fixed parameters. Define
+\begin{equation}\label{eq:exponent}
+ \ar=\begin{cases}
+  1-\dfrac2{r-1} & r\text{ odd},\\[3pt]
+  1-\dfrac{2(r+1)}{(r+2)(r-1)}&r\text{ even},
+ \end{cases}
+ \qquad
+ \beta_r=\max_{0<a<1}\frac{a-a^r}{1+a}.
+\end{equation}
+
+\begin{theorem}[Smooth local correction]\label{th:sm}
+For every $r,Q,\delta$ there is an $\eps_0>0$ such that a smooth decoder with $\eps\le\eps_0$ implies
+\begin{equation}\label{eq:bound}
+                 k\le n^{\ar}\exp(O(\sqrt{\log(2n)})).
+\end{equation}
+For odd $r$ one may take $\eps_0=\beta_r$. For odd $r$ and $Q=2$ one may take $\eps_0=\beta_r+c_r\delta^2$ for a constant $c_r>0$.
+\end{theorem}
+
+The odd case through $\beta_r$ comes from the companion paper \cite[Theorem 1]{odd}. Here we prove the even case and the binary improvement. Even at zero error, an adaptive path can be used on some clean words and never on others. Our analysis of the even case keeps track of which paths are actually followed.
+
+\begin{theorem}[Linear codes]\label{th:lin}
+Over a fixed finite field $\F_Q$, let $\cod$ be linear and let an ordinary decoder have success strictly above $1/Q$. The dual covering radius and dimension satisfy
+\begin{equation}\label{eq:linear}
+ \Rad(\cod^\perp)=O(n^{\ar}\log(2n)),\qquad
+ \dim\cod=O(n^{\ar}\log^2(2n)).
+\end{equation}
+These constants are independent of the excess over $1/Q$.
+
+More generally, let $v_1,\ldots,v_n$ be columns over any field. For each $x$ suppose there is a distribution on identities
+\begin{equation}\label{eq:smoothid}
+       v_x=\sum_{i=1}^r c_i v_{a_i},\qquad
+       \Pr[a_i=y]\le B/n\quad(i\in[r],\ y\in[n]).
+\end{equation}
+If $B$ and the number of distinct nonzero coefficients across all the identities are bounded, the rank is $O(n^{\ar}\log^2(2n))$. For even $r$, in either assertion, if the multiplicity of each exact nonzero column in the given representation is bounded, $\ar$ can be reduced to $1-2r/(r^2-2)$.
+\end{theorem}
+
+Column magnitudes play no role. The coefficient set can vary with $n$. The odd assertions are proved in \cite[Theorems 3 and 4]{odd}, which gives stronger dependence on several parameters. For $r=4$ the last exponent in Theorem~\ref{th:lin} is $3/7$. Multiples with different values need not count as repetitions.
+
+\subsection{Adversarial substitutions without linearity}
+
+A small positive error in Theorem~\ref{th:sm} need not be attainable in the ordinary model at a given $\delta$, even for two words \cite[Section 11]{odd}. We give separate results. Write $\eta=1-2\eps$ so success is at least $(1+\eta)/2$.
+
+\begin{theorem}[Even numbers of queries]\label{th:adv}
+Let $r\ge4$ be even, $0<\delta<1/4$, and put
+\[
+           D_r(\delta)=(1-2\delta)^r-(2\delta)^r .
+\]
+There is a constant $c=c(r,Q,\delta)>0$ such that an ordinary decoder with $\eta\ge D_r(\delta)-c$ implies \eqref{eq:bound}. If $\eta>D_r(\delta)$ by a fixed amount, the stronger conclusion
+\begin{equation}\label{eq:stricter}
+           k=O\left(n^{1-2/(r-1)}\log(2n)\right)
+\end{equation}
+holds. For $\delta\ge1/4$ this last conclusion holds at every fixed $\eta>0$.
+\end{theorem}
+
+The strict binary threshold occurs in Mergen's recent working draft on \emph{decoding} \cite[Proposition 1 and Remark 3]{Mergen}. It gives the same strict binary bound for correction. Indeed a code of constant positive distance has a shattered set of $\Omega_\delta(k)$ coordinate bits by the mean version of Lemma~\ref{lem:gap} applied to its binary coordinates. Choose one word per pattern to get an LDC on those bits. At higher success there are stronger conclusions. For example, at four queries and $\delta\le1/4$, \cite[Theorem 3]{Mergen} gives exponential binary LDC length if $\eta>(1-2\delta)^3-\delta^3$. We use his maximization of a potential, balancing the two target signs, and mixing in a word with the opposite symbol at the target. Near equality we recover a smooth system of signed parities with small \emph{average} error on each retained word. This allows us to include equality and go a positive distance below it. The stronger exponent in \eqref{eq:stricter} is claimed only with a strict gap.
+
+\begin{theorem}[Odd numbers of binary queries]\label{th:flip}
+Let $r\ge3$ be odd, $Q=2$ and $0<\delta\le 1/4$. Put $\lambda=(1-2\delta)^r$. Let $t=t_r(\delta)\in(0,\lambda)$ be the unique solution of
+\begin{equation}\label{eq:root}
+  \frac{1-t/\lambda}{1+\lambda}
+  =\frac{r-1}{r}\,d\left(\frac d r\right)^{1/(r-1)},
+  \qquad d=\frac{1+t}{1+\lambda}.
+\end{equation}
+There is a constant $c_r>0$ such that an ordinary decoder with $\eta\ge t-c_r\delta^2$ implies \eqref{eq:bound}. If each seed returns a signed product of $r$ distinct preselected signs, $t$ can be replaced by $\lambda(1-2\beta_r)$.
+\end{theorem}
+
+The two sides of \eqref{eq:root} decrease and increase respectively in $t$, and switch order between $0$ and $\lambda$. At $\delta=0$ the equation gives $t=1-2\beta_r$. For fixed $t>0$, multiplying by $1+\lambda$ shows that increasing $\delta$ decreases the left side and increases the right. Thus the guaranteed range expands with $\delta$.
+
+\begin{corollary}[Two-thirds success]\label{cor:two}
+With ordinary binary correction and $\eps\le 1/3$, the bound \eqref{eq:bound} holds at $r=3$ for $\delta\ge0.073$ and at $r=5$ for $\delta\ge0.00522$. The respective sufficient radii for signed products are $0.06321$ and $0.00404$. For odd $r\ge7$ the bound already holds at every fixed positive radius over every fixed alphabet \cite{odd}.
+\end{corollary}
+
+The decimal cutoffs use \eqref{eq:root} or the signed product bound alone, without the unspecified slack. Section~\ref{sec:checks} gives an exact arithmetic test. For a larger radius one can always use a smaller one. In particular at three queries in the stated range
+\[
+                   n\ \ge\ \exp(\Omega((\log k)^2))
+\]
+as $k$ grows.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/query-counts.pdf}
+\caption{\textbf{Query counts and sufficient success probabilities.}
+\textbf{a}, Exponents for information at fixed smoothness and sufficiently small clean error. The upper curve is the locally decodable code benchmark.
+\textbf{b}, Sufficient worst-case success for ordinary binary correction. Solid curves allow adaptive decisions. Dashed curves use signed products. The horizontal line indicates two-thirds success. Values at zero corruption show limits from positive radii. The small additional improvements with unspecified constants are omitted.}
+\label{fig:queries}
+\end{figure}
+
+\subsection{Comparison and strategy}
+
+A locally decodable code (LDC) need only recover a requested \emph{message} symbol. The reference exponent $1-2/r$ in Fig.~\ref{fig:queries} comes from LDC bounds \cite{KW,AGKM,JMldc,BHKL}. The improvement in the exponent in \eqref{eq:bound} for even $r$ is
+\[
+             \frac{4}{r(r+2)(r-1)} .
+\]
+Manohar \cite[Question 15.2.3]{thesis} asks for a polynomial improvement at four queries for binary local correction. Theorems~\ref{th:sm} and~\ref{th:adv} give such a gain under the stated error hypotheses. The problem at general positive advantage remains open here. The finite alphabet matters. The rank of a system recording only which positions determine which others can be much larger \cite{DGGW}.
+
+For binary \emph{linear} codes the stronger even-query exponent $1-2/(r-1)$ is due to Lin \cite[Theorem 1.2]{Lin}, following Alrabiah and Guruswami \cite{AG} for odd queries. This comparison extends to fixed finite fields of characteristic two. After extracting disjoint repairs as in Section~\ref{sec:linear}, list all binary symbols $\operatorname{Tr}(a z_i)$ for $a\ne0$, where the trace is to $\F_2$. The new encoding is injective by nondegeneracy of the pairing. Each repair gives a binary sum on the expanded positions. Uniformly choosing a disjoint repair tolerates a small fixed fraction of errors. Thus the finite-field dimension advance for even $r$ concerns especially odd characteristic. For three-query linear correction see also \cite{KMlin,JM,columns}. The question of rank with unrestricted coefficients over the reals is distinct from the hypothesis in \eqref{eq:smoothid}.
+
+Kothari and Manohar \cite{KM} use chains for nonlinear three-query correction at small error. Our earlier papers \cite{testing,odd} use a matrix test to follow one input of a repair and a residual calculation to treat fixed error. The binary result here goes beyond that calculation's critical point. It also uses the classical idea of testing a decoder under random flips \cite{GM,CGM}. The recent drafts \cite{Mergen,Mergen3} on binary LDCs exploit correlated changes and obtain exponential lower bounds in certain ranges. For example, the sufficient success threshold in \cite[Theorem 2]{Mergen3} for an exponential lower bound on three-query binary LDC length is $1-3\delta+6\delta^2-32\delta^3$ for $\delta\le1/8$, with strict inequality required. This is $0.800525456$ at $\delta=0.073$ and crosses two thirds at about $0.121504$. Our three-query result for correction reaches two thirds at a lower radius with a weaker conclusion on length.
+
+\paragraph{Why four is harder than three.}
+In a three-query repair, reserve one input as the next target. With the other two, one can be inserted on each side of an identity. At four queries, one side would have to receive two addresses. The pair could have only $n$ possibilities, with either address determining the other. The sampling argument in isolation would then need order $\sqrt n$ samples.
+
+Instead join two four-query repairs using the same address. After reserving the next target there are six slots, three per side, including the second target. The target of the second repair can vary even at a fixed first target. This extra freedom makes collisions less frequent. If certain pairs of slots are too likely, they form a short list and can be stored together. If entire repairs repeat too often, equality of linear combinations compresses many columns in the linear case. For arbitrary codes we obtain a substitute by averaging the predictions of many targets on the \emph{same active path}.
+
+\paragraph{Guide.}
+Sections~\ref{sec:insert}--\ref{sec:pair} prove the sampling and counting estimates shared by both arguments. Sections~\ref{sec:linear}--\ref{sec:scale} give the linear result. Sections~\ref{sec:freeze}--\ref{sec:spectrum} turn a collection of admissible identities for functions into restrictions costing few bits. For the even-query argument in Sections~\ref{sec:path}--\ref{sec:ordinary} we need a positive matrix whose paths retain a signal. For odd queries, Sections~\ref{sec:critical}--\ref{sec:flips} use the same matrix approximation to correct a fixed point on the boundary of a cube.

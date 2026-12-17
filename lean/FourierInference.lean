@@ -19,6 +19,10 @@ public import FourierInference.RepairFractional
 public import FourierInference.ColumnTheorem
 public import FourierInference.ResidualBounds
 public import FourierInference.TupleResidual
+public import FourierInference.JointRadius
+public import FourierInference.JointBoundary
+public import FourierInference.JointCrossings
+public import FourierInference.JointExtension
 
 /-!
 Sharp radii, fractional cover and packing bounds, exact column remainders,
@@ -27,5 +31,7 @@ tree amplification, tuning, signed circuit reductions, fractional matchings,
 exact disjoint repair sets for the affine plane code, and covering and size
 bounds for adaptive odd-query linear correction over finite fields.
 The nonlinear development checks recursive errors for cubic predictions
-and adaptive trees on arbitrary finite alphabets.
+and adaptive trees on arbitrary finite alphabets. The joint estimates cover
+overlaps in tuples of addresses, finite covering under repair hypotheses,
+and correction at a normalized fixed point.
 -/

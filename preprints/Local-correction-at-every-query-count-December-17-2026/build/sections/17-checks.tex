@@ -1,0 +1,43 @@
+\section{Thresholds, verification and scope}\label{sec:checks}
+
+\paragraph{Exact comparisons.}
+The \repo{src/uniform/bounds.py}{calculator} uses rational arithmetic and clears powers in the sufficient conditions. For odd $r$, $\lambda=(1-2\delta)^r$ and $0\le\eta<\lambda$, the comparison $\eta\ge t_r(\delta)$ is equivalent to
+\begin{equation}\label{eq:check}
+      (r-1)^{r-1}(1+\eta)^r
+            \ge r^r(1+\lambda)(1-\eta/\lambda)^{r-1}.
+\end{equation}
+For signed products use
+\[
+  x=\frac{r(\lambda-\eta)}{(r-1)(\lambda+\eta)},\qquad
+                   x^{r-1}(r+(r-1)x)\le1 .
+\]
+Indeed $1-2\beta_r=(r-(r-1)a)/(r+(r-1)a)$ at the maximizing $a$, so it suffices and is necessary for this explicit comparison that $x\le a$. For $\eta\ge\lambda$ both comparisons hold. For even $r$ use $\eta\ge D_r(\delta)$ in its positive range.
+
+At $\eta=1/3$ the following pairs bracket the crossings of the explicit conditions. The lower endpoint fails the comparison, the upper endpoint satisfies it.
+\begin{center}
+\begin{tabular}{clrr}
+\toprule
+Queries & Decoder & Lower & Upper\\
+\midrule
+3 & Binary adaptive & 0.0729169561 & 0.0729169562\\
+3 & Binary signed product & 0.0632097676 & 0.0632097677\\
+4 & Any fixed alphabet & 0.1191661227 & 0.1191661228\\
+5 & Binary adaptive & 0.0052112868 & 0.0052112869\\
+5 & Binary signed product & 0.0040325015 & 0.0040325016\\
+6 & Any fixed alphabet & 0.0836538455 & 0.0836538456\\
+\bottomrule
+\end{tabular}
+\end{center}
+Direct substitution of these rational endpoints proves the comparisons and hence the rounded cutoffs in Corollary~\ref{cor:two}. In the last part of the corollary use $\beta_7\ge266/729>1/3$ by taking $a=2/3$, and monotonicity of $\beta_r$ with $r$. The numbers in the table locate crossings of sufficient conditions. They do not bound what is possible on the other side of a crossing.
+
+\paragraph{Reproduction.}
+The \repo{benchmarks/uniform/README.md}{arithmetic checks} enclose the roots independently, enumerate the role counts for both sides of each construction through $64$ queries, and test the restriction in Rule 3(b). They include $56{,}320$ combinations of words, flip sets and adaptive trees, and $11{,}664$ ternary replacement experiments. Other checks compare a nonuniform sampling law with the kernel in Section~\ref{sec:insert}, compute the mixed moments of Section~\ref{sec:ordinary} and test repeated interpolation nodes.
+
+\paragraph{Formal scope.}
+The \repo{lean/README.md}{Lean development} proves scalar insertion and variance estimates for uniform finite labels and seeds in \lean{JointVariance}, an extension count in \lean{JointExtension}, and the exponent inequalities in \lean{JointPowers}. The finite abelian group theorem in \lean{JointRadius} bounds covering given the two sets of overlap inequalities, pivot bounds and closure hypotheses. For signed tensors, \lean{JointBoundary} proves that normalization is inactive assuming a normalized fixed point and the stated approximation to a matrix power. The twelve endpoint comparisons above are checked in \lean{JointCrossings}. Construction of the identities, the general weighted version, the adaptive and analytic arguments and the resulting asymptotic bounds have written proofs.
+
+\paragraph{Open cases.}
+At four queries the exponent $4/9$ leaves a gap to $1/3$. The results do not settle superpolynomial length at four queries, or arbitrary fixed positive advantage for nonlinear correction. In particular two-thirds success with three binary queries at every positive radius remains open here. The rank proof with a bounded coefficient set does not establish a bound for unrestricted real coefficients. The estimates are asymptotic and involve large constants. Even where a short representation is guaranteed, they provide no fast general procedure for finding one.
+
+\medskip
+\noindent\textit{Disclosure.} This working draft, its proofs and software were developed with AI assistance. The results have not undergone independent human peer review. No claim of priority is implied.

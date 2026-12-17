@@ -1,0 +1,57 @@
+\section{Replacing a short matrix power by long ones}\label{sec:spectrum}
+
+A single transition matrix may depend on the word. When iterating it directly, even a small error at each step can run out of control before reaching depth $R$. We will approximate a \emph{fixed} power by powers of order $R$. The coefficients are allowed to depend on the matrix. Their number remains bounded and the same coefficients serve all targets.
+
+\begin{lemma}[Matrix powers]\label{lem:spec}
+Let $B\ge1$ and $0<a\le1/2$ be fixed. Suppose a real $N$ by $N$ matrix $A$ has absolute row sums at most one and entries bounded by $B/N$ in absolute value. Put $m_0=\lceil B/a^2\rceil$. For integers $s\ge1$ and $R$ sufficiently large in terms of $a,B,s$, there are real coefficients $p_j(A)$ for $R\le j<R+m_0$ with
+\begin{equation}\label{eq:spectrum}
+ \left\|A^s-\sum_{j=R}^{R+m_0-1}p_j(A)A^j\right\|_{\infty\to\infty}
+              \le \exp(C_a B)(3a/2)^s,\qquad
+ |p_j(A)|\le \exp(O_{a,B,s}(R)).
+\end{equation}
+All constants are independent of $N$. For fixed parameters and $N$ the coefficients can be chosen continuous in $A$.
+\end{lemma}
+
+\begin{proof}
+Eigenvalues $z_i$ satisfy $|z_i|\le1$ and
+$\sum_i |z_i|^2\le\norm A_{\rm F}^2\le B$ by Schur triangularization and the entry and row bounds. Also $|\tr A|\le B$. We need a resolvent bound that works for nonnormal matrices. We give the determinant estimate directly, in the spirit of Carleman's inequality \cite{Bandtlow}.
+
+There is a radius $u\in[a,3a/2]$ separated by at least $c_{a,B}>0$ from every $|z_i|$, with
+\begin{equation}\label{eq:det}
+                     |\det(I-A/z)|\ge\exp(-O_a(B))
+                              \quad(|z|=u).
+\end{equation}
+Multiply each factor $1-z_i/z$ by $\exp(z_i/z)$. Undoing this correction costs at most $\exp(B/a)$. For $|z_i|\le a/2$ the natural log of the absolute corrected factor is at least $-C_a|z_i|^2$ by the power series. For the other at most $4B/a^2$ eigenvalues the loss in this logarithm is bounded above by
+$O_a(1)+\ln^+(1/|u-|z_i||)$, uniformly in the angle. Each such loss bound has bounded average on the interval. Markov's inequality controls their sum on at least half the interval. Deleting intervals of sufficiently small radius $c_{a,B}$ around the larger moduli proves \eqref{eq:det}.
+
+Write $D=A/z$. The product of all but the smallest singular value of $I-D$ is at most
+\[
+           \exp\big((1-2\Rea\tr D+\norm D_{\rm F}^2)/2\big)
+\]
+by $\ln v\le v-1$ on the squared singular values. Thus \eqref{eq:det} gives $\norm{(zI-A)^{-1}}_{2\to2}\le\exp(O_a(B))$. Since $\norm A_{2\to\infty}\le\sqrt{B/N}$, the identity
+$z(zI-A)^{-1}=I+A(zI-A)^{-1}$ gives the same form of bound in $\infty\to\infty$ norm.
+
+List the $m\le m_0$ eigenvalues outside the circle with algebraic multiplicities. Interpolate $z^{s-R}$ there by the Hermite polynomial $P$ of degree less than $m$, or put $P=0$ if $m=0$. Conjugation symmetry gives real coefficients. For $b=R-s>0$ the divided difference of $z^{-b}$ at $j+1$ outer nodes has absolute value at most
+\[
+                 \binom{b+j-1}j(u+c_{a,B})^{-b-j}.
+\]
+Indeed the divided difference is $(-1)^j$ times the sum of products of inverse node powers with positive exponents adding to $b+j$. This follows by the divided difference recursion, and by continuity for repeated nodes. The Newton formula therefore gives coefficients at most $\exp(O_{a,B,s}(R))$, and on $|z|=u$ we have $\sup|z^R P(z)|\to0$ uniformly in $A,N$, by the exponential factor $(u/(u+c_{a,B}))^R$.
+
+The polynomial $z^s-z^R P(z)$ vanishes to sufficient order to annihilate each outer Jordan block. Integrating it against the resolvent around the circle thus gives its full matrix value, by the Cauchy formula on each inner block. The norm is at most $\exp(O_a(B))((3a/2)^s+o(1))$. Increase $C_a$ to leave a strict margin in \eqref{eq:spectrum}. Extend the coefficients to $m_0$ terms by zeros.
+
+For each $A$ its fixed choice of coefficients remains valid on an open neighborhood. Take a finite subcover of the compact matrix set. A continuous partition of unity subordinate to it can be obtained by normalizing the distances to the relative complements, using constant weight one if a single neighborhood suffices. Average the fixed choices with these weights and use convexity of the norm.
+\end{proof}
+
+For $a=1/2$, $s=\lceil C_0 B\rceil$ with $C_0$ a sufficiently large absolute constant gives error at most $1/16$. The dependence on $B$ has content here. For integral $B$ dividing $N$, divide the indices into $B$ equal blocks. Each row averages the next block and rows in the last block are zero. Then $A^B=0$ while $\norm{A^{B-1}}_{\infty\to\infty}=1$. A uniform approximation by arbitrarily high powers with error below one requires $s\ge B$ for this example.
+
+\begin{corollary}\label{cor:power}
+Let $T(z)$ be real matrices with $O(n)$ indices, bounded absolute row sums and entries $O(1/n)$. Suppose for some fixed $\bp\ge1$, one step $f\mapsto T(z)f/\bp$ is a normalized step as in Section~\ref{sec:chains}, with the same side labels for all steps and raw child masses $O(1/n)$. For fixed $0<\rho\le1$ and all sufficiently large fixed $s$, the entries of $T(z)^s Z(z)$ can be frozen to accuracy $\rho^s/32$ at cost \eqref{eq:freeze} for any vector of real functions $|Z_i|\le1$.
+\end{corollary}
+\begin{proof}
+Increase $\bp$ to bound the absolute row sums. Apply Lemma~\ref{lem:spec} to $A=T/\bp$ with $a=\rho/(8\bp)$, taking $B$ large enough for the entry bound. Choose $s$ so that after multiplication by $\bp^s$ the error is at most $\rho^s/10000$. With $M=\exp(CR)$ large enough to dominate the coefficients, the approximant applied to $Z$ is
+\[
+            \bp^s M\sum_{j=R}^{R+m_0-1}
+                           A^R\big[p_j(A) A^{j-R}Z/M\big].
+\]
+The bracketed vectors have entries bounded by one. Store them and all their successive images under $A$ as separate lists, $O(R)$ in all with constants depending on the fixed parameters. This is allowed even though their entries depend on the entire word. Apply Proposition~\ref{prop:chain} at accuracy $\rho^s/64$ to the approximant, whose entries are bounded by a fixed constant by \eqref{eq:spectrum}. The two approximation errors fit in the remaining tolerance.
+\end{proof}

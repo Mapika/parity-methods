@@ -1,0 +1,75 @@
+\section{Allowing any field}\label{sec:scale}
+
+In \eqref{eq:identity} the pivot scale comes from a fixed finite set $\mathcal P$. If the field is infinite, products of many scales may still form a large set. We adapt the scale selection and calibrated insertion argument of \cite[Sections 5--6]{odd}. We give details of the argument because the pivot is now restricted to a core, and one grouped slot may have many more than $n$ labels. All distributions below are finite, even over an infinite field.
+
+\subsection{Limiting the scales in one layer}
+
+Let $N=|U|$, so $n\le N\le 2n$, and bound the probabilities of individual pivots by $b/N$, $b\ge1$. Write $M=|\mathcal P|$. Choose $\tau>0$ with $4\tau\le\tau_0$ and $b\tau\le1/4$. Here take $R=\lceil C_0\log(2n)\rceil$.
+
+At times $0,\ldots,2R$ choose sets $G_j\subseteq U$ missing at most $\tau N$ members, and maps $\lambda_j:G_j\to F^\times$ taking at most a constant $K$ distinct values each. Start with $G_0=U$, $\lambda_0=1$. At $x\in G_j$, $j\ge1$, we require a restriction of the law in \eqref{eq:identity} to an event of constant positive probability on which
+\begin{equation}\label{eq:scales}
+       y\in G_{j-1},\qquad \lambda_j(x)c=\lambda_{j-1}(y).
+\end{equation}
+
+To construct the next layer let $I_i$ be the preceding scale classes with scales $s_i$ and put $p_i=|I_i|/N$. At $x$ let $p_{x,i,c_0}$ be the probability of $y\in I_i,\ c=c_0$. The sum over $i,c_0$ is at least $3/4$, and each probability is at most $bp_i$. Pairs of probability at least $1/(4KM)$ carry mass at least $1/2$. Draw $K$ independent pairs with probabilities $p_i/M$, allowing a null outcome for missing mass. For each $x$ the chance of hitting such a pair in one draw is at least $1/(2bM)$. Take $K$ large enough that the expected number of misses is at most $\tau N$. Fix a choice with that many misses or fewer. At each hit condition on one such pair and use scale $s_i/c_0$. This gives \eqref{eq:scales}. The conditional pivot atoms are at most $b_0/N$ for a fixed $b_0$, and \eqref{eq:cost} still holds.
+
+For a scale $s$, multiply all the values in \eqref{eq:identity} by $s$. Use a list for that scale or a mixture of at most $K$ such lists. By Section~\ref{sec:insert}, $q$ independent pools of length $\ell=\lceil C_1 n^\alpha\rceil$ give $\sqrt{V(\ell)}\le10^{-4}$ by taking $C_1$ sufficiently large. Call these pools one block. The same choice works after conditioning on any further event of probability at least $1/2$. All labels retain their indices even after a linear projection of the columns.
+
+\subsection{A comparison of distributions}
+
+For the times in any run, including its initial layer, make a base list of all distinct scales used in the run crossed with all original and dummy addresses. Let $P$ be the law of the sum of $\lceil C_2 R\rceil$ independent uniform base draws and any specified collection of independent blocks. Let $Q_*$ be $P$ convolved with one more base draw. The empirical estimate of Section~\ref{sec:linear}, followed by conditioning on the total including the blocks, gives the following facts for large enough fixed $C_2$.
+\begin{itemize}
+\item Every shift by a base value has density of norm at most $2\sqrt{2n}$ in $L^2(Q_*)$.
+\item A shift drawn from any distribution on the base list with address atoms at most $2b_0/N$ has mixture density within $1/100$ of one in $L^2(Q_*)$. This includes the unshifted $P$, using the dummy addresses.
+\end{itemize}
+Indeed the list has at most $2n(2R+1)K$ entries, and the density for a mixture on the list is $O(R)$.
+
+At a target with scaled value $u$, decompose the law of one applicable block into a success measure and a failure measure. Put $c_*=1/8$ and $H(W)=R_W^A(1)$. For seed $e$ let $p_e$ be the probability of $H\le4$ under insertion of its left tuple. By Lemma~\ref{lem:insert}, $p_e\ge1/2$. For success, draw $e$, insert its tuple, restrict to $H\le4$ and multiply by $c_*/p_e$. Retain the insertion positions in this description. The mass is exactly $c_*$ and the seed law given success is unchanged. Forgetting the seed and positions gives density at most $2c_* H\1_{H\le4}\le1$ against the raw block. The difference is the failure measure.
+
+Try a specified number of available blocks in turn, stopping at first success. If all fail discard the path. On success at trial $i$, consume these $i$ blocks, change the left tuple in the successful block to the right tuple, and change the shift to the scaled pivot. The sum is preserved by \eqref{eq:identity} and \eqref{eq:scales}. Continue on the remaining blocks at the previous time. At the initial layer keep the shifted law. A designated stop with projected value zero keeps the unshifted law immediately.
+
+\begin{lemma}\label{lem:survive}
+For each fixed collection of remaining blocks, the retained measure is a submeasure of $P^{[u]}$. Its mass is the survival probability with independent Bernoulli trials of parameter $c_*$ and the stated pivot laws at successes. If child densities under their respective references have norms bounded by $U_0$, the current density under $Q_*$ has norm at most
+\[
+                        8+4\sqrt{V(\ell)}\,U_0 .
+\]
+\end{lemma}
+\begin{proof}
+Test $H\le4$ on the originally inserted block. Given the seed this restriction is independent of the child noise, so taking the child's submeasure costs exactly its conditional missing mass. More explicitly, with $p(e)$ the conditional repair law at the current node,
+\[
+   \Pr[\text{first success at }i,\ \text{seed }e]
+         =(1-c_*)^{i-1}p(e)\,p_e(c_*/p_e)
+         =(1-c_*)^{i-1}c_*p(e).
+\]
+Replacing the sum changes no observed value. Untried blocks remain in the independent collection in both the current sum and reference, even if a path never needs their scale. This proves the first assertions inductively.
+
+For first success at $i$, the remaining collection is fixed before sampling the pivot. Denote the remaining reference by $Q'$ and its value by $Z$. Write $g_y$ for the child densities. Dropping the success restriction bounds the joint density of the successful block and remaining value by $2c_*R_W^E(g_y(Z))$ against that raw block and $Q'$. The seed mean is bounded by the full pivot mixture density, of norm at most two. The centered term has norm at most $\sqrt{V(\ell)}U_0$ by Lemma~\ref{lem:insert}. Each failure has density at most one with integral $1-c_*$ and thus norm at most $\sqrt{1-c_*}$. Independence multiplies these norms. Project to the grand sum and sum over $i$, using $2c_*/(1-\sqrt{1-c_*})\le4$.
+\end{proof}
+
+After $R-1$ stages the norm is at most 16 for large enough $C_0$, by iteration starting at $2\sqrt{2n}$ and allowing stops of norm at most two. One last fresh block suffices to obtain
+\begin{equation}\label{eq:tv}
+                      \TV(P,P^{[u]})\le1/8
+\end{equation}
+if child survival averages at least $99/100$. Indeed insert $A$ without truncation, at $\ell^1$ cost at most $\sqrt V$. Change to $E$ and the child shift and restrict to the retained child measures at cost at most $1/100$. Replace the inserted density by the mean child density with a raw block, at cost at most $16\sqrt V$ by Lemma~\ref{lem:insert}. Restore full masses at cost at most $1/100$. The full pivot mixture and unshifted law differ by at most $2/100$ in $\ell^1$ via the base reference. The total is less than $1/4$.
+
+\subsection{Paying for the blocks}
+
+If a common noise law $P$ satisfies \eqref{eq:tv} for all members of several lists of scalar multiples of independent columns, then
+\begin{equation}\label{eq:hide}
+             \sum_i \log(1+d_i)=O(\Ent(P)),
+\end{equation}
+where column $i$ has $d_i$ distinct nonzero scalars. To verify this choose independent uniform digits from these sets with zero added. Add independent noise $P$ to their linear combination. The conditional entropy of the digit vector given the observation is at most $\Ent(P)$ by injectivity. It is at least the sum of the individual conditional entropies with all other digits revealed as well. After subtracting those digits, couple the observation for each value of the remaining digit to a draw from $P$ independent of that digit, with mismatch probability at most $1/8$. The information about that digit is at most $H_2(1/8)+(1/8)\log(1+d_i)$ by revealing the mismatch and, on mismatch, the digit. Here $H_2$ is binary entropy. This proves \eqref{eq:hide}.
+
+First supply $L=\lceil C_3\log(2R)\rceil$ blocks at each time $1,\ldots,2R$, each for all scales at that time. The common law satisfies \eqref{eq:tv} for the shifts $\lambda_j(x)v_x$ at every $R+1\le j\le2R$, $x\in G_j$. Indeed the previous times lose probability at most $2R(1-c_*)^L\le1/100$, the current time supplies a fresh block, and extra independent noise preserves the estimate. The entropy is $O(n^\alpha R\log(2R)\log(2n))$, counting the draws. Pass to the quotient by the span of addresses seeing at least $\sqrt R$ distinct scales in these last $R$ layers. By taking a basis from them, \eqref{eq:hide} bounds the lost rank by $O(n^\alpha R\log(2n))$.
+
+The first noise law has now done its job. A digit with many choices paid for the extra $\log(2R)$ in that law's entropy. To control the remaining rank using binary digits, we need to remove that factor. Repeated scales can share blocks.
+
+Restart on times $R,\ldots,2R$ with those addresses as stops. At each time after $R$ remove classes of remaining addresses of a single scale with size below $\theta N/K$, for fixed $\theta\le\min(\tau,1/(2b_0))$. Keep all stops previously present. At most $\theta N$ addresses are newly removed in a layer. Condition the repairs at retained nonstops also on retention of the pivot in the preceding layer. This costs a factor at most two.
+
+For intermediate times $R+1,\ldots,2R-1$ let $f_s$ count times with a retained nonstop class of scale $s$. Then $\sum_s f_s\le KR$ and at most $K\sqrt R/\theta$ scales occur, by counting distinct address-scale pairs. For each occurring $s$ supply
+\[
+                 \left\lceil32(f_s+\ln(1000KR))\right\rceil
+\]
+blocks of that scale for all times together. This totals $O(R)$ blocks. At a node try successive remaining blocks of its scale until success or exhaustion. Lemma~\ref{lem:survive} applies at each vector of remaining counts. For survival we may preassign independent trials to the blocks. No path requires more than $f_s$ successes of type $s$. The binomial lower tail at a quarter of its mean is at most $\exp(-9(f_s+\ln(1000KR))/8)$ by Chernoff's inequality. Summing over at most $KR$ types gives failure probability below $1/100$.
+
+With a fresh block for all final scales this gives \eqref{eq:tv} simultaneously for the retained final shifts, with entropy $O(n^\alpha R\log(2n))$. They span the quotient by Lemma~\ref{lem:core}, since $(\tau+\theta)N\le\tau_0 n$. Use one nonzero digit per basis column in \eqref{eq:hide}. Adding back the lost rank proves Theorem~\ref{th:lin}.

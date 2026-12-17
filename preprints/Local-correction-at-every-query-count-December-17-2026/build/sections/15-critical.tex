@@ -1,0 +1,115 @@
+\section{Passing the critical error for odd queries}\label{sec:critical}
+
+Let $r=2h+1\ge3$ and identify binary symbols with signs. We give a criterion for the odd exponent in \eqref{eq:bound}. It will apply both to a smooth prediction and to a rescaled prediction after changing some answers of an ordinary decoder.
+
+\subsection{The critical equation}
+
+Consider an array
+\begin{equation}\label{eq:poly}
+            F=L+C(z,\ldots,z),
+\end{equation}
+where $L$ has degree at most $r-1$ and $C$ is an array of symmetric $r$-linear forms. Assume bounded absolute coefficient masses and incidence $O(1/n)$ in each row. Let the absolute coefficient mass of $C_i$ be at most $1-w_i$, $0\le w_i\le1$. Take $B\ge1$ bounding $n$ times the maximum absolute slot incidence of $C$. Choose $s=\lceil C_0 B\rceil$ as after Lemma~\ref{lem:spec}, and put
+\[
+           \tau=\frac1{1000 r s^2},\qquad \Delta=\tau/4 .
+\]
+
+\begin{proposition}\label{prop:critical}
+Suppose there are fixed $0<a<1$, $d=r a^{r-1}$ such that on all words
+\begin{equation}\label{eq:res}
+     b=\frac{d z-F}{ad},\qquad
+     |b_i|\le1-1/r+\Delta+w_i/(2r).
+\end{equation}
+Then \eqref{eq:bound} holds with $\ar=1-1/h$.
+\end{proposition}
+
+The scalar calculation in \cite{odd} uses the maximum of $(a-a^r)/(1+a)$. At its maximizer $a$, with $d=1-\beta_r$, we have
+\begin{equation}\label{eq:critical}
+      r a^{r-1}=d,\qquad \beta_r+a^r=ad,\qquad
+                         \beta_r=(1-1/r)ad .
+\end{equation}
+In the absence of the extra $\Delta$, the fixed point map below already sends the cube into itself. To gain a positive $\Delta$ we need a correction pointing inwards at the boundary, of a form that can be handled by long chains.
+
+\subsection{A boundary estimate}
+
+Fix one word. On the real cube $\norm u_\infty\le1$ define
+\[
+  \Phi(u)=C(u,\ldots,u),\quad T(u)=C(u,\ldots,u,\,\cdot\,),\quad
+  G(u)=b+\Phi(u)/r .
+\]
+Thus $Tu=\Phi(u)$, $\norm G_\infty\le1+\Delta$, the absolute row sums of $T$ are at most one and $|T_{ij}|\le B/n$. Take $R=\lceil\sqrt{\log(2n)}\rceil$ and $n$ large. Lemma~\ref{lem:spec} with inner radius $1/2$ supplies a continuous function
+\[
+     S(T)=\sum_{j=R}^{R+\lceil4B\rceil-1}p_j(T)T^j,\qquad
+             \norm{T^s-S(T)}_{\infty\to\infty}\le1/16 .
+\]
+
+\begin{lemma}\label{lem:boundary}
+There exists $u$ in the cube with
+\begin{equation}\label{eq:fix}
+                         u=G(u)-\tau S(T(u))u .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Divide the right side by the maximum of one and its sup norm. By Brouwer the resulting continuous map has a fixed point $u$. Put $T=T(u)$ and $\rho=\norm{u-G(u)}_\infty$. Since $\norm S_{\infty\to\infty}\le17/16$, the division moves the right side by at most $\Delta+17\tau/16$, and hence $\rho\le3\tau$.
+
+Write $D_i=1-|u_i|$. For either sign $\sigma$, using \eqref{eq:res} gives
+\[
+ 1-\sigma\Phi_i\le r(1-\sigma G_i+\Delta)+w_i/2
+                \le r(1-\sigma u_i+\rho+\Delta)+w_i/2 .
+\]
+Also $1-\sigma\Phi_i\ge w_i$. Taking $\sigma$ agreeing with $u_i$ (either choice at zero) and absorbing $w_i/2$ gives
+\begin{equation}\label{eq:dir}
+            |u_i-(Tu)_i|\le 2r(D_i+\rho+\Delta).
+\end{equation}
+Indeed after multiplying by $\sigma$ both numbers are at most one and their difference is bounded by the larger of their deficits from one.
+
+Let $|T|$ denote entrywise absolute value. The inequality
+\[
+        \sum_{j=1}^r (1-p_j)\prod_{k\ne j}p_k
+                          \le1-\prod_{k=1}^r p_k,\qquad 0\le p_i\le1 ,
+\]
+compares the probabilities of exactly one and at least one failure. Apply it to the absolute values in each tuple. Symmetry of $C_i$ gives
+\[
+        r(|T|D)_i\le1-w_i-|\Phi_i|\le r(D_i+\rho+\Delta)-w_i/2\le r(D_i+\rho+\Delta).
+\]
+Here the second bound uses the preceding directional estimate before absorbing $w_i/2$. Consequently $|T|^j D\le D+j(\rho+\Delta)\1$ by the row sum bound.
+
+If $|u_x|=1$, telescope \eqref{eq:dir} to obtain
+\[
+       |(T^s u)_x-u_x|\le2r\sum_{j=0}^{s-1}(j+1)(\rho+\Delta)
+               =r s(s+1)(\rho+\Delta)<1/4 .
+\]
+Thus $u_x(S(T)u)_x\ge1/2$. At the normalized fixed point we would have
+\[
+           1\le u_x(G(u)-\tau S(T)u)_x\le1+\Delta-\tau/2<1.
+\]
+There is no boundary coordinate. The normalization is therefore inactive.
+\end{proof}
+
+\subsection{Finishing the criterion}
+
+Choose one such $u$ per word and set $V=z-a u$. Then $\norm{z-V}_\infty\le a<1$. Using $a^r=ad/r$ and telescoping the multilinear difference, \eqref{eq:fix} gives
+\begin{equation}\label{eq:tel}
+       d V=L+\sum_{i=1}^r C((a u)^{i-1},V,z^{r-i})
+                              +\tau ad S(T)u ,
+\end{equation}
+where powers in the argument list mean repeated arguments.
+
+We verify that $V/2$ satisfies Proposition~\ref{prop:chain}. Expand \eqref{eq:tel} recursively through its single $V$ in each multilinear term, stopping after $R$ steps. Each such step has $2h$ other inputs, held as bounded features in two groups of $h$. Symmetrization and incidence give the subset bound at $\alpha=1-1/h$. If a term stops with $L$, it uses the final step without a child, divided by a fixed mass bound. If it reaches $V/2$ after $R$ steps, store that feature as a terminal.
+
+If at depth $l<R$ the expansion uses $S(T)u$, it has at least $R-l$ further steps of $T$ available. Use those steps to reach total depth $R$, with terminal for each $j$
+\[
+            \frac{p_j(T)}{M}\,T^{j-(R-l)}u,\qquad M=\exp(C_B R)
+\]
+for a sufficiently large $C_B$ (depending also on fixed $s$). This is bounded by one. The other inputs at each $T$ are copies of $u$. Store all normalized suffix lists, including their intermediate outputs, with distinct labels as needed. Normalize row weights in each step by fixed upper bounds, padding with zero weight. There are at most $\exp(O(R))$ lists and the external absolute multipliers sum to at most $\exp(O(R))$, since $M$ occurs at most once per path. Every list has $O(n)$ entries. The child incidence is $O(1/n)$ before the fixed scaling. Thus we can freeze $V/2$ to accuracy $(1-a)/2$ at cost \eqref{eq:freeze}. If two words differ at $x$, their values of $V_x/2$ differ by at least $1-a$. Each cell is a singleton. This proves Proposition~\ref{prop:critical}.
+
+\subsection{Smooth binary decoding}
+
+Take $a,d$ in \eqref{eq:critical}. Apply \eqref{eq:prune} with $K=2r/(ad)$ and use the sign output, with zero on abort. Denote by $b_i^{\rm wrong}$ the unconditional probability of a wrong answer on nonerased paths. Then
+\[
+             F_i=(1-H_i-2b_i^{\rm wrong})z_i,\qquad H_i\le w_i/K.
+\]
+As in \eqref{eq:mark}, the full-depth sign expansion has absolute top mass at most $1-w_i$, with all incidences $O_r(1/(\delta n))$. Symmetrize it to obtain \eqref{eq:poly} with $B=C_r/\delta$. If $b_i^{\rm wrong}\le\beta_r+\zeta$, then
+\[
+           |d z_i-F_i|\le \beta_r+2\zeta+ad w_i/(2r).
+\]
+Choose $\zeta=ad/(8000 r s^2)$, so $2\zeta/(ad)=\Delta$. Proposition~\ref{prop:critical} applies. Since $s=O_r(1/\delta)$, $\zeta\ge c_r\delta^2$ for some $c_r>0$. This completes Theorem~\ref{th:sm}.

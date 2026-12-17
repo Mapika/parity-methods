@@ -8,6 +8,16 @@ How much can a single variable affect a counting problem? When can we sample a d
 
 ## Working drafts · 17 December 2026
 
+**[Local correction at every query count](preprints/Local-correction-at-every-query-count-December-17-2026/main.pdf)**
+
+With three adaptive binary queries, **two-thirds success against 7.3% adversarial changes forces superpolynomial length**. For four queries over any fixed alphabet, sufficiently accurate smooth local correction gives at most $n^{4/9+o(1)}$ bits in $n$ symbols. Both results allow nonlinear codes.
+
+[![Exponents at three through nine queries and binary success thresholds under adversarial substitutions.](docs/uniform.png)](preprints/Local-correction-at-every-query-count-December-17-2026/main.pdf#page=4)
+
+The proof joins two repairs at a shared address and tracks which other addresses can occur together. The same estimate gives bounds for linear codes over finite fields at any success above guessing.
+
+[Threshold calculator](docs/uniform.md) · [Proof guide](preprints/Local-correction-at-every-query-count-December-17-2026/README.md) · [Lean](lean/README.md#local-correction-at-every-query-count) · [Experiments](benchmarks/uniform/README.md)
+
 **[Odd-query local correction over arbitrary alphabets](preprints/Odd-query-local-correction-over-arbitrary-alphabets-December-17-2026/main.pdf)**
 
 With three adaptive queries, **75% success forces superpolynomial length over every fixed finite alphabet**. The result allows nonlinear codes and a fixed positive fraction of adversarial substitutions. With seven or more odd queries the bound also applies at two-thirds success.

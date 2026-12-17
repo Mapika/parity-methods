@@ -1,0 +1,59 @@
+\section{Odd queries under ordinary corruption}\label{sec:flips}
+
+We prove Theorem~\ref{th:flip}. A random flip pattern gives a multiplier on the top term. Conditioning on the parity of that pattern provides two bounded functions with the \emph{same} top term. Their difference can be frozen at lower cost.
+
+\subsection{Reversing answers in an adaptive tree}
+
+Fix a target $x$. Eliminate repeats, mark addresses with probability greater than $K/n$ of occurring anywhere, and answer them by $+1$, as in Section~\ref{sec:ordinary}. Use $K=K_r/\delta$ for a sufficiently large $K_r$. We have $u_x n\le2^r n/K\le\delta n/2$ marks, and \eqref{eq:mark} holds for their uniform hit probability $w_x$. Pad short paths to depth $r$ with fresh uniform unused queries whose answers are ignored. Path addresses remain distinct. All addresses actually queried anywhere in the resulting tree have incidence $O_r(K/n)$ over seeds, by a union bound also for the padding at large $n$.
+
+For $S\subseteq[r]$, let $W_S(z)$ be the mean output after reversing the answer at times in $S$, multiplied by $(-1)^{|S|}$. In the mean output, a leaf with answers $b_1,\ldots,b_r$ and addresses $i_1,\ldots,i_r$ uses the indicator
+\[
+           \prod_{j=1}^r\frac{1+b_j(-1)^{\1_{j\in S}}z_{i_j}}2 .
+\]
+This holds also when the address sequence depends on those answers. Thus every $W_S$ is bounded by one and all share the same top polynomial $C_x$. Padding contributes nothing to the top term after summing over ignored answers. Hence its absolute mass is at most $1-w_x$, and all absolute incidences are $O_r(K/n)$.
+
+Independently choose a uniform set of $\lfloor(\delta-u_x)n\rfloor$ positions to flip, ignoring flips at marked addresses whose answers are fixed. At each successive query the flip indicator at a fresh position has the urn law given the preceding indicators, by exchangeability on the unused positions. This remains true for padding, including a marked address there since its answer is ignored. Thus the pattern $S$ of the $r$ indicators has the law of sampling without replacement, independent of the seed and clean word. Write
+\[
+    \lambda_x=\E(-1)^{|S|}
+            =(1-2(\delta-u_x))^r+O_r(1/n)
+            =\lambda+O_r(u_x+1/n).
+\]
+Here $0<\lambda_x<1$ for large $n$ and $\lambda_x$ is bounded below in terms of $r$ alone. The comparison again follows by collision coupling. The actual output is that on an admissible received word.
+
+\subsection{Two bounded polynomials}
+
+Suppress $x$. Let $A$ and $B'$ be the averages of $W_S$ given even and odd cardinality respectively. Define
+\[
+          \alpha_0=\frac{1-\lambda_x}{2\lambda_x},
+         \qquad H=\alpha_0(A-B'),\qquad P=A+H .
+\]
+The attacked output has mean $\lambda_x P$, because of the sign used in $W_S$. Therefore $z_xP(z)\ge\eta/\lambda_x$. The top part of $P$ is still $C_x$, while $H$ has degree at most $r-1$. Its absolute mass is $O_r(1)$ and incidence $O_r(K/n)$. By the final observation of Section~\ref{sec:chains}, freeze all $H$ to accuracy $\kappa$ at cost \eqref{eq:freeze} and keep a largest cell.
+
+At a target with both signs in the cell use $P=B'+(1+1/\alpha_0)H$. At a negative word this gives $H\le(1-\eta/\lambda_x)\alpha_0/(1+\alpha_0)$ and at a positive word the opposite lower bound. Transfer both estimates to the entire cell. Then
+\begin{equation}\label{eq:window}
+   \eta/\lambda_x\le z_x P
+        \le 1+(1-\eta/\lambda_x)\frac{1-\lambda_x}{1+\lambda_x}+\kappa .
+\end{equation}
+At $\eta=t$ and $\lambda_x=\lambda$, with $\kappa=0$, the endpoints are $d-E,d+E$ where
+\[
+     d=\frac{1+t}{1+\lambda},\qquad
+     E=\frac{1-t/\lambda}{1+\lambda},\qquad
+     a=(d/r)^{1/(r-1)},\qquad E=(1-1/r)ad .
+\]
+The last identity is \eqref{eq:root}. Both $a,d$ have positive lower bounds depending only on $r$. For constant targets replace $P$ by $d$ times the fixed sign and take $C_x=0,w_x=1$.
+
+The lower endpoint in \eqref{eq:window} increases with $\eta$ and the upper decreases. Bounded derivatives on the parameter ranges give
+\[
+        |d z_x-P|\le E+C_r\left(\kappa+(t-\eta)_+ +u_x+1/n\right)
+\]
+for the original nonconstant targets. Choose $K_r$ sufficiently large that $C_r u_x\le ad w_x/(2r)$ by \eqref{eq:mark}. After fixing $K_r$ the top polynomial has slot bound $B=C'_r/\delta$ for Proposition~\ref{prop:critical}. Thus $\Delta$ is bounded below by a positive constant times $\delta^2$ depending only on $r$. Take $(t-\eta)_+\le c_r\delta^2$ for a sufficiently small $c_r>0$, then sufficiently small fixed $\kappa$ and sufficiently large $n$. The residual condition \eqref{eq:res} holds for $F=P$. Add back the cost of freezing to conclude.
+
+\subsection{Signed products}
+
+If every seed is a signed product of $r$ distinct preselected signs, instead set each marked symbol to an independent fair sign. For any seed using a mark the expectation is zero. On the other seeds the random flip set gives multiplier $\lambda_x$ as before. Thus $P=C_x$ and
+\[
+                         \eta/\lambda_x\le z_x P\le1 .
+\]
+Take $a,d$ from \eqref{eq:critical} and $E=\beta_r$. The endpoints at $\eta=\lambda(1-2\beta_r)$ and $\lambda_x=\lambda$ are again $d\pm E$. The same compensation for $u_x$ proves the signed product assertion without freezing.
+
+This threshold before the small slack is strictly lower for $\delta>0$. Put $\mu_0=1-2\beta_r$. The maximizer in \eqref{eq:critical} satisfies $r a^{r-1}+(r-1)a^r=1$, so $a<r/(r+1)$ by substitution, which gives $\mu_0>1/r$. On plugging $t=\lambda\mu_0$ into \eqref{eq:root}, multiplying by $1+\lambda$ and raising both sides to $r-1$, the left side is constant in $\lambda$. The right side is proportional to $(1+\lambda\mu_0)^r/(1+\lambda)$, strictly increasing in $\lambda$. Equality holds at one. Thus $\lambda\mu_0<t_r(\delta)$ when $0<\lambda<1$.

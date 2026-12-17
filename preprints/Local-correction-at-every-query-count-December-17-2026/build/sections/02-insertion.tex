@@ -1,0 +1,51 @@
+\section{Inserting a tuple}\label{sec:insert}
+
+Let $\mu$ be a probability on a finite list $\mathcal I$ of labels, positive at each label. Different labels may have the same value. A random seed $e$ of finite support specifies an ordered $h$-tuple $A(e)$ of labels. Give each slot $i$ an independent pool $W_i$ of $\ell\ge1$ independent draws from $\mu$. For an array $f_e$ with values in a real or complex Hilbert space define
+\begin{equation}\label{eq:R}
+ D_e(W)=\prod_{i=1}^h\frac{\#\{j:W_{ij}=A_i(e)\}}{\ell\mu(A_i(e))},
+ \qquad R_W^A(f)=\E_e D_e(W) f_e.
+\end{equation}
+Replacing one uniformly chosen entry per pool by the prescribed label, independently across pools, has density $D_e$ against the original pool law.
+
+\begin{lemma}[Weighted insertion]\label{lem:insert}
+Suppose for each nonempty $S\subseteq[h]$ and prescribed labels $a_i$, $i\in S$, we have
+\begin{equation}\label{eq:sub}
+ \Pr[A_i=a_i\ (i\in S)]\prod_{i\in S}\mu(a_i)^{-1}
+                  \le L^{|S|},\qquad L\ge1 .
+\end{equation}
+Then $\E_W R_W^A(f)=\E_e f_e$ and
+\begin{equation}\label{eq:var}
+ \E_W\norm{R_W^A(f)-\E_e f_e}^2\le
+           V(\ell)\,\E_e\norm{f_e}^2,\qquad
+ V(\ell)=\left(1+\frac{1+L}{\ell}\right)^h-1 .
+\end{equation}
+Under insertion of any fixed seed's tuple, $R_W^A(1)$ has mean at most $1+V(\ell)$.
+\end{lemma}
+
+\begin{proof}
+Each density has mean one. For independent seeds $e,e'$ the second moment kernel at these seeds is
+\[
+ K(e,e')=\E_W D_e D_{e'}=
+ \prod_{i=1}^h\left(1+\frac{\1_{A_i(e)=A_i(e')}/\mu(A_i(e))-1}{\ell}\right).
+\]
+Indeed two uniform positions in a pool coincide with probability $1/\ell$. For fixed $e$, expand $K-1$ over nonempty slot sets $S$. Bound absolute values of differences by sums. In the product on $S$, the expectation of the indicators divided by the label masses on any $T\subseteq S$ is at most $L^{|T|}$ by \eqref{eq:sub}. Thus
+\[
+                    \E_{e'}|K(e,e')-1|\le V(\ell).
+\]
+The kernel is symmetric. Use $2|\ip{f_e}{f_{e'}}|\le\norm{f_e}^2+\norm{f_{e'}}^2$ in the variance expansion. The final assertion follows from $\E_W D_e R_W^A(1)=\E_{e'}K(e,e')$.
+\end{proof}
+
+\subsection{How to specify the list}
+
+Fix an exponent $0\le\alpha<1$. A kind of label of cardinality at most $C n^d$ has \emph{cost} $c=(d-\alpha)_+$ in the following accounting rule. In a finite collection of kinds, allocate each a fixed positive mass and distribute it uniformly within the kind. A deterministic padding label has constant mass. We require for each subset of slots on one side at a time that the probability of prescribed labels be
+\begin{equation}\label{eq:cost}
+                  O\left(n^{-\sum_i c_i}\right)
+\end{equation}
+with the sum over those slots. Then \eqref{eq:sub} holds with $L=O(n^\alpha)$, and $\ell=\lceil C' n^\alpha\rceil$ suffices for arbitrarily small fixed variance by increasing $C'$. No independence within a tuple is needed. There is also no requirement on a prescription involving both sides together.
+
+We use \eqref{eq:cost} for nonnegative measures of bounded mass as well. A sum of a bounded number of such measures still qualifies. Divide by a common upper bound on the mass and fill unused mass with zero-weight terms on padding labels. This avoids conditioning on events of small probability. One can split the verification by the finitely many possible assignments of slot roles, including which slots are padded. Restricting the measure without renormalizing preserves the bound.
+
+For the nonlinear arguments let $R=\lceil\sqrt{\log(2n)}\rceil$. There may be $\exp(O(R))$ distinct kinds, each of size at most $n^d\exp(O(R))$ and mass at least $\exp(-O(R))$. As long as $h$ is fixed, \eqref{eq:cost} with an extra $\exp(O(R))$ factor gives $L=n^\alpha\exp(O(R))$. We will always give the padding label constant mass.
+
+\paragraph{Odd queries.}
+For $r=2h+1$ an individual address has cost $1-\ar=1/h$. On a side of $h$ slots, if each marginal is $O(1/n)$ then \eqref{eq:cost} holds simply by fixing the first prescribed slot. Even queries require control of several different subsets.

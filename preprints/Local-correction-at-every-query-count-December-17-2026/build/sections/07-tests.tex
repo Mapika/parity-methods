@@ -1,0 +1,74 @@
+\section{Matrix tests on words}\label{sec:tests}
+
+We next show how to freeze the output of a long chain. The argument adapts the tests of \cite{testing,odd} to labels of different costs. Only a fixed accuracy in Lemma~\ref{lem:gap} is needed, but the scalar coefficients of a chain expansion can grow exponentially with its length.
+
+\subsection{The encoding and the test}
+
+Give each label $i$ a function $\chi_i$ of modulus one. Use an involution $i\mapsto\bar i$ with $\chi_{\bar i}=\overline{\chi_i}$ and $\mu(\bar i)=\mu(i)$. Include the constant one with mass at least $c_0>0$. Store any bounded real feature $f$, $|f|\le1$, using equal masses on the phases
+\[
+                        f\pm\mathrm i\sqrt{1-f^2}.
+\]
+Averaging a random one of the two gives $f$. Choose the whole list independently of any prior on words. Define the unit vector $\psi(z)$ with entries $\sqrt{\mu(i)}\,\overline{\chi_i(z)}$. For a probability $\pi$ on words let $\Psi_t$ have columns $\sqrt{\pi_z}\psi(z)^{\otimes t}$. On the space indexed by words set
+\begin{align*}
+ D_f&=\diag(f(z)),\qquad U_i=D_{\chi_i},\qquad
+ g_W=U_W(\sqrt{\pi_z})_z,\quad U_W=\prod_{i\text{ in }W} U_i ,\\
+ \rho_t&=\Psi_t^*\Psi_t=\E_{|W|=t}g_Wg_W^*,\qquad
+ A_{t,f}=D_f\rho_t D_f^*,\qquad B_t=\rho_{t+1}=\E_i A_{t,\chi_i}.
+\end{align*}
+Tuple expectations use independent $\mu$ labels. A test is a matrix $0\preceq M\preceq I$. Its cost at time $t$ is $\tr M B_t$. For fixed $M,t,\pi$ let
+\[
+               N_{t,M}(f)=\sqrt{\tr M A_{t,f}} .
+\]
+This is a seminorm bounded by $\norm f_\infty$, since it is the mean-square norm of $M^{1/2}D_f g_W$. In particular $N_{t,M}(1)^2\le c_0^{-1}\tr M B_t$.
+
+\begin{lemma}[Mixtures]\label{lem:mix}
+Let $\nu$ be a subprobability on phases of density bounded by $B$ relative to $\mu$. If $\tr M B_t\le b$, then
+\[
+          \sum_i\nu_i N_{t,M}(\chi_i)^2
+                  \le\sqrt{(1+B/(t+1))b}.
+\]
+This also holds for a mixture of stored features if their masses distributed equally on their phase pairs obey that density bound.
+\end{lemma}
+\begin{proof}
+The left side is the mean of $g_W^*M g_W$ on $t+1$ slots, weighted by $\nu(W_1)/\mu(W_1)$. By symmetry replace the weight by the empirical average across the slots. Its second moment is at most $1+B/(t+1)$. Use Cauchy--Schwarz, $0\le g_W^*M g_W\le1$ and the mean cost. For phase pairs use convexity of the squared seminorm.
+\end{proof}
+
+\subsection{Reading a gap}
+
+\begin{lemma}\label{lem:read}
+Let $f_1,\ldots,f_D$ be real functions bounded by a fixed $H$, and let $\kappa>0$ be fixed. Suppose at some $t$ and $0<b<1/2$ that, for every prior $\pi$, index $i$ and test of cost at most $b$,
+\begin{equation}\label{eq:testsmall}
+                     N_{t,M}(f_i)+H\sqrt b<\kappa/8 .
+\end{equation}
+Then the dimension $d$ of Lemma~\ref{lem:gap} satisfies
+\[
+                d\le O\bigl(b^{-2}(t+1)\log(2|\mathcal I|)\bigr).
+\]
+\end{lemma}
+\begin{proof}
+Choose one witness per pattern on $d$ indices. Read the signs in order. With any initial segment fixed, take $\pi$ uniform on the remaining patterns' witnesses, and $a$ the next sign. Then $\E_\pi a=0$ and $\E_\pi a f_i\ge\kappa/8$ for the corresponding coordinate. Set $P=A_{t,a}$ and $Q_*=B_t$. If a test $M$ had $\tr M(P-Q_*)\ge1-b$, it would have cost at most $b$ and $\tr(I-M)P\le b$. Insert $M+(I-M)$ in the mean inner product of $D_a g_W$ with $D_{f_i}g_W$, $|W|=t$. Cauchy--Schwarz gives
+\[
+               |\E_\pi a f_i|\le N_{t,M}(f_i)+H\sqrt b ,
+\]
+a contradiction. The fidelity inequality \cite{FG} and polar decomposition therefore give
+\begin{equation}\label{eq:fi}
+           \norm{\Psi_t D_a\Psi_{t+1}^*}_1
+             =\norm{\sqrt P\sqrt{Q_*}}_1\ge b .
+\end{equation}
+Here the subscript $1$ on a matrix denotes trace norm. To see the inequality directly, for invertible $P$ diagonalize
+$P^{-1/2}(P^{1/2}Q_*P^{1/2})^{1/2}P^{-1/2}$. In that basis the diagonal entries obey $q_i=s_i^2 p_i$ for eigenvalues $s_i\ge0$. The norm in the middle is $\sum_i\sqrt{p_i q_i}\ge\sum_i\min(p_i,q_i)$. A diagonal test bounds this last sum below by one minus the maximum test difference. Use continuity for singular $P$.
+
+Encode a witness by $\phi(z)=(\psi(z)^{\otimes t}\oplus\psi(z)^{\otimes(t+1)})/\sqrt2$. The conditional means of $\phi\phi^*$ in the two children differ by trace norm at least $2b$. Indeed the upper right block of the difference is the matrix in \eqref{eq:fi}, and testing the two off-diagonal blocks by polar isometries gives the bound.
+
+For completeness the entropy $S(R)=-\tr R\log R$ of a state satisfies
+\[
+ S((R_0+R_1)/2)-\tfrac12(S(R_0)+S(R_1))
+     \ \ge\ \frac{1}{8\ln 2}\norm{R_1-R_0}_1^2 .
+\]
+At an interior point $R$ of the segment, on its support, put $X=R_1-R_0$. The negative second derivative of $(\ln 2)S$ along the segment, using the resolvent integral for $\ln R$ and an eigenbasis of $R$ with eigenvalues $s_i$, is
+\[
+ \int_0^\infty\!\tr X(R+u I)^{-1}X(R+u I)^{-1}\,\dd u
+     \ \ge\sum_{i,j}\frac{2|X_{ij}|^2}{s_i+s_j}\ \ge\norm X_1^2 .
+\]
+Use $(s_i+u)(s_j+u)\le((s_i+s_j)/2+u)^2$, then Cauchy--Schwarz against the sign matrix of $X$, whose row and column squared norms are at most one. Integration proves the displayed entropy estimate. Summing over the complete balanced tree gives root entropy at least $d b^2/(2\ln 2)$. Its dimension is at most $2|\mathcal I|^{t+1}$, proving the claim.
+\end{proof}

@@ -1,0 +1,119 @@
+\section{Ordinary correction with an even number of queries}\label{sec:ordinary}
+
+We prove Theorem~\ref{th:adv}. Fix $0<\delta<1/4$ and write $s_0=(1+\eta)/2$, $D=D_r(\delta)>0$. We first reduce to binary alphabets while $\eta\ge D-c$ with $0<c<D/2$ sufficiently small. In the binary case we adapt the opposite-target attack of Mergen \cite[Proposition 1(a)]{Mergen}. To exploit near equality we will need control at many codeword targets simultaneously.
+
+\subsection{Eliminating extra letters}
+
+At each decrease of the alphabet size we allow a loss $\theta$ in the corruption radius, where $\theta>0$ can be taken arbitrarily small and fixed. Denote the current radius by $\delta_0\in[\delta-Q\theta,\delta]$, with $Q\theta<\delta/2$. Suppose there are at most $l$ symbols per position on the current words. Encode them separately at each position by letters of $[l]$, extending the inverse arbitrarily into the occurring symbols. Decode each query using that inverse and recode the final answer, with arbitrary fallback for a symbol outside the current alphabet. This preserves the ordinary guarantee since at most the changed positions can map to errors. At each reduction take the current decoder, which may already include such input and output recodings.
+
+Eliminate repeated queries on a path. At a fixed target $x$ mark any address appearing anywhere in the seed tree with probability greater than $K/n$, with $K$ a large fixed constant. Write $u_x n$ for their number. There are at most $1+l+\cdots+l^{r-1}$ query nodes, so $u_x=O_{r,Q}(1/K)\le\delta_0/2$. Answer all marked queries by a fixed letter. Let $F_x$ be the resulting vector of output probabilities on the clean word. The leaf expansion is a sum of products of at most $r$ indicators, with bounded absolute mass and incidence $O_{r,Q}(K/n)$.
+
+Independently change a uniform set of $\lfloor(\delta_0-u_x)n\rfloor$ positions to uniform different letters of $[l]$, ignoring changes at marks. Write $F'_x$ for the attacked vector. On a changed input a specified indicator $X$ is replaced in expectation by $(1-X)/(l-1)$. The positions on a given path are fixed and distinct. Thus in the polynomial for $F'_x$ every term of degree $r$ in $F_x$ gets the same multiplier
+\[
+ \lambda_{x,l}=\E(-1/(l-1))^J
+       =(1-l\delta/(l-1))^r+O_{r,Q}(u_x+\theta+1/n),
+\]
+where $J$ is the hypergeometric count of changes among $r$ fixed positions. The estimate follows by coupling with replacement, whose collision probability is $O_r(1/n)$. Consequently $F'_x-\lambda_{x,l} F_x$ has degree at most $r-1$ with the required mass and incidence for Lemma~\ref{lem:lower}. All multipliers are positive for sufficiently large $n$.
+
+For $l\ge3$ write $H_x=F'_x-\lambda_{x,l}F_x$. Freeze these residuals to \emph{mean} accuracy $\kappa$ at cost $O(n^{1-2/(r-1)}\log(2n))$ by Lemma~\ref{lem:lower}. On a largest cell, at its representative $z_0$, choose a letter $b_x$ minimizing the component $H_{x,b_x}(z_0)$. The components there sum to $1-\lambda_{x,l}$. On any word $z$ with $z_x=b_x$ the guarantee gives $H_{x,b_x}(z)\ge s_0-\lambda_{x,l}$. Consequently
+\begin{equation}\label{eq:kthreshold}
+      H_{x,b_x}(z)-H_{x,b_x}(z_0)
+           \ge s_0-\big[1-(1-1/l)(1-\lambda_{x,l})\big].
+\end{equation}
+The bracketed expression in the limit of large $K,n$ and small $\theta$ is strictly less than $(1+D)/2$. Indeed set $t=2\delta$, $w=1/(2(1-1/l))\le3/4$, $f(t)=(1-t)^r$. A lower bound on $f''$ on $[0,t]$ gives
+\[
+  1-w+w f(t)-f(wt)
+      \ge \tfrac12 r(r-1)(1-t)^{r-2}w(1-w)t^2>w t^r,
+\]
+since $r\ge4$ and $t<1/2$. This is precisely the strict comparison. Thus for large enough $K,n$ and sufficiently small $c,\theta$, the right side of \eqref{eq:kthreshold} is bounded below by a positive constant $\zeta$ depending only on the initial parameters. Each word in the chosen cell has $z_x=b_x$ at most $l\kappa n/\zeta$ times. Choose $\kappa$ so this is at most $\theta n$.
+
+At each address replace $b_x$ by one of the other letters. The map is injective on the cell for large $n$, since two preimages of one word would have distance at most $2\theta n$, while correction balls at radius $\delta_0$ are disjoint. The new words admit ordinary correction at radius $\delta_0-\theta$. Run the previous decoder on the received letters and apply the same replacement to its answer at the target. The received word is within $\lfloor\delta_0 n\rfloor$ of the original by the triangle inequality. Recode the remaining $l-1$ letters and iterate.
+
+The total cost down to two letters is $O(n^{1-2/(r-1)}\log(2n))$. We prove the binary assertion next, writing $\delta$ again for the radius in that assertion. Its allowed slack can be taken uniformly positive for radii in any compact subinterval of $(0,1/4)$, as the choices below show. Thus for an original radius $\delta_{\rm in}$ first allow binary radii in $[\delta_{\rm in}/2,\delta_{\rm in}]$. Choose $\theta$ so small that changing $D_r$ over the loss $Q\theta$ uses at most half the allowed slack, or half the given strict gap in the strict case. This justifies the reduction for both conclusions.
+
+\subsection{Binary trees and a prior}
+
+Now write binary symbols as signs. Mark addresses afresh in these trees as above, and let $F_x$ denote the scalar expected sign after bypassing marks. Weight each length-$i$ leaf by its product of $i$ factors $(1\pm z_j)/2$. Write
+\[
+       F_x(z)=\sum_{U:\,|U|\le r} b_{x,U} z_U,\qquad
+       C_x(z)=\sum_{|U|=r} b_{x,U} z_U,\qquad z_U=\prod_{j\in U}z_j .
+\]
+The total absolute coefficient mass is at most $2^r$ and the incident mass at any fixed address is $O_r(K/n)$. Let $w_x$ be the probability of hitting a marked address on a uniform input to the tree \emph{before} bypass. We have
+\begin{equation}\label{eq:mark}
+          \sum_{|U|=r}|b_{x,U}|\le1-w_x,\qquad
+          w_x\ge 2^{1-r}K u_x/r .
+\end{equation}
+For the first inequality, each full leaf contributes absolute top mass $2^{-r}$. A full path in the bypassed tree made no marked visit, since any such visit uses up at least one original query. For the second, any marked node in the original tree is reached with probability at least $2^{1-r}$ conditional on that seed. Count expected marked visits, at most $r$ on any path. The full terms incident to a given unmarked address have absolute mass at most $K/n$ by their uniform path probabilities.
+
+Fix a small $h>0$ and let $L\ge1$ be a bit bound from Lemma~\ref{lem:lower} for freezing the list below to mean accuracy $h$, uniform over its signs. Among nonempty subsets $\mathcal A$ of the remaining words maximize
+\[
+          n^{-1}\norm{\E Z}_2^2+\tau\log|\mathcal A|,
+             \qquad \tau=h^2/L,\qquad Z\ \text{uniform on }\mathcal A .
+\]
+The cost is at most $1/\tau$ bits. For any partition $P$ of $\mathcal A$ into at most $2^L$ parts, averaging maximality over its cells gives
+\begin{equation}\label{eq:potential}
+    n^{-1}\E\norm{\E[Z\mid P]-\E Z}_2^2
+                           \le\tau\Ent(P)\le h^2 .
+\end{equation}
+Splitting by one bit and applying Cauchy--Schwarz to its covariance with each coordinate gives $\norm{\operatorname{Cov}(Z)}_{\rm F}\le h n$.
+
+For $\varnothing\ne S$, $|S|<r$, put $a_{x,S}=\sum_{U\supseteq S}|b_{x,U}|$. Freeze all
+\[
+       g_x(z)=\sum_{0<|S|<r} a_{x,S}
+                  \operatorname{sgn}(\operatorname{Cov}(Z_x,Z_S)) z_S
+\]
+on a partition as above. Their total masses and incidences are bounded as required since each monomial contributes to at most $2^r$ subsets. The absolute within-cell covariances of $Z_x,g_x$, averaged over $x$, are at most $2h$. Indeed subtract the representative value from $g_x$ and use $|Z_x-\E[Z_x\mid P]|\le2$, then average over $x$ and over the cell. The covariance of their conditional means, averaged in absolute value over targets, is $O_r(h)$ by \eqref{eq:potential} and Cauchy--Schwarz. Thus
+\begin{equation}\label{eq:moment}
+ \frac1n\sum_x\sum_{0<|S|<r}a_{x,S}
+                       |\operatorname{Cov}(Z_x,Z_S)|=O_r(h).
+\end{equation}
+We use this partition only in the proof of \eqref{eq:moment}. The prior remains uniform on $\mathcal A$.
+
+\subsection{An attack using the opposite target}
+
+Fix $0<d<1/2$. Call a target admissible here if both of its signs have probability at least $d$ and its inner sum in \eqref{eq:moment} is at most $\sqrt h$. The second condition fails at $O_r(\sqrt h)n$ targets. At an admissible $x$ choose a fair sign $\sigma$, then two independent words $Z,W$ conditional on $Z_x=\sigma$, $W_x=-\sigma$, respectively. Set
+\[
+              t_x=2(\delta-u_x-b),\qquad 0<b<\delta/4 .
+\]
+At each unmarked address independently copy from $W$ with probability $t_x$, otherwise use $Z$. Keep the fixed answers at marked addresses.
+
+Before conditioning, two independent words have $\E[Z\cdot W]\ge0$ and
+\[
+  \Var(Z\cdot W)=\norm{\operatorname{Cov}(Z)}_{\rm F}^2+
+       2(\E Z)^T\operatorname{Cov}(Z)\E Z\le3h n^2
+\]
+for $h\le1$. The number of differences has mean at most $n/2$. Conditional on the words, the number of differing positions copied, including marked ones for an upper bound, has mean $t_x$ times that distance and variance at most $n$. Thus the unconditional probability of exceeding $(\delta-u_x)n$ copies of differing letters is $O((h+1/n)/b^2)$ by Chebyshev. Conditioning on either target pair costs at most $1/d^2$. Including the marks, overflow of the allowed number of changes therefore has probability $O((h+1/n)/(b^2d^2))$.
+
+The signed success before fixing overflow is the expectation of $\sigma F_x((1-t_x)Z+t_x W)$ by multilinearity. Define
+\[
+ T_x=\tfrac12\bigl(\E[C_x(Z)\mid Z_x=1]-\E[C_x(Z)\mid Z_x=-1]\bigr),
+ \qquad D_x=(1-t_x)^r-t_x^r ,
+\]
+where each expectation uses the prior conditioned on that sign. We claim
+\begin{equation}\label{eq:attack}
+        \eta\le D_x T_x+
+              O_r\left(\frac{\sqrt h}d+\frac{h+1/n}{b^2d^2}\right).
+\end{equation}
+For $p_x=\Pr_{\mathcal A}[Z_x=1]$ the difference of the two conditional means of $Z_S$ equals $\operatorname{Cov}(Z_x,Z_S)/(2p_x(1-p_x))$. In a mixed monomial the expectation given $\sigma$ is a product of two conditional moments, both of degree below $r$. Its difference between signs is at most the sum of their differences in absolute value. The same calculation covers all unmixed lower degrees, with zero difference for the empty set. Weight these errors with the coefficient masses in \eqref{eq:moment}. The two unmixed top terms contribute exactly $D_xT_x$ because the target signs are opposite. The success guarantee applies except on overflow, which costs at most twice its probability. This proves \eqref{eq:attack}.
+
+\subsection{Using near equality}
+
+We have $D\le D_x\le D+C_r(u_x+b)$. Fix $K$ so large, before choosing $b,d,h$, that \eqref{eq:mark} gives $D_x w_x\ge 2C_r u_x$. Write $E_0=\sqrt h/d+(h+1/n)/(b^2 d^2)$. By \eqref{eq:mark} and \eqref{eq:attack}, at every admissible target
+\[
+    \eta\le D_x(1-w_x)+O_r(E_0)
+          \le D+C_r b-\tfrac12 D_x w_x+O_r(E_0).
+\]
+Above $D$ by a fixed amount, choose $d$ small, then $b$ small, $h$ smaller and $n$ sufficiently large. No admissible target is possible. The expected Hamming distance to a coordinatewise majority word is at most $(d+O_r(\sqrt h))n$. Choose this below $\delta n/4$. At least half the words are within the correction ball about that majority word, hence $|\mathcal A|\le2$. This proves \eqref{eq:stricter}. At $\delta\ge1/4$ use a radius just below $1/4$ where $D_r$ is smaller than the given positive advantage.
+
+Suppose now $\eta\ge D-c$. Then
+\[
+              w_x=O_{r,\delta}(c+b+E_0),\qquad
+              T_x\ge 1-O_{r,\delta}(c+b+E_0)
+\]
+on admissible targets. For the second estimate use $D_x-D=O_r(u_x+b)$, \eqref{eq:mark} and \eqref{eq:attack}. Interpret $C_x$ as a signed parity prediction, choosing a term with probability its absolute coefficient and guessing fairly on leftover mass. Its error under the original prior is at most twice its error $(1-T_x)/2$ under the balanced target law. At other targets predict a fixed majority symbol. The mean error over targets and words is at most
+\[
+                d+O_r(\sqrt h)+O_{r,\delta}(c+b+E_0).
+\]
+Keep at least half the words on which the average over targets is at most twice this bound.
+
+Append $n$ dummy positions with sign $+1$. Realize constant or fair predictions by a signed product of $r$ uniformly chosen distinct dummies, and predict each dummy likewise. This gives a law at each of the $2n$ targets with address probabilities at most $2\max(K,r)/(2n)$. Apply Corollary~\ref{cor:parity} at diameter $\delta/2$ times the extended length. Distances of distinct original words exceed $2\lfloor\delta n\rfloor$. The resulting cell has at most one word for large $n$. Here $K$ and the required diameter were fixed first. For the error allowed by that corollary choose $c,d,b$ sufficiently small and positive, then $h$ small enough and $n$ large. All choices admit uniform bounds on a compact interval of radii. Use its positive lower bounds for $\delta$ and $D$ throughout, including in the diameter parameter. The cost of the prior selection fits \eqref{eq:freeze}. This proves Theorem~\ref{th:adv}.
