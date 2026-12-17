@@ -1,0 +1,67 @@
+\section{From small shifts to short expressions}\label{sec:cover}
+
+Suppose now that $G=\F_q^k$ and that the labels include zero, span $G$ over $\F_q$ and are closed under multiplication by nonzero field elements. Write $w(z)$ for the minimum number of label values summing to $z$, with repetitions allowed. Then $w$ is subadditive and $w(cz)=w(z)$ for $c\ne0$. Let $R=\max_z w(z)$.
+
+\begin{lemma}[Bits in a shortest expression]\label{lem:cube}
+Let $W$ be any random vector supported on $\{z:w(z)\le t\}$. If
+\[
+  \TV(W,W+v_x)\le \eta<1\qquad (x\in I),
+\]
+then $R\le 8t/(1-\eta)$. In characteristic two one can replace $8$ by $4$.
+\end{lemma}
+
+\begin{proof}
+Choose an expression $g=u_1+\cdots+u_R$ with $w(g)=R$, each $u_i$ a label value. For two subsets $B,B'$ of $[R]$, put $z_B=\sum_{i\in B}u_i$, $D=B\setminus B'$ and $D'=B'\setminus B$. In $g-(z_B-z_{B'})$ all terms indexed by $D$ disappear and each term in $D'$ is doubled. This costs at most $R-|D|$ summands by scalar closure. Interchanging $B,B'$ and using subadditivity gives
+\begin{equation}\label{eq:cube}
+   w(z_B-z_{B'})\ge\max(|D|,|D'|)\ge \tfrac12|B\triangle B'| .
+\end{equation}
+In characteristic two both sets disappear in the subtraction, giving $|B\triangle B'|$ on the right.
+
+Choose $B$ by independent fair bits, independently of $W$, and observe $Y=z_B+W$. Using only $Y$ and a fixed tie-breaking order, select $\widehat B$ with $w(Y-z_{\widehat B})\le t$. At least one choice exists. Equation~\eqref{eq:cube} bounds the number of incorrect bits by $4t$ in every outcome, or $2t$ in characteristic two.
+
+Now fix a bit $i$. Even if all other bits are given, the two laws of $Y$ differ by the shift $u_i$ and have total variation at most $\eta$. Every estimator therefore errs on this bit with probability at least $(1-\eta)/2$, by summing the smaller of the two likelihoods with their equal prior weights. Summing over the bits proves the lemma. This is the binary testing argument of Assouad's method \cite{Yu}.
+\end{proof}
+
+Take $W=S_t$ from Theorem~\ref{th:rec}. By \eqref{eq:tv}, using a zero label for the first term,
+\[
+ \TV(S_t,S_t+v_x)\le \TV(S_t,S_{t+1})+\TV(S_t+v_x,S_{t+1})
+       \le \sqrt{u_t}\le1/2.
+\]
+Thus $R\le16t$, or $8t$ in characteristic two. Once $R$ is bounded, every element of $G$ is represented by a multiset of $R$ labels, padding with zeros. In particular
+\begin{equation}\label{eq:volume}
+     q^k\le\binom{N+R-1}{R}.
+\end{equation}
+With $t$ as in \eqref{eq:time}, the logarithm of this binomial coefficient is $O(\alpha^{-1}\log^2(2+\alpha N))$. Indeed we can first replace $R$ by $16t$ and then use $\binom{N+s-1}{s}\le(e(1+N/s))^s$ and $t\ge1/\alpha$. This counting step keeps the logarithm small when the number of disjoint repairs grows slowly.
+
+\subsection{How to obtain the triples}
+
+We give the reduction for the success threshold in Theorem~\ref{th:main}. It is a version of the usual matching extraction and scalar expansion \cite[Appendix A]{KM1}.
+
+\begin{lemma}\label{lem:extract}
+Put $a=\lfloor\delta n\rfloor$. For each nonzero generator column $v_i$ there are at least $\lceil a/3\rceil$ disjoint subsets of $[n]\setminus\{i\}$ of size at most three whose columns span $v_i$.
+\end{lemma}
+\begin{proof}
+Choose such sets greedily until none remain. If the union has fewer than $a$ positions, include $i$ and call the resulting set $U$. Draw a uniform message and overwrite all symbols in $U$ by zero. Fix the coins of the corrector for $i$. On any transcript of positive probability the only restrictions on the message are the linear observations at the queried positions outside $U$. Adaptivity adds no further condition since the answers determine the path.
+
+Their columns do not span $v_i$, by maximality. Thus the target is uniform over $\F_q$ conditional on the transcript. The average success, also after averaging over coins, is $1/q$. This contradicts the assumed guarantee since $|U|\le a$. The disjoint sets must therefore cover at least $a$ positions.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}, upper bounds]
+If $a=0$, use $R,k\le n$ and $(q-1)/\log q\ge1$. The zero code is immediate. Otherwise $1\le a\le n-1$, since overwriting every position prevents the required success on a nonzero coordinate.
+
+Append $n$ zero columns and introduce all labels
+\[
+  (i,c),\qquad i\in[2n],\quad c\in\F_q^*,\qquad v_{(i,c)}=c v_i .
+\]
+There are $N=2n(q-1)$ labels, with involution $(i,c)\mapsto(i,-c)$. The label metric is precisely the metric in Section~1 since coefficients at repeated positions can be combined.
+
+For a nonzero target take exactly $\lceil a/3\rceil$ sets from Lemma~\ref{lem:extract}, express the target in each, and omit terms with zero coefficient. Each remaining set has at least one member. Pad them to triples with distinct dummy positions. This needs at most $2\lceil(n-1)/3\rceil\le n$ dummies. The coefficients for a scalar multiple of the target are scaled by the same scalar, and dummy coefficients can be one. The resulting disjoint labelled triples have total load at least $a$. For a zero target set $T_{bbb}=1$ for each dummy label $b$ and set all other entries to zero. This uses the allowed repeated indices and gives coverage at least $a/N$ even at small lengths.
+
+Apply Theorem~\ref{th:rec} with $\alpha=a/N$. Since $a\ge\delta n/2$, the bound $R\le16t$ gives \eqref{eq:R}, and \eqref{eq:volume} gives \eqref{eq:k}.
+\end{proof}
+
+For a direct finite bound one can use the actual triple coverage, omit unused dummies, and count combinations using the original columns. For example, with $R_0$ any upper bound on $R$,
+\[
+    q^k\le \sum_{j=0}^{\min(n,R_0)}\binom nj(q-1)^j .
+\]
+The proof of Lemma~\ref{lem:cube} uses existence of a compatible subset. Efficiently finding that subset would require a separate algorithm.

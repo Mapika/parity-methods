@@ -1,0 +1,42 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,microtype,xcolor,graphicx,caption}
+\captionsetup[figure]{name=Fig.,labelfont={bf,sf},labelsep=space,font=small,justification=raggedright,singlelinecheck=false,skip=7pt}
+\definecolor{linkblue}{RGB}{28,70,105}
+\usepackage[colorlinks=true,linkcolor=linkblue,citecolor=linkblue,urlcolor=linkblue]{hyperref}
+\hypersetup{pdftitle={Three-query linear local correction over finite fields},pdfauthor={Mark Marosi}}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\input{macros}
+\title{Three-query linear local correction\\over finite fields}
+\author{Mark Marosi}
+\date{December 17, 2026\quad\textperiodcentered\quad Working draft}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $C$ be a length-$n$ linear code over $\F_q$ that can correct any one symbol using three queries in the presence of $\delta n$ adversarial errors. We prove that every linear function of the message is a linear combination of
+$O((q-1)\delta^{-1}\log(2+\delta n))$ code symbols. Equivalently, this bounds the covering radius of $C^\perp$. It answers a question of Alrabiah and Guruswami about extending their binary theorem to arbitrary finite fields. It implies
+\[
+  \dim C=O\left(\frac{q-1}{\delta\log q}\log^2(2+\delta n)\right).
+\]
+Both orders in $n$ and $\delta$ are sharp for each fixed field. The argument allows adaptive queries with worst-case success strictly above $1/q$.
+
+The proof studies one random generator column conditioned on a sum of independent columns. Local correction makes the conditional probabilities approach the uniform probabilities. A shortest expression for a syndrome then gives a binary estimation problem, also in odd characteristic.
+
+For binary four-point designs the same conditioning argument bounds the dimension of the dual incidence code by $(\log_2 n)^2/(2\log_2 3)+O(\log n)$. The affine example has leading coefficient $1/4$. We obtain the exact affine bound for designs with a full flag of subdesigns.
+\end{abstract}
+\input{sections/01-results}
+\input{sections/02-column}
+\input{sections/03-contraction}
+\input{sections/04-cover}
+\input{sections/05-sharp}
+\input{sections/06-design}
+\input{sections/06-affine}
+\input{sections/07-flags}
+\input{sections/08-checks}
+\input{references}
+\end{document}

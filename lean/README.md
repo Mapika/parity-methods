@@ -1,4 +1,4 @@
-# Machine-checked partition functions and code repairs
+# Machine-checked partition functions and code bounds
 
 The project uses Lean 4.35.0 and mathlib v4.35.0, pinned in [lean-toolchain](lean-toolchain) and [lake-manifest.json](lake-manifest.json). Open this directory as the Lean project in an editor. The Python and C++ experiments run independently.
 
@@ -130,7 +130,32 @@ make lean-example INPUT=examples/equal-pair.json CERTIFY_FLAGS="--q 1 --epsilon 
 
 ## Scope
 
-The mathematical proofs and the generated numerical statements are checked separately. No proof here identifies a Python or C++ execution with the abstract procedure. The bit-cost analysis, concentration and amplification, random-bit source, complete sampler implementation, rational interpolation algorithm and large benchmark data have separate arguments or tests. The exponential sampler has formal checks on the proposal inequalities and scalar identities. Its full sampling and integration argument is in the paper. The probabilistic graph construction and the other manuscripts are outside this development. Formal checking establishes the stated implications without establishing priority.
+The mathematical proofs and the generated numerical statements are checked separately. No proof here identifies a Python or C++ execution with the abstract procedure. The bit-cost analysis, concentration and amplification, random-bit source, complete sampler implementation, rational interpolation algorithm and large benchmark data have separate arguments or tests. The exponential sampler has formal checks on the proposal inequalities and scalar identities. Its full sampling and integration argument is in the paper. The probabilistic graph construction is outside this development. The coding results have the scopes described below. Formal checking establishes the stated implications without establishing priority.
+
+## Three-query correction over finite fields
+
+The [paper](../preprints/Three-query-linear-local-correction-over-finite-fields-December-17-2026/main.pdf#page=2) gives explicit bounds immediately after Theorem 1. They are proved in the namespace `FourierInference.Column`. To inspect the two conclusions, import `FourierInference.ColumnTheorem` and check `three_query` and `dimension`. Build just these proofs with `cd lean && lake build FourierInference.ColumnTheorem`.
+
+Let $n$ positions carry vectors $v_i$ spanning a finite vector space over a field with $q$ elements. A message is a linear functional and the symbol at $i$ is its value on $v_i$. Take an integer error budget $1\le a<n$, put $N=2n(q-1)$ and define
+
+$$
+B=16\left\lceil 4N/a\right\rceil\bigl(32+\lceil\log_2(a+2)\rceil\bigr).
+$$
+
+[Corrects](FourierInference/ColumnDecoder.lean) asks for success strictly above $1/q$ on **every** message and every word changed in at most $a$ positions. For each requested symbol there is a distribution on deterministic [strategies](FourierInference/ColumnQuery.lean). A strategy records the positions read and the answer. Agreement on the positions read must preserve both. Any adaptive tree of depth at most three has this property, including early stops and repeated reads. Only finitely many distinct strategies occur on a finite domain.
+
+[ColumnTheorem](FourierInference/ColumnTheorem.lean) gives a coefficient vector of support at most $B$ for every syndrome and proves $q^k\le\binom{N+B-1}{B}$ for $k$-component columns. The file also rules out correction after overwriting the entire word for a nontrivial message space.
+
+| Proof step | Lean sources |
+|---|---|
+| Translate messages without changing the answers. Extract disjoint spanning sets. | [Query](FourierInference/ColumnQuery.lean), [Decoder](FourierInference/ColumnDecoder.lean), [Slots](FourierInference/ColumnSlots.lean), [Extract](FourierInference/ColumnExtract.lean) |
+| Account for all nonzero scalar copies and zero padding. | [Cycles](FourierInference/ColumnCycles.lean), [Field](FourierInference/ColumnField.lean), [Repair](FourierInference/ColumnRepair.lean), [Bound](FourierInference/ColumnBound.lean) |
+| Bound conditional variance, including zero-probability atoms. | [Mean](FourierInference/ColumnMean.lean), [Law](FourierInference/ColumnLaw.lean), [Posterior](FourierInference/ColumnPosterior.lean) |
+| Transfer signed triples and bound the error from unequal loads. | [Flow](FourierInference/ColumnFlow.lean), [Gain](FourierInference/ColumnGain.lean), [Contraction](FourierInference/ColumnContraction.lean), [Time](FourierInference/ColumnTime.lean) |
+| Test a hidden subset of a shortest sum. | [Shift](FourierInference/ColumnShift.lean), [Bits](FourierInference/ColumnBits.lean), [Cost](FourierInference/ColumnCost.lean), [Radius](FourierInference/ColumnRadius.lean) |
+| Minimize over all expressions and count multisets. | [Words](FourierInference/ColumnWords.lean), [Volume](FourierInference/ColumnVolume.lean) |
+
+The intermediate theorems `covering` and `binary_covering` apply to fractional triples in finite abelian groups. The latter saves a factor of two when doubling each generator gives zero. The [rational checks](../benchmarks/entropy/README.md), asymptotic simplification, sharpness examples, design results, affine syndrome formula and Python implementation have separate proofs or tests.
 
 ## Exact availability over the eight-element field
 

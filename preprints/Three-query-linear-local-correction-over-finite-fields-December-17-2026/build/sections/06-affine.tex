@@ -1,0 +1,63 @@
+\section{How much does the entropy estimate lose?}\label{sec:affine}
+
+The bound for arbitrary designs uses two inequalities. First we bound entropy increments by $\log(1+\tau_j)$. Then we use $\tau_{j+1}\le\tau_j/3$. For the classical examples the loss in the first step stays below two bits, uniformly in dimension.
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=\linewidth]{figures/entropy-gain.pdf}
+\caption{\textbf{Information gained by adding one random column.} Two binary line lifts have the same length $2^{48}$. Each uses $d$ coordinates over a field with $Q$ elements. \textbf{a}, The entropy increment $\mathsf{H}(S_{j+1})-\mathsf{H}(S_j)$ and the upper bound for all four-point designs from the first-step estimate and subsequent contraction by $1/3$. Markers on the solid curves show every second step, through $d+2$. \textbf{b}, Excess of $\log(1+\tau_j)$ over the actual increment. The horizontal coordinate is centered at the field dimension of the point space. Lines in both panels connect discrete values.}
+\label{fig:entropy}
+\end{figure}
+
+\begin{proposition}[A uniform additive bound]\label{prop:two}
+Take the binary lift of Section~\ref{sec:lift} on $n=Q^d$ points, $Q=2^g\ge4$. Sample the points themselves, with no padding. Put $k=1+g\binom{d+1}2$. Then
+\begin{equation}\label{eq:gap}
+  k\le 1+\sum_{j\ge0}\log(1+\tau_j)<k+2.
+\end{equation}
+More precisely
+\begin{equation}\label{eq:rotation}
+   \tau_j\le\frac{n-1}{m_j},\qquad
+   m_j=Q^j-\1_{\{j>0\ \mathrm{even}\}} .
+\end{equation}
+\end{proposition}
+\begin{proof}
+The lower bound follows from \eqref{eq:H} since the affine span has dimension $k-1$, by the constant coordinate and full rank. For the upper bound put the $j+1$ sampled points into the columns of a uniform $d\times(j+1)$ matrix $X$ over $\F_Q$. As in Proposition~\ref{prop:affweight}, the sum determines $XX^{\mathsf T}$ and conversely, since its parity is fixed. Right multiplication by an orthogonal matrix preserves both the uniform law and this observation.
+
+The orbit of the first unit vector under the orthogonal group has size $m_j$. Indeed the norm-one vectors are the solutions of $\sum_i u_i=1$, since the norm is the square of this sum. Their orthogonal complements are nonsingular. The complement is alternating exactly when it is the sum-zero hyperplane, that is, when $u$ is the all-ones vector. For $j>0$ the first unit vector has nonalternating complement. Every other norm-one vector with nonalternating complement can replace it by the dot-product classification in Lemma~\ref{lem:factor}. The all-ones vector is eligible for exclusion precisely for positive even $j$. For $j=0$ the orbit is a singleton.
+
+Choose $u,v$ independently uniformly in this orbit, independently of $X$. The law of $Xu$ given $XX^{\mathsf T}$ is exactly the first-column posterior $\pi$. Given the whole matrix $X$ the expected collision probability can only increase by convexity. Hence
+\[
+  \frac{1+\tau_j}{n}=\E\sum_x\pi(x)^2
+    \le \Pr(Xu=Xv)=\frac1{m_j}+\left(1-\frac1{m_j}\right)\frac1n .
+\]
+For distinct $u,v$ the equality uses that $X(u-v)$ is uniform. This proves \eqref{eq:rotation}.
+
+Now sum the logarithms. Replacing $Q^j$ by $m_j$ costs at most $-\log(1-Q^{-j})$ at positive even $j$, and $\sum_{j\ge0}(d-j)_+\log Q=k-1$. The total excess above $k$ is therefore at most
+\[
+  1+2\sum_{j\ge1}\log(1+Q^{-j})-\sum_{j\ge1}\log(1-Q^{-2j}).
+\]
+This decreases with $Q$. At $Q=4$, keep the first positive term exact and use $\ln(1+x)\le x$ and $-\ln(1-x)\le x/(1-x)$ on the remaining terms. The result is at most
+\[
+   1+2\log(5/4)+\frac{1/6+16/225}{\ln 2}<2 ,
+\]
+where the last comparison follows from $\ln(32/25)\ge14/57$.
+\end{proof}
+
+\subsection{Computing the full distribution}
+
+For the same examples the exact walk on matrices reduces to a walk with at most $2d+1$ states. Label a symmetric matrix by its rank and whether it is alternating. By Lemma~\ref{lem:factor} and its proof, these labels give the congruence classes. See also the association scheme of symmetric bilinear forms \cite{Sch}. Adding $xx^{\mathsf T}$ for a uniform $x$ preserves uniformity inside each class, since a change of basis preserves uniformity of $x$.
+
+Here are the transition counts, including the zero point. For rank $r$, the $Q^d-Q^r$ choices of $x$ outside the image raise the rank by one and make the result nonalternating. This follows by reducing to a nonsingular $r\times r$ block and a zero block, and changing basis to use $x$ as the next basis vector. For the $Q^r$ choices in the image, work in the nonsingular block.
+\begin{itemize}
+\item From an alternating block the rank stays $r$, and only $x=0$ preserves the type. Indeed the inverse form is alternating as well.
+\item From a nonalternating block use the identity. The $Q^{r-1}$ vectors satisfying $\sum x_i=1$ lower the rank by one. The others preserve it. Exactly the all-ones vector makes the new block alternating, at rank $r-(r\bmod2)$.
+\end{itemize}
+In both cases a nonsingular $B$ loses rank exactly when $x^{\mathsf T}B^{-1}x=1$, by solving $(B+xx^{\mathsf T})y=0$.
+
+Write $a_{uv}$ for the number of choices taking class $u$ to class $v$. Its class sizes $s_u$ follow from $s_u a_{uv}=s_v a_{vu}$ and $s_{\{0\}}=1$, since adding the same matrix twice cancels and all states are reachable. Let $c_j(u)$ count the paths to \emph{one} fixed matrix in class $u$. Start with one path to zero and none elsewhere. Reversing the last step gives
+\[
+ c_{j+1}(u)=\sum_v a_{uv}c_j(v),\qquad
+ 1+\tau_j=\frac1{n^j}\sum_{u:c_{j+1}(u)>0}
+       s_u\,\frac{\sum_v a_{uv}c_j(v)^2}{c_{j+1}(u)} .
+\]
+The second expression follows by substituting the path counts into \eqref{eq:f}. All counting and collision calculations can thus use integers and fractions. Figure~\ref{fig:entropy} displays two cases. The designs here consist of the affine binary planes in field lines. Indeed each pair is in $(Q-2)/2$ such planes. The formula for adding one point uses the lift itself, irrespective of how its checks are presented.

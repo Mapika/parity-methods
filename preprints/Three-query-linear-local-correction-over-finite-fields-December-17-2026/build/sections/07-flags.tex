@@ -1,0 +1,45 @@
+\section{A sharp bound by shortening}\label{sec:flags}
+
+The following estimate is useful when the design contains a large closed subset. It does not use a permutation group. The shortening of $C$ on $Y$ means the space of words vanishing on $Y$, restricted to the remaining coordinates.
+
+\begin{proposition}[A closed subset]\label{prop:short}
+Let $Y$ be a nonempty proper closed subset of a weighted four-point design, put $m=|Y|$ and $L=n-m$, and let $h$ be the dimension of the shortening on $Y$ of the binary kernel of its checks. If $L<4m+2$, then
+\begin{equation}\label{eq:short}
+     2^h\le\frac{2L(m+1)}{4m+2-L}.
+\end{equation}
+In particular when $m$ is a power of two and $n=4m$, one has $h\le\log n$.
+\end{proposition}
+
+\begin{proof}
+Normalize the pair weights to one. Write the outside generator columns of the shortening as $u_x\in G=\F_2^h$. They span $G$, but may coincide. For any outside point $x$, a block containing $x$ and an inside point has exactly one inside point by closure. Its other two outside points $y,z$ have
+\[
+       u_y+u_z=u_x .
+\]
+These pairs have total weight $m$, since there is weight one for each inside point. They have load at most one at any outside point by the pair condition with $x$. In particular $L\ge 2m+1$.
+
+Let $\mu(v)=|\{x:u_x=v\}|$ be the multiplicity function. Each pair can be used in both orders, giving
+\begin{equation}\label{eq:intersection}
+  \sum_{v\in G}\min(\mu(v),\mu(v+u_x))\ge2m .
+\end{equation}
+Indeed, for each first label $v$ the total weight of ordered pairs starting there is at most the number of copies of $v$ and also at most the number of copies of $v+u_x$.
+
+Every nonzero word of the shortening has weight at least $m+1$. Choose a one at $x$. Exactly one member of each of the above pairs is a one, so there are at least $m$ more. It follows that the convolution operator
+\[
+  (Tf)(v)=\sum_x f(v+u_x)
+\]
+has constant eigenvalue $L$ and all nonconstant eigenvalues at most $L-2(m+1)$. Indeed the binary characters diagonalize $T$, and each nontrivial character gives the sum of the signs of a nonzero word. The upper bound on eigenvalues suffices even if some eigenvalues are negative.
+
+For $A_j=\{v:\mu(v)\ge j\}$, $j\ge1$, the sum of \eqref{eq:intersection} over $x$ is the sum of the quadratic forms $\langle\1_{A_j},T\1_{A_j}\rangle$ in the counting inner product. Separate off the constants and use $\sum_j|A_j|=L$ to obtain
+\begin{align*}
+ 2mL &\le \sum_{j\ge1}\langle\1_{A_j},T\1_{A_j}\rangle\\
+     &\le (L-2(m+1))L+\frac{2(m+1)}{|G|}\sum_j |A_j|^2\\
+     &\le (L-2(m+1))L+\frac{2(m+1)L^2}{|G|}.
+\end{align*}
+Rearranging gives \eqref{eq:short}. At $L=3m$ this yields $2^h\le 6m(m+1)/(m+2)<8m$. Since $m$ is a power of two, $2^h\le4m$.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{eq:flag}]
+Each closed point set of size at least four inherits the pair condition with the same pair weight. Restriction to the previous member of the flag maps its kernel into the previous kernel. The kernel of restriction has dimension at most $2j$ in passing from $4^j$ to $4^{j-1}$ by Proposition~\ref{prop:short}. Start at a singleton and sum to get $1+\sum_{j=1}^d 2j=1+d(d+1)$. Affine space over $\F_4$ has a flag of affine subspaces, and Section~\ref{sec:lift} gives the reverse inequality there.
+\end{proof}
+
+For example, the flag argument applies to translation designs formed as follows. Partition the nonzero vectors of $\F_2^{2d}$ into triples of the form $\{a,b,a+b\}$ and take all cosets of their two-dimensional spans as blocks. If a sequence of nested subspaces of binary dimensions $2,4,\ldots,2d$ is a union of whole triples together with zero at each step, the hypotheses hold. The triple partitions on the successive differences need not arise from one field structure. One can start with the usual multiplication by a fixed element of order three and change basis independently on a lower member of the flag while keeping all triples outside it.

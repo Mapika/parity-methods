@@ -1,0 +1,77 @@
+\section{Sharpness and exact short expressions}\label{sec:sharp}
+
+To see both lower bounds it suffices to use quadratic evaluations. We give more detail because for these examples one can efficiently find a \emph{shortest} expression. The matrix input is classical \cite{SL}. In particular the distances and diameter used in the projective example are those of the symmetric matrix graph under rank-one changes \cite[p.~637]{Orel}.
+
+\begin{lemma}[Symmetric factorizations]\label{lem:factor}
+For a symmetric $d\times d$ matrix $M$ of rank $r$ over a finite field, the least number of terms in
+\[
+  M=\sum_j c_j x_j x_j^{\mathsf T},\qquad c_j\ne0,
+\]
+is
+\[
+  L(M)=r+\1_{\{\text{characteristic two, } M\ne0\text{ and all diagonal entries zero}\}}.
+\]
+In characteristic two all $c_j$ can be one.
+\end{lemma}
+\begin{proof}
+Rank gives the first lower bound. In odd characteristic symmetric elimination diagonalizes the form and attains it. In characteristic two absorb $c_j$ by taking square roots. The zero matrix needs no terms. For a nonzero alternating matrix, the rows of a factor $X$ with $XX^{\mathsf T}=M$ belong to the sum-zero hyperplane. This requires at least $r+1$ columns.
+
+Split off the radical. A nonsingular alternating form of even dimension $r$ is isometric to the dot product on the sum-zero hyperplane in dimension $r+1$, which is alternating and nonsingular. Both admit a basis of orthogonal hyperbolic pairs by successively pairing a nonzero vector with a vector of pairing one and splitting off that pair. This realizes $r+1$ columns. In the nonalternating case split off a vector of norm one, scaling by a square root. Continue until the remainder is alternating. One norm-one line together with that alternating remainder is a dot product, by the same hyperplane description and the all-ones vector in odd dimension. This gives $r$ columns. Undo the basis changes.
+\end{proof}
+
+\subsection{Projective evaluations over fields of size at least three}
+
+Use one fixed representative $x$ of each point in $\PG(d-1,q)$, $d\ge2$, and evaluate all homogeneous quadratic polynomials on these representatives. Evaluation on the coordinate vectors and their pairwise sums, up to scale, proves injectivity. Thus
+\[
+       n_0=(q^d-1)/(q-1),\qquad k_0=\tbinom{d+1}{2}.
+\]
+On a projective line, three other points determine the value at the target, since a nonzero homogeneous binary quadratic has at most two projective zeros. The lines on the target partition the other points into groups of $q$. This gives $\lfloor q/3\rfloor(n_0-1)/q\ge(n_0-1)/5$ disjoint triples.
+
+The generator column at $x$ is the upper triangle of $xx^{\mathsf T}$. A syndrome therefore corresponds to a symmetric matrix $M$. Its minimum weight is $L(M)$ by Lemma~\ref{lem:factor}, absorbing the change of representatives into the coefficients. In particular
+\[
+ R_0=d+\1_{\{q\ \mathrm{even},\ d\ \mathrm{even}\}} .
+\]
+For the lower bound take the identity, or a nonsingular alternating matrix when the extra term occurs.
+
+\subsection{Binary evaluations and affine lines}\label{sec:lift}
+
+Write $Q=2^g$ and $d\ge1$. On $\F_Q^d$ take the binary span of the constant one and all binary components of $x_i$ and $x_ix_j$ for $i<j$. Here components mean linear projections to $\F_2$ in a fixed binary basis. They are independent by taking second differences on two distinct coordinates, then first differences on one coordinate. The parameters are
+\[
+   n_0=Q^d,\qquad k_0=1+g\tbinom{d+1}{2}.
+\]
+For $Q=4$ the four points of each affine line give a parity check. Indeed the restriction to a line is affine over $\F_2$ since squaring is additive. We obtain $(n_0-1)/3$ disjoint triples. This classical example has dimension $d^2+d+1$ \cite{CKR}. For $g\ge2$ the same evaluation code is the full line lift considered in \cite{Codes}.
+
+\begin{proposition}[Binary syndrome weights]\label{prop:affweight}
+Read a binary syndrome as a parity $p\in\{0,1\}$, a vector $s\in\F_Q^d$ and entries $M_{ij}\in\F_Q$ for $i<j$. Complete $M$ symmetrically with diagonal $s_i^2$. The minimum weight is
+\begin{equation}\label{eq:affweight}
+ L(M)+\1_{\{L(M)\not\equiv p\bmod 2\}}.
+\end{equation}
+Thus $R_0=d+1+\1_{\{d\ \mathrm{even}\}}$.
+\end{proposition}
+\begin{proof}
+Selecting points $x_j$ produces $M=\sum_j x_jx_j^{\mathsf T}$ because $\sum_j(x_j)_i^2=(\sum_j(x_j)_i)^2$. Conversely such a factorization gives $s$ by uniqueness of the square roots. The number of points must have parity $p$. A shortest factorization has no repeated point and omits the origin. Append the origin if necessary. Maximizing over the parity and the matrix gives the radius.
+\end{proof}
+
+At $g=1$ and $d\ge3$ the dual is the Reed--Muller code of order $d-3$. The radius in this case is the classical result of McLoughlin \cite{McL}. We use the same type of matrix representation over the extension field to cover all the binary line lifts.
+
+\paragraph{A discrepancy for affine lines over $\F_4$.}
+For $Q=4$ the dual is exactly the binary incidence span of the lines, by containment and the rank formula \cite{CKR}. Theorem~5 of \cite[p.~77]{Kov} gives radius four for this span for every $d\ge2$. Proposition~\ref{prop:affweight} agrees at $d=2,3$ and gives a larger radius for $d\ge4$. Here is a direct check of the discrepancy, independent of the rank formula. Take the six points
+\[
+  e_1,\ e_2,\ e_1+e_2,\ e_3,\ e_4,\ e_3+e_4 .
+\]
+Their sum is zero and their second moment is two hyperbolic blocks
+$\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)$ and zeros elsewhere. Adding a line changes neither moment nor parity. For any representative of size $\ell$, its $d\times\ell$ point matrix has rank at least four and its rows lie in the sum-zero hyperplane. Thus $\ell\ge5$, and even parity forces $\ell\ge6$.
+
+The case split before Theorem~2 of \cite[p.~75]{Kov} misses affinely independent quadruples. For example $\{0,e_1,e_2,e_3\}$ has nonzero sum, no three collinear points and no intersecting pair of opposite secants. Its second moment has rank three, so its distance is four by parity.
+
+\paragraph{Computation.}
+These proofs give algorithms using elimination and field arithmetic in time polynomial in $d$ and the bit length of a field element given a field representation with efficient arithmetic. The small-instance software searches for field representations by enumeration. The time bound excludes that search. For the projective construction one can normalize each nonzero vector at its first nonzero coordinate. The output is a list of positions and coefficients. It is not necessary to store $n_0$ columns.
+
+\subsection{Varying the error tolerance}
+
+Use the projective construction for $q\ge3$ and the binary construction with $Q=4$ for $q=2$. Take $B$ independent copies in disjoint coordinates. Both dimension and covering radius add, since the syndrome splits into independent parts. On any target pick a uniformly random triple in its own copy. At most one triple is spoiled per error. With $n=B n_0$ and $\delta=1/(60B)$, the failure probability is at most $n_0/(12(n_0-1))<1/2$. For fixed $q$ we have
+\[
+ R=\Theta_q(\delta^{-1}\log(2+\delta n)),\qquad
+ k=\Theta_q(\delta^{-1}\log^2(2+\delta n)).
+\]
+Here $B$ may grow arbitrarily with $d$. This proves the sharpness assertion of Theorem~\ref{th:main}.

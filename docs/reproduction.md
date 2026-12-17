@@ -13,6 +13,18 @@ make test
 
 The checks use stored data and locally generated instances. They need no network access after installation. The numerical checks write under `build/`. Lean keeps dependencies and compiled modules in `lean/.lake/`.
 
+## Local correction over finite fields
+
+The [syndrome guide](entropy.md) explains the field representation, shortest expressions and the exact rank calculations. Use Python 3.10 or later with assertions enabled.
+
+```sh
+python3 -m src.entropy.express affine 4 '[[0,1],[1,0]]' --parity 0
+python3 -m src.entropy.rank_walk -g 2 -d 4 --weights
+make entropy-test entropy-replay
+```
+
+The [finite checks](../benchmarks/entropy/README.md) include all cosets for the 256-point affine example. The [Lean proof](../lean/README.md#three-query-correction-over-finite-fields) starts with adaptive local correction and gives the two explicit inequalities from the paper.
+
 ## Binary code repairs
 
 Run these from the root using the Python standard library.
@@ -55,6 +67,7 @@ make lean-replay
 |---|---|
 | `make deletion-test` | 90 irregular signed binary systems and seven small asymmetric instances against enumeration, 96 additional integer or cyclic checks and 60 tests of geometric weights. |
 | `make certificate-test` | Small signed inputs and boundary cases, seven reversible row changes, the order-12 classification of family C and eight comparisons at fixed order. |
+| `make entropy-test` | Signed posterior identities, bit tests and shortest expressions for two families of codes. |
 | `make repair-test` | Dimension and orbit tables, affine line packings, the exceptional search and witnesses outside the line cases. |
 | `make transition-test` | [Both compilers](transition.md), 278 truth tables, the paired-wire costs, exact signed examples and 16 certified tree brackets. |
 | `make sampling-test` | Rational branching, interpolation, spin and word probabilities, exponential rules, urn identities, exact references and seeded diagnostics. |
@@ -63,7 +76,11 @@ make lean-replay
 
 ## Full-size and numerical replays
 
-`make theory-replay` runs the following five targets. Run them separately to measure elapsed time without competition from another target.
+`make theory-replay` runs the following seven targets. Run them separately to measure elapsed time without competition from another target.
+
+**`make entropy-replay`** enumerates every coset of the 256-point incidence code and checks the entropy bound through field dimension 64.
+
+**`make repair-replay`** checks the number and validity of all repairs against the [archived digests](../benchmarks/repair/reference/packings.json).
 
 **`make deletion-replay`** rebuilds the seven inputs using their seeds. The [replay script](../benchmarks/deletion/replay.py) checks their hashes and incidence structure, calls the [active-row recursion](../src/deletion/active.cpp) and compares all eight integer coefficients and the exact rational truncation intervals with the [archive](../benchmarks/deletion/reference). The timing table goes to standard output. The original measurements include a separate comparison with the [inverse recursion](../src/deletion/inverse.cpp). Use `make deletion-measure` to regenerate those measurements in `build/deletion/output/`. The [benchmark guide](../benchmarks/deletion/README.md) describes the input format, timing conventions and limits of each certificate.
 
@@ -92,9 +109,9 @@ make papers gallery
 make figures
 ```
 
-- `make papers` compiles all ten manuscripts and [overview](../overview.tex) twice. Rebuilt PDFs go to `build/papers/`. Each paper also builds independently with two pdfLaTeX passes from its own `build/` directory.
-- `make gallery` extracts the ten figure inputs and their captions from the checked-in papers. Output goes to `build/figures/gallery.pdf`.
-- `make figures` regenerates the [sharpness data](../data/reference/sharp.csv) and produces a vector PDF, editable SVG and 400 dpi PNG for each figure. The [threshold script](../src/threshold.py) computes explicit zeros. The [transition figures](../src/transition/plot.py) pair the 16 tree brackets with [optimal forest radii](../src/transition/forest.py) at the same bit budgets. The intervals use directed rounding. Their widths are at most twice $10^{-18}$. Both series show midpoint excess over $R_3$ and the comparison uses the exponents proved in the paper. The [code figures](../src/repair/plot.py) show the limiting spectrum and the finite eight-ray construction. Other [plots](../src/figs.py) use the reference tables and seeded constructions.
-- `make sync-figures` explicitly replaces the ten PDF inputs in the source directories. To typeset the new artwork, run `make papers gallery` afterward.
+- `make papers` compiles all eleven manuscripts and [overview](../overview.tex) twice. Rebuilt PDFs go to `build/papers/`. Each paper also builds independently with two pdfLaTeX passes from its own `build/` directory.
+- `make gallery` extracts the eleven figure inputs and their captions from the checked-in papers. Output goes to `build/figures/gallery.pdf`.
+- `make figures` regenerates the [sharpness data](../data/reference/sharp.csv) and produces a vector PDF, editable SVG and 400 dpi PNG for each figure. The [threshold script](../src/threshold.py) computes explicit zeros. The [transition figures](../src/transition/plot.py) pair the 16 tree brackets with [optimal forest radii](../src/transition/forest.py) at the same bit budgets. The intervals use directed rounding. Their widths are at most twice $10^{-18}$. Both series show midpoint excess over $R_3$ and the comparison uses the exponents proved in the paper. The [code figures](../src/repair/plot.py) show the limiting spectrum and the finite eight-ray construction. The [entropy curves](../src/entropy/plot.py) use the exact rank transitions. Other [plots](../src/figs.py) use the reference tables and seeded constructions.
+- `make sync-figures` explicitly replaces the eleven PDF inputs in the source directories. To typeset the new artwork, run `make papers gallery` afterward.
 
 The counting sensitivity plot uses the analytical tail bound $m(sq)^9/(9(1-sq))$ with multiplier $1\le s\le16$. The pairs $(m,q)$ are $(163850,0.048)$ and $(49161,0.060)$. The bias plot truncates after 80 nonconstant Taylor coefficients. The recovery plots time basis recognition. Error bars for the quantum estimates represent one estimated standard error.

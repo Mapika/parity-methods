@@ -1,0 +1,24 @@
+\section{Checks and limitations}\label{sec:checks}
+
+\paragraph{Formal proof.}
+The \repo{lean/README.md}{Lean development} proves the two explicit finite inequalities following Theorem~\ref{th:main}. The entry points are \texttt{three\_query} and \texttt{dimension} in \lean{ColumnTheorem}. A message is a linear functional on the space of columns. A randomized corrector is a probability distribution over deterministic strategies. On a given word, a strategy specifies the set of at most three positions read and the answer. Any word agreeing on those positions must give the same set and answer. This holds for every adaptive decision tree, and there are only finitely many distinct strategies on a finite alphabet and domain.
+
+The proof uses translations of the message space in \lean{ColumnQuery} to show that the target is uniform when no such set spans it. It then extracts the repairs and proves the finite bounds, including the signed contraction, binary testing and multiset count. The logarithmic simplification, sharpness examples and design bounds have mathematical proofs in the text. The executable checks below are separate.
+
+\paragraph{Finite checks.}
+The \repo{docs/entropy.md}{reproduction guide} gives examples and input conventions. The \repo{benchmarks/entropy/transfer.py}{signed calculation} evaluates \eqref{eq:decomp} in exact fractions for 6,750 choices of target, sum and step, including 4,232 nonzero corrections $e_x(s)$. It uses overlapping fractional triples and repeated indices. The same script checks the bit argument on 3,808 choices of hidden subset and noise value.
+
+For the \repo{src/entropy/express.py}{shortest-expression solver}, a breadth-first search in the additive group compares the returned expressions with all 17,672 binary syndromes and 2,017 projective syndromes across twelve small instances. For example, take $Q=4$, $d=2$, $p=0$ and $M$ with zero diagonal and both other entries one. The matrix requires three rank-one terms, and parity requires a fourth point. The output is $(1,0),(0,1),(1,1),(0,0)$. Here there are exactly three syndromes of minimum weight four.
+
+The \repo{benchmarks/entropy/test_entropy.py}{incidence check} independently reduces the $5{,}440$ lines of $\F_4^4$ over $\F_2$, obtaining rank $235$. In the quotient, the $16{,}321$ sums of two columns (including zero) are disjoint from their translate by the six-point example in Section~\ref{sec:lift}. This excludes every representative of size at most four since the parity is even. A \repo{benchmarks/entropy/incidence.py}{breadth-first search} using only these reduced columns gives the numbers of cosets of minimum weights zero through six as
+\[
+  1,\ 256,\ 16{,}320,\ 274{,}176,\ 1{,}029{,}231,\ 774{,}144,\ 3{,}024 .
+\]
+
+For $Q=4$ and $d=1,2,3$, explicit sums of columns give the same histograms and $\tau_j$ values as the \repo{src/entropy/rank_walk.py}{matrix calculation} through step $d+2$. For every $1\le d\le64$ at $Q=4$, the \repo{benchmarks/entropy/replay.py}{finite replay} verifies that the excess in \eqref{eq:gap} is less than $5/12$ bit. To check this with integers, set $t=d+6$, round each $1+\tau_j$ for $j<t$ upward to a multiple of $2^{-64}$ and multiply. Bound the remaining product by $\exp(3\tau_t/2)\le(1-3\tau_t/2)^{-1}$ using Lemma~\ref{lem:design}. The script checks the denominator is positive and compares twelfth powers. This numerical refinement has only the stated finite range.
+
+\paragraph{Open questions.}
+The bounds concern linear codes. They leave open the dependence on growing field size and the leading coefficient for arbitrary binary designs. Proposition~\ref{prop:two} suggests looking for a faster decrease of $\tau_j$ over several successive summands. Even at fixed field size and fixed error tolerance, the existence of short expressions leaves a search problem for unstructured matrices.
+
+\medskip
+\noindent\textit{Disclosure.} This working draft, its proofs and software were developed with AI assistance. The results have not undergone independent human peer review. No claim of priority is implied.

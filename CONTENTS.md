@@ -48,7 +48,11 @@ We construct positive binary laws with interactions of order at most six and bou
 
 This record accompanies the two full papers, the short extract and the two companion manuscripts of the December 14 edition. It separates matches in the literature from the parts of the arguments that may be distinctive. It also distinguishes mathematical guarantees, reproducible finite tests and questions left open.
 
-## 006. Binary codes and local correction
+## 006. Codes and local correction
+
+**[Three-query linear local correction over finite fields](preprints/Three-query-linear-local-correction-over-finite-fields-December-17-2026/main.pdf)** · [Source](preprints/Three-query-linear-local-correction-over-finite-fields-December-17-2026/build/main.tex) · [Guide](docs/entropy.md) · [Lean](lean/FourierInference/ColumnTheorem.lean)
+
+A three-query corrector for a linear code over $\mathbb F_q$ implies a dual covering radius of $O((q-1)\delta^{-1}\log_2(2+\delta n))$ and a dimension bound of $O((q-1)(\delta\log_2 q)^{-1}\log_2^2(2+\delta n))$. Here $\lfloor\delta n\rfloor$ is the adversarial error budget and the worst-case success probability can be any value above $1/q$. The proof uses the distribution of a random summand given the sum. For weighted binary four-point designs the method gives the leading coefficient $1/(2\log_2 3)$ on $\log_2^2 n$. A complete flag of closed sets of sizes $1,4,\ldots,4^d$ gives the sharp affine bound. The unrestricted design conjecture stays open.
 
 **[Doubly transitive binary codes of dual distance four](preprints/Doubly-transitive-binary-codes-of-dual-distance-four-December-16-2026/main.pdf)** · [Source](preprints/Doubly-transitive-binary-codes-of-dual-distance-four-December-16-2026/build/main.tex) · [Citation and checks](preprints/Doubly-transitive-binary-codes-of-dual-distance-four-December-16-2026/README.md)
 

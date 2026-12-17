@@ -1,0 +1,62 @@
+\section{How far does a local correction rule reach?}
+
+Suppose any one coordinate of a linear code can be recovered with three queries, even if a constant fraction of the coordinates have been corrupted. Change the question in two ways. Allow the desired output to be \emph{any} linear function of the message, and suppose the codeword is now clean. How many symbols suffice in the worst case?
+
+Write a full-rank encoder as $m\mapsto (\langle m,v_i\rangle)_{i=1}^n$ with $v_i\in\F_q^k$. For a vector $z\in\F_q^k$ put
+\[
+  w(z)=\min\left\{|\{i:a_i\ne0\}|:\ z=\sum_i a_i v_i\right\},
+  \qquad R=\max_{z\in\F_q^k} w(z).
+\]
+The vectors $a$ giving $z$ form one coset of the dual $C^\perp$. Thus $R$ is its covering radius. The same number answers the question above. In fact if the queried columns do not span $z$, two messages agree on them and differ on the requested linear function.
+
+Reading $k$ independent columns always suffices. For fixed $q$ and $\delta$, our bound replaces $k$ by a constant times $\log n$. The quadratic examples in Section~\ref{sec:sharp} have $k$ of order $\log^2 n$, and some of their linear functions require order $\log n$ queries.
+\newpage
+\begin{theorem}[Three-query correction]\label{th:main}
+Let $0<\delta\le1$ and let $q$ be a prime power. Suppose that for each coordinate $i$ of a length-$n$ linear code $C$ over $\F_q$ there is a randomized algorithm making at most three queries, possibly adaptive. For every $c\in C$ and every received word $y$ with Hamming distance $d_H(y,c)\le\delta n$, the algorithm on $y$ must return $c_i$ with probability strictly above $1/q$. Then
+\begin{align}
+ R & =O\left(\frac{q-1}{\delta}\log(2+\delta n)\right), \label{eq:R}\\
+ k & =O\left(\frac{q-1}{\delta\log q}\log^2(2+\delta n)\right).\label{eq:k}
+\end{align}
+The constants are absolute. For each fixed field the orders of both bounds are attained, including the inverse dependence on $\delta$, by taking direct sums of explicit codes.
+\end{theorem}
+
+The finite form used in the proof is explicit. With $1\le a=\lfloor\delta n\rfloor<n$, put
+\[
+ N=2n(q-1),\qquad B=16\left\lceil\frac{4N}{a}\right\rceil
+       \bigl(32+\lceil\log(2+a)\rceil\bigr).
+\]
+Then $R\le B$ and $q^k\le\binom{N+B-1}{B}$. Both finite inequalities have proofs in Lean, starting with the adaptive correction hypothesis (Section~\ref{sec:checks}).
+
+All logarithms are to base two unless denoted by $\ln$. The sharpness statement concerns the uniform bounds as length and error tolerance vary. Section~\ref{sec:sharp} gives the parameter sequences. There is no optimality claim in $q$, and the trivial bounds $R,k\le n$ can be better when $q$ is large or $\delta n$ small. The theorem is about existence of short expressions. It does not give a polynomial-time search algorithm for arbitrary input matrices.
+
+\subsection{Comparison with earlier work}
+
+Kothari and Manohar \cite{KM1} proved an exponential lower bound on length for three-query linear local correction over small fields. Their Appendix~A uses scalar copies of columns and negation. Yankovitz \cite[Theorem 1.7]{Y} obtained $k=O(q^2\delta^{-2}\log^4 n)$. The binary dimension order at fixed radius was settled by Janzer and Manohar \cite[Theorem 1 and Section 4]{JM}, whose proof gives $O(\delta^{-14}\log^2 n)$. For fixed characteristic-two fields the corresponding order also follows by binary scalar expansion. Our dimension bound treats odd characteristic as well and gives the sharp order in $\delta$ for each fixed field.
+
+Alrabiah and Guruswami \cite[Theorem 1.2]{AG} proved the binary bound $R=O(\delta^{-2}\log n\log\log n)$ using rainbow cycles. Their follow-up question on page~4 asks for the extension to arbitrary finite fields and identifies a difficulty with negative signs. Equation~\eqref{eq:R} answers that question and removes the binary $\log\log n$ factor. The connection to distances in the graph on cosets has earlier roots in Iceland and Samorodnitsky \cite{IS}.
+
+\paragraph{Four-point designs.}
+For $n\ge4$ and a family of four-element subsets of $[n]$ with nonnegative weights, suppose every pair lies in blocks of the same positive total weight. We call this a weighted design. Discard blocks of weight zero. Use each remaining block as a binary parity check, and let $C$ be their common kernel. Its dimension equals $n$ minus the binary rank of the point--block incidence matrix. The following conclusion needs no group action.
+
+\begin{theorem}[Binary designs]\label{th:des}
+Put $D=\log n$. For every weighted design as above,
+\begin{equation}\label{eq:des}
+   \dim C\le 1+\sum_{j=0}^\infty \log(1+(n-1)3^{-j})
+       =\frac{D^2}{2\log 3}+\frac D2+O(1).
+\end{equation}
+Proposition~\ref{prop:pair} lowers the linear coefficient to $3/2-2/\log 3$. If $n=4^d$ and there is a flag of closed point sets of sizes $1,4,4^2,\ldots,4^d$, then
+\begin{equation}\label{eq:flag}
+    \dim C\le d^2+d+1.
+\end{equation}
+Here a set is closed if every positive-weight block meeting it in at least two points lies in it. The lines of affine space over $\F_4$ attain \eqref{eq:flag}.
+\end{theorem}
+
+Barkol, Ishai and Weinreb \cite{BIW} connected local correction with Hamada's rank conjecture. For ordinary $2$-$(n,4,1)$ designs Tarannikov \cite[Theorem 2]{Tar} proved a covering radius bound of $\sqrt n$ for the incidence span. Kothari and Manohar \cite[Theorem 1]{KM2} obtain a leading coefficient of one for $2$-$(n,4,1)$ designs. The coefficient $1/(2\log 3)=0.31546\ldots$ in \eqref{eq:des} is a factor $2/\log 3$ above the affine coefficient $1/4$. The weak Hamada conjecture in this case asks for \eqref{eq:flag} without the flag assumption for ordinary $2$-$(4^d,4,1)$ designs \cite{Ham,KM2}. That question remains open here. A separate classification gives the exact bound under a transitivity hypothesis \cite{Codes}.
+
+\subsection{The proof in brief}
+
+Choose a generator column at random and add it to a sum of $r$ independent random columns. We study how well the sum identifies that last column. A repair $x=a+b+c$ allows a change from $x+(-a)$ to $b+c$. If $-a$ is used as the new independent summand, the shift $x$ has been replaced by a choice of two other shifts. In odd characteristic the label being removed and the labels that can enter have different distributions. A variance bound for the empirical average of the summands controls the error caused by this change.
+
+After logarithmically many steps at fixed $q,\delta$, the law of the sum changes little under each generator shift. We use a shortest expression for a syndrome to encode independent bits. Adding the random sum hides each bit even if all the others are supplied. On the other hand, removing the noise costs few generators, which limits the number of bits that can be wrong. Together the two facts bound the length of the shortest expression.
+
+For designs the shifts have a common symmetric averaging rule. Entropy gives a sharper numerical bound in this case. For a closed subset there is an additional argument by shortening and counting pairs.

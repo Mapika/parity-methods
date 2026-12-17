@@ -4,9 +4,19 @@
 
 **[Overview](overview.pdf)** · [Manuscripts](CONTENTS.md) · [Figures](docs/figures.pdf) · [Reproduction](docs/reproduction.md) · [BibTeX](citations.bib)
 
-How much can a single variable affect a counting problem? When can we sample a distribution efficiently even though a circuit needs exponentially many gates to approximate it? The papers below use parity functions to study these questions and how to recover a missing bit in a binary code.
+How much can a single variable affect a counting problem? When can we sample a distribution efficiently even though a circuit needs exponentially many gates to approximate it? The papers below study these questions and the limits of local correction over finite fields.
 
-## New working drafts · 16 December 2026
+## New working draft · 17 December 2026
+
+**[Three-query linear local correction over finite fields](preprints/Three-query-linear-local-correction-over-finite-fields-December-17-2026/main.pdf)**
+
+If three queries can correct one symbol despite a constant fraction of errors, how many symbols of a clean word suffice for *any* linear function of the message? For a linear code of length $n$ over any fixed finite field, [the answer is at most logarithmic](preprints/Three-query-linear-local-correction-over-finite-fields-December-17-2026/main.pdf#page=2). Its dimension is at most of order $\log^2 n$. Both orders are attained. The proof addresses the [finite-field covering question of Alrabiah and Guruswami](https://arxiv.org/pdf/2404.05864#page=4).
+
+[![Information gained by adding a point in two affine examples with the same length.](docs/entropy.png)](preprints/Three-query-linear-local-correction-over-finite-fields-December-17-2026/main.pdf#page=12)
+
+[Lean](lean/FourierInference/ColumnTheorem.lean) checks the finite bounds from the adaptive correction hypothesis. The [calculator](docs/entropy.md) finds shortest expressions in the affine and projective examples. For the lines of four-dimensional affine space over the four-element field, [six points](preprints/Three-query-linear-local-correction-over-finite-fields-December-17-2026/main.pdf#page=9) disprove a [published radius of four](https://www.mathnet.ru/eng/pdm481). An [independent enumeration](benchmarks/entropy/incidence.py) checks all 2,097,152 cosets.
+
+## Working drafts · 16 December 2026
 
 **[Doubly transitive binary codes of dual distance four](preprints/Doubly-transitive-binary-codes-of-dual-distance-four-December-16-2026/main.pdf)**
 
@@ -96,6 +106,6 @@ With elan installed, run `make lean-cache` and then `make lean-replay` for the f
 
 [Version 1.0](https://github.com/Mapika/parity-methods/tree/867ece0c8a81a1950482ee498e32567153e4ccfb) dates from 14 December 2026. AI tools assisted with mathematical development, proof checks, literature searches, code and writing. These manuscripts have not been independently peer reviewed.
 
-[Lean](lean/README.md) checks the sharp radii, packing and remainder estimates, the first two moments of the ideal counting procedure, tree amplification, the scalar circuit reductions and exact availability for the full lift over eight elements. The complete complexity proofs and the nearest-zero argument are in the manuscript. The bit costs, full sampling procedures and implementations have separate arguments and tests. The [technical supplement](preprints/Verification-and-priority-for-the-theory-papers-December-14-2026/main.pdf) covers the original edition. Formal proofs do not establish priority.
+[Lean](lean/README.md) checks the sharp radii, packing and remainder estimates, the first two moments of the ideal counting procedure, tree amplification, the scalar circuit reductions, exact availability for the full lift over eight elements and the finite covering and size bounds for three-query correction. The complete complexity proofs and the nearest-zero argument are in the manuscript. The bit costs, full sampling procedures and implementations have separate arguments and tests. The [technical supplement](preprints/Verification-and-priority-for-the-theory-papers-December-14-2026/main.pdf) covers the original edition. Formal proofs do not establish priority.
 
 Cite the relevant paper using [citations.bib](citations.bib). The short note and counting paper present overlapping results. See [reuse terms](LICENSE.md) for the collection.

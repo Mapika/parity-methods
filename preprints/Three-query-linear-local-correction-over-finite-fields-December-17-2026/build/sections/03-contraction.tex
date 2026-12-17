@@ -1,0 +1,69 @@
+\section{Fractional matchings of signed triples}\label{sec:contraction}
+
+Assume $I$ has an involution $a\mapsto -a$ with $v_{-a}=-v_a$. Fixed points are allowed. For each target $x$ suppose we have nonnegative weights $T_{abc}$, invariant under cyclic rotation of the three indices and supported on
+\[
+ v_x=v_a+v_b+v_c .
+\]
+Write $\ell_a=\sum_{b,c} T_{abc}$. We require
+\begin{equation}\label{eq:mass}
+ 0\le\ell_a\le1,\qquad
+ \rho=\frac1N\sum_a\ell_a\ge\alpha>0 .
+\end{equation}
+The weights, loads $\ell_a$ and coverage $\rho$ may depend on $x$. An ordinary disjoint collection of triples gives weight $1/2$ on each ordering of each triple. Equivalently for the coverage, give weight one to each of the three cyclic rotations of a chosen ordering. Thus $\rho$ is then the fraction of labels covered. The more general formulation allows fractional weights, repeated indices and triples containing the target.
+
+\begin{theorem}[Uniform estimate]\label{th:rec}
+Under \eqref{eq:mass}, at every $r\ge0$,
+\begin{equation}\label{eq:rec}
+ u_{r+1}\le(1-\alpha/4)u_r+\frac7{r+1}.
+\end{equation}
+In particular $u_t\le 1/4$ at
+\begin{equation}\label{eq:time}
+ b_0=\lceil4/\alpha\rceil,\qquad
+ h=\lceil\log(2+\alpha N)\rceil,\qquad
+ t=b_0(32+h).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Fix $x$ and omit it from the weights. In Lemma~\ref{lem:shift}, on input label $a$ output $(a,x)$ with probability $1-\ell_{-a}/2$. For each ordered pair $(b,c)$ also give the output $(b,c)$ probability $T_{-a,b,c}/2$. Coincident outputs have their probabilities added. The total is one, and $v_x+v_a=v_b+v_c$ for each move. Thus
+\begin{equation}\label{eq:row}
+ K_b(x,c)=m_b\1_{\{c=x\}}+\tfrac12\sum_d T_{bcd},
+ \qquad m_b=1-\tfrac12\ell_{-b}.
+\end{equation}
+In particular $d_b(x)-1=(\ell_b-\ell_{-b})/2$, and \eqref{eq:ex} gives
+\begin{equation}\label{eq:err}
+   \E e_x(S_{r+2})^2
+   \le \frac{\sum_b(\ell_b-\ell_{-b})^2}{4N(r+2)}
+   \le\frac{\rho}{2(r+2)} .
+\end{equation}
+This is the only cost of the different input and output signs.
+
+For the main term write $F=f_r(S_{r+1})$ and $U=u_r$. Expand the right side of \eqref{eq:shift2} using \eqref{eq:row}. There are three contributions.
+\begin{enumerate}
+\item The first square is at most $(1-3\rho/4)U$ since $(1-z/2)^2\le1-3z/4$ for $0\le z\le1$.
+\item The second square is at most $\rho U/4$. Indeed
+\[
+  \left(\sum_{c,d} T_{bcd} F_c\right)^2
+    \le\ell_b\sum_{c,d}T_{bcd}F_c^2\le\sum_{c,d}T_{bcd}F_c^2.
+\]
+Average over $b$ and use the definition of $U$.
+\item For the mixed term set $h_c=\sum_{b,d}m_b T_{bcd}$. Cyclic invariance gives $0\le h_c\le\ell_c\le1$. With $Z=N^{-1}\sum_c h_cF_c$, equation~\eqref{eq:ex} gives $\E Z^2\le\rho/(r+1)$. The mixed term is exactly $\E F_x Z$. The square inequality $ab\le \rho a^2/8+2b^2/\rho$ bounds it by $\rho U/8+2/(r+1)$.
+\end{enumerate}
+It follows that
+\[
+ \E A_x(S_{r+2})^2\le(1-3\rho/8)U+\frac2{r+1}.
+\]
+Using $(A+e)^2\le(1+\rho/8)A^2+(1+8/\rho)e^2$ in \eqref{eq:decomp}, the coefficient of $U$ is at most $1-\rho/4$. The remaining terms, by \eqref{eq:err}, are at most
+\[
+ \frac{9/4+9/2}{r+1}\le\frac7{r+1}.
+\]
+Take the maximum over $x$ to prove \eqref{eq:rec}.
+
+To see \eqref{eq:time}, start at $r_0=32b_0$. Lemma~\ref{lem:exchange} gives $u_{r_0}\le\alpha N/128$. For $r\ge r_0$ the additive term in \eqref{eq:rec} is at most $(\alpha/4)(7/32)$. Each $b_0$ steps at least halve the positive excess over $7/32$ since $(1-\alpha/4)^{b_0}\le e^{-1}<1/2$. Consequently
+\[
+ u_t\le \frac7{32}+2^{-h}\frac{\alpha N}{128}
+       \le\frac{29}{128}<\frac14.\qedhere
+\]
+\end{proof}
+
+The constants in \eqref{eq:time} are convenient for a uniform bound. On a given finite example one can instead evaluate $u_r$ directly and stop at any $r$ for which $u_r\le1/4$.

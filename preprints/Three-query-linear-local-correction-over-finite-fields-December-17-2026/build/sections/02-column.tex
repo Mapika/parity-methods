@@ -1,0 +1,71 @@
+\section{One summand given the sum}\label{sec:posterior}
+
+Let $I$ be a set of $N$ labels and let $v_i$ be elements of a finite abelian group $G$. Different labels can give the same element. Let $X_1,X_2,\ldots$ be independent uniform labels and put
+\[
+  S_r=\sum_{j=1}^r v_{X_j},\qquad p_r(s)=\Pr(S_r=s),\qquad S_0=0 .
+\]
+For $s$ in the support of $p_{r+1}$ define
+\begin{equation}\label{eq:f}
+ f_{r,x}(s)=\frac{p_r(s-v_x)}{p_{r+1}(s)}-1
+          =N\Pr(X_1=x\mid S_{r+1}=s)-1 .
+\end{equation}
+Set the value to zero off that support. For each $s$ the sum of these quantities over $x$ is zero. Measure the effect of knowing $s$ by
+\[
+ u_{r,x}=\E f_{r,x}(S_{r+1})^2,\qquad
+ u_r=\max_x u_{r,x},\qquad \tau_r=\frac1N\sum_x u_{r,x}.
+\]
+Thus $u_{r,x}$ is the chi-squared divergence of the law of $S_r+v_x$ from that of $S_{r+1}$. In particular $u_0\le N-1$.
+
+\begin{lemma}[Averages of the conditional probabilities]\label{lem:exchange}
+For any real numbers $h_x$,
+\begin{equation}\label{eq:ex}
+ \E\left(\frac1N\sum_x h_x f_{r,x}(S_{r+1})\right)^2
+ \le \frac{\Var(h_{X_1})}{r+1}\le\frac{\sum_x h_x^2}{N(r+1)}.
+\end{equation}
+In particular $u_r\le(N-1)/(r+1)$.
+\end{lemma}
+\begin{proof}
+The quantity being squared is $\E[h_{X_1}\mid S_{r+1}]-\E h_{X_1}$. By symmetry we can replace $h_{X_1}$ inside the conditional expectation by the average of all $r+1$ observations. Conditioning cannot increase its second moment about the mean. Independence gives \eqref{eq:ex}. For the last bound take $h=N\1_{\{x\}}$ and use the variance.
+\end{proof}
+
+A bound for one summand has two different uses. With total variation defined as half the $\ell^1$ distance, Cauchy--Schwarz gives
+\begin{equation}\label{eq:tv}
+ \TV(S_r+v_x,S_{r+1})\le\tfrac12\sqrt{u_{r,x}}.
+\end{equation}
+For Shannon entropy in bits, independence gives
+\begin{equation}\label{eq:H}
+ \Ent(S_{r+1})-\Ent(S_r)=\MI(X_1;S_{r+1})
+       \le \log(1+\tau_r).
+\end{equation}
+Indeed the mutual information is the expectation of $\log(1+f_{r,X_1}(S_{r+1}))$ under the joint law. Given $s$, the posterior probabilities are $(1+f_{r,x}(s))/N$. The expectation of the argument of the logarithm is therefore $1+\tau_r$. Apply concavity. We use \eqref{eq:tv} for a bound on every syndrome, and \eqref{eq:H} for the sharper dimension estimate on designs.
+
+\begin{lemma}[Changing a summand]\label{lem:shift}
+For each target $x$, take a uniform label $a$ and generate labels $b,y$ by a random rule depending on $x,a$, subject to
+\begin{equation}\label{eq:shift}
+ v_x+v_a=v_b+v_y.
+\end{equation}
+Write $K_b(x,y)=N\Pr(b,y\mid x)$ for this experiment and $d_b(x)=\sum_y K_b(x,y)$. For $s$ in the support of $p_{r+2}$ put
+\[
+ w_b(s)=\frac{p_{r+1}(s-v_b)}{N p_{r+2}(s)} .
+\]
+Then
+\begin{align}
+ f_{r+1,x}(s)
+   &= A_x(s)+e_x(s),\label{eq:decomp}\\
+ A_x(s)&=\sum_b w_b(s)\sum_y K_b(x,y)f_{r,y}(s-v_b),\notag\\
+ e_x(s)&=\frac1N\sum_b(d_b(x)-1) f_{r+1,b}(s).\notag
+\end{align}
+In particular, with $F=f_r(S_{r+1})$ as a column vector,
+\begin{equation}\label{eq:shift2}
+ \E A_x(S_{r+2})^2\le\frac1N\sum_b \E\left((K_b F)_x\right)^2.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Convolving with $v_a$ and using \eqref{eq:shift} gives
+\[
+ p_{r+1}(s-v_x)=\frac1N\sum_{b,y}K_b(x,y)p_r(s-v_b-v_y).
+\]
+Divide by $p_{r+2}(s)$ and use \eqref{eq:f}. If $p_{r+1}(s-v_b)=0$, then every $p_r(s-v_b-v_y)$ is zero. The constant term after subtracting one is $\sum_b w_b(s)d_b(x)-1=e_x(s)$ since $\sum_b d_b(x)=N$. The $w_b(s)$ sum to one whether or not $b$ is uniform in the experiment. Jensen's inequality for these weights, followed by averaging over $s$ and shifting $s$ by $v_b$, gives \eqref{eq:shift2}.
+\end{proof}
+
+We will bound the first term using the repair equations, and the second using \eqref{eq:ex}. In binary designs the second term is identically zero.
