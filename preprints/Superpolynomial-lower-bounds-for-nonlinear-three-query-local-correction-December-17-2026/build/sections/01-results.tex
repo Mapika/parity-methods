@@ -1,0 +1,48 @@
+\section{Results}
+
+A three-query corrector for $\cod\subseteq\{-1,1\}^n$ gets a target $x\in[n]$ and oracle access to a word. It reads at most three positions and outputs a sign. It may choose each address using earlier answers. An \emph{ordinary} $(\delta,\err)$ corrector must output $z_x$ with probability at least $1-\err$ on every word at Hamming distance at most $\lfloor\delta n\rfloor$ from each $z\in\cod$.
+
+A \emph{smooth} $(\delta,\err)$ corrector has two requirements for every target and every \emph{clean} $z\in\cod$. It must output $z_x$ with probability at least $1-\err$, and the probability that it reads any particular address is at most $1/(\delta n)$. The second condition is imposed on the whole run. Both definitions concern worst-case targets and words. All probabilities in them are over the algorithm's coins.
+
+Throughout, $0<\delta\le1$, $k=\log_2|\cod|$, $u=\log_2(2n)$, and logs have base two unless specified. We allow arbitrary subsets of the cube.
+
+\begin{theorem}[Fixed error]\label{th:fixed}
+For either ordinary or smooth three-query correction, if $0\le\err\le1/4$, then
+\[
+  k\ \le\ C_\delta\, u^{C}\exp\bigl(C\sqrt{\err u}\bigr)
+\]
+for an absolute $C$ and a constant $C_\delta$ depending only on $\delta$. In particular $n\ge \exp(\Omega_\delta((\log k)^2))$ as $k\to\infty$.
+\end{theorem}
+
+\begin{theorem}[Near-perfect correction]\label{th:near}
+Let $A$ be fixed. For smooth three-query correction with $\err\le A/u$,
+\[
+ k\ \le\
+ \begin{cases}
+  O_{\delta,A}(u^2) &\text{for nonadaptive queries},\\
+  O_{\delta,A}\bigl(u^3/\log^2(2+u)\bigr)&\text{for adaptive queries}.
+ \end{cases}
+\]
+The first bound also holds when, given the coins and target, the union of possible addresses has size at most three. The output rule may be any Boolean function.
+\end{theorem}
+
+For example, the binary functions on $\mathbb F_4^d$ obtained by taking the trace of polynomials of total degree at most two have dimension $1+d+d^2$ \cite{CKR}. Squares reduce to linear terms by $\tr(cX_i^2)=\tr(c^2 X_i)$. A constant contributes one bit, each linear term two and each product $X_iX_j$ for $i<j$ two. Independence follows by restricting to zero, one and two nonzero coordinates and using nondegeneracy of the trace pairing. In this construction (see also \cite[Appendix A]{KM}) a line sums to zero over the four points. Its other three values recover the target, and a uniform line through the target reaches any other point with probability $3/(4^d-1)$. To attain $\delta=1/3$, read the target itself with probability $1/n$ and otherwise use a line. Each other position now has load $3/n$. Thus the $u^2$ order is necessary at every fixed $\delta\le1/3$ even at zero error.
+
+\paragraph{From ordinary to smooth.}
+Fix a target and view the coins as choosing a deterministic decision tree. An address occurring anywhere in that tree with probability greater than $7/(\delta n)$ is heavy. There are fewer than $\delta n$ heavy addresses since a tree has at most seven query nodes. Simulate all of them with the answer $+1$. On a clean word this simulates a single allowed corruption independent of the coins. The result is a smooth $(\delta/7,\err)$ corrector. We therefore work with smooth correction from now on.
+
+\paragraph{Comparison.}
+Kothari and Manohar \cite[Theorem 2]{KM} give a polynomial bound on $k$ at fixed small positive error, and $O_{\delta,A}(\log^5 n)$ bits for $\err\le A/u$. Their first version \cite{KMv1} gives a superpolynomial length bound in a regime where the error tends to zero. They explain in \cite[pp.~15--16]{KM} why dependence of the success probability on both word and target obstructs a long substitution argument. Our first theorem permits this dependence even at fixed error. Its endpoint assumption is success at least $3/4$. The common $2/3$ success guarantee lies outside it.
+
+Linear lower bounds include the exponential theorem of Kothari and Manohar \cite{KMlin}, the covering-radius method of Alrabiah and Guruswami \cite{AG} and the sharp order for binary linear codes of Janzer and Manohar \cite{JM}. For linear codes, signed parity repairs with zero clean error often follow from linear algebra. A prior working draft \cite{columns} studies the distribution of a random column conditioned on a sum. Here the objects are matrices even for binary words. On a linear code with uniform prior, expansion in the character basis reduces part of the calculation to a random walk on sums of columns.
+
+\paragraph{Proof outline.}
+Write $F$ for the mean answer and $C$ for its cubic part in trilinear form. Direct repeated substitution can accumulate error at every step. Instead, for the endpoint $\err=1/4$ use
+\[
+ v_0=z,\qquad v_{j+1}=\tfrac43\bigl(F(z)-C(z-v_j,z-v_j,z-v_j)\bigr).
+\]
+The error stays at most $1/2$. Expanding the difference of cubics leaves one occurrence of $v_j$ in each term that needs to be followed to the previous level. All other factors can be stored in a list of bounded functions of $z$.
+
+We turn the list into a unit vector. A matrix test asks whether multiplying by a particular function can be detected after drawing several entries of the list. A block of fresh draws produces many possible locations for a repair. Splitting a test among these locations preserves its expected cost on the reference state. We apply this to the cubic recursion, then use an entropy argument to bound the number of words. The nonadaptive proof uses an additional observation. A three-bit output rule that differs from either sign of parity has a deficit in the absolute value of its cubic coefficient. That deficit pays for part of the estimation error.
+
+The quantum encoding step is related to random access codes \cite{Nayak,KW}. Our splitting argument concerns the same hidden-position experiment as convex splitting by binary hypothesis testing \cite{Wilde}. We track an expected reference acceptance across all children of a test. The proofs below include the matrix estimates used here.

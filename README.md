@@ -6,7 +6,15 @@
 
 How much can a single variable affect a counting problem? When can we sample a distribution efficiently even though a circuit needs exponentially many gates to approximate it? The papers below study these questions and the limits of local correction over finite fields.
 
-## New working draft · 17 December 2026
+## Working drafts · 17 December 2026
+
+**[Superpolynomial lower bounds for nonlinear three-query local correction](preprints/Superpolynomial-lower-bounds-for-nonlinear-three-query-local-correction-December-17-2026/main.pdf)**
+
+Can three reads recover a bit of a corrupted codeword, even when the code is nonlinear? If this works for every target with at least **75% success** under a fixed fraction of adversarial errors, the [length must be at least $k^{\Omega(\log k)}$](preprints/Superpolynomial-lower-bounds-for-nonlinear-three-query-local-correction-December-17-2026/main.pdf#page=1) for $k$ stored bits. The proof allows adaptive queries. At inverse-logarithmic clean error, [smooth nonadaptive decoders](preprints/Superpolynomial-lower-bounds-for-nonlinear-three-query-local-correction-December-17-2026/main.pdf#page=2) store at most $O(\log^2 n)$ bits, a sharp order.
+
+[![A cubic correction preserves the target sign after direct substitution fails.](docs/testing.png)](preprints/Superpolynomial-lower-bounds-for-nonlinear-three-query-local-correction-December-17-2026/main.pdf#page=4)
+
+[Lean](lean/FourierInference/ResidualIteration.lean) checks the cubic error bound at every depth. The [tree checker](docs/testing.md) verifies finite examples in exact fractions. The full size bound has a written proof. Ordinary correction with only $2/3$ success remains open here.
 
 **[Three-query linear local correction over finite fields](preprints/Three-query-linear-local-correction-over-finite-fields-December-17-2026/main.pdf)**
 

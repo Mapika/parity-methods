@@ -1,0 +1,115 @@
+\section{Small error and three-address menus}\label{sec:near}
+
+For Theorem~\ref{th:near} the list has only $D=2n$ signs, including the dummies. Write $A_{t,x}=A_{t,z_x}$ for all list indices and take ordinary tests with a penalty
+\[
+ h_t(\lambda)=\max_{x,M}\tr M(A_{t,x}-\lambda B_t),\qquad \lambda\ge1 .
+\]
+This is nonincreasing in $\lambda$, belongs to $[0,1]$ and vanishes at $\lambda\ge D$. We will bound it at a constant $\lambda$. This time no side functions are stored.
+
+Fix $\kappa=8$ in Lemma~\ref{lem:prune}. For dummy targets use exact triples of uniform distinct dummy indices. Take $n\ge3$. At a fixed target abbreviate $\Delta=1-m_x$. Choose a signed triple with probabilities $|C_{xabc}|$ and fill the remaining mass $\Delta$ with independent uniform list indices and $\sigma=0$. All three marginals are the same, say $\mu$, dominated by $1/(pD)$ with a common constant $p=p(\delta)>0$.
+
+\begin{lemma}[Menu deficit]\label{lem:menu}
+When each tree has at most three distinct addresses in total, the absolute coefficient sums of $L_x$ and $H_x$ are $O(\Delta)$.
+\end{lemma}
+
+\begin{proof}
+A pruned deterministic tree on such a menu is a function of at most three bits into $\{-1,0,1\}$. Unless it is a signed product of three distinct bits, its cubic coefficient has magnitude at most $7/8$. Indeed a coefficient of magnitude one would require agreement everywhere with one of the two signs of parity. Thus the proportion of exceptional trees, meaning those other than signed three-bit parities, is at most $8\Delta$, even if there is cancellation across trees. Only those exceptional trees can contribute to the two lower-degree polynomials. Apply the absolute coefficient bound per tree.
+\end{proof}
+
+\subsection{The cost of replacing a triple}
+
+Fix $x,M$ at time $t\ge1$, and write $H_0=\tr M A_{t,x}$ and $\beta=\tr M B_t$. For an independent uniform tuple $V$ of length $t-1$ let
+\[
+ u_1=U_a U_x g_V,\qquad u_2=\sigma U_b U_c g_V,\qquad
+ P=\E u_1^*M u_1,\qquad Q=\E u_2^*M u_2 .
+\]
+Here $u_1$ uses the target itself, which can differ from the cubic prediction. Put
+\[
+ \omega_t=
+ \begin{cases}
+  \sqrt{(\Delta+\err)/t} &\text{for three-address menus},\\
+  1/\sqrt t &\text{in general}.
+ \end{cases}
+\]
+We claim
+\begin{equation}\label{eq:pq}
+ P-Q\le-\tfrac12\Delta H_0+4\err+C_\delta(\sqrt\beta+\omega_t).
+\end{equation}
+
+Expanding the square and keeping the loss from the null triples gives
+\[
+ P-Q\le 2\Rea\E u_1^*M(u_1-u_2)-\Delta H_0 .
+\]
+For a uniform index $i$ define
+\[
+ r_i(z)=D\mu_i\,\E[z_x-\sigma z_a z_b z_c\mid a=i],
+ \qquad
+ \bar r(z)=\E_i r_i(z)= L_x(z)+(H_x(z)+2b_x(z))z_x .
+\]
+Set $r_i=0$ when $\mu_i=0$. The mean here is the target minus the \emph{cubic part} of the answer. The slot identity of Lemma~\ref{lem:transition} gives, with a uniform tuple $W$ of length $t$,
+\begin{equation}\label{eq:slot}
+ \E u_1^*M(u_1-u_2)=
+ \E_W (U_x g_W)^*M D_{t^{-1}\sum_j r_{W_j}}g_W .
+\end{equation}
+Replacing the empirical mean by $\bar r$ costs $O_\delta(\omega_t)$ by Cauchy--Schwarz. Indeed $|r_i|\le2/p$, and in the menu case
+\[
+  \E_i r_i(z)^2\le\frac{2}{p}\bigl(1-z_x C_x(z,z,z)\bigr)
+   \le \frac{2}{p}\bigl(H_x(z)+2\err+|L_x(z)|\bigr).
+\]
+The first inequality uses $(1-s)^2\le2(1-s)$ for $s\in[-1,1]$. Lemma~\ref{lem:menu} proves the required second moment estimate.
+
+In the resulting mean term, $2b_x z_x$ costs at most $2\err$. The term with $L_x$ costs $O_\delta(\sqrt\beta+\omega_t)$ by \eqref{eq:qbound} and Cauchy--Schwarz, since in the menu case the squared norm $\norm{K\psi(z)}^2$ is $O_\delta(\Delta)$. The real part of the last term, with $H_x z_x$, equals
+\[
+  \Rea\tr\bigl(\Psi_t D_{H_x} U_x M U_x\Psi_t^*\bigr).
+\]
+We have conjugated the trace, keeping its real part. In this expression replace $\Psi_t D_{H_x}$ by $\bar K'\Psi_t$, where $\bar K'$ is the averaged operator for $H_x$ with eigenvalues clipped from above at $\Delta/8$. Since $H_x(z)\le w_x/8\le\Delta/8$, the clipping only decreases the error on each product column in \eqref{eq:quad}. The norm $\norm{\Psi_t D_{H_x}-\bar K'\Psi_t}_{\rm F}$ is therefore $O_\delta(\omega_t)$. The remaining factor $U_x M U_x\Psi_t^*$ has Frobenius norm at most one. After the replacement, the trace is at most $\Delta H_0/8$ by the operator bound on $\bar K'$. Combining the estimates proves \eqref{eq:pq}.
+
+\subsection{Increasing the penalty}
+
+Take a block of length $\ell\le t$ and a power of two $2\le J\le p\ell/8$. Mark the slots with $\nu=\mu$ as in Section~\ref{sec:split}. The unmarked slots contribute $H_0-pP$ in expectation, counting each slot with weight $1/\ell$ and testing $A_{t-\ell,x}$ by $M_W$. For the marked slots use instead
+$Q_i=\E[\sigma^2 A_{t-\ell,c}\mid b=i]$.
+Their contribution is $pQ$ by \eqref{eq:marked}. The symmetry of the signed triples is used here. The labels used in $P$ and $Q$ have the same marginal, and the mean of the $Q_i$ is dominated by $B_{t-\ell}/p$.
+
+Allocate the penalty $\lambda\tr M_W B_{t-\ell}$ with the same slot weights. On $Y\ge J$ choose $J$ marked slots as in Lemma~\ref{lem:mark}. After Lemma~\ref{lem:split}, the total expected cost is preserved. Indeed, writing $i_s$ for the chosen labels and $\E'$ for expectation over them conditional on the positions and outside labels, \eqref{eq:cost} gives
+\[
+ \E'\left[\frac1J\sum_s\tr M_s Q_{i_s}-\lambda\tr M_W B_{t-\ell}\right]
+ =
+ \E'\frac1J\sum_s\tr M_s\bigl(Q_{i_s}-J\lambda B_{t-\ell}\bigr).
+\]
+Thus we can charge penalty $J\lambda$ to each child test in the average. Each child objective is at most $h_{t-\ell}(J\lambda)$, including for a subconvex combination of states. On $Y<J$ use the original test with penalty $\lambda$. With $\alpha=\E[Y\1_{\{Y\ge J\}}/\ell]\ge p-J/\ell\ge p/2$, we obtain
+\begin{equation}\label{eq:pay}
+ H_0-pP+pQ-\lambda\beta
+ \le (1-\alpha)h_{t-\ell}(\lambda)+\alpha h_{t-\ell}(J\lambda)
+       +O_\delta(\beta^{1/4}).
+\end{equation}
+
+Set $g_t(\lambda)=(h_t(\lambda)-1/4)_+$. For a positive value the maximizing test has $H_0\ge1/4$ and $\beta\le1/\lambda$. Add $p(P-Q)$ to \eqref{eq:pay} and use \eqref{eq:pq}. In the menu case
+\[
+ -\tfrac12\Delta H_0+C_\delta\sqrt{(\Delta+\err)/t}
+       \le C'_\delta(\err+1/t)
+\]
+by completing a square. Thus for $\rho=p/2$ and $\nu_0=1$ in the menu case or $1/2$ in general,
+\begin{equation}\label{eq:penalty}
+ g_t(\lambda)\le (1-\rho)g_{t-\ell}(\lambda)+\rho\,g_{t-\ell}(J\lambda)
+          +C_\delta\bigl(\lambda^{-1/4}+\err+t^{-\nu_0}\bigr).
+\end{equation}
+Here we used monotonicity in $\lambda$ to replace $\alpha$ by $\rho$, and subtracted $1/4$ before taking positive parts.
+
+\subsection{Finishing the near-perfect bound}
+
+Let $\ell=\lceil 8J/p\rceil$ and set
+\[
+ s=\left\lceil\frac{64u}{\rho\log J}\right\rceil,\qquad
+ t_0=\bigl\lceil(C_*s)^{1/\nu_0}\bigr\rceil,\qquad T=t_0+s\ell .
+\]
+After $j$ backward steps the penalty is $\lambda_0 J^{X_j}$ where $X_j$ is binomial with parameters $j,\rho$. Since $h_{t_0}(D)=0$, \eqref{eq:penalty} gives
+\[
+ g_T(\lambda_0)\le \Pr[X_s<u/\log J]+
+ C_\delta\left[\frac{\lambda_0^{-1/4}}{\rho(1-J^{-1/4})}
+                 +s\err+1/C_*\right].
+\]
+The geometric term follows by summing $\E J^{-X_j/4}$. For $J\le D$ the first probability is less than $1/32$ by Chebyshev's inequality, since the mean is at least $64u/\log J$.
+
+In the menu case take $J$ a sufficiently large constant power of two depending on $\delta,A$. In the adaptive case take a power of two between $\sqrt u$ and $2\sqrt u$. For sufficiently large $n$, $C_\delta s\err$ is then at most $1/16$ in either case. Choose the constants $C_*,\lambda_0$ large enough to give $h_T(\lambda_0)\le1/2$. Small $n$ only affect the implied constants.
+
+At mean reference cost $\beta=1/(16\lambda_0)$ the mean acceptance is at most $1/2+\lambda_0\beta=9/16$. Apply Lemma~\ref{lem:bits}. Here $T=O_{\delta,A}(u)$ in the menu case and $T=O_{\delta,A}(u^2/\log^2(2+u))$ in general. This proves Theorem~\ref{th:near}.

@@ -1,0 +1,16 @@
+\section{Checks and limitations}
+
+\paragraph{Formal scope.}
+The \repo{lean/README.md}{Lean development} represents an ordered cubic by an arbitrary finite list of weighted triples. In the namespace \texttt{FourierInference.Residual}, \lean{ResidualCubic} proves the trilinear estimate, telescoping identity and scalar threshold. Starting from the clean mean, sign, error, abort and cubic mass hypotheses, \lean{ResidualIteration} proves the error invariant for all depths, including \texttt{System.endpoint} at $1/4$. The formulas in Fig.~\ref{fig:iteration}a hold at every depth by \lean{ResidualExample}. The scalar transfer from the slot errors and Cauchy bound, the menu absorption and a finite version of the recurrence summation are in \lean{ResidualBounds}. Pruning, the matrix and entropy arguments and the full coding bounds have written proofs here.
+
+\paragraph{Reproducible checks.}
+The \repo{docs/testing.md}{finite checker} accepts explicit distributions on decision trees. It recomputes address loads, clean errors, uniform aborts and signed coefficients in rational arithmetic. On the \repo{examples/three-query.json}{six-position example}, the two residual identities \eqref{eq:rec} and \eqref{eq:three} give the same prediction errors, starting with $0,1/3,31/81$. A second instance uses the first bit to select one of two disjoint pairs, returning their product. Here $m_x=1$ yet $L_x$ is nonzero, illustrating why the menu argument has a hypothesis. A third code repeats each of two bits and their Boolean AND $128$ times. For this decoder the maximum probabilities of abort on clean and uniform inputs are $1/128$ and $1/2$ respectively.
+
+The \repo{benchmarks/testing/replay.py}{enumeration} checks all $16{,}430$ ordered decision trees with three possible addresses, no repeated query on a path and sign leaves. On all eight inputs per tree, the predictions agree with the expanded polynomials. Exactly $24$ trees have cubic mass one. Separate \repo{benchmarks/testing/matrices.py}{numerical checks} exercise complex slots on $70{,}200$ ordered tuples and recursive splitting on $600$ label assignments. In a further test the two labels are independent and uniform on $128$ orthogonal basis states. For distinct labels the test has diagonal $0.8$ and off-diagonal entries $\pm0.15i$ on their span, zero elsewhere. For equal labels it projects onto the common state. The mean acceptance goes from $0.80156$ to $0.79744$ under the split (rounded). Here $2\gamma^{1/4}<0.669$, strictly below the initial acceptance. These finite checks complement the proofs.
+
+\paragraph{Open cases.}
+
+The constants in the testing argument are large. These bounds concern the number of bits a family of codes can store as the length grows. They give no decoding algorithm. The fixed-error proof leaves a gap between $3/4$ and $2/3$ success. The near-perfect bound leaves a logarithmic gap for adaptive trees that use more than three possible addresses.
+
+\medskip
+\noindent\textit{Disclosure.} This working draft, its proofs and software were developed with AI assistance. The results have not undergone independent human peer review. No claim of priority is implied.

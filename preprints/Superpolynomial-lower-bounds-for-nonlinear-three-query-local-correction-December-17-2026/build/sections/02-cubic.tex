@@ -1,0 +1,71 @@
+\section{A cubic error that stays bounded}\label{sec:cubic}
+
+\begin{lemma}[Pruning]\label{lem:prune}
+Fix $\kappa\ge8$. For each target $x$ there are a polynomial $L_x$ of degree at most two and a trilinear form $C_x$ with symmetric coefficients $C_{xabc}$, zero on repeated indices. On every $z\in\cod$,
+\begin{align}
+ F_x(z)&=L_x(z)+C_x(z,z,z)=(1-H_x(z)-2b_x(z))z_x,\label{eq:clean}\\
+ 0&\le H_x(z)\le w_x/\kappa,\qquad 0\le b_x(z)\le\err,\qquad
+ m_x=\sum_{abc}|C_{xabc}|\le1-w_x \label{eq:mass}
+\end{align}
+for some $0\le w_x\le1$. The polynomial $H_x$ also has degree at most two. The absolute coefficient sum of each polynomial is at most eight, and the sum on terms involving any given index is at most $24\kappa/(\delta n)$. The same incidence bound applies to the cubic coefficients.
+\end{lemma}
+
+\begin{proof}
+Remove repeated queries along a path by remembering their answers. Process depths one, two and three in that order. After the earlier deletions, mark every address whose probability of being queried at the current depth on a uniform input exceeds $\kappa/(\delta n)$. Stop just before any such query, returning zero. Denote the probability of stopping this way by $H_x(z)$, its uniform average by $w_x$, and the unconditional probability of a wrong answer on surviving paths by $b_x(z)$. This gives the last expression for $F_x$ in \eqref{eq:clean}.
+
+For each marked depth and address the probability of stopping there on any clean input is at most $1/(\delta n)$, by the original smoothness assumption. Its contribution to $w_x$ exceeds $\kappa/(\delta n)$. Summing these comparisons proves the assertion about $H_x$. An abort depends on at most two earlier answers.
+
+Expand each surviving leaf indicator into a product of factors $(1\pm z_i)/2$. A leaf at depth $h$ has absolute coefficient sum one and probability $2^{-h}$ under a uniform input. Only leaves of depth three contribute cubics, each with absolute coefficient $1/8$. Thus the cubic mass is at most the uniform survival probability. Average over the coins, combine like terms and distribute each cubic coefficient equally over the six orders of its three indices. For either surviving or aborting leaves, the mass on terms involving $i$ is at most eight times the uniform probability of actually reading $i$ in the pruned tree. This probability is at most $3\kappa/(\delta n)$. The total bound follows from the number of leaves.
+\end{proof}
+
+Smoothness on clean inputs matters in this step. On a repetition code a tree can query two random positions and go to a fixed third address only if their values disagree. This address is rarely read on the code and often read on a uniform input.
+
+\begin{lemma}[Residual identity]\label{lem:residual}
+Let $0<a\le1/2$, $\err\le a(1-a)$, $d=1-a+a^2$ and $\kappa\ge a^{-3}$. Use the polynomials from Lemma~\ref{lem:prune}, writing $C$ for the vector of trilinear forms. For each word set
+\begin{equation}\label{eq:rec}
+ v_0=z,\qquad e_j=z-v_j,\qquad d v_{j+1}=F(z)-C(e_j,e_j,e_j).
+\end{equation}
+At every depth $\norm{e_j}_\infty\le a$. Moreover
+\begin{equation}\label{eq:three}
+ d v_{j+1}=L(z)+C(v_j,z,z)+C(e_j,v_j,z)+C(e_j,e_j,v_j).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The base error is zero. Given $\norm{e_j}_\infty\le a$, the next error satisfies
+\[
+ d|e_{j+1,x}|\le |d-1+2b_x|+H_x+m_x a^3
+ \le a(1-a)+w_x/\kappa+(1-w_x)a^3\le a d.
+\]
+To obtain \eqref{eq:three}, change the three arguments of $C(z,z,z)$ to $e_j$ one at a time. Each change contributes a difference $z-e_j=v_j$.
+\end{proof}
+
+At the endpoint the arithmetic is $1/4+(1/2)^3=(3/4)(1/2)$. This is the source of the constant $1/4$. The scalar estimate alone cannot give a larger threshold by optimizing $a$. Indeed $\max_{0\le a\le1} a(1-a)=1/4$.
+
+\paragraph{A six-position example.}
+Take the two repetition words of length six. For a target in the first group of three, return the product on that group with probability $3/4$, and the negative product on the other group with probability $1/4$. For a target in the second group always return its group's product. Consider substituting a previous prediction into one argument of every product, starting from the true signs. After multiplication by the target sign the second group stays at one. The first group evolves by $h_{j+1}=3h_j/4-1/4$ from $h_0=1$, so $h_j=2(3/4)^j-1$. It gives the wrong sign from step three onwards.
+
+In \eqref{eq:rec} with $a=1/2$ the two predictions times their target signs are instead $1-r_j$ and $1+r_j$, where
+\[
+  r_0=0,\qquad r_{j+1}=(1/4+r_j^3)/(3/4).
+\]
+Indeed the error on the second group has the opposite sign, cancelling the negative coefficient of its product on the first group. This attains the scalar error recursion at every step. The example concerns the substitution rule. The repetition code itself has a one-query corrector.
+
+\begin{figure}[ht]
+ \centering
+ \includegraphics[width=\linewidth]{figures/cubic-correction.pdf}
+ \caption{\textbf{a}, Sign agreement in the first group of the six-position example. Positive values mean the prediction has the correct sign. \textbf{b}, The scalar upper bound $(\varepsilon+r^3)/(1-\varepsilon)$ for the next error in the absence of aborts. At $\varepsilon=1/4$ it touches the diagonal at $r=1/2$.}
+ \label{fig:iteration}
+\end{figure}
+
+\paragraph{How to use the identity.}
+Take $f_j=v_j/(1+a)$, $q_j=e_j/a$. Both lists consist of functions of the word with absolute value at most one. Reordering the inputs by symmetry gives
+\begin{equation}\label{eq:lists}
+ f_{j+1}=\frac{L}{d(1+a)}
+   +\frac1d\bigl[C(z,z,f_j)+a C(q_j,z,f_j)+a^2 C(q_j,q_j,f_j)\bigr].
+\end{equation}
+In following this equation backwards, treat $q_j$ as given. The proof may store \emph{all} these lists in the encoding of $z$. There is no requirement that the lists be computable from a few queries. The sum of multipliers on terms involving $f_j$ is
+\begin{equation}\label{eq:gain}
+  b=\frac{1+a+a^2}{1-a+a^2}\le\exp(8a/3).
+\end{equation}
+The number of entries required up to depth $R$ will be $O(nR)$.

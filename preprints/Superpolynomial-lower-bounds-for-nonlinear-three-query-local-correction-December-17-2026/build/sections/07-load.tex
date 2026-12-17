@@ -1,0 +1,23 @@
+\section{When smoothness forces early stopping}\label{sec:loads}
+
+The sharpness example at $\delta=1/3$ marks a change in the possible order of $k$ under the smoothness convention of Section~1.
+
+\begin{proposition}\label{prop:loads}
+For $r=1$ or $2$, fix $\delta>1/(r+1)$ and suppose that
+\[
+           \gamma=1-\frac{1}{(r+1)\delta}-2\err
+\]
+is bounded below by a positive constant. Then any smooth corrector satisfies $k=O_{\delta,\gamma}(1)$ for $r=1$ and $k=O_{\delta,\gamma}(\log(2n))$ for $r=2$. The conclusion permits arbitrarily many queries.
+\end{proposition}
+
+\begin{proof}
+Remove repeated reads. The expected number of queries on each clean word is at most $1/\delta$. Thus stopping before query $r+1$ has probability at least $1-1/((r+1)\delta)$. Give the other runs value zero. The resulting signed expectation has correlation at least $\gamma$ with the target on every clean word.
+
+Prune just the first $r$ levels by the proof of Lemma~\ref{lem:prune} at $\kappa\ge\max(8,2/\gamma)$. The expected value changes by at most $1/\kappa$. The remaining answer polynomial $G_x$ has degree at most $r$, absolute mass at most four, absolute incidence $O_{\delta,\gamma}(1/n)$ and $z_xG_x(z)\ge\gamma/2$.
+
+For $r=2$ represent $G_x$ by the bounded operator of Lemma~\ref{lem:quad} on the list of $2n$ signs. The two mean states of $\psi(z)$ on opposite sides of any coordinate split differ in their expectation of this operator by at least $\gamma$, hence in trace norm by $\Omega_{\delta,\gamma}(1)$. The entropy proof of Lemma~\ref{lem:bits} applies directly with dimension $2n$.
+
+For $r=1$ write $G_x=c_x+\sum_i a_{xi}z_i$. Encode a word classically by a uniform index $i$ and its sign $z_i$. The statistic $c_x+n a_{xi} z_i$ is bounded by a constant and has mean $G_x$. Again the conditional distributions on opposite sides are separated in trace norm, viewing probabilities as diagonal matrices. The root entropy is at most $\log n+1$, and the entropy at each singleton is $\log n$. Thus the splits spend at most one bit.
+\end{proof}
+
+At vanishing error repetition is optimal in order for $\delta>1/2$. For $1/3<\delta\le1/2$, linear characters of $\mathbb F_2^d$ attain order $\log n$ by reading $y,x+y$ for uniform $y$ and multiplying, with load at most $2/n$. Theorem~\ref{th:near} completes the three regimes for nonadaptive decoders at inverse-logarithmic error.

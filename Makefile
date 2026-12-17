@@ -25,6 +25,7 @@ figures:
 	cd build/figures && $(PYTHON) ../../src/transition/plot.py
 	cd build/figures && $(PYTHON) ../../src/repair/plot.py
 	cd build/figures && $(PYTHON) ../../src/entropy/plot.py
+	cd build/figures && $(PYTHON) ../../src/testing/plot.py
 
 # Keep regenerated artwork separate until it is explicitly selected for the papers.
 sync-figures: figures
@@ -68,7 +69,7 @@ build/deletion/%: src/deletion/%.cpp
 	$(CXX) $(DELETION_FLAGS) -o "$@" "$<" -lgmpxx -lgmp
 
 .PHONY: theory-test deletion-test deletion-replay deletion-measure companion-test theory-replay
-theory-test: deletion-test certificate-test sampling-test transition-test repair-test entropy-test
+theory-test: deletion-test certificate-test sampling-test transition-test repair-test entropy-test testing-test
 	$(PYTHON) src/finite_checks.py
 	$(PYTHON) src/constant_checks.py
 
@@ -91,9 +92,16 @@ companion-test:
 	done
 	$(PYTHON) src/compare_companions.py
 
-theory-replay: deletion-replay companion-test certificate-replay sampling-replay transition-replay repair-replay entropy-replay
+theory-replay: deletion-replay companion-test certificate-replay sampling-replay transition-replay repair-replay entropy-replay testing-replay
 
 # Classification tables and disjoint recovery at one coordinate.
+.PHONY: testing-test testing-replay
+testing-test:
+	$(PYTHON) -m unittest -v benchmarks.testing.test_testing
+
+testing-replay:
+	$(PYTHON) -m benchmarks.testing.replay
+
 .PHONY: entropy-test entropy-replay
 entropy-test:
 	$(PYTHON) benchmarks/entropy/test_entropy.py

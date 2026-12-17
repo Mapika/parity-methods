@@ -1,0 +1,59 @@
+\section{Iterating with fixed error}\label{sec:iteration}
+
+We prove Theorem~\ref{th:fixed}. In fact for each fixed $0<\err\le1/4$ we obtain
+\begin{equation}\label{eq:leading}
+ \log k \ \le\ \sqrt{2\log b}\,\sqrt{\log n}+O_{\delta,\err}(\log\log n),
+ \qquad
+ b=\frac{1+a+a^2}{1-a+a^2},\qquad a=\frac{1-\sqrt{1-4\err}}2 .
+\end{equation}
+At $1/4$ the displayed coefficient is $\sqrt{2\log_2(7/3)}$. We state this for $k\ge2$ and $n$ sufficiently large. None of the constants in the proof is claimed optimal.
+
+For the uniform bound allow $\err$ to vary with $n$. Assume $u\ge2$, and use
+\[
+ a=\max\{1/u,(1-\sqrt{1-4\err})/2\},\qquad
+ \kappa=a^{-3},\qquad
+ R=\left\lceil\sqrt{\frac{u}{2\log b}}\right\rceil .
+\]
+Then $R=O(u)$ and $a\le 1/u+2\err$. Store each $q_j$ and $f_j$ of \eqref{eq:lists} through depth $R$ by its own pairs of phases, along with the originals and dummies. Thus $D\le C n u$.
+
+Apply Lemma~\ref{lem:transition} to each of the three trilinear terms of \eqref{eq:lists}. Use probabilities $|C_{xabc}|$, choose a stored phase uniformly in a pair for any real side factor, and take $\sigma$ to be the sign of the coefficient. Use $\sigma=0$ on missing mass, with independent uniform choices from the side indices and tail indices. Lemma~\ref{lem:prune} and \eqref{eq:basic} allow the same $p$ for all these applications with
+\[
+  p^{-1}\le C_\delta u^4.
+\]
+There are no restrictions on how the side functions depend on the word. In particular there is no amplification charge for expanding a real side function as the mean of two phases.
+
+By Lemma~\ref{lem:quad}, the $L$ term has test bound at most $C_\delta u^6(\sqrt\beta+1/\sqrt t)$ for each coordinate at reference cost $\beta$. This holds also for the root mean square at mean cost $\beta$. Combining with \eqref{eq:gain}, there is a number $P=C_\delta u^6\ge1$ such that for $0\le\beta\le1$,
+\begin{equation}\label{eq:iter}
+ U_{t,f_{j+1}}(\beta)\le b\, U_{t-\ell,f_j}(\beta/G)
+                    +P(\ell^{-1/2}+\beta^{1/8}),\qquad G=pJ .
+\end{equation}
+Here $J$ is a power of two, $J\le p\ell/8$ and $t\ge\ell$.
+
+Take $\beta_0=(128P)^{-8}$. Choose $J$ by rounding up to the next power of two so that
+\[
+ G\ge\max\{(2b)^8,\ b^2(4096D)^{1/R}\}.
+\]
+That is, round up the right side divided by $p$. Set
+\[
+ \ell=\left\lceil\max\{8J/p,\ (64PR)^2 b^{2R}\}\right\rceil,\qquad
+ t_*=(R+1)\ell .
+\]
+Iterating \eqref{eq:iter} from $t_*$ down to $\ell$, and using $f_0=z/(1+a)$, gives
+\[
+ U_{t_*,f_R}(\beta_0)\le
+ b^R\sqrt{D\beta_0/G^R}
+ + PR b^R/\sqrt\ell
+ + P\beta_0^{1/8}\sum_{h=0}^{R-1}(b G^{-1/8})^h
+ \le 3/64 .
+\]
+The bound $|z_x-(1+a)f_{R,x}|\le a$ now gives $U_{t_*,z}(\beta_0)\le3/4$. Lemma~\ref{lem:bits} applies with $\xi\ge\delta/2$ for the smooth parameter in force.
+
+Finally $\beta_0^{-1}$ and $p^{-1}$ are bounded by polynomials in $u$ with coefficients depending on $\delta$. Hence
+\[
+ \log k\le \max\{u/R,\ 2R\log b\}+O(\log u)+O_\delta(1)
+ \le \sqrt{2u\log b}+O(\log u)+O_\delta(1).
+\]
+The coefficient of $\log u$ is absolute. This proves \eqref{eq:leading} and the uniform bound since $\log b=O(a)$. Small $n$ can be absorbed in $C_\delta$.
+
+\paragraph{Relation to chain polynomials.}
+In the notation of Kothari and Manohar \cite[Section 5]{KM}, repeated application of \eqref{eq:lists} gives a chain ending either in a degree-two polynomial or in an original symbol. Its two side variables per step can be placed in separate copies of the address set for each layer. Then the chain is multilinear in the copied variables. A value in $[-1,1]$ is the expectation of a sign, so independent rounding of the copies preserves the chain's value in expectation. This explains why real side functions are compatible with chain methods. The proof above uses the testing lemmas directly.

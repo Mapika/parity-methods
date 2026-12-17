@@ -1,0 +1,92 @@
+\section{Lists of phases and tests}\label{sec:states}
+
+Fix a list of $D$ functions $\chi_i\colon\cod\to\mathbb C$ of absolute value one. It includes the $n$ original signs and $n$ constant $+1$ entries. Each extra real function $f$ with $|f|\le1$ can be stored as the mean of two entries
+\[
+        f+i\sqrt{1-f^2},\qquad f-i\sqrt{1-f^2}.
+\]
+We take the list closed under conjugation with a specified involution $j\mapsto\bar j$ on indices. Repetitions are permitted. Let $\psi(z)$ have entries $\overline{\chi_i(z)}/\sqrt D$.
+
+For any prior $\pi$ on $\cod$, work first on the space with basis indexed by words. For a uniform ordered $t$-tuple $W$ of independent list indices set
+\begin{align*}
+ U_i&=\diag(\chi_i(z)),\qquad U_W=\prod_{j=1}^t U_{W_j},\qquad
+ g_W= U_W(\sqrt{\pi_z})_z,\\
+ \rho_t&=\E_W g_W g_W^*,\qquad
+ A_{t,f}=D_f \rho_t D_f^*,\qquad D_f=\diag(f(z)),\qquad
+ B_t=\rho_{t+1}.
+\end{align*}
+Here $t=0$ gives the empty product. The matrices are positive semidefinite. We have
+\begin{equation}\label{eq:basic}
+ \tr\rho_t=1,\quad \frac1D\sum_i A_{t,\chi_i}=B_t,\quad
+ \rho_t\preceq(D/n)B_t .
+\end{equation}
+The last comparison uses the dummy entries. If $f$ is the average of two phases, $A_{t,f}$ is bounded above in the positive semidefinite order by the average of the corresponding matrices. This follows by expanding the square of the difference.
+
+A test is a matrix $0\preceq M\preceq I$. For a list $f=(f_x)_{x=1}^n$ of bounded functions, write
+\[
+  U_{t,f}(\beta)=\sup_{\E\tr M B_t\le\beta}
+    (\E\tr M A_{t,f_x})^{1/2}.
+\]
+The supremum permits any finite random choice of a target $x$ and a test $M$, jointly. Only the mean reference cost is constrained. In particular $U_{t,f}^2$ is concave in the budget by randomizing between two choices. This convention lets us keep the full budget when a test is split. Here and below the notation $z$ for a list means the coordinate functions $z\mapsto z_x$. In particular $U_{t,z}(\beta)\le\sqrt{D\beta}$. We keep the prior fixed inside all estimates. By the triangle inequality for the norm of the random vector $M^{1/2}D_f g_W$ in mean square, $U_{t,f}$ is subadditive in the list. A function bounded by $\eta$ contributes at most $\eta$.
+
+\begin{lemma}[Quadratic functions]\label{lem:quad}
+Let $G(z)$ be real of degree at most two with absolute coefficient sum $\le m$ and absolute mass on terms involving any one index $\le B/n$. There is a real symmetric $K$ with
+\[
+ G(z)=\psi(z)^*K\psi(z),\qquad
+ \norm{K}\le (B+2m)D/n,\qquad
+ \norm{K\psi(z)}^2\le m\norm{K}_{\infty\to\infty}.
+\]
+Here $\norm K$ is the Euclidean operator norm. For $\Psi_t$ with columns $\sqrt{\pi_z}\psi(z)^{\otimes t}$ and $\bar K$ the average of $K$ on the $t\ge1$ tensor slots,
+\begin{align}
+ \Psi_t^*\Psi_t&=\rho_t,\qquad
+ \norm{\Psi_t D_G-\bar K\Psi_t}_{\rm F}^2\le
+ t^{-1}\max_z\norm{K\psi(z)}^2,\label{eq:quad}\\
+ (\tr M A_{t,G})^{1/2}
+ &\le \norm{K}\sqrt{(D/n)\tr M B_t}+
+ t^{-1/2}\max_z\norm{K\psi(z)} . \label{eq:qbound}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+Pad monomials with uniform independent dummies to two factors, symmetrize their coefficient matrix and multiply by $D$. This gives the asserted row bound (also for $\norm K_{\infty\to\infty}$) and total absolute entry sum at most $Dm$. The sum of squared row bounds divided by $D$ gives the estimate on $K\psi$. The rows of $\Psi_t$ are $D^{-t/2}g_W^*$. On each product column the centered operators $K-G(z)I$ on different slots give pairwise orthogonal vectors. This proves \eqref{eq:quad}, where the subscript denotes the Frobenius norm. Apply it to $\Psi_t D_G M^{1/2}$ and use \eqref{eq:basic}.
+\end{proof}
+
+\begin{lemma}[From tests to bits]\label{lem:bits}
+Suppose $\cod$ has relative minimum distance at least $\xi>0$. If for every prior $U_{t,z}(\beta)\le3/4$, with $0<\beta\le1/4$, then
+\[
+  \log|\cod|\le O\bigl((t+1)\log D/(\xi\beta^2)\bigr).
+\]
+A smooth $(\delta,\err)$ corrector gives $\xi=\delta(1-2\err)$ when $\err<1/2$.
+\end{lemma}
+
+\begin{proof}
+For distance, use a coordinate where two given words differ. With common coins the two outputs differ with probability at least $1-2\err$. Then some differing position must have been read on the first word. Smoothness and a union bound suffice.
+
+Fix a coordinate and set $P=A_{t,z_x}$ and $Q=B_t$. Both have trace one. Every test has $\tr M(P-Q)\le1-\beta$, by separating the cases $\tr M Q\le\beta$ and $\tr M Q>\beta$. Consequently
+\begin{equation}\label{eq:fidel}
+ \norm{\Psi_t D_{z_x}\Psi_{t+1}^*}_1
+ =\norm{\sqrt P\sqrt Q}_1\ge\beta ,
+\end{equation}
+where $\norm{\cdot}_1$ is the trace norm. The equality follows from polar decomposition. For the inequality \cite{FG}, first take $P$ invertible and diagonalize
+$J=P^{-1/2}(P^{1/2} Q P^{1/2})^{1/2}P^{-1/2}$.
+In that basis the diagonal entries $p_i,q_i$ satisfy $q_i=J_{ii}^2p_i$ since $Q=JPJ$. Hence the middle norm equals $\sum_i\sqrt{p_iq_i}\ge\sum_i\min(p_i,q_i)\ge\beta$, using the test selecting $p_i>q_i$. Approximation by mixing both states with the identity state gives the general case.
+
+Use the unit vector
+\[
+ \phi(z)=\bigl(\psi(z)^{\otimes t}\oplus\psi(z)^{\otimes(t+1)}\bigr)/\sqrt2
+\]
+to encode the word. Split any nonsingleton subset at a nonconstant coordinate $x$ and denote the two uniform means of $\phi\phi^*$ by $R_+,R_-$. Use a prior giving each child mass $1/2$ and uniform within each child. The upper right block of $R_+-R_-$ is the matrix on the left of \eqref{eq:fidel}. Testing against a Hermitian off-diagonal matrix with the polar isometry in one block and its adjoint in the other yields $\norm{R_+-R_-}_1\ge2\beta$.
+
+For completeness, write $S(R)=-\tr R\log_2 R$. For states $R_0,R_1$ and $0\le q\le1$,
+\begin{equation}\label{eq:entropy}
+ S((1-q)R_0+qR_1)-(1-q)S(R_0)-qS(R_1)
+ \ \ge\ \frac{q(1-q)}{2\ln2}\norm{R_1-R_0}_1^2 .
+\end{equation}
+Indeed, on the joint support let $R$ be an interior point of the segment, with eigenvalues $s_i>0$, and $X=R_1-R_0$. The negative second derivative of $(\ln2) S$ along the segment is
+\[
+ \int_0^\infty \tr X(R+vI)^{-1}X(R+vI)^{-1}\,\dd v
+ \ \ge\ \sum_{ij}\frac{2|X_{ij}|^2}{s_i+s_j}\ \ge\ \norm X_1^2.
+\]
+The integral follows by differentiating the resolvent formula for $\ln R$. In the eigenbasis integrate using $(s_i+v)(s_j+v)\le((s_i+s_j)/2+v)^2$. For the last step use Cauchy--Schwarz against the sign matrix of $X$, whose row and column squared norms are at most one. Integrating the curvature bound gives \eqref{eq:entropy}.
+
+Two uniform independent draws from a nonsingleton subset differ with probability at least $1/2$. Averaging their distance over coordinates gives some split with $q(1-q)\ge\xi/4$, where $q$ is the fraction in one child. Repeat such splits down to singletons. By \eqref{eq:entropy} each step costs $\Omega(\xi\beta^2)$ in expected entropy. The root entropy is at most $\log(D^t+D^{t+1})$. The expected number of steps is at least $\log|\cod|$ since each split gives at most one bit. This proves the lemma.
+\end{proof}

@@ -1,0 +1,55 @@
+\section{Following one factor of a cubic}\label{sec:transfer}
+
+Let $f$ be a list of $n$ real functions of absolute value at most one, each stored in the phase list. For a target $x$ consider a probability distribution of $(a,b,c,\sigma)$, where $a,b$ are indices of phases, $c$ indexes $f$, and $\sigma\in\{-1,0,1\}$. Define the new list $g$ by
+\begin{equation}\label{eq:g}
+       g_x(z)=\E\,\sigma\chi_a(z)\chi_b(z) f_c(z).
+\end{equation}
+We allow the law to vary with $x$. Suppose each of the three marginals has atom masses at most $1/(pD)$ and
+\begin{equation}\label{eq:dom}
+ \sum_c\Pr[c] A_{s,f_c}\preceq B_s/p
+\end{equation}
+for every $s\ge0$. This last inequality follows from the marginal bound if the functions occupy disjoint phase entries or disjoint pairs, by \eqref{eq:basic}. The notation $\Pr[c]$ means the marginal probability at that index.
+
+\begin{lemma}[One transition]\label{lem:transition}
+Under these assumptions, for $t,\ell,J$ as in Lemma~\ref{lem:mark},
+\[
+ U_{t,g}(\beta)\le U_{t-\ell,f}(\beta/(pJ))
+  +C_1 p^{-1}\bigl(\ell^{-1/2}+\beta^{1/8}\bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+Fix $x,M$ and set $\beta'=\tr M B_t$. Let $H=\tr M A_{t,g_x}$. Take an independent uniform tuple $V$ of length $t-1$ and define
+\[
+  u_1=D_{g_x} U_{\bar a}g_V,\qquad
+  u_2=\sigma U_b D_{f_c}g_V,\qquad
+  P=\E u_1^*M u_1,\quad Q=\E u_2^*M u_2,\quad Z=\E u_1^*M u_2.
+\]
+Use Lemma~\ref{lem:mark} with $\nu$ the law of $b$ and
+$Q_i=\E[\sigma^2 A_{t-\ell,f_c}\mid b=i]$, zero for null conditioning events. By \eqref{eq:dom} the mean condition holds. The quantity in \eqref{eq:marked} is precisely $Q$. This controls the second vector.
+
+For the first vector we claim
+\begin{equation}\label{eq:exchange}
+      |P-H|+|Z-H|\le \frac{2\sqrt H}{p\sqrt t}.
+\end{equation}
+Let $\mu_i=\Pr[\bar a=i]$. In a uniform $t$-tuple $W$, put
+\[
+  r_i=D\mu_i,\qquad
+  s_i(z)=D\mu_i\E[\sigma \chi_a(z)\chi_b(z) f_c(z)\mid\bar a=i].
+\]
+The conditional expression is set to zero when $\mu_i=0$. Both weights have magnitude at most $1/p$, and their means under uniform $i$ are $1$ and $g_x(z)$. Place $\bar a$ in the first slot and average the choice of slot. With $h=D_{g_x}g_W$ this gives
+\[
+ P=\E_W h^*M\left(\frac1t\sum_j r_{W_j}\right)h,
+ \qquad
+ Z=\E_W h^*M D_{\frac1t\sum_j s_{W_j}}g_W .
+\]
+In the second equality the factor $\chi_a$ cancels $\chi_{\bar a}$. For each word the empirical mean has mean squared deviation at most $1/(p^2 t)$. Also $|(g_W)_z|^2=\pi_z$ independently of $W$. Apply Cauchy--Schwarz to the centered expressions, using $\E h^*M h=H$, to obtain \eqref{eq:exchange}.
+
+Write $h_0=\sqrt H$ and $\omega=1/(p\sqrt t)$. The individual errors are at most $\omega h_0$. By Cauchy--Schwarz,
+\[
+ h_0(h_0-\omega)\le |Z|\le\sqrt{P Q}\le (h_0+\omega)\sqrt Q .
+\]
+If $h_0>\sqrt Q$, subtract $h_0\sqrt Q$ and divide by $h_0$ to get $h_0\le\sqrt Q+2\omega$. Take square roots in \eqref{eq:markedbound} with budget $\beta'$. For a random pair $x,M$, take the root mean square of the resulting bound. The triangle inequality, concavity of $U^2$ in its budget and $\E\beta'\le\beta$ give the claim.
+\end{proof}
+
+The use of conjugate unit phases ensures that the conjugated matrices in \eqref{eq:undo} are tests. The argument permits real functions of varying magnitude at the tail. It does not require the phase distributions in the first and second slots to agree.

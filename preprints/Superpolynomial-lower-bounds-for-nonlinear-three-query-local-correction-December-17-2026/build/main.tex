@@ -1,0 +1,41 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,microtype,xcolor,graphicx,caption}
+\captionsetup[figure]{name=Fig.,labelfont={bf,sf},labelsep=space,font=small,justification=raggedright,singlelinecheck=false,skip=7pt}
+\definecolor{linkblue}{RGB}{28,70,105}
+\usepackage[colorlinks=true,linkcolor=linkblue,citecolor=linkblue,urlcolor=linkblue]{hyperref}
+\hypersetup{pdftitle={Superpolynomial lower bounds for nonlinear three-query local correction},pdfauthor={Mark Marosi}}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\input{macros}
+\title{Superpolynomial lower bounds for nonlinear\\three-query local correction}
+\author{Mark Marosi}
+\date{December 17, 2026\quad\textperiodcentered\quad Working draft}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $C$ be a binary code of length $n$. Suppose a randomized algorithm can recover any symbol with probability at least $3/4$ after an adversary changes up to $\delta n$ symbols. The algorithm may make three adaptive queries. For fixed $\delta>0$ we prove
+\[
+        \log |C|\ \le\ \exp\bigl(O_\delta(\sqrt{\log n})\bigr).
+\]
+Thus a code storing $k$ bits needs length at least $k^{\Omega_\delta(\log k)}$. The bound holds also for smooth correction with clean error at most $1/4$. The error probability may depend on both the word and the target.
+
+The key is to subtract a cubic in the current prediction errors. The new error stays below a fixed ceiling at every depth. A telescoping identity leaves only one factor to predict recursively. We prove a matrix testing bound for this recursion using tensor powers of a single encoding of the word.
+
+For smooth correction with clean error $O(1/\log n)$, we obtain $O(\log^2 n)$ bits for arbitrary nonadaptive Boolean decoders and $O(\log^3 n/(\log\log n)^2)$ bits for adaptive decoders. The first order is sharp even for linear codes.
+\end{abstract}
+\input{sections/01-results}
+\input{sections/02-cubic}
+\input{sections/03-states}
+\input{sections/04-split}
+\input{sections/05-transfer}
+\input{sections/06-iteration}
+\input{sections/07-near}
+\input{sections/07-load}
+\input{sections/08-checks}
+\input{references}
+\end{document}

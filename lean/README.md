@@ -132,6 +132,19 @@ make lean-example INPUT=examples/equal-pair.json CERTIFY_FLAGS="--q 1 --epsilon 
 
 The mathematical proofs and the generated numerical statements are checked separately. No proof here identifies a Python or C++ execution with the abstract procedure. The bit-cost analysis, concentration and amplification, random-bit source, complete sampler implementation, rational interpolation algorithm and large benchmark data have separate arguments or tests. The exponential sampler has formal checks on the proposal inequalities and scalar identities. Its full sampling and integration argument is in the paper. The probabilistic graph construction is outside this development. The coding results have the scopes described below. Formal checking establishes the stated implications without establishing priority.
 
+## Nonlinear three-query correction
+
+The [paper](../preprints/Superpolynomial-lower-bounds-for-nonlinear-three-query-local-correction-December-17-2026/main.pdf) uses a cubic correction to keep the prediction error bounded through arbitrarily many substitutions. Run `cd lean && lake build FourierInference.ResidualBounds` to check this group of proofs in the namespace `FourierInference.Residual`.
+
+| Result | Lean declaration |
+|---|---|
+| Ordered weighted triples, absolute mass, telescoping and threshold | [ResidualCubic](FourierInference/ResidualCubic.lean) · `Row.telescope`, `Row.diagonal`, `threshold_eq` |
+| Uniform prediction error and one recursive factor per term | [ResidualIteration](FourierInference/ResidualIteration.lean) · `System.error`, `System.expansion`, `System.endpoint` |
+| Six positions and loss of sign at the third direct substitution | [ResidualExample](FourierInference/ResidualExample.lean) · `Example.sharp`, `Example.wrong_sign`, `Example.agreement` |
+| Scalar bounds for a test and the final finite sum | [ResidualBounds](FourierInference/ResidualBounds.lean) · `transfer`, `deficit`, `final_cost` |
+
+The input to `System.endpoint` is a row of signed triples at each target, a lower-order answer, and pointwise probabilities satisfying the clean-mean identity and the error, abort and cubic mass bounds. It proves absolute error at most $1/2$ at every depth for those inputs. The [tree checker](../docs/testing.md) constructs and tests the inputs separately on finite examples. The general derivation from decision trees, operator estimates, entropy argument and final code-size theorems remain written proofs.
+
 ## Three-query correction over finite fields
 
 The [paper](../preprints/Three-query-linear-local-correction-over-finite-fields-December-17-2026/main.pdf#page=2) gives explicit bounds immediately after Theorem 1. They are proved in the namespace `FourierInference.Column`. To inspect the two conclusions, import `FourierInference.ColumnTheorem` and check `three_query` and `dimension`. Build just these proofs with `cd lean && lake build FourierInference.ColumnTheorem`.

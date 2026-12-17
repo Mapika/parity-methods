@@ -1,0 +1,59 @@
+\section{Splitting a test among candidate positions}\label{sec:split}
+
+Call a positive semidefinite matrix of trace at most one a substate. The following lemma keeps track of the cost on a common reference state $B$.
+
+\begin{lemma}[Independent positions]\label{lem:split}
+Let $J$ be a power of two. There are $J$ independent labels, each determining a substate $Q_i$ with $\E Q_i\preceq B/p$, $0<p\le1$. A test $M$ may depend on all labels. Set $\gamma=\E\tr M B$. There exist tests $M_i$, also allowed to depend on all labels, such that
+\begin{align}
+ \sum_{i=1}^J \E\tr M_i B&=\gamma,\label{eq:cost}\\
+ \E\frac1J\sum_{i=1}^J \tr M Q_i
+ &\le \E\frac1J\sum_{i=1}^J\tr M_i Q_i
+       +C_0(\gamma/p)^{1/4}\label{eq:split}
+\end{align}
+for an absolute $C_0$. An independent random seed may also be used.
+\end{lemma}
+
+\begin{proof}
+First split between a fixed substate $P$ and a random substate $Q$ with mean dominated by $B/p$. Let $R$ be the spectral projection of $\bar M=\E M$ above $\theta$, and set $S=I-R$. Retain $RMR$ on $P$ and $SMS$ on $Q$. Their expected reference costs add to $\gamma$, as $\bar M$ commutes with $R$.
+
+On $P$ this loses at most $\theta$ in expectation since $S\bar M S\preceq \theta I$ and the mixed blocks have zero mean. On $Q$ the discarded diagonal block has mean contribution at most
+\[
+  \E\tr RQ\le p^{-1}\tr RB\le\gamma/(p\theta).
+\]
+The two mixed blocks together contribute at most $2\sqrt{\gamma/(p\theta)}$ by Cauchy--Schwarz on the factors $M^{1/2}R Q^{1/2}$ and $M^{1/2}S Q^{1/2}$. With $\theta=\sqrt{\gamma/p}$ the loss on the half-sum is at most $2(\gamma/p)^{1/4}$ for $\gamma\le p$. For $\gamma>p$ the estimate is immediate and at zero take the projection onto the support of $\bar M$.
+
+Recursively divide the positions into two equal parts. At any node condition on all outside labels, the seed and the labels in the first half of that node. The mean of the first half is now fixed. The second half still has the required mean bound, by independence. Apply the preceding split to these two half-averages with the current test, which can be a function of every label.
+
+At depth $j$ the total expected cost of the $2^j$ tests is $\gamma$. Averaging the conditional estimates and applying Jensen's inequality, the loss in the overall average at that depth is at most $2(\gamma/(2^jp))^{1/4}$. Summing this geometric series proves the result.
+\end{proof}
+
+We give a common setup for two uses of the lemma. Fix $t\ge\ell\ge1$ and a test $M$ with $\tr M B_t\le\beta$. Let $W$ be a uniform $\ell$-tuple and $M_W=U_W^* M U_W$. Then
+\begin{equation}\label{eq:undo}
+ \E_W\tr M_W B_{t-\ell}=\tr M B_t,\qquad
+ \E_W\tr M_W A_{t-\ell,f}=\tr M A_{t,f}.
+\end{equation}
+These identities follow by concatenating independent tuples and commuting the diagonal factors.
+
+Let $\nu$ be a law on indices with $pD\nu_i\le1$. Mark each slot independently given its label $i$, with probability $pD\nu_i$. Even repeated occurrences get separate coins. Conditional on the set of marked positions, their labels are independent with law $\nu$. The number $Y$ marked is binomial with parameters $\ell,p$.
+
+Suppose a label has substate $Q_i$ in the word space, with $\E_{i\sim\nu}Q_i\preceq B_{t-\ell}/p$. Define
+\begin{equation}\label{eq:marked}
+ Q=\E_{i\sim\nu}\tr M U_i \widetilde Q_i U_i^*
+   =\frac{1}{p\ell}\E\sum_{j\ {\rm marked}}\tr M_W Q_{W_j},
+\qquad
+ \widetilde Q_i=\E_{\lvert V\rvert=\ell-1} U_V Q_i U_V^* .
+\end{equation}
+Indeed, for each fixed marked occurrence the other $\ell-1$ labels, before conditioning on their own marks, remain uniform.
+
+\begin{lemma}[Acceptance after a move]\label{lem:mark}
+Suppose each $Q_i$ is a subconvex combination of the $A_{t-\ell,f_c}$ for a single list $f$ with $|f_c|\le1$. Let $2\le J\le p\ell/8$ be a power of two. Then
+\begin{equation}\label{eq:markedbound}
+ Q\le U_{t-\ell,f}\bigl(\beta/(pJ)\bigr)^2+C_0 p^{-5/4}\beta^{1/4}+\frac{2}{p\ell}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+If $Y\ge J$, choose $J$ of the marked positions uniformly, independently of label values given the marked positions. Their average reproduces the marked average in expectation. Apply Lemma~\ref{lem:split} conditional on the positions, chosen subset and outside labels. In $pQ$ its weight is $Y/\ell\le1$. By \eqref{eq:cost} and \eqref{eq:undo}, the expected sum of the reference costs of the resulting tests, with this weight, is at most $\beta$. On this event take each of the $J$ child tests with weight $Y/(p\ell J)$ and draw its target according to the subconvex combination defining the corresponding state. In total expectation the weights sum to at most one since $\E Y=p\ell$. Complete the law with a zero test. Its expected reference cost is at most $\beta/(pJ)$ and its acceptance is at most the squared quantity in \eqref{eq:markedbound}.
+
+Jensen bounds the weighted splitting loss by $C_0(\beta/p)^{1/4}$. Finally $Y<J$ has probability at most $2/(p\ell)$ by Chebyshev and on this event $Y/(p\ell)<1$. Dividing the splitting loss by $p$ gives the assertion.
+\end{proof}
